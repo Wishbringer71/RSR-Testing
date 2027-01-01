@@ -21,11 +21,36 @@ namespace RotationSolver.Engine.Helpers;
 public static partial class ObjectHelper
 {
 	/// <summary>
-	/// Whether this member stands in the heal chain's critical class (concept 07): unprotected by an
-	/// invulnerability, and at or below <c>HealthForDyingTanks</c> in effective health carried forward
-	/// to the moment a heal begun now would land. One definition for every reader - the heal target
-	/// order, the defense holds and Lux Solaris - so they cannot disagree about who is in danger.
-	/// Unprotected as the heal decision reads it (<see cref="IsUnprotectedForHealing"/>).
+	/// The HP share (0..1) the character really stands at, own heals in flight counted; 0 when it is null or invalid. Unlike
+	/// <see cref="GetHealthRatio"/> it knows no 1 % for a Doom only full healing ends: that figure says who needs a heal, and
+	/// is no fall, no size of a hit and no nearness of death. Read wherever health is measured, forecast or protected.
+	/// </summary>
+	internal static float GetActualHealthRatio(this IBattleChara battleChara)
+	{
+		if (battleChara == null || !battleChara.IsValid())
+		{
+			return 0f;
+		}
+
+		if (DataCenter.RefinedHP.TryGetValue(battleChara.GameObjectId, out var hp))
+		{
+			return hp;
+		}
+
+		try
+		{
+			return battleChara.MaxHp == 0 ? 0f : (float)battleChara.CurrentHp / battleChara.MaxHp;
+		}
+		catch (Exception)
+		{
+			return 0f;
+		}
+	}
+
+	/// <summary>
+	/// Whether this member stands in the heal chain's critical class: unprotected as the heal decision reads it, at or
+	/// below HealthForDyingTanks in effective health forecast to when a heal begun now lands, and not lost to a
+	/// reported hit no heal can answer. One definition for the heal target order, the defense holds and Lux Solaris.
 	/// </summary>
 	internal static bool IsInCriticalClass(this IBattleChara battleChara)
 	{
@@ -96,7 +121,7 @@ public static partial class ObjectHelper
 
 		var id = battleChara.GameObjectId;
 		var now = DateTime.UtcNow;
-		var ratio = battleChara.GetHealthRatio();
+		var ratio = battleChara.GetActualHealthRatio();
 		var ttk = battleChara.GetTTK();
 
 		if (_ttkForecast.TryGetValue(id, out var last))

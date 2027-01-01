@@ -16,9 +16,9 @@ internal static partial class Loc
 	private static float _languageNameScale;
 
 	/// <summary>
-	/// The body font with the characters of the language names, for the time the list is drawn. The first call loads it
-	/// in an atlas of its own, so no other window changes its font; it stays until the plugin unloads. Null while it
-	/// loads: the list then shows in the current font.
+	/// Pushes the body font with the characters of the language names for the time the list is drawn. The first call
+	/// loads it in an atlas of its own, so no other window changes its font; it is rebuilt when the text scale changes.
+	/// Null while it loads: the list then shows in the current font.
 	/// </summary>
 	public static IDisposable? PushLanguageNames()
 	{
@@ -36,6 +36,10 @@ internal static partial class Loc
 		return _languageNameFont.Available ? _languageNameFont.Push() : null;
 	}
 
+	/// <summary>
+	/// Builds the glyph range for the names of the languages written in Chinese, Japanese or Korean script, plus the
+	/// ideographic space.
+	/// </summary>
 	private static ushort[] LanguageNameGlyphs()
 	{
 		var names = new StringBuilder().Append(BlankGlyph);
@@ -50,6 +54,10 @@ internal static partial class Loc
 		return names.ToString().ToGlyphRange(false, false);
 	}
 
+	/// <summary>
+	/// Adds the default font at the given scale to the font atlas and merges in the given glyphs from the CJK font, so
+	/// the language list can show every name in its own script.
+	/// </summary>
 	private static void AddLanguageNames(IFontAtlasBuildToolkitPreBuild toolkit, float scale, ushort[] glyphs)
 	{
 		// The first variant of the file, the Japanese one: it holds every character of the names, and the game font next to

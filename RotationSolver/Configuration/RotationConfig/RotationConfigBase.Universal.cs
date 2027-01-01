@@ -39,6 +39,10 @@ internal abstract partial class RotationConfigBase
 		return type.FullName ?? type.Name;
 	}
 
+	/// <summary>
+	/// True when the rotation is for PvP, or is for both and the player is in PvP; a rotation without the attribute
+	/// counts as PvE.
+	/// </summary>
 	private static bool RunsInPvP(ICustomRotation rotation)
 	{
 		var combatType = rotation.GetAttributes()?.Type ?? CombatType.PvE;

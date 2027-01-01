@@ -17,7 +17,8 @@ Zitat und Fallgeschichte wählen nicht, kosten aber in jeder Sitzung Kontext (A1
 
 - Herkunft: Fassung V5i aus Wishbringer71/LLM-Framework (Kernregel, Abschnitt „K-REGEL“); seine Einstellungen tragen V5i,
   bis er den Wortlaut hier übernimmt. Eingetragen auf seine Anweisung vom 16.11.2026; die Änderungen seither stehen im
-  Archiv (A841, A842, A860, A861, A863, A1082, A1085).
+  Archiv (A841, A842, A860, A861, A863, A1082, A1085). CLAUDE.md sagte bis A1885, in seinen Einstellungen stehe dieselbe
+  Fassung; was dort steht, ist von hier aus nicht lesbar.
 - Änderung bei Bedarf: seine Vorgabe vom 15.11.2026 im LLM-Framework (die Regel wird verbessert, wo nötig, die
   Arbeitsqualität darf dabei nicht sinken) und vom 17.11.2026: „DU WIRST SIE ÄNDERN WENN BEDARF BESTEHT“.
 - Fehlerhafte Tests („Flawed tests“): seine Präzisierung vom 16.12.2026 (A1082); Wortlaut unter `pruefmittel.md`,
@@ -92,7 +93,9 @@ mit Rüge vom 21.11.2026 (A967) führte zu `stop_check.py`.
 
 **Pre-Push-Gate statt CI-Lauf je Push.** Seine Frage vom 19.11.2026, ob die Prüfung in dieser Umgebung laufen kann
 (A895). Seine Vorgabe vom 22.12.2026: „ci von github kann genutzt werden. es soll bloß sparsam genutzt werden, da es
-eine limitierung hat.“ Auslegung: Sparsam ist ein Lauf, dessen Antwort das Gate hier nicht geben kann. Roter Lauf ohne Neustart zum Probieren: 33778ad29 war rot, weil der Download von Dalamud an einer
+eine limitierung hat.“ Auslegung: Sparsam ist ein Lauf, dessen Antwort das Gate hier nicht geben kann.
+Seit A1882 läuft `build.yaml` in jedem Release mit; der eigene Lauf davor entfiel. Die Kosten sind Wartezeit: Für dieses öffentliche
+Repository rechnet GitHub 0 ab (gemessen 01.01.2027), die Grenze aus der Vorgabe trifft private. Roter Lauf ohne Neustart zum Probieren: 33778ad29 war rot, weil der Download von Dalamud an einer
 GitHub-Störung scheiterte (17.11.2026).
 
 ### Loop
@@ -186,6 +189,11 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
 ## .claude/rules/code.md
 
 - Möglichkeitssinn: Die ersten vier Fälle brachte er ein, nicht der Loop (A97).
+- Funktionen nachschlagen: sein Auftrag vom 31.12.2026: „der code für alle funktionen kann mitunter sehr unübersichtlich
+  sein. daher ist eine gute dokumentation der funktionen notwendig, auf die du dich irgendwann nach mehrfacher bestätigung
+  berufen kannst. diese muss aber auch bei codeänderungen regelmäßig aktualisiert werden. ebenso muss ein index bzw.
+  inhaltsverzeichnis existieren zum nachschlagen.“ Wer bestätigen darf, die Zahl der Bestätigungen und die Pflicht, sie
+  bei der Arbeit nachzutragen, sind meine Ableitung (A1691, Konzept 27).
 - Keine festen Werte, jede Größe aus der aktuellen Lage: seine Präzisierung vom 12.11.2026 in Retainer-Repricer. Vorrang
   des Spiels: seine Vorgabe vom 12.10.2026; Vorrang als Gewichtung: seine Präzisierung.
 - Struktur und Kosten: sein Auftrag vom 13.11.2026; Umbau nur auf dem heißen Pfad: A310. Einstellungen bleiben in
@@ -233,6 +241,10 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
 
 ## .claude/rules/pruefmittel.md
 
+**Keine Umgehung, Sperre beim Push.** A938 verwarf eine Sperre für `--no-verify`: kein Fall, Textregel und Pre-Push-Prüfung genügten.
+Die Option übergeht aber genau diese Prüfung, und auf einen Push folgt kein Lauf auf GitHub mehr. Die Deny-Regel gilt seit A1881, gemessen mit Claude Code
+2.1.358 (Konzept 24, „Schutz von Identität, Zugangsdaten und Release“, S3).
+
 - Selbsttest beider Seiten: Fall `check_status_list.py` (A854, A864). Modelle nur bei geändertem Code: A323, A1056.
   Teildateien lesen: Fall A746 (der Matrix-Generator hätte Addle beim Beschwörer als ungenutzt geführt).
 - Fehlerhafte Tests berichtigen: seine Präzisierung vom 16.12.2026: „wenn ein test aber fehlerhaft ist, oder nicht das
@@ -250,7 +262,8 @@ auswerten: Fall A855, A856 (die Messzeile wurde umgebaut, statt die vorliegende 
   gerügt, ohne Hook und ohne Grund; die Sprachregel, deren Hook nur die Schlussmeldung prüft, ohne dass sie es sagte).
   Hervorhebung führt zu Überanwendung: Anthropic, „Prompting best practices“, wörtlich gelesen 16.11.2026: „these models
   might now overtrigger. The fix is to soften any aggressive language“. Fall einer trotz Hervorhebung übersehenen Regel:
-  „erst Konzept, dann Code“ stand nur in CLAUDE.md und wurde gebrochen; seit d3cca8881 sperrt `concept_first.py`.
+  „erst Konzept, dann Code“ stand nur in CLAUDE.md und wurde gebrochen; seit d3cca8881 sperrt `concept_first.py`. Als Konzept zählt dabei nur, was
+  unter `docs/rotation-flow/` offen ist (A1880): Ein offener Release-Text öffnete zuvor jede Codeänderung.
 - Regeln ohne Zitate und Ereignisse, Konkretisierung in der Kommentierung: sein Auftrag vom 19.12.2026: „regeln sind wie
   gesetzestexte und verordnungen: darin stehen ebenfalls keine zitate oder alte ereignisse. es sind arbeitsanweisungen.
   konkretisierungen erfolgen in kommentierungen zu gesetzen und verordnungen.“ (A1210); seine Frage vom 16.12.2026 zu

@@ -1,0 +1,277 @@
+{"k":"BeirutaSGE","c":"87e59986f457","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.AccretionGroupHealBlocked","c":"25c7be2610d8","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.AddersgallMpUseful","c":"d97de9267707","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.AddersgallOvercapSoon","c":"360fa1340b6d","x":"True when Addersgall is full or about to overflow, by its timer or a ready Rhizomata, and the player's MP is low enough to profit from the refund.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.AddersgallRich","c":"0dbe3d73f2f2","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.AnyCritical(float)","c":"44e04e8123ec","x":"True when any living, not heal-blocked party member within the range (yalms) is below the critical HP ratio.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.AoeNeeded(float, float)","c":"e2ff06ccaf5f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.AoeThreshold(float, float, float)","c":"4649c5c14c35","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.AttackAbility(IAction, out IAction?)","c":"6c009f91b941","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.CanDiagnose(IBattleChara?)","c":"064e1e03865d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.CanKardiaTarget(IBattleChara?)","c":"6968de8a6248","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.CanReceiveEukrasianDiagnosis(IBattleChara?)","c":"d316034c2b7b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.CanRunHealEngine","c":"117cf25213ed","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.CanSpendAddersgall(bool)","c":"0c1bf0bcc40c","x":"True when Addersgall may be spent on a heal: always with two or more, never with none; the last one only if Kerachole does not need it or the caller ignores that reserve.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CanUseCountdownEukrasianDiagnosis(out IAction?)","c":"7355a190100f","x":"Shields a tank during the countdown: Eukrasia first, then Eukrasian Diagnosis with its target set to the member the countdown shield setting names, the Kardion holder or either tank with the Kardion holder first. False when that tank is dead or already has a Sage or Scholar shield, so with both tanks chosen the second follows the first.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.CanUseCountdownEukrasianPrognosis(out IAction?)","c":"7fbe8946a3b7","x":"Gives Eukrasian Prognosis II, or Eukrasian Prognosis where the second is not learned, disabled or cannot go, as the countdown shield. Only while at least half of the living members within 20 yalms, the player included, have neither Eukrasian Prognosis nor Galvanize. It does not press Eukrasia; the caller asks it with Eukrasia up.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.ChoiceEukrasia(out IAction?)","c":"ff9d372b126a","x":"Decides which Eukrasian spell is queued as the aim and gives Eukrasia if it is not up. Under a party defence signal Prognosis while half the party lacks a shield; under a single one Diagnosis on a mitigating tank; without either Dyskrasia, then Dosis, unless the target dies within 15 s. An aim is kept while Eukrasia is up without a defence signal.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.ClearEukrasia(IAction)","c":"18590a18eb2a","x":"Drops the current Eukrasia aim, keeping it for display. If one was set, also cancels the Eukrasia status when no GCD has been chosen for two seconds in combat, or out of combat with no enemy in range.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CoHealerBigHealSoon","c":"10988b165bc9","x":"True when a large delayed Astrologian heal is about to land: a living member has Giant Dominance or Macrocosmos, or Earthly Dominance with only seconds left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CoHealerInParty","c":"4ec7fa0c5350","x":"True when a living healer other than the player is in the party.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountDownAction(float)","c":"4df91425b967","x":"Turns Ward Mode off and returns the pre-pull action by remaining time: Pneuma or Toxikon at the pull, potion, Kardia, the chosen shield with or without Zoe, and Eukrasia in the last seconds. Null during the first second of a countdown.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountInjured(float, float)","c":"7995d3044429","x":"Counts living party members within the range (yalms) who are not heal-blocked and count as injured: under half HP, or effective HP including incoming HoTs below the threshold (0..1).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountNonTankInjured(float, float)","c":"ad1731358038","x":"Counts living, not heal-blocked non-tanks within the range (yalms) whose effective HP is below the threshold (0..1). Unlike CountInjured it has no rule that half HP always counts.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountOwnPrognosisShields()","c":"58beedbbe27c","x":"Counts living members in Pepsis range who hold this player's Eukrasian Prognosis shield.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountPepsisTargets(float)","c":"6734de1e3d62","x":"Counts injured members in Pepsis range who hold an Eukrasian shield from this player, that is, how many Pepsis would usefully heal below the threshold (0..1).","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountdownDelayPassed(float)","c":"7a80e726fec0","x":"Returns true once the same countdown has been seen for about a second. Restarts the wait when calls stop for half a second or the remaining time jumps up, so it writes the tracking fields on every call.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CountdownShieldStrategy","c":"c433ab56a6a3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.CountsAsInjured(IBattleChara, float)","c":"6217412d50c4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.CurrentKardionHolder","c":"cfa138ac92ae","x":"Returns the party member carrying this player's Kardion, dead or alive; null when nobody has it.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CurrentTargetDiesWithin(float)","c":"bfec3419b987","x":"True when the current target's estimated time to kill is below the given seconds. False without a target, without an estimate or for zero and less.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CurrentTargetEukrasianDosisMissingOrEnding(float)","c":"0fe59f3cb671","x":"True when the current target lacks the player's own Eukrasian Dosis of the highest learned rank or it ends within the given seconds. False without a target.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.CurrentTargetTTK","c":"7cd1cff2a937","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.DefenseSignalActive","c":"211b5cd78813","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.DefenseSingleAbility(IAction, out IAction?)","c":"0762602389bb","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.DiagnosisThrottled","c":"a488f3c2d3d0","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.DisplayRotationStatus()","c":"71da73b5a003","x":"Draws the current and last cleared Eukrasia aim and the movement state in the status window. Does not call the base display.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.DoAimedEukrasianDosis(out IAction?)","c":"f0e739698f03","x":"Asks the three Eukrasian Dosis steps from the highest rank down, so whichever rank is queued as the Eukrasia aim gives its next press: Eukrasia first, then the spell. False when no Eukrasian Dosis is the aim or its press cannot go.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianDiagnosis(out IAction?)","c":"a41bed40c782","x":"Carries out a queued Eukrasian Diagnosis on the member stored with it: Eukrasia while that is not up, then the shield on exactly that member. Drops the aim and the stored member when he is dead, beyond 30 yalms, already shielded or must not be healed. False when another spell, or none, is the aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianDosis(out IAction?)","c":"4e81b6467414","x":"Carries out a queued Eukrasian Dosis: Eukrasia while that is not up, then the spell itself if its own check finds a target that needs it. False when another spell, or none, is the Eukrasia aim. The higher ranks have functions of their own.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianDosisIi(out IAction?)","c":"cca3a0dd8f56","x":"Carries out a queued Eukrasian Dosis II: Eukrasia while that is not up, then the spell itself if its own check finds a target that needs it. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianDosisIii(out IAction?)","c":"74bfd57b2912","x":"Carries out a queued Eukrasian Dosis III: Eukrasia while that is not up, then the spell itself if its own check finds a target that needs it. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianDyskrasia(out IAction?)","c":"40295b299aa6","x":"Carries out a queued Eukrasian Dyskrasia: Eukrasia while that is not up, then the spell itself, the damage over time for a pack. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianPrognosis(out IAction?)","c":"3f6e731a0b49","x":"Carries out a queued Eukrasian Prognosis: Eukrasia while that is not up, then the spell itself, the rank used before Eukrasian Prognosis II is learned. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.DoEukrasianPrognosisIi(out IAction?)","c":"649e5fdfd53f","x":"Carries out a queued Eukrasian Prognosis II: Eukrasia while that is not up, then the spell itself. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.EffectiveHpRatio(IBattleChara)","c":"03a0e717d385","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.EmergencyAbility(IAction, out IAction?)","c":"93e05e72b3b3","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.EmergencyGCD(IAction?, out IAction?)","c":"0bb71585890a","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.EnemyAggroTarget","c":"452996cddf06","x":"Returns the party member of any role that the current target is targeting; null without a target or when it targets nobody in the party.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.EukrasiaAimIsDamage","c":"7527fc1007d4","x":"True when Eukrasia is being held for a damage spell, any Eukrasian Dosis or Eukrasian Dyskrasia, rather than for a shield.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.FindLowest(float, Func<IBattleChara, bool>)","c":"94d9bc10562b","x":"Returns the living party member with the lowest HP ratio within the range (yalms) that passes the filter; null when none fits. Skips heal-blocked members and, with a White Mage in the party, tanks at critical HP.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.GeneralAbility(IAction, out IAction?)","c":"0e7483e8d26e","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.GeneralGCD(out IAction?)","c":"f2bd9bd35d3f","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.GetCountdownDiagnosisTarget()","c":"4e2b8aefa73e","x":"Returns who gets the countdown Eukrasian Diagnosis: the Kardion holder, or for both tanks the first unshielded one with the Kardion holder preferred. Null for other strategies or when already shielded.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.HasCheaperMovementOption","c":"3f9029f7e6e4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasEukrasianPrognosis","c":"e9d39ea2e23d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasEukrasianShield(IBattleChara?)","c":"f99418973754","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasFreshBigMitigation(IBattleChara)","c":"80024d9486ac","x":"True when the member has one of the listed tank cooldowns (Rampart or a 30-40% mitigation) that was pressed only seconds ago, judged from the status time left.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.HasHealingLockout","c":"4a372b50f10f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasKerachole","c":"2f150d2d6686","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasMacrocosmos","c":"6bd5e5d290e4","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasMedicated","c":"90c84235fead","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasPhilosophia","c":"cd6d32673149","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasSingleHealLockoutStatus(IBattleChara?)","c":"edd77574956f","x":"True when the target has an invulnerability from the shared no-heal list, so single heals and shields are wasted. Also true for null or when reading the status fails.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.HasSingleShield(IBattleChara?)","c":"88c51cc44d5d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasSufficientMovement","c":"9ee01b8c23de","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HasZoe","c":"e7e99aa53fce","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HealBoost","c":"082238b659a6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HealSingleDruocholeHealValue","c":"319af80b140b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HealSingleTaurocholeHealValue","c":"a6e1a7543227","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.HoldAoeForCoHealer(float)","c":"7f444786243c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsBigMitigatingTank(IBattleChara)","c":"8bb28d961e5e","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsHealBlocked(IBattleChara)","c":"7c8df9493a1b","x":"True when healing the member is pointless: Hallowed Ground, Superbolide or Living Dead is up, or Holmgang, which blocks to its end with a White Mage in the party and otherwise until its last second.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.IsHealableInRange(IBattleChara?, float)","c":"8d368a74b705","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsJustOffUndead(IBattleChara)","c":"0f4f23175915","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsMitigatingTank(IBattleChara)","c":"78d4c0735572","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsMovementPreferredNextGCD(IAction)","c":"4f50c38002a0","x":"True when the next GCD is one of the listed instants, Eukrasia actions or Esuna, so Swiftcast for movement would be wasted. False for null.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.IsPartyBurst","c":"2d2569993154","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsPartyMedicated","c":"6a3c4aa5915a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IsPhlegmaAoeAtLeast(int)","c":"a54b39540954","x":"True when at least the given number of attackable enemies stand within Phlegma's splash radius of the current target, the target included. Always false with the multi-target Phlegma / Toxikon setting off.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.IsTankMember(IBattleChara)","c":"11dfb800cacf","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IxocholeCanCover","c":"7846c0b9f0ee","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IxocholeFirst","c":"171fb894c325","x":"True when Ixochole should go before Physis: outside Ward Mode, Addersgall plentiful, enough members hurt for its full potency but not heavily. Uses the full-use threshold even with custom HP settings on.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.IxocholeHp","c":"4552f1199f92","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.IxocholeReady","c":"5f723ebf970c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.KardiaAllowedOn(IBattleChara)","c":"246f22675ee3","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.KardiaSwapMode","c":"e827871c7d05","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.KardiaSwapValue","c":"6b4018dcf5a6","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.KeracholeNeedsReserve","c":"98a02b909a21","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.LandingHotPotency(IBattleChara)","c":"438c11d8ed1d","x":"Returns the HoT potency of a just used Physis II or Kerachole that has not yet shown up as a status on the member; 0 if none is pending or the member is dead or out of range.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.LowestKardiaCandidate()","c":"84c67c0e645b","x":"Returns the lowest-HP member Kardia could move to, limited by the swap setting (tanks or everyone), in range, without Kardion and not invulnerable. Always null with the swap off.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.MacrocosmosLockValue","c":"d9d83c283914","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.MostPartyLacksEukrasianShield()","c":"64e75da36ac7","x":"True when at least half of the living members in Prognosis range have neither Eukrasian Prognosis nor Galvanize; false when nobody is in range.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.MovementDotRefreshDue","c":"8571de3bf641","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.MovementPrognosisUseful(out IBaseAction?)","c":"94c04dbe5904","x":"Returns whether Eukrasian Prognosis is worth casting as a movement GCD and hands out the learned rank. Requires the setting, average party HP below nearly full, nobody in range shielded, no raid buffs and no healing lockout.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.MovementShieldHealingValue","c":"3d77e9ade9f7","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.MovingPastGrace","c":"79013a3d4799","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.NonTankTopUp","c":"ab7fbfecc908","x":"Returns the lowest non-tank worth a single top-up heal in Ward Mode once all non-tanks in range are shielded. Null outside Ward Mode, or when enough are low for an AoE heal.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.OnTerritoryChanged()","c":"ca13cbf7f709","x":"Turns Ward Mode off on a zone change, then runs the base handling.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.OpenerStrategy","c":"73ccdd479011","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PartyHasOwnEukrasianShield","c":"4ada4e2f0400","x":"True when a living party member holds an Eukrasian Diagnosis or Eukrasian Prognosis shield cast by this player.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.PartyHasStatus(Func<uint, bool>)","c":"f9b7dbcae898","x":"True when any party member carries a status whose id satisfies the predicate, whoever applied it; dead members are not excluded.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.PepsisHealValue","c":"d734c2db2f97","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhlegmaOpenerAllowed","c":"647b2e5df98a","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhlegmaOpenerSeconds","c":"f8acaa51c21b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhlegmaOpenerTiming","c":"cdc6fa171d4f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhlegmaSpareChargeAvailable","c":"2b4da83c3a1d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhysisCanCover","c":"8e8276f97644","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhysisHp","c":"fb46f615ec6b","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PhysisReady","c":"c9891541cca0","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PneumaHp","c":"21aa95f2ab22","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PotTiming","c":"8b11ae812864","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.PrepareEarlyEukrasianDosisRefresh(out IAction?)","c":"846b6914e927","x":"Renews Eukrasian Dosis early under the player's own potion: in combat, when the target's own Dosis is missing or has 12 s or less left and the target does not die within 15 s. Replaces the Eukrasia aim by the highest learned and enabled rank and gives its next press, Eukrasia or the spell.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.PrognosisQueued","c":"c2b1c6e870ec","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.QueueDiagnosis(IBattleChara)","c":"11c4e9749478","x":"Aims Eukrasia at Eukrasian Diagnosis, dropping any other aim, and remembers the member who is to receive it.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.RaiseGCD(out IAction?)","c":"0e3e36425f14","s":"2026-12-31T20:24Z"}
+{"k":"BeirutaSGE.RhizomataReady","c":"d1f83ae18347","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.SetEukrasia(IBaseAction)","c":"9396aa99e25c","x":"Sets which Eukrasian action the next Eukrasia is meant for. Does nothing for null or while the current aim was the last GCD cast.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.SetEukrasianDosisAim()","c":"40d526406fbc","x":"Sets the Eukrasia aim to the highest learned and enabled rank of Eukrasian Dosis, dropping any previous aim. Returns false with no aim when none is available.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.ShieldEukrasiaOnRetryCooldown","c":"b8c0db29701c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ShouldDeferToRaise()","c":"d086bcfeba45","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ShouldDumpPhlegmaForTTK","c":"d616c0a65237","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ShouldEarlyRefreshEukrasianDosis()","c":"6e109cc66c2c","x":"True when Eukrasian Dosis should be renewed early to catch the potion: the player is Medicated in combat, the DoT is low or missing, and the target will live long enough.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.ShouldSkipDotForTTK","c":"f244b91c73f2","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ShouldSwiftcastForMovement(IAction)","c":"77ec00beabb2","x":"Decides whether Swiftcast goes on the next GCD while moving. First priority only requires that Eukrasia is not up; last resort requires that no cheaper instant exists. False while a raise claims Swiftcast.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.ShouldUsePotionInCombat","c":"d1688f57776d","x":"True when a combat potion may go: enabled, burst on, past the first 30 seconds if the two-minute timing is chosen, a raid buff or potion seen in the party, a Phlegma charge at hand and Psyche ready within 30 seconds.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.SkipSingleHeal(IBattleChara)","c":"b725552c1c1c","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.SoteriaHealValue","c":"425e5a324f2f","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.SwiftcastMovementPriority","c":"6ed520a02b94","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.SwiftcastOutranksMovementGCDs","c":"ed31650bc069","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.SwiftcastReadyForMovement","c":"0bd5fd603491","x":"True when Swiftcast is enabled for movement and off cooldown, the player has moved long enough and no raise is waiting for it.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TaurocholeAllowedOn(IBattleChara)","c":"9645d2e62689","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.TaurocholeModeValue","c":"de9c7f11d22d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.TaurocholeUsage","c":"69f0b941e465","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.TrackDiagnosisCast()","c":"1143971bf810","x":"Stamps the moment Eukrasian Diagnosis becomes the last GCD, which starts the throttle on further ones.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryAccretionAbility(out IAction?)","c":"5bf1accddc4d","x":"Offers a single heal for the member whose Accretion debuff must be filled next: Krasis, then Druochole, then Taurochole. False with the top-up setting off or without such a member.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryDruocholeOn(IBattleChara, bool, out IAction?)","c":"4e2ec4d22dcc","x":"Offers Druochole on the given target if Addersgall may be spent; the flag allows using the one reserved for Kerachole.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryHaimaOn(IBattleChara, out IAction?)","c":"848de1d74eaf","x":"Offers Haima on the given target unless it already has a Haima from anyone. False with a null action otherwise.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryHealAbility(out IAction?)","c":"379433e213b4","x":"Picks the healing oGCD in combat, unless auto-heal is off or Macrocosmos locks healing. Order: a tank leaving Holmgang; Krasis under a queued Prognosis; group heals for 3 injured, Physis before Ixochole unless Addersgall is rich and damage light; Pepsis; mitigating tanks; then single heals only while no group damage is about; last Druochole against Addersgall overcap.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TryHealGCD(out IAction?)","c":"7dac213bdcb1","x":"Picks the healing GCD: Pneuma for 3 injured when neither Ixochole nor Physis covers it or someone is below 30%, then Diagnosis on a non-tank in Ward Mode without Addersgall to spend, then Eukrasian Diagnosis on a tank in the first 6 s of a big cooldown, at most every 20 s and not in raid buffs. With 3 Addersting Toxikon goes in place of that shield. False while a raise is pending.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TryKardiaOn(IBattleChara?, out IAction?)","c":"12821348e6e6","x":"Offers Kardia on the given member and sets it as the action's target, without the usual CanUse check. False when Kardia is unavailable or the member is dead, out of range or already has the player's Kardion.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryKrasisOn(IBattleChara, out IAction?)","c":"f9b2195a004f","x":"Offers Krasis on the given target unless it already has a Krasis from anyone. False with a null action otherwise.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryMitigationSupport(IBattleChara?, out IAction?)","c":"fa741ed7c354","x":"Supports one tank who is mitigating or about to be hit, one action per call: Haima, then Taurochole where the settings, the Addersgall reserve and existing Kerachole or Taurochole allow it, then Krasis below 80% HP. False without a living tank within 30 yalms, or while his invulnerability makes healing pointless.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TryMovementGCD(out IAction?)","c":"a7f9634c3e17","x":"Picks an instant GCD once the player has moved in combat for over 0.3 s: Toxikon, a Phlegma charge, Eukrasian Prognosis (II) when that is useful, and after 1 s an early Eukrasian Dosis on a target whose own has 12 s or less left. False with Eukrasia or Swiftcast up, or while Swiftcast is set to go first and is ready. A queued shield or Dosis replaces the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TryPepsis(out IAction?)","c":"9e537ae360b4","x":"Uses Pepsis as a group heal when at least 3 members within 15 yalms carry the player's Eukrasian shield and count as injured: below 50% HP, or below the Pepsis threshold (60% by default) with running regeneration counted outside Ward Mode. False while a party or single-target defence is signalled, so the shields stay for the hit.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TrySoteriaFor(IBattleChara, out IAction?)","c":"d3ebf17bf51b","x":"Uses Soteria only when the given member carries the player's Kardion, because it strengthens the healing that goes there. The HP threshold is the caller's; this checks none.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TrySwapKardiaBack(out IAction?)","c":"2ba54d780bd2","x":"Returns Kardia in combat to the tank the player's current target is attacking, once the present holder is at 99% HP or more and no member the swap setting allows is below 95%. False when the swap setting is None or the attacked member is no tank or already has it.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"BeirutaSGE.TrySwapKardiaToInjured(out IAction?)","c":"c6614a279673","x":"Moves Kardia in combat to the lowest member the Kardia swap setting allows, within 30 yalms and open to healing. It goes when the present holder is missing, cannot be healed or has at least 99% HP and the other is below 95%, or when the other is below 80% and more than 20 points below the holder. Off with the setting on None, as by default.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TryTaurocholeOn(IBattleChara, bool, out IAction?)","c":"1bcafc7229e4","x":"Offers Taurochole on the target if the usage setting allows its role, Addersgall may be spent, and neither it nor the player is under the mitigation it shares with Kerachole.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.TryWardModeGCD(out IAction?)","c":"459988a7ff1c","x":"Keeps the party shielded while Ward Mode is on or the Accretion guard in DMU is active: at 4 or more living members within 20 yalms without Eukrasian Prognosis or Galvanize it queues the highest usable Eukrasian Prognosis and gives Eukrasia, then the shield, even over shields still running. False while Macrocosmos locks healing.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.TryZoePepsisReshield(out IAction?)","c":"fcb13b6988ce","x":"Uses Pepsis in combat to turn old shields into healing before a Zoe-boosted Eukrasian Prognosis replaces them: at least 3 living members within 15 yalms carry the player's Eukrasian Prognosis, Zoe is up in the mode that waits for the player's Zoe, and the party average HP is at or above the Pneuma limit. Needs its option and no healing lock.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"BeirutaSGE.UpdateInfo()","c":"671fad590dc2","x":"Runs the per-update tracking: Ward Mode toast and switch-off on death, and the last Eukrasian Diagnosis cast.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.WhmInParty","c":"7b666e17aa9b","x":"True when a living White Mage is in the party; tanks at the edge of death and after Holmgang are then left to them.","w":"writer-14-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"BeirutaSGE.ZoeModeValue","c":"cec98ee875bb","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ZoePepsisReshieldValue","c":"a07891e3ea39","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ZoePneumaHealValue","c":"e17fcd39593d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ZoeUsage","c":"214becb4b16d","s":"2026-12-31T18:00Z"}
+{"k":"BeirutaSGE.ZoeWantsPrognosis","c":"e225174cfc86","s":"2026-12-31T18:00Z"}
+{"k":"SGE_DefaultPVP","c":"6053e528d4a2","s":"2026-12-31T18:00Z"}
+{"k":"SGE_DefaultPVP.AttackAbility(IAction, out IAction?)","c":"757586f71487","s":"2026-12-31T20:24Z"}
+{"k":"SGE_DefaultPVP.DefenseSingleGCD(out IAction?)","c":"1b12c74c05b9","s":"2026-12-31T20:24Z"}
+{"k":"SGE_DefaultPVP.EmergencyAbility(IAction, out IAction?)","c":"3a2edf58b0b5","s":"2026-12-31T20:24Z"}
+{"k":"SGE_DefaultPVP.GeneralGCD(out IAction?)","c":"65e87790ba97","s":"2026-12-31T20:24Z"}
+{"k":"SGE_DefaultPVP.HealSingleGCD(out IAction?)","c":"0523d4eb0245","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn","c":"fe57c357f576","s":"2026-12-31T18:00Z"}
+{"k":"SGE_Reborn.AttackAbility(IAction, out IAction?)","c":"9bc7f6537708","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.BurstMedicineWindow","c":"61ab6c74c10e","s":"2026-12-31T18:00Z"}
+{"k":"SGE_Reborn.CanHealAreaSpell","c":"7201c28010ab","s":"2026-12-31T18:00Z"}
+{"k":"SGE_Reborn.CanHealSingleSpell","c":"29d2f8525ff2","s":"2026-12-31T18:00Z"}
+{"k":"SGE_Reborn.ChoiceEukrasia()","c":"2da44ef685f9","x":"Chooses the spell the next Eukrasia is for: party shield, single shield, pull or pause barrier, Eukrasian Dyskrasia, then Eukrasian Dosis. Keeps the earlier choice when nothing fits.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.ClearEukrasia()","c":"3562d231cf76","t":"7bf4288b4c8f","x":"Clears the planned Eukrasian action, remembering it as the last one, with its target and mark. Out of combat with no enemy in reach it also takes the Eukrasia status off the player. Does nothing while no action is planned.","why":"It also removes the Eukrasia status in the game (StatusOff) out of combat, which the text hides; SGE_Reborn.cs:571-578","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.CountDownAction(float)","c":"3b7a57ed6012","x":"Picks the pre-pull action by the seconds left: the opener's Pneuma or Toxikon, the tincture, and Eukrasia with the Dosis as its follow-up in the last five seconds. Falls back to the base countdown.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.CountdownDosisAim()","c":"25fbcf30d1aa","x":"Returns the highest Eukrasian Dosis that is learned and enabled; null when there is none.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"e1209fcdbb15","s":"2027-01-01T14:37Z"}
+{"k":"SGE_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"db932e79475b","s":"2027-01-01T14:37Z"}
+{"k":"SGE_Reborn.DisplayRotationStatus()","c":"afec9a917782","x":"Draws the current Eukrasia target spell and the last one dropped as text.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianDiagnosis(out IAction?)","c":"40b7a591423a","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Diagnosis: presses Eukrasia first while it is not up, then the spell itself, on the kind of target kept with the plan. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Diagnosis is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:724-740","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianDosis(out IAction?)","c":"c19dbbf4ebe7","x":"Carries out a queued Eukrasian Dosis: Eukrasia while that is not up, then the spell itself. When it was queued for a stretch in which no spell with a cast time can start, it goes even over a Dosis still running on the target. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianDosisIi(out IAction?)","c":"15890fb37ecf","x":"Carries out a queued Eukrasian Dosis II: Eukrasia while that is not up, then the spell itself. When it was queued for a stretch in which no spell with a cast time can start, it goes even over a Dosis still running on the target. False when another spell, or none, is the Eukrasia aim.","w":"writer-03-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianDosisIii(out IAction?)","c":"eecd0a4141da","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Dosis III: presses Eukrasia first while it is not up, then the spell itself, also before it is due when it was planned because no cast can start. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Dosis III is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:772-789","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianDyskrasia(out IAction?)","c":"a57912cdb74a","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Dyskrasia: presses Eukrasia first while it is not up, then the spell itself. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Dyskrasia is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:748-764","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianPrognosis(out IAction?)","c":"aa65a1bf80c6","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Prognosis: presses Eukrasia first while it is not up, then the spell itself. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Prognosis is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:698-716","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.DoEukrasianPrognosisIi(out IAction?)","c":"d1b260e30d01","t":"c7e11db5afbd","x":"Works off a planned Eukrasian Prognosis II: presses Eukrasia first while it is not up, then the spell itself. Returns false when another Eukrasian action or none is planned, or when neither can be used.","why":"It does nothing unless Eukrasian Prognosis II is the planned action, and presses only that or Eukrasia; SGE_Reborn.cs:672-690","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.DosisWhileCastBlocked()","c":"bec5cfb794c7","t":"d5c19508fbcc","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.EmergencyAbility(IAction, out IAction?)","c":"7d114c97df1c","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.EukrasianDosisAtLevel","c":"b5fcf6fec6f1","t":"cbfc2bf43378","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.GeneralAbility(IAction, out IAction?)","c":"50ed7e753de5","s":"2027-01-01T03:04Z"}
+{"k":"SGE_Reborn.GeneralGCD(out IAction?)","c":"2d7469536d5a","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.HealAreaAbility(IAction, out IAction?)","c":"70f9540068ca","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.HealAreaGCD(out IAction?)","c":"155af8586b6f","s":"2027-01-01T07:56Z"}
+{"k":"SGE_Reborn.HealSingleAbility(IAction, out IAction?)","c":"9bef9b0bb619","s":"2027-01-01T10:45Z"}
+{"k":"SGE_Reborn.HealSingleGCD(out IAction?)","c":"473d9d052dab","s":"2027-01-01T07:56Z"}
+{"k":"SGE_Reborn.HealWaitsForEukrasia","c":"953a760508e7","t":"f0b56ee24684","w":"session-1781","s":"2027-01-01T07:56Z","v":[]}
+{"k":"SGE_Reborn.KeracholeForFullGauge(out IAction?)","c":"0ff5d0e13f3a","t":"a16bf4bf1a66","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
+{"k":"SGE_Reborn.KrasisAhead(IBaseAction, ref IAction?)","c":"33bbb84716ff","t":"93aad3fa71a9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SGE_Reborn.OnFrameUpdate()","c":"aab9f127475d","x":"Decides each frame which spell the next Eukrasia is for. Keeps the countdown's choice until it is used up or the countdown was cancelled, and drops Eukrasia when it stands in combat for 2 seconds with no GCD coming.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SGE_Reborn.OpenerStrategy","c":"73ccdd479011","s":"2026-12-31T18:00Z"}
+{"k":"SGE_Reborn.OwnBarriers()","c":"419846f1f0a9","t":"5744562a637f","w":"session-1764","s":"2027-01-01T06:21Z","v":[]}
+{"k":"SGE_Reborn.PackOnTankInReach()","c":"6372e2e62668","t":"62479d0c7851","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
+{"k":"SGE_Reborn.PanhaimaForParty(out IAction?)","c":"8fb71cb1a73a","t":"8392d1d4165c","w":"session-1851","s":"2027-01-01T14:37Z","v":[]}
+{"k":"SGE_Reborn.PauseBarrierDue(out TargetType)","c":"275e3c80c9ab","t":"5202cb105b44","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SGE_Reborn.ProtectiveAbility(IAction, out IAction?)","c":"b8e4fe53dca9","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.PullBarrierDue()","c":"2a35947eae0b","t":"20af84a8a534","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SGE_Reborn.RaiseGCD(out IAction?)","c":"32dbafe77b77","s":"2026-12-31T20:24Z"}
+{"k":"SGE_Reborn.SetEukrasia(IBaseAction)","c":"5cc85501f7a8","t":"31af9bbd7179","x":"Sets the Eukrasian action planned next and clears the mark for a Dosis renewed while no cast can start. Does nothing when the action is null or while the last GCD used was the action planned so far.","why":"There is no check whether the new action differs from the planned one; it is always assigned, and _eukrasiaDotWhileCastBlocked is reset; SGE_Reborn.cs:557-563","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SGE_Reborn.SeveralHurtInReach()","c":"3a4e9e8ca2ec","t":"6bc3d6bba096","w":"session-1738","s":"2027-01-01T03:04Z","v":[]}
+{"k":"SGE_Reborn.SwiftRaisePending","c":"d9ca09432c5c","t":"1f14b9a2e664","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SGE_Reborn.TargetsHit(IBaseAction)","c":"5114e8fdbded","t":"db5201aeb9b4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SGE_Reborn.ToxikonOver(IBaseAction, ref IAction?)","c":"7c88880089cf","t":"7a1412d41139","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation","c":"fe6d28c2fd9c","x":"Holds what every Sage rotation shares: Eukrasia, Addersgall and Addersting from the job gauge, status checks, and the settings of all Sage actions in PvE and PvP.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SageRotation.Addersgall","c":"4a927f0715e7","t":"f5baba8ce58c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.AddersgallEndAfter(float)","c":"2aa2eb5256cd","t":"4f131be6fce9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.AddersgallEndAfterGCD(uint, float)","c":"d40beb87bb57","t":"13023302a841","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.AddersgallTime","c":"f87018037336","t":"dc537d47257a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.AddersgallTimerRaw","c":"4b9f171bebab","t":"f3dd3a290722","x":"Returns the seconds until the next Addersgall stack, 20 minus the gauge's timer: the gauge counts the time elapsed towards the next stack, from 0 to 20,000 ms. The White Mage's Lily timer is read the same way.","why":"The text only describes the gauge's elapsed timer; the property returns the remaining time in seconds; SageRotation.cs:28","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SageRotation.Addersting","c":"9a4c9f3f6dc0","t":"9347a8fbf377","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.DisplayBaseStatus()","c":"6f45a99a91e0","x":"Draws Eukrasia, the Addersgall and Addersting stacks, and the seconds to the next Addersgall as text.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"SageRotation.EukrasiaGcds()","c":"452a3d44cbf4","t":"f41addce53d4","x":"Returns what Eukrasia costs ahead of a DoT, as a share of an ordinary GCD: one second over the GCD's length, 0 while Eukrasia is already up.","why":"It does not count a whole GCD: the value is 1 / GCDTime(1), about 0.4; SageRotation.cs:91","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SageRotation.GroupHealOverTimeAnswers(int, float)","c":"8b21b2c8a384","t":"7d5e9a0a7fd4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.HasEukrasia","c":"8b455452233d","t":"636de608ea86","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.HasKardia","c":"331db1fb0567","t":"c7219e0c1fe8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.IsKardionWanted","c":"0156240df75a","t":"37b2404d0dd7","w":"session-2026-12-31","s":"2026-12-31T20:13Z","v":[]}
+{"k":"SageRotation.KardiaDue()","c":"74a9f045082b","t":"9b84080b6bab","w":"-","s":"2026-12-31T18:21Z","v":[["reader-11-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"SageRotation.KardionMovesPvP","c":"4570cadcc187","t":"05aeb5baa2ee","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"SageRotation.MedicineType","c":"be5277c0fc2c","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDiagnosisPvE(ref ActionSetting)","c":"12058a47f82a","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDosisIiPvE(ref ActionSetting)","c":"c594913d400e","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDosisIiiPvE(ref ActionSetting)","c":"29c9fa967fcb","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDosisIiiPvP(ref ActionSetting)","c":"c988f7b633fe","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDosisPvE(ref ActionSetting)","c":"e253136bb4e3","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDruocholePvE(ref ActionSetting)","c":"e21065d4dc6c","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDyskrasiaIiPvE(ref ActionSetting)","c":"a1356f250f89","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyDyskrasiaPvE(ref ActionSetting)","c":"d35b3169454e","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEgeiroPvE(ref ActionSetting)","c":"daf202b0133c","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasiaPvE(ref ActionSetting)","c":"b0a8634bb2ff","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasiaPvP(ref ActionSetting)","c":"fa4c856c661d","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianDiagnosisPvE(ref ActionSetting)","c":"bddcff995ea4","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianDosisIiPvE(ref ActionSetting)","c":"f7531bbf8cd5","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianDosisIiiPvE(ref ActionSetting)","c":"d489c033c759","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianDosisIiiPvP(ref ActionSetting)","c":"19cced7961a3","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianDosisPvE(ref ActionSetting)","c":"a83fca70c13d","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianDyskrasiaPvE(ref ActionSetting)","c":"14ac03d45678","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianPrognosisIiPvE(ref ActionSetting)","c":"aa5df2418c5f","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyEukrasianPrognosisPvE(ref ActionSetting)","c":"6d575d691b93","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyHaimaPvE(ref ActionSetting)","c":"d19636c62cf3","s":"2027-01-01T08:46Z"}
+{"k":"SageRotation.ModifyHolosPvE(ref ActionSetting)","c":"f1d6ed2af02e","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyIcarusPvE(ref ActionSetting)","c":"67c2f609a0be","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyIcarusPvP(ref ActionSetting)","c":"f742027fcfc5","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyIxocholePvE(ref ActionSetting)","c":"e16b506e5ac3","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyKardiaPvE(ref ActionSetting)","c":"ccc1dda66e52","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyKardiaPvP(ref ActionSetting)","c":"13c72fdf82c8","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyKeracholePvE(ref ActionSetting)","c":"229d7ae9cf13","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyKrasisPvE(ref ActionSetting)","c":"a331ef51aef8","s":"2027-01-01T08:46Z"}
+{"k":"SageRotation.ModifyPanhaimaPvE(ref ActionSetting)","c":"98f262b46396","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPepsisPvE(ref ActionSetting)","c":"9880b35ee63d","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhilosophiaPvE(ref ActionSetting)","c":"ac2c09424b49","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhlegmaIiPvE(ref ActionSetting)","c":"6eded37c391d","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhlegmaIiiPvE(ref ActionSetting)","c":"257056be8b84","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhlegmaIiiPvP(ref ActionSetting)","c":"dc6423152c34","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhlegmaPvE(ref ActionSetting)","c":"c3cec125da7c","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhysisIiPvE(ref ActionSetting)","c":"71d4a4820bd3","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPhysisPvE(ref ActionSetting)","c":"df0ede67496f","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPneumaPvE(ref ActionSetting)","c":"bc88d84769ed","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPneumaPvP(ref ActionSetting)","c":"dde1ed0499db","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPrognosisPvE(ref ActionSetting)","c":"fb21218edfc1","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPsychePvE(ref ActionSetting)","c":"2dc5e821f4c0","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyPsychePvP(ref ActionSetting)","c":"7ea4d0a0c89c","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyRhizomataPvE(ref ActionSetting)","c":"62cefe44d113","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifySoteriaPvE(ref ActionSetting)","c":"197ce01711db","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyTaurocholePvE(ref ActionSetting)","c":"dd6a7812788b","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyToxikonIiPvE(ref ActionSetting)","c":"621c5fcc750f","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyToxikonIiPvP(ref ActionSetting)","c":"976cb1f2933e","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyToxikonPvE(ref ActionSetting)","c":"5e8afc756bf5","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyToxikonPvP(ref ActionSetting)","c":"8b17bd074e73","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.ModifyZoePvE(ref ActionSetting)","c":"3505ef399d49","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.MoveForwardAbility(IAction, out IAction?)","c":"a2c2da6f07bc","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.Raise","c":"501a1339c498","s":"2026-12-31T18:00Z"}
+{"k":"SageRotation.SingleTargetFiller()","c":"3efff39319aa","t":"b0a334f1b36f","x":"Returns the potency of the best single-target filler at the player's current level (Dosis up to Dosis III), for DoT break-even checks.","why":"It returns a potency (180 to 380), not the filler action; SageRotation.cs:75-85","w":"reader-11-2026-12-31","s":"2026-12-31T19:00Z","v":[]}

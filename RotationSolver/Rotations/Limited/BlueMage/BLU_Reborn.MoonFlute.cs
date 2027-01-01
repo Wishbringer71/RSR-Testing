@@ -20,6 +20,11 @@ public sealed partial class BLU_Reborn
 	private bool MoonFluteComing => FlutePlan is { Delay: <= 0f };
 
 	// The trace gets a line when the flute begins to come and when the reason it is held changes.
+	/// <summary>
+	/// Returns the best Moon Flute window, or null out of combat, in Waxing or Waning Nocturne, without the flute in
+	/// the set, without a window that gains, or while the safe-only option holds it. Traces when the flute begins to
+	/// come and when the reason it is held changes.
+	/// </summary>
 	private MoonFlutePlan? DecideMoonFlute()
 	{
 		if (!InCombat)
@@ -74,6 +79,10 @@ public sealed partial class BLU_Reborn
 		return WaitsForFlute(recast) && FlutePlan is { } plan && !HoldCostsUse(action, plan.WaxingIn);
 	}
 
+	/// <summary>
+	/// True when Moon Flute comes soon enough that holding a spell with this recast (seconds) pays off. False without a
+	/// flute plan, or once waiting for a due flute has cost as much as its window gains.
+	/// </summary>
 	private bool WaitsForFlute(float recast)
 		=> FlutePlan is { } plan && plan.WaxingIn < plan.Raise * recast
 			&& (!_moonFluteWasComing || (float)(DateTime.UtcNow - _moonFluteComingSince).TotalSeconds * plan.HoldCostPerSecond < plan.Net);
@@ -96,12 +105,12 @@ public sealed partial class BLU_Reborn
 		{
 			if (BreathOfMagicPvE.Info.IsOnSlot && Presses(BreathOfMagicPvE) && ActionTooltip.TryStatedDuration(BreathOfMagicPvE.ID, out var lasts)
 				&& BristlePays(PotencyOverTime(BreathOfMagicPvE, lasts)) && OwnBearer(StatusID.BreathOfMagic) == null
-				&& !AnotherPlayerBurns(StatusID.BreathOfMagic))
+				&& !LeftToAnotherBlueMage(StatusID.BreathOfMagic))
 			{
 				return true;
 			}
 
-			return (MortalFlamePvE.Info.IsOnSlot && Presses(MortalFlamePvE) && OwnBearer(StatusID.MortalFlame_3643) == null && !AnotherPlayerBurns(StatusID.MortalFlame_3643))
+			return (MortalFlamePvE.Info.IsOnSlot && Presses(MortalFlamePvE) && OwnBearer(StatusID.MortalFlame_3643) == null && !LeftToAnotherBlueMage(StatusID.MortalFlame_3643))
 				|| (MatraMagicPvE.Info.IsOnSlot && Presses(MatraMagicPvE) && MayTakeSharedRecast(MatraMagicPvE) && MatraMagicPvE.Cooldown.HasOneCharge && BristlePays(MatraPotency));
 		}
 	}
@@ -115,13 +124,19 @@ public sealed partial class BLU_Reborn
 	// weaker one (concept 01, "Verstärker beim Legen", A1511).
 	private bool MaintainDoTs(out IAction? act)
 	{
-		return UseBreathOfMagic(out act) || UseMortalFlame(out act) || UseSongOfTorment(out act) || AetherialSparkPvE.CanUse(out act);
+		return UseBreathOfMagic(out act) || UseMortalFlame(out act) || UseSongOfTorment(out act)
+			|| (!NightbloomJustFell && AetherialSparkPvE.CanUse(out act) && BleedingPays(AetherialSparkPvE));
 	}
 
+	/// <summary>
+	/// Gives Breath of Magic, or Bristle before it where that pays. Laid fresh when no enemy carries it, unless it
+	/// waits for a planned Moon Flute; renewed on its bearer only in the last GCDs of Waxing Nocturne when it would end
+	/// before Waning does. False without it in the set or while it is left to another Blue Mage.
+	/// </summary>
 	private bool UseBreathOfMagic(out IAction? act)
 	{
 		act = null;
-		if (!BreathOfMagicPvE.Info.IsOnSlot || AnotherPlayerBurns(StatusID.BreathOfMagic)
+		if (!BreathOfMagicPvE.Info.IsOnSlot || LeftToAnotherBlueMage(StatusID.BreathOfMagic)
 			|| !ActionTooltip.TryStatedDuration(BreathOfMagicPvE.ID, out var lasts))
 		{
 			return false;
@@ -148,6 +163,11 @@ public sealed partial class BLU_Reborn
 		return Boost(BreathOfMagicPvE, PotencyOverTime(BreathOfMagicPvE, SecondsLeft(BreathOfMagicPvE, lasts)), ref act);
 	}
 
+	/// <summary>
+	/// Gives Mortal Flame, or Bristle before it where that pays, and remembers the damage raise it was cast with. Fresh
+	/// it goes where it pays and no planned Moon Flute is worth waiting for; on its bearer it is laid again only in
+	/// Waxing Nocturne when the stronger ticks until death outweigh the filler lost. False right after its own cast.
+	/// </summary>
 	private bool UseMortalFlame(out IAction? act)
 	{
 		act = null;
@@ -218,6 +238,11 @@ public sealed partial class BLU_Reborn
 		return true;
 	}
 
+	/// <summary>
+	/// Gives Song of Torment, or Bristle before it when the effect on the target runs out by the time both are cast and
+	/// Bristle pays or its boost is already up. False without it in the set, while Moon Flute is coming or worth waiting
+	/// for, right after Nightbloom, or where Nightbloom would replace it before its ticks pay.
+	/// </summary>
 	private bool UseSongOfTorment(out IAction? act)
 	{
 		act = null;
@@ -225,7 +250,7 @@ public sealed partial class BLU_Reborn
 
 		// While the flute comes, a Bristle cast for the spell after it is not for the Song.
 		if (!SongOfTormentPvE.Info.IsOnSlot || MoonFluteComing || !ActionTooltip.TryStatedDuration(SongOfTormentPvE.ID, out var lasts)
-			|| WaitsForFlute(lasts))
+			|| WaitsForFlute(lasts) || NightbloomJustFell)
 		{
 			return false;
 		}
@@ -233,12 +258,42 @@ public sealed partial class BLU_Reborn
 		var boosted = StatusHelper.PlayerHasStatus(true, StatusID.Boost_1716);
 		if (SongOfTormentPvE.CanUse(out act, skipStatusProvideCheck: true) && SongOfTormentPvE.Target.Target is { } target
 			&& target.StatusTime(true, statuses) <= WeaponRemain + SpellTime(BristlePvE) + SpellTime(SongOfTormentPvE)
-			&& (boosted || BristlePays(PotencyOverTime(SongOfTormentPvE, SecondsLeft(SongOfTormentPvE, lasts)))))
+			&& (boosted || BristlePays(PotencyOverTime(SongOfTormentPvE, Math.Min(SecondsLeft(SongOfTormentPvE, lasts), NightbloomReplacesIn(target)))))
+			&& BleedingPays(SongOfTormentPvE))
 		{
 			return boosted || BristlePvE.CanUse(out act) || SongOfTormentPvE.CanUse(out act);
 		}
 
-		return SongOfTormentPvE.CanUse(out act);
+		return SongOfTormentPvE.CanUse(out act) && BleedingPays(SongOfTormentPvE);
+	}
+
+	// Its Bleeding shows on the targets only once the hit has landed; until then the other two would replace it unseen.
+	private bool NightbloomJustFell
+		=> NightbloomPvE.Info.IsOnSlot && NightbloomPvE.Cooldown.IsCoolingDown && NightbloomPvE.Cooldown.RecastTimeElapsedRaw <= WeaponTotal;
+
+	/// <summary>
+	/// Seconds until Nightbloom would replace a Bleeding laid on that enemy now: when it is ready, or when the flute it waits for
+	/// begins. Without end while it is not in the set or the enemy stands outside its reach around the player.
+	/// </summary>
+	private float NightbloomReplacesIn(IBattleChara target)
+	{
+		if (!NightbloomPvE.Info.IsOnSlot || !Presses(NightbloomPvE) || target.DistanceToPlayer() > NightbloomPvE.TargetInfo.EffectRange)
+		{
+			return float.PositiveInfinity;
+		}
+
+		var ready = NightbloomPvE.Cooldown.HasOneCharge ? 0f : NightbloomPvE.Cooldown.RecastTimeRemainOneChargeRaw;
+		return WaitsForFlute(NightbloomPvE) && FlutePlan is { } plan ? Math.Max(ready, plan.WaxingIn) : ready;
+	}
+
+	/// <summary>
+	/// Whether the Bleeding of <paramref name="spell"/>, asked after its <c>CanUse</c>, brings more than the filler until it
+	/// ends, its target dies or Nightbloom replaces it (concept 01, "Bluten").
+	/// </summary>
+	private bool BleedingPays(IBaseAction spell)
+	{
+		return spell.Target.Target is not { } target || !TryFiller(out var filler, out _) || !ActionTooltip.TryStatedDuration(spell.ID, out var lasts)
+			|| PotencyOverTime(spell, Math.Min(SecondsLeft(spell, lasts), NightbloomReplacesIn(target))) > filler;
 	}
 
 	// Bristle before the spell its CanUse has just allowed, where it pays and, in Waxing, both still fit.

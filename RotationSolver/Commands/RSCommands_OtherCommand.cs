@@ -2,6 +2,7 @@
 using ECommons.Logging;
 using FFXIVClientStructs.FFXIV.Client.UI.Misc;
 using RebornMaterial;
+using RotationSolver.UI;
 using RotationSolver.Updaters;
 using System.Globalization;
 
@@ -77,6 +78,12 @@ public static partial class RSCommands
 
 	private static void ExecuteRotationCommand(string str)
 	{
+		if (string.IsNullOrWhiteSpace(str))
+		{
+			RotationSolverPlugin.ShowConfigWindow(MainWindowTab.Job);
+			return;
+		}
+
 		var customCombo = DataCenter.CurrentRotation;
 		if (customCombo == null)
 		{
@@ -88,6 +95,12 @@ public static partial class RSCommands
 
 	private static void ExecuteDutyRotationCommand(string str)
 	{
+		if (string.IsNullOrWhiteSpace(str))
+		{
+			RotationSolverPlugin.ShowConfigWindow(MainWindowTab.DutyRotation);
+			return;
+		}
+
 		var dutyRotation = DataCenter.CurrentDutyRotation;
 		if (dutyRotation == null)
 		{
@@ -105,7 +118,7 @@ public static partial class RSCommands
 
 		if (string.IsNullOrEmpty(settingName))
 		{
-			Svc.Chat.PrintError(Loc.Text("Invalid setting command format."));
+			RotationSolverPlugin.ShowConfigWindow();
 			return;
 		}
 
@@ -143,15 +156,11 @@ public static partial class RSCommands
 		}
 
 		object? value;
-		if (setting.ValueType == typeof(bool) && !(TryConvertValue(typeof(bool), command, out var parsedBool) && parsedBool is bool))
+		if (setting.ValueType == typeof(bool) && SwitchText.TryRead(command, (bool)setting.Get(store.Config)!, out var on))
 		{
-			value = !(bool)setting.Get(store.Config)!;
+			value = on;
 		}
-		else if (setting.ValueType == typeof(bool))
-		{
-			_ = TryConvertValue(typeof(bool), command, out value);
-		}
-		else if (!TryConvertValue(setting.ValueType, command, out value))
+		else if (setting.ValueType == typeof(bool) || !TryConvertValue(setting.ValueType, command, out value))
 		{
 			Svc.Chat.PrintError(Loc.Text("Failed to parse the value."));
 			return;
@@ -421,7 +430,13 @@ public static partial class RSCommands
 			if (trimStr.StartsWith(act.Name + " ", StringComparison.OrdinalIgnoreCase))
 			{
 				var flag = trimStr[act.Name.Length..].Trim();
-				act.IsEnabled = bool.TryParse(flag, out var parse) ? parse : !act.IsEnabled;
+				if (!SwitchText.TryRead(flag, act.IsEnabled, out var enabled))
+				{
+					Svc.Chat.PrintError(Loc.Text("Failed to parse the value."));
+					return;
+				}
+
+				act.IsEnabled = enabled;
 				if (Service.Config.ShowToggledSettingInChat)
 				{
 					Svc.Chat.Print(Loc.Text("Toggled {0} : {1}", act.Name, act.IsEnabled));
@@ -429,6 +444,8 @@ public static partial class RSCommands
 				return;
 			}
 		}
+
+		Svc.Chat.PrintError(UiString.CommandsInsertActionFailure.GetDescription());
 	}
 
 	public static void DoActionCommand(string str)
@@ -542,6 +559,8 @@ public static partial class RSCommands
 				return;
 			}
 		}
+
+		ReportRefusedOption(configs, str);
 	}
 
 	private static void DoDutyRotationCommand(DutyRotation dutyRotation, string str)
@@ -558,5 +577,7 @@ public static partial class RSCommands
 				return;
 			}
 		}
+
+		ReportRefusedOption(configs, str);
 	}
 }

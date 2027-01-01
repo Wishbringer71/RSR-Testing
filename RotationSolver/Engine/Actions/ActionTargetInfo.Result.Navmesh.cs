@@ -23,6 +23,10 @@ public partial struct ActionTargetInfo
 	// movement actions are refused in the same frame (code review, A934).
 	private static readonly Dictionary<string, string> _tracedRefusals = [];
 
+	/// <summary>
+	/// Writes to the trace file why a movement action was held, only when the reason differs from the last one written
+	/// for that action.
+	/// </summary>
 	private static void TraceRefusal(string action, string why)
 	{
 		if (_tracedRefusals.TryGetValue(action, out var last) && last == why)

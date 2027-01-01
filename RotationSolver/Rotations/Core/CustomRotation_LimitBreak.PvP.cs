@@ -41,6 +41,11 @@ public partial class CustomRotation
 			or PvPLimitBreakRow.Zantetsuken;
 	}
 
+	/// <summary>
+	/// Decides whether the job's PvP Limit Break pays now, in combat with the gauge's own action on the button.
+	/// Finishing blows need a target they kill, party shields the player in the critical class, others their own rule;
+	/// the rest go by shape: on an enemy target, or with enough enemies in the area.
+	/// </summary>
 	private bool PvPLimitBreakFor(out IAction? act)
 	{
 		act = null;
@@ -177,6 +182,9 @@ public partial class CustomRotation
 			|| ActionTooltip.Text(limitBreak.AdjustedID).Contains("limit gauge is full", StringComparison.Ordinal);
 	}
 
+	/// <summary>
+	/// Returns the radius of an action's area in yalms from the game's sheet; 0 when the row is missing.
+	/// </summary>
 	private protected static float EffectRangeOf(uint row)
 	{
 		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>();

@@ -1,0 +1,161 @@
+{
+ "Commands": {
+  "de": "Chatbefehle und Ausführung der gewählten Aktion je Frame."
+ },
+ "Configuration": {
+  "de": "Einstellungen, ihre Speicherung und Übernahme alter Namen, dazu die gelernten Tabellen auf der Platte."
+ },
+ "Configuration.RotationConfig": {
+  "de": "Die Optionen einer Rotation: Typen, Anzeigegrenzen, Speichern je Rotation."
+ },
+ "Configuration.Settings": {
+  "de": "Speicher der Einstellungen mit den Ebenen Allgemein, Rolle und Job, Dateien und Chatbefehl zum Setzen."
+ },
+ "Engine": {
+  "de": "Dienste des Plugins und der Beobachter der Kampfereignisse (Treffer, Wirkungen, Zustände)."
+ },
+ "Engine.Actions": {
+  "de": "Eine Aktion des Spiels: Grunddaten, Abklingzeit, Zielwahl und die Prüfung, ob sie jetzt einsetzbar ist."
+ },
+ "Engine.Attributes": {
+  "de": "Attribute an Rotationen, Einstellungen und Aktionen, die Fenster und Auswahl lesen."
+ },
+ "Engine.Data": {
+  "de": "Datentypen und Aufzählungen, die Zielwahl, Automatik und Fenster teilen."
+ },
+ "Engine.Data.Resources": {
+  "de": "Eingebaute Listen: Aktionen, Zustände, Gebiete, Reihenfolge der Jobs."
+ },
+ "Engine.Helpers": {
+  "de": "Gemeinsame Funktionen und Regeln: Ziele, Schaden, Heilung, Zeit bis zum Tod, Bewegung, Bestiarium, Protokolle."
+ },
+ "Engine.Localization": {
+  "de": "Übersetzung der Texte im Fenster."
+ },
+ "Engine.State": {
+  "de": "Zustand des Kampfes je Frame: Gruppe, Gegner, angekündigte Treffer, Zeiten, Schutz."
+ },
+ "Engine.Traits": {
+  "de": "Passive Verbesserungen eines Jobs und ihre Stufe."
+ },
+ "Engine.Tweaks": {
+  "de": "Ausgleich von Animationssperre und Abklingzeit gegen Verzögerung und Bildrate."
+ },
+ "GameData": {
+  "de": "Hilfsprogramm, das Aktionen, Zustände und Rotationsgerüste aus den Spieldaten erzeugt."
+ },
+ "GameData.Getters": {
+  "de": "Leser je Blatt der Spieldaten."
+ },
+ "GameData.Getters.Actions": {
+  "de": "Leser der Aktionen und Erzeuger ihrer Einstellungen je Job."
+ },
+ "Integrations.ActionTimeline": {
+  "de": "Aufzeichnung der eingesetzten Aktionen für das Zeitleistenfenster und ihr Export."
+ },
+ "Integrations.IPC": {
+  "de": "Austausch mit anderen Plugins, vor allem BossMod und vnavmesh, und RSRs eigene Schnittstelle."
+ },
+ "Plugin": {
+  "de": "Einstieg des Plugins: Laden und Entladen, Fenster, Zeichnen, Meldungen."
+ },
+ "Rotations.Core": {
+  "de": "Die Basisklasse aller Rotationen: Reihenfolge der Entscheidungen je GCD und Fähigkeit, gemeinsame Aktionen, Gegenstände."
+ },
+ "Rotations.Duties": {
+  "de": "Zusatzaktionen besonderer Inhalte (etwa Bozja, Tiefe Gewölbe, Kreszentia) und ihre Voreinstellung."
+ },
+ "Rotations.Healer.Astrologian": {
+  "de": "Basisklasse des Jobs Astrologian mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Healer.Sage": {
+  "de": "Basisklasse des Jobs Sage mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Healer.Scholar": {
+  "de": "Basisklasse des Jobs Scholar mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Healer.WhiteMage": {
+  "de": "Basisklasse des Jobs White Mage mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Limited.Beastmaster": {
+  "de": "Basisklasse des Jobs Beastmaster mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Limited.BlueMage": {
+  "de": "Basisklasse des Jobs Blue Mage mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Magical.BlackMage": {
+  "de": "Basisklasse des Jobs Black Mage mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Magical.Pictomancer": {
+  "de": "Basisklasse des Jobs Pictomancer mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Magical.RedMage": {
+  "de": "Basisklasse des Jobs Red Mage mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Magical.Summoner": {
+  "de": "Basisklasse des Jobs Summoner mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Melee.Dragoon": {
+  "de": "Basisklasse des Jobs Dragoon mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Melee.Monk": {
+  "de": "Basisklasse des Jobs Monk mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Melee.Ninja": {
+  "de": "Basisklasse des Jobs Ninja mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Melee.Reaper": {
+  "de": "Basisklasse des Jobs Reaper mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Melee.Samurai": {
+  "de": "Basisklasse des Jobs Samurai mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Melee.Viper": {
+  "de": "Basisklasse des Jobs Viper mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Ranged.Bard": {
+  "de": "Basisklasse des Jobs Bard mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Ranged.Dancer": {
+  "de": "Basisklasse des Jobs Dancer mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Ranged.Machinist": {
+  "de": "Basisklasse des Jobs Machinist mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Tank.DarkKnight": {
+  "de": "Basisklasse des Jobs Dark Knight mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Tank.Gunbreaker": {
+  "de": "Basisklasse des Jobs Gunbreaker mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Tank.Paladin": {
+  "de": "Basisklasse des Jobs Paladin mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "Rotations.Tank.Warrior": {
+  "de": "Basisklasse des Jobs Warrior mit seinen Aktionen und die Rotationen für ihn."
+ },
+ "SourceGenerators": {
+  "de": "Codeerzeuger im Bau: Einstellungen, Übersetzungen, eingebettete Rotationsdaten, Prüfung der Startreihenfolge."
+ },
+ "UI": {
+  "de": "Bausteine der Fenster: Symbole, Kopfzeilen, Tooltips, lesbarer Text."
+ },
+ "UI.MainWindow": {
+  "de": "Das Hauptfenster und seine Seiten."
+ },
+ "UI.SearchableConfigs": {
+  "de": "Bedienelemente der Einstellungen im Hauptfenster, je Art eines."
+ },
+ "UI.TeachingMode": {
+  "de": "Hervorhebung der nächsten Aktion auf der Kommandoleiste."
+ },
+ "UI.TeachingMode.ElementSpecial": {
+  "de": "Grundlage der gezeichneten Hervorhebung."
+ },
+ "UI.Windows": {
+  "de": "Alle übrigen Fenster: nächste Aktion, Steuerung, Zeitleiste, Bestiarium, Overlay."
+ },
+ "Updaters": {
+  "de": "Was je Frame läuft: Ziele, Zustand, Bewegung, nächste Aktion, Automatik an und aus."
+ }
+}

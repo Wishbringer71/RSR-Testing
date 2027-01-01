@@ -51,13 +51,13 @@ Startwerte (ohne sie fällt RSR nach dem Laden ganz aus). „Unbelegt“ heißt:
 | K2 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“, weniger Rechenzeit | Kein Durchlauf des ersten Kampfes nach dem Laden erreicht ein Bild bei 60 Bildern (16,7 ms) | „Der erste Pull: Übersetzung beim ersten Aufruf“ | A739, A765 | Kostenzeile mit Übersetzungszeit, Zeile „warm-up“ |
 | K3 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“, weniger Rechenzeit | Der erste Bau der Rotationen eines Jobs hält das Bild nicht an; im Kampf wartet er höchstens einen GCD | „Der erste Aufbau der Rotationen eines Jobs“ | A1071 | Zeile „rotations of … built on the game thread“; Vorhersage „rotation-build-compiled-ahead“ |
 | K4 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“: allgemeine Funktionen mit austauschbaren Parametern, kein redundanter Code | Eine Suche, Schleife oder Abfrage steht einmal, die abweichende Bedingung ist ihr Parameter; keine Statusliste über Dalamuds `StatusList` in Fork-Zeilen; keine getauschte Einstellung | „Eine Suche, austauschbare Bedingungen“ | A739, A825, A971 | `check_status_list.py`, `check_setting_swap.py`; Klonsuche bei jedem Audit |
-| K5 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“: modular; dazu die Merge-Logistik (Skill `upstream-sync`) | Ein ganzer Fork-Member einer Klasse von Upstream steht in einer Teildatei, außer den Arten unter *Was in Upstreams Datei bleibt*; kein Startwert liest vor seiner Belegung | „Fork-Code in eigenen Teildateien“ | A740, A825, A878, A882, A891 | `check_fork_placement.py`; CS8600 bis CS8604 als Fehler im Build der CI |
+| K5 | Sein Auftrag (13.11.2026): optimieren, „ohne seinen funktionsumfang zu verschlechtern“: modular; dazu die Merge-Logistik (Skill `upstream-sync`) | Ein ganzer Fork-Member einer Klasse von Upstream steht in einer Teildatei, außer den Arten unter *Was in Upstreams Datei bleibt*; kein Startwert liest vor seiner Belegung; kein Zeilenende weicht von Upstream ab | „Fork-Code in eigenen Teildateien“ | A740, A825, A878, A882, A891, A1845 | `check_fork_placement.py`; CS8600 bis CS8604 als Fehler im Build der CI |
 | K6 | Sein Auftrag (14.11.2026): „es darf nicht sein, dass der part nun jedes mal crashed“ | Kein Fehler in RSR beendet das Spiel: Ein Detour führt außer dem Originalaufruf alles im try aus; eine Schleife über die Objekttabelle liest Cast-Daten nur hinter `HasNativeState` | „Fehlertoleranz: Code, den das Spiel aufruft“ | A793, A794, A1028 | `check_hook_guards.py`, `check_object_table_casts.py`; Vorhersage „hook-no-fault“ |
 | K7 | Seine Vorgabe (14.11.2026): „ursachenforschung muss dennoch sein“ | Jede .NET-Ausnahme in RSRs Code steht beim ersten Mal je Ausnahmetyp, Stelle und Sitzung in `DefenseTrace.log` | „Fehlertoleranz: Code, den das Spiel aufruft“, *Ursachen, nicht nur Symptome* | A798, A987 | Vorhersage „exception-none“ |
 | K8 | Seine Vorgabe (11.12.2026): Kommentare „zum verständnis des codes“ | Kein Kommentar und kein Docstring schreibt eine Regel einer Person zu | „Kommentare: Wirkung statt Zuschreibung“ | A1051, A1076 | `check_code_comments.py` |
 | K9 | Sein Hinweis (17.11.2026): der robuste allgemeine Teil der Bibliotheken ist zu bevorzugen | Status liest der Fork nur über `StatusHelper`; ein neuer Zugriff auf Spieldaten nimmt zuerst Dalamud oder ECommons | „Spieldaten lesen: gemeinsame Bibliothek oder direkt“ | Dalamud 43b3411, ClientStructs 76f44d77 | `check_status_list.py` |
 | K10 | Seine Vorgabe (15.12.2026): „updates kommen nicht ohne grund“ | Jede Abhängigkeit mit Fassung steht auf der neuesten stabilen; Generator und Compiler auf derselben Roslyn-Fassung; ein Generator, der nicht lädt, hält den Build an | „Ein Source Generator, der nicht läuft“; „Abhängigkeiten auf dem neuesten Stand“ | A1073 | `check_package_updates.py` im Pre-Push-Gate; CS8032, CS8784, CS8785, CS9057 als Fehler |
-| K11 | Skill `upstream-sync`, Schritt 5 | Jede Referenz von ECommons, RebornMaterial und RSR auf Dalamud löst gegen die laufende Dalamud-Verteilung auf | „Referenzen fertig gebauter Bibliotheken gegen Dalamud“ | A972 | `refscan` mit Selbsttest; läuft nur im Upstream-Sync (offen) |
+| K11 | Skill `upstream-sync`, Schritt 5 | Jede Referenz von ECommons, RebornMaterial und RSR auf Dalamud löst gegen die laufende Dalamud-Verteilung auf | „Referenzen fertig gebauter Bibliotheken gegen Dalamud“ | A972 | `refscan` mit Selbsttest, nach jedem Build im Pre-Push-Gate und in `build.yaml` |
 | K12 | Seine Vorgabe (19.11.2026): CI-Minuten senken | Ein Push startet keinen Lauf auf GitHub; ein Lauf baut auf Linux, ein Modell läuft nur bei geändertem Code | „Kosten der CI“ | A895, A1056 | Dauer der Jobs je Lauf |
 | K13 | Meine Ableitung aus einem Schaden an seinem lokalen Stand (29.11.2026) | Keine Prüfung, die das Gate startet, schreibt in das pushende Repository | „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“ | A986 | `gitenv.py --self-test` |
 | K14 | CLAUDE.md, „Zustand messen“ | Der Sitzungsbrief nennt jeden Remote-Branch, den `origin/main` ganz enthält, oder ausdrücklich keinen | „Zustand der Remote-Branches“ | A1082 | Selbsttest von `check_sync_state.py` |
@@ -264,7 +264,8 @@ die Zeit tragen (A310); die Kostenzeile weist sie nicht als eigenen Posten aus. 
 55 % der Durchläufe sperrte das Tor ohnehin, und diese Durchläufe trugen 50 bis 55 % der Zeit des Rotationsschritts.
 Das Tor sperrt, solange vom laufenden Zauber mehr bleibt als der Vorlauf (`CalculatedActionAhead`), und in der
 Animationssperre (`ActionUpdater.CanDoAction`); gemessen wurde mit einem Tor, das den ganzen Zauber sperrte, sobald er
-länger war als der Vorlauf. Heute öffnet es im letzten Vorlauf jedes Zaubers, der Anteil ist also kleiner. Überspringen spräche 0,1 bis 0,2 ms je Frame frei, rund 1 % der Framezeit bei 60 Bildern (gemessen
+länger war als der Vorlauf. Heute öffnet es im letzten Vorlauf jedes Zaubers, der Anteil ist also kleiner. Überspringen
+spräche 0,1 bis 0,2 ms je Frame frei, rund 1 % der Framezeit bei 60 Bildern (gemessen
 13.11.2026, A765; Weißmagier und Beschwörer, Builds f16ff5976 und dca6fb8e8, 40 Kämpfe; der Schritt kostet im Mittel
 0,21 bis 0,39 ms je Frame). Im Kampf ist das nicht zu sehen, und die Ruckler am ersten Pull (Übersetzung) berührt es
 nicht.
@@ -322,7 +323,9 @@ statische Bedingung, die ihre Werte als Zustand bekommt, damit der allgemeine We
 
 Status über die ganze Gruppe und Unverwundbarkeit fragt der Fork über die gemeinsamen Funktionen von `StatusHelper`, die
 Upstream 7.5.8.4 eingeführt hat (`AnyPartyMemberHasStatus`, `HasInvincibleStatus`), statt eigener Schleifen über
-`StatusList`: der Tank-Limit-Break auf der Gruppe (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“) und die Unverwundbarkeit eines getroffenen Ziels (Konzept 08, „Heilung vor dem angekündigten Treffer“). Ebenso lesen die Schleifen, die je Frame über die Status der Gruppe laufen, die Status über
+`StatusList`: der Tank-Limit-Break auf der Gruppe (Konzept 09, „Living Dead ist ein Zeitproblem, kein Zustandsproblem“)
+und die Unverwundbarkeit eines getroffenen Ziels (Konzept 08, „Heilung vor dem angekündigten Treffer“). Ebenso lesen die
+Schleifen, die je Frame über die Status der Gruppe laufen, die Status über
 `StatusHelper.GetStatuses` (Code-Review des Merges, 17.11.2026): DoTs auf der Gruppe (`DotOnParty`), gemessene
 Heilminderung (`HealReduction`), Heilung anderer (`HealFromOthers`), die Wahl des Reinigungsziels
 (`TargetUpdater.HealTarget`) und die Statusbedingung jeder Aktion (`ActionBasicInfo.IsStatusNeeded`, wie Upstream ohne
@@ -359,6 +362,89 @@ Hilfe nur im Fork-Fenster spart nichts; `DiagnosticsWindow` gegen `NextActionWin
 Kampf. Die Klone in Upstreams PvP-Rotationen, Konfigurationsklassen und Jobrotationen behandelt
 „Analyzer auf Fork-Zeilen“.
 
+**Was ein Status laut englischem Wirktext tut, beantwortet ein Leser** (A1807). Die Fragen daran – verhindert er jeden
+Schaden, tötet ihn der nächste Treffer, hält er Aktionen auf, endet er bei voller Heilung, ist er Stachel, Todeszähler,
+Marschbefehl – unterscheiden sich nur im Urteil über den Text. Das Lesen selbst steht einmal: `StatusHelper.TextAnswer`
+(`StatusHelper.Text.cs`) nimmt den Zwischenspeicher der Frage, die Status-Id und das Urteil.
+*Was behalten wird:* die Antwort auf einen gelesenen Text, auch „nein“ für eine Zeile, die das Blatt nicht führt. Ein Lesen,
+das scheitert, antwortet „nein“ und wird beim nächsten Mal erneut versucht; eine Antwort aus einem Fehlschlag gälte sonst bis
+zum Ende der Sitzung, und ein unverwundbarer Gegner bliebe solange Ziel. Führt der Client keine englischen Blätter
+(`UnsupportedLanguageException`), ist das eine Eigenschaft der Installation: Es wird einmal festgestellt und nicht je Status
+und Frame als Ausnahme wiederholt.
+*Gegenthese:* „Jeden Fehlschlag behalten ist billiger“: Der Preis einer Ausnahme je Frame entsteht nur bei dauerhaftem Fehlen,
+und das ist der behaltene Fall.
+*Der Name ebenso* (A1808): Ob ein Status in der englischen Fassung genau so heißt – die Regeneration eines Inhaltstranks
+(„Rehabilitation“), die Gestalt in den Tiefen Gewölben („Transfiguration“) –, beantwortet `StatusHelper.NamedInEnglish` auf
+demselben Leseweg, je getragenem Status statt über eine Suche durch alle Zeilen. Amnesia, erhöhter erlittener und verursachter
+Schaden bleiben bei den Namen des Generators (`IdsByNamePrefix`): Er führt sie vollständig und antwortet auch ohne englische
+Blätter.
+*Nicht darüber:* Fragen an Spalten des Blatts (`TryGetStatusRow`, sprachunabhängig) und Suchen über alle Zeilen.
+
+**Beastmaster: eine Suche nach den drei Hörnern, ein Druck je Horn** (A1809). Der Plan vor einem Kampf in der Welt, der des
+Hornfensters und der des Endkampfs im Crucible wählen aus den Möglichkeiten je Horn die Dreierbelegung mit der besten Wertung, kein
+Begleiter auf zwei Hörnern: `BestPlan`. Er sagt „keine“, wenn keine Belegung zulässig ist, und jeder Aufrufer behält dann, was er
+hat – in der Welt die Hörner, wie sie sind. Ein Horn ruft `CallHorn`, in der Lage, in der eingestellten Reihenfolge und im
+Rückfall gleich. Grund: Was eine Belegung besser macht, gälte sonst nur vor einem der drei Kämpfe.
+
+**Fenster des Spiels bedienen und lesen: `GameWindow`** (A1810). Ein Klick in einem Fenster des Crucible – Horn wählen, rasten,
+Schatz nehmen, kaufen, verkaufen – ist derselbe Rückruf mit ganzen Zahlen: `GameWindow.Click`. Was ein Fenster beim Aufbau und
+beim Auffrischen an Werten bekommt, liest `GameWindow.ValuesOf`. Grund: Ein Zahlenwert mit falschem Typ oder falscher Anzahl
+trifft das Spiel selbst, nicht RSR; die Bauart steht deshalb einmal.
+
+**RSRs Presets in BossMod: eine Klasse, zwei Bewegungen** (A1811). Der Gang auf die Seite des Gegners und der Gang zum Ende
+eines tödlichen Zählers legen ihr Preset gleich an: beim ersten Bedarf, einmal je Sitzung, mit derselben Antwort auf eine Ablehnung und auf
+ein BossMod ohne diese Schnittstelle; ein Preset, das eine abgestürzte Sitzung eingeschaltet ließ, schalten beide einmal aus.
+Das trägt `BossModPreset`; die Bewegung behält, was sie unterscheidet: wann sie geht und was sie BossMod sagt.
+
+**Die größte Angabe mehrerer Aktionen liest `ActionHelper.Longest`** (A1813): wie weit ein Ansturm der Tanks reicht, wie weit ihr
+erster Flächenangriff um sie greift. Die Spalte ist der Parameter. Null heißt „noch nicht lesbar“ und wird nicht behalten: Mit
+einer behaltenen Null erkennte RSR für die ganze Sitzung nicht mehr, dass der Tank ein Rudel zusammenzieht.
+
+**Was eine Aktion laut englischem Wirktext tut, folgt demselben Muster** (A1814). `ActionTooltip.KeptAnswer` nimmt den Zwischenspeicher der
+Frage, den Leser und das Urteil. Es gibt zwei Leser: den Text des Blatts, auf jedem Thread und ohne Stufe, und den vom Spiel
+ausgewerteten, der die Zahlen der Stufe trägt. Ein gescheitertes Lesen wird nie behalten: Bliebe für die Totalabwehr
+(endet erst bei erneutem Einsatz) ein „nein“ stehen, legte der Blaumagier sie bis zum Ende der Sitzung nicht vor dem Kampf an. Die Zeile selbst
+holt `EnglishSheet.TryRow`, für Aktionen und Status; es stellt einmal fest, ob der Client überhaupt englische Blätter führt.
+
+*Dasselbe gilt für jede Antwort, die aus einem Blatt entsteht* (A1862): ob eine Aktion den eigenen Schaden hebt (`IsOwnDamageBuff`) und welche Dauer oder Minderung ein Merkmal setzt
+(`TraitDurations`), wird erst behalten, wenn das Blatt gelesen ist. Ein ganzes englisches Blatt öffnet `EnglishSheet.TrySheet`, eine Zeile daraus `EnglishSheet.TryRow`; jeder Zwischenspeicher einer Blattfrage geht über eines der beiden und behält nur, was aus einem gelesenen Blatt stammt (A1869). *Ausnahme:* Die Kampftabelle des Crucible (`CrucibleBoard.Read`) behält die Kämpfe auch dann, wenn nur das Element- oder Statusblatt nicht lesbar ist (A1874). Ein Spielpatch, der eines dieser Blätter umbaut, macht es auf Dauer unlesbar; die Kämpfe ohne Schwächen tragen dann noch die übrigen Regeln des Bretts, und ein neuer Versuch je Bild läse alle Blätter jedes Mal ganz. *Preis:* Scheitert das Lesen nur einen Augenblick lang, fehlen die Schwächen bis zum Neuladen; beobachtet ist das nicht.
+Eine Tabelle, deren Durchgang länger dauert als ein Bild (Blickwarnungen, Schadensaufnahme in PvP), liest ein Hintergrundlauf; scheitert er, versucht es erst das nächste Gebiet wieder, nicht jedes Bild.
+
+**Das Profil eines Begleiters gilt je Job und Stufe seines Wirktexts** (A1843, `BeastmasterRotation.FamiliarOf`): Schlüssel ist `ActionTooltip.TextState`, und behalten wird es
+erst, wenn die Texte von Dressur, Entfesseln und Borrow da sind. Ein leerer Text hieße sonst für die ganze Stufe „heilt nicht, schützt nicht“, und die Hornwahl ließe den
+Heiler stehen.
+
+**Was ein Wirken auf ein Mitglied diesem nimmt, fragt jede Regel an einer Stelle** (A1815). Ob die Tankbuster-Tabelle oder die der
+gezielten Treffer gilt, hängt am Getroffenen, nicht an der Regel: `TankbusterTable.PredictedShareOf` wählt sie. Flächenheilung vor dem
+Treffer, Gefahr eines Gegners, letzter Ausweg und Vorausschau auf den Tod eines Mitglieds lesen dort. Regeln, die nur Tanks oder nur
+andere betreffen, nennen ihre Tabelle selbst.
+
+**Die verbotenen Blickrichtungen legt eine Stelle aus** (A1816). `GazeWatch.LayForbidden` trägt je fälligem Blickangriff den Bogen ein,
+von einem Nullpunkt aus, den der Frager wählt: die ganze Runde für den freien Blick, die Gegenrichtung des Ziels für das Angreifen mit
+abgewandtem Blick. Der Rand und die umgekehrten Blicke gelten damit für beide gleich; eine nur an einer Stelle berichtigte Breite drehte
+den Spieler im einen Fall sicher und im anderen in den Blick. Die Suche nach der breitesten Lücke bleibt getrennt: einmal über die
+volle Runde, einmal in einem Ausschnitt.
+
+**Was der Spieler im Crucible hält, liest eine Stelle** (A1817). Die Instanz mit dem Inventar des Bretts holt
+`BeastmasterRotation.CrucibleInventory`, ihre Gegenstände und Plätze `ReadInventory`. Laden, Schatz, Weg, Horn der Rückkehr und die
+Gegenstandsregel fragen dort; außerhalb eines Bretts antwortet sie mit nichts.
+
+**Die Werte eines Crucible-Gegenstands liest ein Leser** (A1818). Ausrüstung und Futter tragen dieselben Angaben in denselben Worten;
+`ItemsOfKind` wählt die Zeilen nach der Art, `ReadStats` summiert die Anteile, und jede Art nimmt, was sie führt. Ob ein Leiden schon
+abgedeckt ist, durch getragene Ausrüstung oder einen Gegenstand in der Tasche, beantwortet `CoversAilment` für jedes Leiden.
+
+**Ob Begleiter gemessene Einsätze tragen, rechnet eine Stelle** (A1819). Die Kaderprüfung (K7) und die Gewinnchance aus nachgespielten
+Läufen (Z29) verteilen die Einsätze gleich – den schwersten zuerst auf den mit den meisten LP – und unterscheiden sich in dem, was sie
+hineingeben: K7 hält den Schwächsten zurück, Z29 nimmt alle. `BeastmasterRotation.Bears` verteilt.
+
+**Den Weg zum Endkampf sucht eine Stelle** (A1821). Wie viele Kämpfe kommen, welche davon man fliehen kann und wie viele Lager auf jedem
+Weg liegen, fragt nach demselben Weg: dem mit den wenigsten Kämpfen oder den wenigsten Lagern. `CrucibleRoute.FewestAhead` sucht ihn mit dem Maß
+als Parameter und zählt auf ihm alles zugleich. Die Kampfzahl und die Liste der Gegner kommen so sicher vom selben Weg.
+
+**Was im Laden zu kaufen ist, sagt eine Bedingung** (A1822). Die Suche über alle Käufe und die Wahl Stück für Stück lassen dasselbe zu:
+bezahlbar, Platz der eigenen Art frei, keine Ausrüstung, die dem Träger schadet. `Buyable` prüft es, der Aufrufer schließt nur aus, was er schon
+gewählt hat.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste
@@ -387,6 +473,10 @@ nennt, ohne Nennung das des Members davor (etwa `DataCenter.AreaHits.cs` für Ko
 `partial`. Keine Signatur ändert sich, kein Aufrufer. In der Datei von Upstream bleibt ein Wort Fork-Änderung je Klasse
 (`partial`) neben den Änderungen in Upstreams eigenen Membern.
 
+*Zeilenenden:* Jede Zeile einer Datei von Upstream behält deren Zeilenende (A1845). Wechselt es, gilt die ganze Datei als geändert, und jede
+Upstream-Änderung darin wird beim nächsten Sync zum Konflikt, obwohl der Inhalt gleich ist. `check_fork_placement.py` zählt je Datei
+die Zeilen der Merge-Basis, die mit anderem Ende dastehen.
+
 *Was in Upstreams Datei bleibt:* Einstellungen (`RotationConfig`, `UI`), weil das Einstellungsfenster sie in der
 Reihenfolge ihrer Deklaration zeigt – ein Umzug trennte eine Option von ihrer Gruppe und ihrer Elternoption (A891);
 Startwerte, soweit die Grenze sie bindet; `OtherConfiguration` (statische Felder mit Startwert); die Instanzmember von
@@ -396,8 +486,8 @@ A826). Felder und Eigenschaften mit Startwert müssen nicht umziehen; ziehen sie
 
 *Grenze der Startwerte:* Ein statischer Startwert, der kein anderes statisches Mitglied liest und den kein anderer
 Startwert liest, ist an keine Datei gebunden und steht in der Teildatei, die ihn liest. Liest einer den anderen, stehen
-beide in derselben Datei, der Leser hinter dem Gelesenen. Instanzfelder mit Startwert bleiben in der Datei ihrer
-Deklaration; ihre Reihenfolge über Teildateien ist ebenso offen. Ein Lambda oder eine übergebene Methodengruppe liest
+beide in derselben Datei, der Leser hinter dem Gelesenen. Für Instanzfelder mit Startwert gilt dasselbe: Ihre Reihenfolge über
+Teildateien ist ebenso offen; eines mit leerer Sammlung, leerem Text oder einem Enum-Wert hängt an keiner und zieht mit seinem Leser um. Ein Lambda oder eine übergebene Methodengruppe liest
 erst bei ihrem Aufruf und hängt an keiner Reihenfolge. *Grund:* Startwerte laufen in der Reihenfolge des Texts, über
 Teildateien in der Reihenfolge, in der der Compiler die Dateien liest – die C#-Spezifikation legt sie nicht fest
 („Static field initialization"). Sie folgt der Reihenfolge, in der der Build die Dateien aufzählt, und die unterscheidet
@@ -439,6 +529,11 @@ alle Prüfungen. Fork-Zeilen in den vier Dateien von Upstream nach der ersten Ru
 13.11.2026, A740). `ActionTargetInfo` blieb in der ersten Runde: Von seinen 1.142 Fork-Zeilen standen nur 164 in ganzen
 Fork-Membern (gezählt 13.11.2026). Die Aktionsliste einer Rotation erzeugt der Source Generator aus den Basisklassen;
 eine gewanderte Eigenschaft ändert sie nicht.
+
+*Beastmaster* (A1804): `BST_Reborn.cs` trug vor dem Umzug 2.412 Zeilen gegen 536 bei Upstream (gezählt am 01.01.2027). Die Blöcke des Forks stehen je
+Thema in `.TankSwap.cs` (Konzept 21, K9), `.Axes.cs`, `.HornChoice.cs` (Konzept 01, B2 und B3), `.Relief.cs` (B6), `.Trace.cs` und `.HornPlan.cs`
+(Hornbelegung zwischen den Kämpfen, A2 und B5, Konzept 21, K11). Nicht umgezogen sind in anderen Rotationen die Methoden, in die der Fork Upstreams eigene Zweige geteilt hat
+(`PCT_Reborn`, `SAM_Reborn`, `SMN_Reborn`, `PhantomDefault`): Sie tragen Upstreams Text, und neben ihm findet ein Sync dessen Änderungen leichter.
 
 *Freie Startwerte* (A882): Vor dem Umzug standen 467 Zeilen Fork-Felder mit Startwert in 35 Dateien von Upstream, die
 meisten in `StatusHelper.Tables.cs` (172 Zeilen, 24 Listen) – die Datei, die Upstream am häufigsten ändert (viermal seit
@@ -573,7 +668,9 @@ läuft weiter. *Gilt:* Die Ziellisten lassen solche Figuren aus (`HasNativeState
 `StatusHelper.GetStatuses`, das das Feld der Figur selbst liest und keine virtuelle Funktion ruft. Eine Schleife direkt
 über `Svc.Objects`, die jede Figur des Spiels sieht, fragt vor einem Cast-Getter `HasNativeState` im selben Rumpf.
 *Fall:* Seine Meldung vom 06.12.2026 zeigt den Abbruch zweimal, aus `ActionPenaltyWatch.Update` (seit ce7866f7c,
-29.10.2026); von den zwölf Schleifen über die Tabelle (gezählt 06.12.2026, A1028) las nur diese Cast-Daten, die übrigen lesen keine; `TankbusterForecast.LongestCopy` liest Status aus dem Feld der Figur und fängt dazu jede Ausnahme selbst. *Bleibt:* Dalamuds
+29.10.2026); von den zwölf Schleifen über die Tabelle (gezählt 06.12.2026, A1028) las nur diese Cast-Daten, die übrigen
+lesen keine; `TankbusterForecast.LongestCopy` liest Status aus dem Feld der Figur und fängt dazu jede Ausnahme selbst.
+*Bleibt:* Dalamuds
 `StatusList` in Upstreams Zeilen (Phantomjob, Diagnosefenster; „Eine Suche, austauschbare Bedingungen“); ob sie Figuren
 ohne Statusverwaltung lesen, ist unbelegt; tun sie es, fällt dort ein Frame des Phantomjobs oder des Fensters aus.
 
@@ -708,9 +805,8 @@ sofort um.
 - Was jemand liest – Uhrzeit in Fenstern und Protokollen, Dateinamen –, kommt aus `LocalClock.Now`. Kein Vergleich nutzt sie.
 - `DateTime.Now`, `DateTime.Today` und `DateTimeOffset.Now` sperrt der Build (`BannedSymbols.txt`). Eine Mischung wäre
   ganzjährig um ein bis zwei Stunden falsch; bringt ein Sync eine neue Stelle mit Ortszeit, bricht der Build genau dort.
-- BossMods verbotene Flächen tragen ihre Aktivierung auf BossMods eigener Uhr: Ortszeit beim Laden plus Leistungszähler
-  (`WorldStateGameSync`, 078172423). RSR liest dieselbe Uhr (`WorldState.CurrentTime`) statt der laufenden Ortszeit; ist
-  sie nicht lesbar, gilt `LocalClock.Now`, das bis zur nächsten Umstellung dasselbe zeigt.
+- BossModReborn führt seine Zeitpunkte auf eigener Uhr. Zu RSR kommen über die Schnittstelle nur Restzeiten in Sekunden, nie ein
+  Zeitpunkt; keine Uhr von außen mischt sich also in eine Frist.
 - Zeiten, die Basisklassen abgeleiteten Rotationen geben (`LastNextGCDChange`, `ActionRec.UsedTime`, `NextAct.DeadTime`),
   sind Weltzeit; `CHANGELOG.md` nennt es.
 
@@ -719,7 +815,7 @@ Leistungszähler – sie überstünde auch eine von Hand verstellte Uhr, aber je
 umgestellte Zeile in Upstreams Dateien kann einen Merge berühren.
 *Falsifikation:* (1) *Kein Defekt:* `DateTime.Now` liefert die Ortszeit ohne Versatz; die Differenz zweier Werte über die
 Umstellung enthält die Stunde. (2) *Option falsch, eine Stelle bleibt übersehen:* Der Compiler zählt sie, nicht die Suche. Von außen kommen nur
-BossMods Aktivierung (oben), der Stempel seiner Einstellungen (nur auf Gleichheit geprüft) und `Framework.LastUpdate` (ebenso). (3) *Ausgeliefert, und
+der Stempel von BossModReborns Einstellungen (nur auf Gleichheit geprüft) und `Framework.LastUpdate` (ebenso). (3) *Ausgeliefert, und
 nichts ändert sich:* an jedem anderen Tag gewollt.
 
 ### Schreiben von Dateien: verweigert ist kein Fehler
@@ -740,7 +836,13 @@ schreibt nur einer.
 - *Listen, die Upstream auch führt oder die ihnen gleichen* (`SetList`, `OrderList`, `LocalFile`): Upstreams Format, eine
   Hülle aus Formatnummer und Daten; vor jedem Ersetzen bleibt der vorige Stand als `.bak`, der neue liegt zusätzlich als
   `.standard.json`. Schreibt eine Fassung vor 7.5.8.29 die Datei neu, erkennt das nächste Laden das an der fehlenden
-  Hülle, holt den eigenen letzten Stand zurück und hebt die fremde Datei auf.
+  Hülle, holt den eigenen letzten Stand zurück und hebt die fremde Datei auf. Die fremde wird dafür kopiert, nicht verschoben
+  (A1696): Scheitert das Zurückholen, liegt weiter eine Datei an ihrem Platz. Fehlte sie, gälte die Liste als gelöscht, und
+  das nächste Speichern legte die leere über die letzte gute Kopie.
+- *Ein Stand, der abseits des Spielthreads geschrieben wird, ist eine ganze Kopie:* Trägt eine Tabelle veränderliche Werte (Schlaf, DoT, Sichtungen), werden
+  auch die Werte kopiert; sonst schriebe der Pool-Thread Zahlen, die sich beim Schreiben ändern.
+- *Ein Zurücksetzen gilt als geladen* (`MarkLoaded`), auch wo die Datei beim Laden gehalten wurde: Es ist ein eigener Stand. Sonst
+  käme das Zurückgesetzte mit der nächsten Sitzung wieder.
 - *Gelernte Tabellen* (`LearnedFile`, `RevisedStore`): das eigene Format ohne Hülle (Konzept 13, „Stufe 1: Speicher,
   Übernahme, Sicherung“). Sie gibt es nur im Fork, sie tragen ihre Formatnummer selbst, und eine ältere Fassung liest
   darin alles Gelernte; mit der Hülle begänne sie leer.
@@ -768,7 +870,8 @@ drei Arten (`FileReplace.Write`).
   sagt RSR es, statt sie zu bestätigen.
 - *Wiederherstellen* (A1562): Eine Sicherung, die sich nicht lesen lässt oder keine Einstellungen enthält, ändert nichts; RSR sagt es, und die Datei bleibt,
   wo sie liegt. Sonst liefen nach „Restore configs“ lauter Voreinstellungen, bestätigt als wiederhergestellt. Eine lesbare gilt sofort, auch für die
-  Optionen der laufenden Rotation und der des Inhalts: Eine Rotation hält ihre Werte in eigenen Feldern und liest sie sonst erst beim Jobwechsel. Dasselbe gilt nach dem Zurücksetzen aller Einstellungen.
+  Optionen der laufenden Rotation und der des Inhalts: Eine Rotation hält ihre Werte in eigenen Feldern und liest sie
+  sonst erst beim Jobwechsel. Dasselbe gilt nach dem Zurücksetzen aller Einstellungen.
 - Die Spur nennt jede Verweigerung mit Dateiname und Windows-Fehlernummer und den Ausgang; ins Dalamud-Protokoll kommt
   nur der endgültige Fehlschlag als Warnung.
 
@@ -836,6 +939,11 @@ geplante Aktion, und schob die Zeilen mit Inhalt aus dem Protokoll. Sie schreibt
   Geschichte des Gegenstands, keine Anmerkung über jemanden), „he“, „his“ für den Spieler im Spielgeschehen
   („his maximum HP“) und „the user“ für den Nutzer des Plugins oder des Hooks, wo der Code mit dessen Eingabe arbeitet
   („the user's last message“).
+- *Keine Geschichte des Codes (A1803):* Ein Kommentar sagt auch nicht, was die Stelle früher tat (die Stelle „used to“ etwas, „earlier
+  version“). Gefunden am 01.01.2027 an 27 Stellen des Forks, in Upstreams Code an keiner. Der Grund bleibt, als Aussage über die
+  Sache: statt „fragte früher nach aktuellen LP“ steht da, warum aktuelle LP den Falschen wählen. Wer so eine Stelle liest, muss sonst erst
+  trennen, was gilt und was nicht mehr. `check_code_comments.py` sperrt beide Formen; „is used to“ und eine Regel der
+  Spielversionen („from an earlier version“) bleiben erlaubt.
 - *Wogegen die Prüfung schützt, für wen:* Wer den Code liest – er, Autoren abgeleiteter Rotationen, Upstream bei einer
   Übernahme – sucht im Kommentar, was die Stelle bewirkt. Eine Zuschreibung ersetzt diese Erklärung
   („On by default - the owner's rule“ sagt nicht, warum der Wert im Kampf besser ist) und veraltet mit jeder neuen Angabe
@@ -999,7 +1107,8 @@ englische Zeichenketten im Aufruf, der sie zeichnet; kein Schlüssel nannte sie,
 - *Grenze:* Die Zustandszeile der Serverleiste entsteht beim Wechsel des Zustands; nach einem Sprachwechsel steht dort bis
   zum nächsten Wechsel das Wort der alten Sprache.
 - *Neue Texte aus einem Sync:* `check_ui_texts.py` liest die Zeichenaufrufe der Fenster, Befehle und Einblendungen und
-  meldet jeden festen Text, der nicht über `Loc` geht; was englisch bleibt, steht mit Grund in `ui_texts.json`. Ohne diese Prüfung kämen mit jedem Upstream-Fenster neue englische Texte hinzu, die kein Build
+  meldet jeden festen Text, der nicht über `Loc` geht; was englisch bleibt, steht mit Grund in `ui_texts.json`. Ohne
+  diese Prüfung kämen mit jedem Upstream-Fenster neue englische Texte hinzu, die kein Build
   bemerkt.
 - *Optionen:* (0) Nullvariante: Wer Deutsch einstellt, bekommt eine deutsche Einstellungsliste unter einer englischen
   Einführung. (1) Jeden Text in die Aufzählung `UiString` umziehen, wie Upstream es tut: zwei Stellen je Text, und der
@@ -1118,12 +1227,12 @@ Beispiel nennt Compiler und Generator; der Grund gilt für jede Abhängigkeit de
 *Anforderung:* Jede Abhängigkeit, die das Repository mit Fassung nennt, steht auf der neuesten stabilen Fassung ihrer
 Quelle: jedes NuGet-Paket und MSBuild-SDK einer Projektdatei, jedes Paket eines Dateiskripts (`#:package` in
 `Localization/Export.cs`), der Kanal des .NET SDK in `cloud_build.sh` und in `setup-dotnet` der Workflows, jede Action
-der Workflows mit ihrer Hauptfassung. Eine Vorabfassung zählt nicht: Sie ist vom Hersteller als unfertig gekennzeichnet.
+der Workflows mit ihrer Hauptfassung, eine an einen Commit gebundene mit ihrer vollen Fassung und dem Commit dazu. Eine Vorabfassung zählt nicht: Sie ist vom Hersteller als unfertig gekennzeichnet.
 Was ohne Fassung läuft (`imgui-bundle` des Fenstermodells, csharp-ls in `lsp_query.py`), holt bei jedem Lauf die
 neueste.
 *Gebaut:* `check_package_updates.py` misst jede dieser Angaben gegen nuget.org, den Freigabeindex von .NET und die Tags
-der Action, und jede `packages.lock.json` gegen ihre Projektdatei (die Wiederherstellung von `publish.yaml` läuft
-gesperrt und baut sonst eine andere Fassung). Eine Eigenschaft wie `RoslynVersion`, die mehrere Pakete lesen, hält es
+der Action, und jede `packages.lock.json` gegen ihre Projektdatei (die Wiederherstellung läuft im Gate, in
+`build.yaml` und in `publish.yaml` gesperrt: Passt die Lock-Datei nicht, schlägt schon der Push fehl, nicht erst das Release). Eine Eigenschaft wie `RoslynVersion`, die mehrere Pakete lesen, hält es
 auf der neuesten Fassung, die alle haben. Ein Dateiskript, das ein Paket einer solchen Eigenschaft liest, muss deren
 Fassung nennen: `Export.cs` bindet den Generator ein, und zwei Fassungen von Roslyn in einem Lauf scheitern mit CS1705
 (gemessen 16.12.2026: Mit `RoslynVersion` 5.13.0 und `#:package Microsoft.CodeAnalysis.CSharp@5.0.0` lief der Export
@@ -1183,9 +1292,8 @@ Dalamud-Verteilung, die es beim Push holt; kommt danach eine neue zum Spieler, p
 ### Zustand der Remote-Branches
 
 *Anlass:* Eine Aussage über Remote-Branches ohne Messung trägt einen alten Stand weiter: Am 16.12.2026 wurden ihm zwei
-Branches als Löschfälle genannt, die schon gelöscht waren (A1082). `check_sync_state.py` maß bis dahin nur lokale
-Branches gegen ihren Remote. Ein Remote-Branch kam in keiner Messung vor, also widersprach auch nichts der
-weitergetragenen Aussage.
+Branches als Löschfälle genannt, die schon gelöscht waren (A1082). Misst das Skript nur lokale Branches gegen ihren
+Remote, widerspricht einer solchen Aussage nichts.
 *Anforderung:* Jede Aussage über Remote-Branches stützt sich auf eine Messung im selben Abschnitt der Sitzung. Der
 Sitzungsbrief nennt bei jedem Sitzungsbeginn und nach jeder Komprimierung jeden Remote-Branch von `origin`, dessen
 Änderungen `origin/main` vollständig enthält, unter derselben Id oder als gleicher Patch. Das sind die Löschfälle nach
@@ -1200,8 +1308,8 @@ Remotes. Sein Selbsttest verlangt:
 - einen frisch von `main` angelegten Branch gesondert, nicht als Löschfall;
 - „keiner“, wenn keiner gemergt ist.
 
-`session_brief.py` gibt die Ausgabe ab den lokalen Branches vollständig wieder; vorher waren es die letzten sechs
-Zeilen, und die schnitten eine längere Liste ab.
+`session_brief.py` gibt die Ausgabe ab den lokalen Branches vollständig wieder; eine feste Zahl letzter Zeilen
+schnitte eine längere Liste ab.
 *Preis:* ein `git cherry` je Remote-Branch, beim Sitzungsbeginn und nach einer Komprimierung. Ob ich eine Aussage
 trotzdem ohne Messung mache, entscheidet kein Skript. Der Brief stellt der Aussage aber die Messung daneben.
 *Branch ohne eigene Änderung* (A1518): Ein Branch, der auf einem Stand steht, den `main` selbst einmal hatte, trägt keinen
@@ -1211,6 +1319,50 @@ keine Messung. Erkannt wird er an der Kette der ersten Eltern von `origin/main`:
 aufgenommener Branch steht dort nicht, nur neben ihr. *Preis:* Ein Branch, den `main` ohne Merge-Commit übernahm
 (Fast-Forward), steht auch in dieser Zeile, weil Git beide Fälle gleich abbildet; er bleibt sichtbar, nur nicht als
 Löschfall.
+
+### Ein Prüfmittel, das nicht gemessen hat, sagt es
+
+*Anforderung* (A1879): Ein Hook oder Prüfskript, das seine Frage nicht beantworten konnte, meldet das und gilt nicht als bestanden. *Schaden ohne sie:* Code
+entsteht auf altem Stand von Upstream, oder ein Auftrag endet mit offenen Punkten, während die Regel als durchgesetzt gilt. Vier Stellen:
+- *Abgleich ohne Upstream:* Fehlt der Remote `upstream`, wie in jedem frischen Klon, endet `check_sync_state.py` mit 1 und nennt den Befehl, der ihn anlegt.
+  Die Zeile steht am Schluss, weil der Sitzungsbrief die Ausgabe erst ab den lokalen Branches wiedergibt.
+- *Offene Punkte am Zugende:* `stop_check.py` liest beide Formen eines TODO-Punkts, `- **Titel**` und `### Titel`.
+- *Späte Hook-Eingabe:* Der Hook wartet 5 s auf den ersten Teil seiner Eingabe und 3 s auf den Rest; zusammen weniger als das kürzeste Zeitlimit eines
+  Hooks, das hält der Selbsttest. Eine um 1,5 s verspätete Eingabe wird gelesen. *Preis:* Ein Aufruf von Hand mit offener, leerer Eingabe dauert 5 s.
+- *Sitzungsbrief:* Sein Zeitlimit liegt über der Summe der Zeitgrenzen seiner Teile; sonst bräche ein langsames Netz ihn ab, und der ganze Brief fehlte.
+
+### Konzept vor Code: was der Hook als Konzept zählt
+
+*Anforderung* (A1880): Eine Codeänderung geht erst, wenn das Konzept dazu geändert ist. `concept_first.py` hält sie an, solange unter `docs/rotation-flow/`
+nichts offen ist. Ein offener Release-Text oder ein Register unter `docs/` ist kein Konzept und öffnet nichts. Als Schreiben auf Code zählen auch `cp` und
+`mv` mit einer Codedatei als Ziel und eine Umleitung in einen Pfad in Anführungszeichen; Code aus dem Baum heraus zu kopieren ist Lesen.
+*Grenze:* Ein Ordner als Ziel, `cp -t` und ein Skript, das seinen Pfad nicht im Befehl nennt, werden nicht erkannt. Ob das offene Konzept zur Änderung gehört,
+entscheidet kein Skript.
+*Ausfall des Hooks:* Startet er nicht, sperrt er Edit und Write, nicht aber die Shell. Sonst ließe sich ein Fehler in ihm selbst in der Sitzung nicht beheben.
+*Preis:* Solange er defekt ist, geht ein schreibender Shell-Befehl ungeprüft durch; der defekte Hook fällt beim ersten Edit auf.
+
+### Schutz von Identität, Zugangsdaten und Release
+
+*Zweck:* Das Repository ist öffentlich. Ein Name, ein Zugang oder ein falsches Release, das einmal draußen ist, lässt sich nicht zurückholen. Gefangen werden
+Irrtümer dieser Arbeit; gegen jemanden, der die Prüfung absichtlich umgeht, schützt nichts davon.
+
+| # | Geschützt | Wie es hinausginge | Wo es angehalten wird | Was offen bleibt |
+|---|---|---|---|---|
+| S1 | Klarname und private Adresse | Commit mit fremder Identität | `.githooks/pre-commit`, am Push erneut (`check_commit_identity.py`) | Text in einer Datei oder Nachricht |
+| S2 | Der Zugang zur FFLogs-API | das Geheimnis in einer vorgemerkten Zeile; in der Argumentliste eines Programms | `pre-commit` vergleicht jede hinzugefügte Zeile mit dem Wert der Umgebung und nennt ihn nie; `tincture_windows.py` gibt Geheimnis und Token über die Standardeingabe | kodierte Form, Binärdatei, Commit-Nachricht, das kurzlebige Token |
+| S3 | Ungeprüfter Code auf `origin` | `git push --no-verify`; ein Rechner ohne Python | Deny-Regel in `.claude/settings.json`; `pre-push` weist ohne Python ab, denn auf einen Push folgt kein Lauf auf GitHub | ein Skript, das `git` selbst ruft, `bash -c`, eine abgekürzte Option, ein umgestelltes `core.hooksPath` |
+| S4 | Namen anderer Spieler aus Uploads | Zeilen aus Mitschnitten in Archiv oder Konzept | Textregel (Skill `upload-auswertung`); ein Spielername sieht aus wie jedes Wort, kein Muster erkennt ihn | der ganze Fall |
+| S5 | Das Release, das jeder Spieler lädt | ein Release von einem ungeprüften Stand oder einem anderen Branch als `main`; ein Release-Text des vorigen Releases; eine fremde Action, deren Tag jemand verschiebt | `publish.yaml` ruft zuerst `build.yaml` ganz auf und baut das Release nur, wenn alles grün ist, und nur von `main` oder einem gepushten Tag; `softprops/action-gh-release` ist an einen Commit gebunden; nur dieser eine Job darf schreiben | GitHubs eigene Actions laufen über ihren Major-Tag |
+
+*Zu S2:* Muster bekannter Anbieter weist GitHub in öffentlichen Repositories beim Push selbst ab; das Geheimnis von FFLogs ist eine Zeichenfolge ohne
+Kennzeichen [Schätzung: Es steht nicht auf der Partnerliste]. Deshalb der Vergleich mit dem Wert statt eines Musters. Ohne gesetzte Variable ändert sich nichts.
+*Zu S3:* `git commit --no-verify` bleibt möglich; was danach kommt, hält der Push an. Gemessen am 01.01.2027 mit Claude Code 2.1.358: Die Regel weist den Push
+mit der Option davor, dahinter, in einer Befehlskette und mit `git -C` ab, den gewöhnlichen Push und den Commit nicht.
+*Zu S5:* Ein Release lässt sich hier nicht zurücknehmen: Tag und Release sind für diese Umgebung nicht löschbar. Wird die Prüfung rot oder übersprungen, läuft der
+Job mit Schreibrecht nicht, und weder Tag noch Release entsteht. *Preis:* Das Release kommt um die Laufzeit der Prüfung später: auf `main` rund dreieinhalb Minuten (201 s
+im Lauf 52086121865), weil dort kein Modell als geändert gilt; ein eigener Prüflauf davor entfällt. Die Bindung an einen Commit hält die fremde Action fest; `check_package_updates.py` meldet trotzdem jede neue Fassung und jeden Commit, der
+nicht zur genannten Fassung gehört. Ein Tag, dessen Push den Lauf auslöst, zählt beim Release-Text nicht als voriges Release.
+*Verworfen:* ein eigenes Hook-Skript gegen `--no-verify` (Claude Code zerlegt den Befehl selbst), eine zweite Freigabe vor dem Release (der Auftrag ist die Freigabe).
 
 ### Zählung der Runden unabhängiger Prüfer
 
@@ -1268,7 +1420,12 @@ Fehlbilder folgten:
 
 Am alten Stand schlagen beide Fälle fehl.
 
-*Erkennung des Abschnitts:* Die Anforderungen eines Konzepts sind jede Tabellenzeile unter einer Überschrift, die „Anforderungen“ nennt (`## Anforderungen und tragende Annahmen`, `## PvP: Anforderungen …`), oder unter einer Zeile, die hervorgehoben damit beginnt (`*Anforderungen:*`, `**Anforderungen …**`), je bis zur Leerzeile nach der Tabelle. Ein Fließtext, der das Wort nur nennt, beginnt keinen Abschnitt. Grund: Erkennt der Hook eine der beiden Formen nicht, gilt ein Konzept mit Anforderungen als eines ohne, und seine eine Runde wird abgewiesen (A1190). Der Selbsttest hält beide Formen und den Fließtext als Fälle.
+*Erkennung des Abschnitts:* Die Anforderungen eines Konzepts sind jede Tabellenzeile unter einer Überschrift, die
+„Anforderungen“ nennt (`## Anforderungen und tragende Annahmen`, `## PvP: Anforderungen …`), oder unter einer Zeile, die
+hervorgehoben damit beginnt (`*Anforderungen:*`, `**Anforderungen …**`), je bis zur Leerzeile nach der Tabelle. Ein
+Fließtext, der das Wort nur nennt, beginnt keinen Abschnitt. Grund: Erkennt der Hook eine der beiden Formen nicht, gilt
+ein Konzept mit Anforderungen als eines ohne, und seine eine Runde wird abgewiesen (A1190). Der Selbsttest hält beide
+Formen und den Fließtext als Fälle.
 
 ### Bewertung jeder Upstream-Änderung
 
@@ -1311,7 +1468,10 @@ linux Aktionen sind 40% günstiger als die Windows Aktionen".
 *Gemessen am 18.11.2026 (Lauf 44317596603):* `build.yaml` startete auf jedem Push in einen PR zwei Jobs. `DispatchChain`
 lief auf Linux mit allen Prüfskripten 40 s; abgerechnet wird je Job auf volle Minuten aufgerundet, also 1 Minute.
 `Build` lief auf Windows 99 s, also 2 Minuten. Eine Windows-Minute kostet $0.010, eine Linux-Minute $0.006, und das
-Kontingent ist ein Geldbetrag (GitHub Docs, Seiten Actions runner pricing und GitHub Actions billing, gelesen
+Kontingent ist ein Geldbetrag; es gilt nur für private Repositories. Dieses ist öffentlich, und GitHub rechnet seine Läufe mit 0 ab (drei
+Läufe abgefragt am 01.01.2027; Abrechnungsseite von GitHub Actions, gelesen am selben Tag). Die 1.850 Minuten stammen also nicht aus diesem Repository
+[Schätzung: aus privaten]. Sparsam bleibt der Gebrauch trotzdem, das ist seine Vorgabe; ein Lauf kostet hier Wartezeit, kein Geld. Gerechnet ist unten, was
+ein privates Repository zahlte (GitHub Docs, Seiten Actions runner pricing und GitHub Actions billing, gelesen
 17.12.2026; dort auch das Aufrunden je Job). Zwei Windows-Minuten entsprechen damit 3,3 Linux-Minuten, zusammen rund 4,3
 je Push, davon 77 % für den Windows-Build; sein Hinweis „40% günstiger“ stimmt damit überein. Die Prüfskripte selbst
 brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
@@ -1344,7 +1504,15 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     eines dazu: einen sauberen Checkout genau des gepushten Commits. Ohne ihn kann ein Stand, der nur lokal besteht,
     eine Prüfung grün machen (A891: eine ungetrackte Datei).
   - Das Pre-Push-Gate (`pre_push_gate.py`, aus `.githooks/pre-push`) bringt das hierher. Es lässt nur `HEAD` aus einem
-    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate und CI ein Ort; Vergleichsbasis im Gate ist der Stand des Remote-Branches, sonst `HEAD`), den Build mit den Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`, ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip` und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI. Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note` aus:
+    sauberen Arbeitsbaum durch, dann alle Prüfungen samt den Modellen nach Option 8 (`model_code_changed.py`, für Gate
+    und CI ein Ort; Vergleichsbasis im Gate: Option 8), den Build mit den
+    Schaltern der CI (`cloud_build.sh`, ebenso ein Ort), die Commit-Kennung in der Baugruppe (`check_build_commit.sh`,
+    ebenso), die Ablage der Einstellungen (`settingscheck`), die gelernten Tabellen (`revision_harness`), `latest.zip`
+    und den Generator, wenn der Push ihn ändert. Die Selbsttests der Compilerschalter (Option 5) laufen nur in der CI.
+    Preis: Ändert ein Push die Proben oder die Compilerfassung, prüft erst der nächste GitHub-Lauf, ob die Schalter
+    greifen; spätestens der Lauf vor dem Release, weil er ohne Vorstand alle Proben startet. Bis dahin kann eine
+    Warnung, die ein Schalter fangen sollte, unbemerkt durch den Build gehen. Auf `main` lässt es `check_release_note`
+    aus:
     Dort steht nach einem Release bis zum nächsten Merge der Text des vorigen. Was es vor Schreibzugriffen seiner
     Prüfungen schützt, steht unter „Pre-Push-Gate: keine Prüfung schreibt in das pushende Repository“.
     *Jedes Prüfskript des Workflows läuft auch hier* (A1594): `run_ci_checks.py` liest seine Liste aus `build.yaml`, einzeilige
@@ -1370,6 +1538,10 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     importiert, gegenüber der Vergleichsbasis ändert. Die Vergleichsbasis ist bei jedem der vier Auslöser von
     `build.yaml` die Merge-Basis mit `main`, weil keiner einen Vorstand liefert (`github.event.before` trägt nur ein
     Push in einen offenen PR, `synchronize`; Nutzlastschemata von octokit/webhooks, gelesen 16.12.2026, Werkzeugquelle).
+    *Im Gate* (A1878) ist die Vergleichsbasis der Stand, den der Remote-Branch vor dem Push hält; Git nennt ihn dem Hook. Bei
+    einem neuen Branch ist es die Merge-Basis mit `main`, und ist auch die unbekannt, laufen alle. `HEAD` ist nie die Basis: Der
+    Arbeitsbaum des Gates ist sauber, also gleich `HEAD`, und kein geändertes Modell liefe je. Das traf jeden Push aus einem
+    losgelösten Arbeitsbaum und jeden ersten Push eines Branch.
     Code ist der Syntaxbaum von Python ohne Kommentare und ohne Docstrings; jede andere Zeichenkette zählt. Schützt sein
     CI-Kontingent; ohne die Auswahl kostet jede reine Kommentar- oder Docstring-Änderung an Modellen bis zu 7 Minuten je
     Lauf.
@@ -1377,13 +1549,10 @@ brauchen unter 30 s; sie aufzublähen ist nicht die Ursache.
     rekursiv. Ein Modell, das es an der Basis nicht gibt, läuft. Ist die Basis unbekannt, laufen weiter alle.
   - *Bedrohung:* Ein Modell, das seinen eigenen Text liest (`__doc__`, `inspect`), würde eine Docstring-Änderung nicht
     bemerken. Gemessen am 17.12.2026: keines der 30 Modelle tut das; `__file__` nutzen nur `tank_pull_defense_model` und
-    `bst_assign_model`, für den Suchpfad ihres importierten Moduls. Fünf Modelle bilden eine Regel des Plugins von Hand
-    nach, statt C# zu lesen: `searing_light_coverage` in den Modi `PLUGIN_MODES`, `machinist_balance_model`,
-    `samurai_balance_model`, `monk_balance_model` und `smn_phase_potency` (gezählt 18.12.2026). Ändert sich nur die
-    Regel im C#-Code, läuft keines, und es rechnet weiter die alte Regel. Die Auflösung tragen die Einträge
-    „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“ und
-    „Die Modelle von Maschinist, Samurai, Monk und Beschwörer bilden ihre Rotation von Hand nach“ (TODO, Technische
-    Schuld): Jede solche Änderung trägt im selben Commit die Anpassung des Modells, und damit läuft es.
+    `bst_assign_model`, für den Suchpfad ihres importierten Moduls. Die meisten Modelle bilden eine Regel des
+    Plugins von Hand nach, statt C# zu lesen. Ändert sich nur die Regel im C#-Code, läuft keines; dagegen bindet
+    `check_model_mirrors.py` jedes Modell an die Funktionen, die es nachbildet (Konzept 27, „Modelle, die eine Regel des
+    Codes nachbilden“).
   - *Aufwand gegen Nutzen:* ein Skript mit Selbsttest, eine Zeile im Workflow, gegen bis zu 7 Minuten je Kommentarlauf
     und die Lücke bei importierten Modellen.
 

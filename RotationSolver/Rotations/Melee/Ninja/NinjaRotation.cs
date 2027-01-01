@@ -454,7 +454,7 @@ public partial class NinjaRotation
 	{
 		setting.UnlockedByQuestID = 67221;
 		setting.ComboIds = [ActionID.GustSlashPvE];
-		setting.ActionCheck = () => Kazematoi <= 4;
+		setting.ActionCheck = () => !KazematoiFullForAeolianEdge;
 	}
 
 	static partial void ModifyDreamWithinADreamPvE(ref ActionSetting setting)
@@ -476,7 +476,7 @@ public partial class NinjaRotation
 
 	static partial void ModifyDokumoriPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Ninki <= 60 && IsLongerThan(10) && !HasTenChiJin;
+		setting.ActionCheck = () => !DokumoriRunsOver && IsLongerThan(10) && !HasTenChiJin;
 		setting.TargetStatusProvide = [StatusID.Dokumori];
 		setting.StatusFromSelf = false;
 		setting.CreateConfig = () => new ActionConfig()
@@ -810,14 +810,7 @@ public partial class NinjaRotation
 	[RotationDesc(ActionID.FeintPvE)]
 	protected sealed override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& !StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		return (FeintPvE.CanUse(out act) && !StatusHelper.PlayerHasStatus(true, StatusID.Mudra)) || base.DefenseAreaAbility(nextGCD, out act);
+		return (!StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && UseFeint(out act)) || base.DefenseAreaAbility(nextGCD, out act);
 	}
 
 	/// <inheritdoc/>
@@ -829,14 +822,7 @@ public partial class NinjaRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& !StatusHelper.PlayerHasStatus(true, StatusID.Mudra)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && FeintPvE.CanUse(out act))
+		if (!StatusHelper.PlayerHasStatus(true, StatusID.Mudra) && UseFeint(out act))
 		{
 			return true;
 		}

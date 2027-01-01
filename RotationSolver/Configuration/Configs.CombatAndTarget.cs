@@ -167,7 +167,9 @@ internal partial class Configs
 
 	[Node("extra")]
 	[ConditionBool, UI("Lock movement while casting",
-	Description = "Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the actions ticked below. It never holds you in danger: BossMod's AI and you can still move out. A ticked party mitigation holds against BossMod's AI only while it covers a party member in danger before an announced hit and no other party mitigation is ready.",
+	Description = "Stops your character from moving while casting, until the spell can no longer be interrupted, and while using the actions ticked below.\n"
+		+ "Lets go where BossMod or the game shows danger on your spot, a marker or a debuff about to end; it cannot see a step nothing announces.\n"
+		+ "The unlock key below and R1 always let go. A ticked party mitigation holds on only to save a member from a measured hit.",
 	Filter = Extra)]
 	private static readonly bool _poslockCasting = false;
 
@@ -330,7 +332,7 @@ internal partial class Configs
 
 	[Node("auto.itemusage")]
 	[ConditionBool, UI("Only when no one who can raise is alive",
-	Description = "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\n"
+	Description = "A raiser is a living healer, Summoner or Red Mage of a high enough level to have their raise, or you with a raise of the duty that is ready. Which of them count follows the raise target setting: the party alone under Party only and Party healers only, party and alliance under the alliance modes and All.\n"
 		+ "On: the item is kept for the case it exists for - nobody left who can cast a raise. A wipe recovery where the healer is up costs no Phoenix Down.\n"
 		+ "Off: a Phoenix Down can go out while a healer is standing next to the corpse, spending a consumable on a raise that was free.",
 	Parent = nameof(UsePhoenixDown))]
@@ -716,7 +718,7 @@ internal partial class Configs
 	private static readonly bool _autoHeal = true;
 
 	[Node("healing")]
-	[ConditionBool, UI("Stop single-target GCD heals once the target is above the threshold (Experimental)", Filter = HealingActionCondition, Description = "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.")]
+	[ConditionBool, UI("Stop GCD heals once the target is above the threshold (Experimental)", Filter = HealingActionCondition, Description = "If another healer's healing puts the target above the healing threshold while you're casting, the cast is interrupted so you don't waste MP.\nAn area heal stops once nobody it reaches is below the threshold.\nIn a fight: you attack sooner, but the cushion of that heal is missing when the next hit comes.")]
 	private static readonly bool _stopHealingAfterThresholdExperimental2 = false;
 
 	// Concept 07, "Ein Angriffszauber weicht der Notfallheilung" (A1649): on by default, as the cast lost costs about half a
@@ -1678,6 +1680,16 @@ internal partial class Configs
 		+ "attacks them like any other.",
 	Filter = TargetConfig, Section = 1)]
 	private static readonly bool _killRules = true;
+
+	// Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702). On by default: adds that fall too late and enemies no one may
+	// hit kill the party.
+	[Node("target")]
+	[ConditionBool, UI("Follow BossModReborn's target order",
+	Description = "In a fight BossModReborn knows: RSR attacks the enemies it puts first before the others in reach.\nIt never "
+		+ "attacks one it calls dangerous to hit; your auto-attack stops on such a target too.\nOff: "
+		+ "your targeting type alone decides.",
+	Filter = TargetConfig, Section = 1)]
+	private static readonly bool _followBossModTargetOrder = true;
 
 	[Node("target")]
 	[ConditionBool, UI("Never attack targets with stop markers",

@@ -28,6 +28,10 @@ internal readonly ref struct PhraseHandler(int literalLength, int formattedCount
 
 	public void AppendFormatted(object? value, int alignment, string? format) => Append(value, "," + alignment + ":" + format);
 
+	/// <summary>
+	/// Adds a numbered placeholder with the given alignment and format to the translation key and stores the value for
+	/// it.
+	/// </summary>
 	private void Append(object? value, string shape)
 	{
 		_ = _key.Append('{').Append(_values.Count).Append(shape).Append('}');

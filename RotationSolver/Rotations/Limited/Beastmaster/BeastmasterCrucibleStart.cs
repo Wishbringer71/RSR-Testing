@@ -85,8 +85,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K7, every update of the beastmaster rotation: after RSR's start, "Commence" once the duty confirmation shows; the board
-	/// reached, or the windows closed without it, ends the start - a failed one is not offered again this session.
+	/// Follows a start RSR pressed: presses Commence once the duty confirmation shows and ends the start when the
+	/// territory changes or the board choice shows again. Refused for the session when another territory or no
+	/// confirmation came; a withdrawn confirmation may be started again.
 	/// </summary>
 	internal static unsafe void FollowCrucibleStart()
 	{

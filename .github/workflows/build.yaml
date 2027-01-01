@@ -2,18 +2,17 @@ name: Build
 on:
   # Not on every push (A895, concept 24, "Kosten der CI"): the checks and the build run in the session before each push
   # (.githooks/pre-push, pre_push_gate.py), on exactly the pushed commit from a clean tree. Here they run when a pull
-  # request is opened, reopened or marked ready, and on request - before every release.
+  # request is opened, reopened or marked ready, on request, and as the first job of every release (publish.yaml).
   pull_request:
     types: [opened, reopened, ready_for_review]
     branches:
       - main
-  # Manual trigger, because the pull_request event leaves main itself unbuilt: once a branch is
-  # merged there is no further run, and the only evidence that main compiles is that its tree
-  # equals a tree some pull request run already built. That holds, but it stops holding the moment
-  # anything lands on main directly.
+  workflow_call:
+  # Manual trigger, for what only a run here can answer: GitHub's environment, a changed workflow. A merge in the web
+  # interface starts no run and passes no gate; the next release checks main as it is.
   workflow_dispatch:
-# A newer push to the same pull request cancels the run still going for the older one (A893): its result no longer
-# describes the head.
+# One run per pull request or ref: a newer one cancels the one still going (A893). A release and a manual run on main share
+# a group; the cancelled release publishes nothing and is started again.
 concurrency:
   group: build-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -47,8 +46,8 @@ jobs:
       # ---- 0. Prerequisite: the upstream remote. Five checks read it (commit identities, fixed values, fork
       # version, release note, setting tooltips); it has to come before all of them, whatever their section.
       #
-      # Depth alone is not enough: this fork's own remote carries no upstream tags at all, only
-      # 7.5.5.41+wsh1 and 7.5.6.1+wsh1, and this environment cannot push tags to fix that. So the
+      # Depth alone is not enough: this fork's own remote carries its own release tags, none of
+      # upstream's. So the
       # release tags have to come from upstream directly, or `git describe` finds nothing to
       # compare against.
       - name: Fetch the upstream release tags
@@ -226,6 +225,11 @@ jobs:
       # read (A878) (code.md, "Struktur und Kosten"; concept 24).
       - name: Check fork members stay out of upstream's files
         run: python3 .github/scripts/audit/check_fork_placement.py
+
+      # A model plays a rule of the plugin in Python and gives a concept its figures. When the rule changes in C#, the
+      # model goes on with the old one; this fails until model and code were compared (concept 27, F7).
+      - name: Check every model against the functions whose rule it rebuilds
+        run: python3 .github/scripts/audit/check_model_mirrors.py
 
       # A .NET exception that leaves a hook detour closes the game (A793). Outside a try that catches every exception a
       # detour runs only the game's original function - upstream's detours too, as fork code reaches them through their
@@ -537,10 +541,6 @@ jobs:
       # only Windows rejects is caught before anything ships. Each step runs after a failed check too (!cancelled()),
       # so a check and the build never hide each other's result; every run builds
       # and probes the switches (A1517).
-      - name: Fetch the submodules
-        if: ${{ !cancelled() }}
-        run: git submodule update --init
-
       - name: Set up .NET
         if: ${{ !cancelled() }}
         uses: actions/setup-dotnet@v6
@@ -558,7 +558,8 @@ jobs:
 
       - name: Restore NuGet Packages
         if: ${{ !cancelled() }}
-        run: dotnet restore RotationSolver/RotationSolver.csproj
+        # Locked, as the release restores it (publish.yaml).
+        run: dotnet restore --locked-mode RotationSolver/RotationSolver.csproj
 
       # A member Dalamud, ClientStructs or ECommons marks [Obsolete] has often changed meaning, not
       # just name: SMNGauge.Attunement became a bit field in 7.01 and was read as a plain number

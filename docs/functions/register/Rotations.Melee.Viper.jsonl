@@ -1,0 +1,181 @@
+{"k":"VPR_DefaultPvP","c":"821bcf038f9b","s":"2026-12-31T18:00Z"}
+{"k":"VPR_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"04ee8e319d3d","s":"2026-12-31T20:24Z"}
+{"k":"VPR_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"c5945a5f436a","s":"2026-12-31T20:24Z"}
+{"k":"VPR_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"da7e342b8eb4","s":"2026-12-31T20:24Z"}
+{"k":"VPR_DefaultPvP.GeneralGCD(out IAction?)","c":"aa2f57349ff2","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn","c":"8f953a303458","s":"2026-12-31T18:00Z"}
+{"k":"VPR_Reborn.AntiKnockbackAbility(IAction, out IAction?)","c":"915293d82b7a","t":"3170c1cb984b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"VPR_Reborn.AttackAbility(IAction, out IAction?)","c":"592a1408c673","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn.BurstMedicineWindow","c":"cb95b2e1094d","t":"c44ea233312c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"VPR_Reborn.CountDownAction(float)","c":"c6f4940bc5f4","t":"e00de58b256f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"VPR_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"7772791d142b","s":"2027-01-01T09:19Z"}
+{"k":"VPR_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"579ae3b62512","s":"2027-01-01T09:19Z"}
+{"k":"VPR_Reborn.DisplayRotationStatus()","c":"5d829d6b4ad2","x":"Draws whether no combo action is stored and which coil weaponskill the rotation has locked in.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"VPR_Reborn.EmergencyAbility(IAction, out IAction?)","c":"b7f3a71333b8","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn.GeneralGCD(out IAction?)","c":"6ec7d5ff8b3f","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn.HasOwnAntiKnockbackGate","c":"29abc2b3eeb9","s":"2026-12-31T18:00Z"}
+{"k":"VPR_Reborn.HasOwnInterruptGate","c":"a6bcb9e59183","s":"2026-12-31T18:00Z"}
+{"k":"VPR_Reborn.HealSingleAbility(IAction, out IAction?)","c":"9769a684a9cd","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn.InterruptAbility(IAction, out IAction?)","c":"41484107a10b","s":"2026-12-31T20:24Z"}
+{"k":"VPR_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"1677de9b9d62","s":"2026-12-31T20:24Z"}
+{"k":"ViperRotation","c":"3e55d28315c8","t":"a5cb3879e902","x":"Provides the Viper base for rotations: gauge values, combo states, statuses, replaced-action checks and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, ViperRotation.cs:3","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.AnguineTributeStacks","c":"887973cdafe0","t":"396e1c0eb0a5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.BacklashPays()","c":"4c10362d4d81","t":"736ed95b6157","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.BloodiedMawPvEReady","c":"9ab0cdcf115d","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.CoilsOverflowOffering","c":"3a4409564366","t":"f4dcc4eed669","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"ViperRotation.DeathRattleReady","c":"dea4889900e3","t":"38fbf9d85263","x":"True while Serpent's Tail is Death Rattle (gauge value 1).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.DisplayBaseStatus()","c":"14a36657e219","x":"Draws the Viper's debug lines: gauge values, dread combo and serpent combo state, buff times and every venom and follow-up status.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ViperRotation.DreadActive","c":"33b0384461b5","t":"38fb378ab6eb","x":"True after Vicewinder with both Coils to come (gauge value 1).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.DreadCombo","c":"619f9045382e","t":"17891863c9f3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.EnemiesInBacklash","c":"acd26353b36d","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.FirstGenReady","c":"3360fe34953c","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.FirstLegacyReady","c":"7c7eb6e84056","t":"c81ab44f8952","x":"True while Serpent's Tail is First Legacy (gauge value 3).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.FlanksbaneFangPvEReady","c":"a16cb6ff8d29","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.FlankstingStrikePvEReady","c":"b745e0c65968","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.FourthGenReady","c":"307a78df297e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.FourthLegacyReady","c":"7bc4dae28c22","t":"b9eeb049efbb","x":"True while Serpent's Tail is Fourth Legacy (gauge value 6).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.HasBane","c":"fa12f147f155","t":"b880de48e647","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasFellHuntersVenom","c":"72d6c43d5493","t":"d5fd8d2cd444","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasFellSkinsVenom","c":"a9a4a0763e4d","t":"7378986fba6d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasFlank","c":"c558eacf7167","t":"c9603f041716","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasFlanksbane","c":"54cb3a47f7e2","t":"d5e17c0ae81d","x":"True while the player has Flanksbane Venom, for the coming Flank attack.","why":"Says Hind; it reads FlanksbaneVenom, ViperRotation.cs:355","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HasFlankstung","c":"72317ba5fba3","t":"d5e17c0ae81d","x":"True while the player has Flankstung Venom, for the coming Flank attack.","why":"Says Hind; it reads FlankstungVenom, ViperRotation.cs:360","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HasGrimHunter","c":"2953aa34d592","t":"fcbce1fe881f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasGrimSkin","c":"d0b659409d10","t":"dd105530a18e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasHind","c":"6f7b2cad0567","t":"d5e17c0ae81d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasHindsbane","c":"e18dd12c6408","t":"d5e17c0ae81d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasHindstung","c":"8a7250692358","t":"d5e17c0ae81d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasHunterAndSwift","c":"731cd61186d4","t":"846ab3f699c0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasHunterVenom","c":"6defe0cef076","t":"f8e14ecac42d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasNoVenom","c":"74240cd8d9c8","t":"956668b692e0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasPoisedBlood","c":"9df0028cac13","t":"1ba74dfcb324","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasPoisedFang","c":"126427373397","t":"f141532f8001","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasReadyToReawaken","c":"857d69751fce","t":"d587c9fdb243","x":"True while Ready to Reawaken stands, which lets Reawaken go without its Serpent Offering cost; Reawaken with 50 Serpent Offering is not covered.","why":"\"can use Reawakened\" is wider than the test: Reawaken also goes at SerpentOffering >= 50, ViperRotation.cs:380 and 761","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HasReavers","c":"51d97e1300b2","t":"15adc2de2f86","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasReawakenedActive","c":"268bfa5922c5","t":"d587c9fdb243","x":"True while the player is Reawakened.","why":"Says the player can use it; it reads the active status Reawakened, ViperRotation.cs:385","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HasSteel","c":"f29032f161a0","t":"3058d2255c72","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.HasSting","c":"85a5a7fe011a","t":"b880de48e647","x":"True while the player has Hindstung or Flankstung Venom, for the coming Sting attack.","why":"Says Bane; it reads the two stung venoms, ViperRotation.cs:370","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HasSwiftVenom","c":"87d6e29bdbdb","t":"f8e14ecac42d","x":"True while the player has Swiftskin's Venom.","why":"Says Hunters Venom; it reads SwiftskinsVenom, ViperRotation.cs:395","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HindsbaneFangPvEReady","c":"7c911b6a75e4","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.HindstingStrikePvEReady","c":"ad105b58c6cb","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.HunterOrSwiftEndsFirst","c":"75bd0271ff9d","t":"c0d6aaee22eb","x":"Returns which status ends first while both are active: \"Hunter\" for Hunter's Instinct, \"Swift\" for Swiftscaled, \"Equal\" when both end together; null when not both are active.","why":"The fourth result \"Equal\" is missing, ViperRotation.cs:313","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.HuntersBitePvEReady","c":"6a76e29b5df2","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.HuntersCoilOnly","c":"4bf2142c5064","t":"e7328b2d287c","x":"True after Swiftskin's Coil, with only Hunter's Coil to come (gauge value 3).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.HuntersDenOnly","c":"e844881a8bfd","t":"9d5e69452699","x":"True after Swiftskin's Den, with only Hunter's Den to come (gauge value 6).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.HuntersStingPvEReady","c":"d161a03a2bd1","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.HuntersTime","c":"7a68f2d03071","t":"005691128866","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.IsBursting()","c":"30f597828b28","x":"Returns true while both Hunter's Instinct and Swiftscaled are up, the job's standing buffs rather than a burst window; read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ViperRotation.IsHunter","c":"33e9f396d44f","t":"836929c6e654","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.IsSwift","c":"5fb4e5f4a115","t":"8887e017896d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.JaggedMawPvEReady","c":"f0c7c06ac9ec","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.LastLashReady","c":"8b30725fbccc","t":"d927e24e4b14","x":"True while Serpent's Tail is Last Lash (gauge value 2).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.MaxAnguine","c":"331bf0872c64","t":"7fd350ca5567","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.MaxRattling","c":"01a57579e9c0","t":"e77d0efb6d22","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.MedicineType","c":"927bfaf96f84","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyBacklashPvP(ref ActionSetting)","c":"1ff74b6df1d5","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyBarbarousBitePvP(ref ActionSetting)","c":"cc37a4077783","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyBloodcoilPvP(ref ActionSetting)","c":"336285d09902","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyBloodiedMawPvE(ref ActionSetting)","c":"37f18c086013","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyDeathRattlePvE(ref ActionSetting)","c":"cb8afe7f00c2","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyDeathRattlePvP(ref ActionSetting)","c":"f7c06468b3ef","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFirstGenerationPvE(ref ActionSetting)","c":"841bb95dae40","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFirstGenerationPvP(ref ActionSetting)","c":"b98997a47ef4","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFirstLegacyPvE(ref ActionSetting)","c":"3f00a326c42e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFirstLegacyPvP(ref ActionSetting)","c":"3d3cdec63c32","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFlanksbaneFangPvE(ref ActionSetting)","c":"bf68f8950abc","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFlankstingStrikePvE(ref ActionSetting)","c":"7f5452c2f63b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFourthGenerationPvE(ref ActionSetting)","c":"d946ef18e14e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFourthGenerationPvP(ref ActionSetting)","c":"443e6b42d32b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFourthLegacyPvE(ref ActionSetting)","c":"bf6e72637a17","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFourthLegacyPvP(ref ActionSetting)","c":"2ee778a5ddb5","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyFuriousBacklashPvP(ref ActionSetting)","c":"01210dd838d9","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHindsbaneFangPvE(ref ActionSetting)","c":"739f116cbeae","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHindstingStrikePvE(ref ActionSetting)","c":"9bf84fdc33d2","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHuntersBitePvE(ref ActionSetting)","c":"cf320804f688","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHuntersCoilPvE(ref ActionSetting)","c":"2765ec486e22","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHuntersDenPvE(ref ActionSetting)","c":"26346d6d129e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHuntersStingPvE(ref ActionSetting)","c":"10ba2b32288c","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyHuntersStingPvP(ref ActionSetting)","c":"9031252ebce5","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyJaggedMawPvE(ref ActionSetting)","c":"00b317d9ad0b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyLastLashPvE(ref ActionSetting)","c":"1220315e4049","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyOuroborosPvE(ref ActionSetting)","c":"07c449f6bc30","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyOuroborosPvP(ref ActionSetting)","c":"bc744baa1938","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyPiercingFangsPvP(ref ActionSetting)","c":"64bd3c07275c","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyRattlingCoilPvP(ref ActionSetting)","c":"7ef8e1307d18","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyRavenousBitePvP(ref ActionSetting)","c":"d5ebb57c8053","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyReavingFangsPvE(ref ActionSetting)","c":"8affebee828b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyReavingMawPvE(ref ActionSetting)","c":"cb8edf566246","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyReawakenPvE(ref ActionSetting)","c":"aadeade0f58e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySanguineFeastPvP(ref ActionSetting)","c":"76a86396278c","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySecondGenerationPvE(ref ActionSetting)","c":"2b735ba47f42","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySecondGenerationPvP(ref ActionSetting)","c":"823f2c0507c7","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySecondLegacyPvE(ref ActionSetting)","c":"e7a246ee0474","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySecondLegacyPvP(ref ActionSetting)","c":"8a2e0aabc07f","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySerpentsIrePvE(ref ActionSetting)","c":"9448fd87754e","s":"2027-01-01T14:59Z"}
+{"k":"ViperRotation.ModifySerpentsTailPvE(ref ActionSetting)","c":"ca8ee1d25d99","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySerpentsTailPvP(ref ActionSetting)","c":"e3c751de2f82","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySlitherPvE(ref ActionSetting)","c":"50516b62af65","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySlitherPvP(ref ActionSetting)","c":"14178823c11b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySnakeScalesPvP(ref ActionSetting)","c":"b21fad003570","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySteelFangsPvE(ref ActionSetting)","c":"4084eb9327c4","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySteelFangsPvP(ref ActionSetting)","c":"6861244fa509","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySteelMawPvE(ref ActionSetting)","c":"99b652b6a521","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySwiftskinsBitePvE(ref ActionSetting)","c":"262c0901b0c6","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySwiftskinsCoilPvE(ref ActionSetting)","c":"10b290847a04","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySwiftskinsDenPvE(ref ActionSetting)","c":"9d2613e426f0","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySwiftskinsStingPvE(ref ActionSetting)","c":"0c0ea3e1f7ab","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifySwiftskinsStingPvP(ref ActionSetting)","c":"11a47bd67c1f","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyThirdGenerationPvE(ref ActionSetting)","c":"1715082c81c0","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyThirdGenerationPvP(ref ActionSetting)","c":"0c60d0b85e14","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyThirdLegacyPvE(ref ActionSetting)","c":"4f9883799a6e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyThirdLegacyPvP(ref ActionSetting)","c":"9db0f01e2aa6","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinbloodBitePvE(ref ActionSetting)","c":"07d174de1509","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinbloodBitePvP(ref ActionSetting)","c":"c8129bb41158","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinbloodPvE(ref ActionSetting)","c":"e9f7143ed2b9","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinbloodThreshPvE(ref ActionSetting)","c":"4ece1f93b1a0","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinfangBitePvE(ref ActionSetting)","c":"6829dd5933cf","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinfangBitePvP(ref ActionSetting)","c":"ac26543040f9","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinfangPvE(ref ActionSetting)","c":"87243282ad8f","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyTwinfangThreshPvE(ref ActionSetting)","c":"d2c25d252b89","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyUncoiledFuryPvE(ref ActionSetting)","c":"ca2084120d27","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyUncoiledFuryPvP(ref ActionSetting)","c":"41b4ddce84f8","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyUncoiledTwinbloodPvE(ref ActionSetting)","c":"33c3b3b3d7c0","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyUncoiledTwinbloodPvP(ref ActionSetting)","c":"a5282ca74b37","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyUncoiledTwinfangPvE(ref ActionSetting)","c":"71e1baf038dc","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyUncoiledTwinfangPvP(ref ActionSetting)","c":"b3671b1657c7","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ModifyVicepitPvE(ref ActionSetting)","c":"327df9a7a9a4","s":"2027-01-01T14:59Z"}
+{"k":"ViperRotation.ModifyVicewinderPvE(ref ActionSetting)","c":"78d8593550e6","s":"2027-01-01T14:59Z"}
+{"k":"ViperRotation.ModifyWrithingSnapPvE(ref ActionSetting)","c":"507d0c4f99e6","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.NODREAD","c":"fe4190f17cd2","t":"07d91067b2f2","x":"True while the gauge names no Vicewinder or Vicepit combo step; false during one and also during the generations of Reawaken.","why":"Reads false in Reawakened as well, though no Dread Combo runs, ViperRotation.cs:53","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.NODREADalt","c":"06db43ca639b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.NoAbilityReady","c":"3b579eab887d","t":"7fd350ca5567","x":"True while no follow-up ability of Serpent's Tail, Twinfang or Twinblood is ready.","why":"Text belongs to MaxAnguine; the code tests SerpentCombo == 0, ViperRotation.cs:128","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ViperRotation.NoHone","c":"f71b43878f72","t":"62f9ecded59a","x":"True while neither Honed Steel nor Honed Reavers is active.","why":"shorter form of the comment","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.PitActive","c":"4a3042ce3602","t":"eb174bf0e580","x":"True after Vicepit with both Dens to come (gauge value 4).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.RattlingCoilPays()","c":"5333b312b4b2","t":"6fc842e5ee98","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.RattlingCoilRunsOver","c":"73c8cdcc5676","t":"b3b191f27fa5","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"ViperRotation.RattlingCoilStacks","c":"6214c9befbe8","t":"7673f1303849","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.ReavingFangsPvEReady","c":"27410992399e","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ReavingMawPvEReady","c":"71a9c2aaac95","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.SecondGenReady","c":"34644f394905","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.SecondLegacyReady","c":"427835e84092","t":"404d0f77392c","x":"True while Serpent's Tail is Second Legacy (gauge value 4).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.SerpentCombo","c":"adc4dcde1f69","t":"6bf679871211","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"ViperRotation.SerpentComboByte","c":"981395009d0c","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.SerpentOffering","c":"175b6d15826e","t":"ce6b2b8d72e8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.SnakeScalesPays()","c":"3f10ad990364","t":"961506372b5a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.SteelFangsPvEReady","c":"8c1cee6f13fa","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.SteelMawPvEReady","c":"dc691e3f0b40","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.SwiftTime","c":"a3a28c882199","t":"9fb6d306283e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.SwiftskinsBitePvEReady","c":"be9f6db4baf1","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.SwiftskinsCoilOnly","c":"683c8fdfe178","t":"ae5ba376225f","x":"True after Hunter's Coil, with only Swiftskin's Coil to come (gauge value 2).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.SwiftskinsDenOnly","c":"c62852380442","t":"8f723ee7d554","x":"True after Hunter's Den, with only Swiftskin's Den to come (gauge value 5).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.SwiftskinsStingPvEReady","c":"70baabe7a917","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ThirdGenReady","c":"e66dfc5bb732","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.ThirdLegacyReady","c":"08786697da47","t":"df6fa7dc3ece","x":"True while Serpent's Tail is Third Legacy (gauge value 5).","why":"the comment above the member does not name the gauge value","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"ViperRotation.ThreshAbilityReady","c":"32169c35dbc4","t":"573eb3eed5ef","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.TwinAbilityReady","c":"fec935baaa09","t":"5e25b2209083","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.UncoiledAbilityReady","c":"65517f9f0a18","t":"f6b4d072c36d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.UncoiledFuryRefills","c":"16f897cbe4ed","t":"52364e191c99","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.VicepitHasCharges","c":"7d559269ebb3","t":"0c36f0a44a47","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.VicewinderHasCharges","c":"f24cb2b8c070","t":"7b0f64a8cb14","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ViperRotation.WillHunterEnd","c":"43474b9f5d2b","s":"2026-12-31T18:00Z"}
+{"k":"ViperRotation.WillSwiftEnd","c":"c1b46cd290d0","s":"2026-12-31T18:00Z"}

@@ -13,10 +13,9 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
-	/// No spell with a cast time can start now: the player moves without the movement lock, BossMod's AI moves him, a
-	/// knockback runs or no-casting is commanded, or the job's shortest cast fits neither under BossMod's cast limit nor
-	/// before a status that damages every action lands; and no Swiftcast, Triplecast or Dualcast makes the next spell
-	/// instant. What a caster can still use then is an instant GCD (concept 03, "C6").
+	/// True while no spell with a cast time can start and none is instant: the player moves without the movement lock,
+	/// BossMod moves him or cancels casts, a knockback runs, no-casting is commanded, or the job's shortest cast meets
+	/// BossMod's cast limit, a status that damages actions, a danger, an avoidable hit or the walking forecast.
 	/// </summary>
 	[Description("Cast start blocked")]
 	public static bool CastStartBlocked => !HasSwift
@@ -99,8 +98,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether the filler heal ("Use GCD heals when there's nothing else to do") would heal now: the party's forecast
 	/// minimum lies under its line. A damage over time put on again before it is due yields to it - safety before
-	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/> and the white mage's
-	/// early Dia.
+	/// damage (concept 03, "Ein DoT vor seiner Zeit"); read by <see cref="DotWorthWhileCastBlocked"/>.
 	/// </summary>
 	internal static bool FillerHealDue
 		=> Service.Config.HealWhenNothingTodo && DataCenter.ForecastMinHp(false) < Service.Config.HealWhenNothingTodoBelow;
@@ -108,8 +106,8 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a damage over time on <paramref name="target"/> is worth putting on again before it is due, because no spell
 	/// with a cast time can start (<see cref="CastStartBlocked"/>) and the GCD would otherwise stay empty. With R seconds left
-	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, for
-	/// the MP of a whole GCD. It goes while that share is at least the share the healer has spent of the MP one Lucid
+	/// of its duration D it pushes the next refresh back by D - R and so saves the share (D - R) / D of a later filler, and
+	/// its own hit comes on top, for the MP of a whole GCD. It goes while that share is at least the share the healer has spent of the MP one Lucid
 	/// Dreaming gives back: with a full bar always, once more than that is gone never (A1450, A1482). It yields while the filler
 	/// heal would heal, which only runs when no attack does (concept 03, "Ein DoT vor seiner Zeit").
 	/// </summary>
@@ -158,6 +156,11 @@ public partial class CustomRotation
 			&& ActionTooltip.TryStatedPotency(instant.Info.AdjustedID, out var instantPotency)
 			&& gain * fillerPotency > instantPotency;
 
+	/// <summary>
+	/// Returns whether renewing a damage over time before it is due gains anything while no cast can start, and the
+	/// share of a filler gained (0..1): the share of its duration, and for one that also hits its own hit. False when a filler heal is due, the target is missing or it dies before
+	/// the running effect ends.
+	/// </summary>
 	private static bool EarlyDotGains(IBaseAction dot, IBattleChara? target, out float gain)
 	{
 		gain = 0f;
@@ -175,7 +178,10 @@ public partial class CustomRotation
 			return false;
 		}
 
-		gain = 1f - (left / effect.Duration);
+		// What a refresh saves is the filler less the hit of the refresh it spares.
+		var filler = effect.FillerPotency?.Invoke() ?? 0f;
+		var hit = filler > 0f ? Math.Min(1f, (effect.HitPotency?.Invoke() ?? 0f) / filler) : 0f;
+		gain = hit + ((1f - hit) * (1f - (left / effect.Duration)));
 		return true;
 	}
 
@@ -240,6 +246,7 @@ public partial class CustomRotation
 	/// <summary>One question asked of each hostile inside the radius of <see cref="SurveyHostiles{T}"/>.</summary>
 	private interface IHostileTally
 	{
+		/// <summary>Takes one hostile inside the surveyed radius into the tally.</summary>
 		void Count(IBattleChara hostile);
 	}
 
@@ -287,10 +294,12 @@ public partial class CustomRotation
 		return inRange;
 	}
 
+	/// <summary>Counts how many hostiles in the surveyed radius carry a stun, from any source.</summary>
 	private struct LandedStunTally : IHostileTally
 	{
 		public int Landed;
 
+		/// <summary>Adds one when the hostile carries a stun from any source.</summary>
 		public void Count(IBattleChara hostile)
 		{
 			if (hostile.HasStatus(false, StatusHelper.StunStatus))
@@ -300,11 +309,19 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>
+	/// Counts the hostiles in the surveyed radius that are stunned or about to be, and notes whether any of them can
+	/// still be stunned.
+	/// </summary>
 	private struct StunTally : IHostileTally
 	{
 		public int Stunned;
 		public bool Headroom;
 
+		/// <summary>
+		/// Counts the hostile when it is stunned or a stun that has hit is about to land, and notes whether it can
+		/// still be stunned.
+		/// </summary>
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts: a stun applied by the tank protects just as well as our own.
@@ -318,6 +335,10 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>
+	/// Adds up the damage output in percent of the hostiles in the surveyed radius, 100 for an enemy that is not
+	/// weakened.
+	/// </summary>
 	private struct OutputTally : IHostileTally
 	{
 		public int Output;
@@ -325,10 +346,14 @@ public partial class CustomRotation
 		public void Count(IBattleChara hostile) => Output += HostileOutputPercent(hostile);
 	}
 
+	/// <summary>
+	/// Counts how many hostiles in the surveyed radius carry one of the given statuses, from any source.
+	/// </summary>
 	private struct StatusTally(StatusID[] statuses) : IHostileTally
 	{
 		public int Carrying;
 
+		/// <summary>Adds one when the hostile carries one of the given statuses from any source.</summary>
 		public void Count(IBattleChara hostile)
 		{
 			// Any source counts, as with stuns: what matters is the state of the enemy, not who put it there.
@@ -345,6 +370,10 @@ public partial class CustomRotation
 	{
 		public int Carrying;
 
+		/// <summary>
+		/// Counts the hostile when it carries the status past the given time and lives long enough after it for the
+		/// stuns it still takes and one more GCD. An enemy whose time to kill is unknown does not count.
+		/// </summary>
 		public void Count(IBattleChara hostile)
 		{
 			if (hostile.HasStatus(false, statuses) && !hostile.WillStatusEnd(outlasts, false, statuses)
@@ -394,6 +423,9 @@ public partial class CustomRotation
 
 	private static float? _armsLengthSlowSeconds;
 
+	/// <summary>
+	/// Returns the slow an action's tooltip states as a share (0..1); 0 when the text cannot be read.
+	/// </summary>
 	private static float StatedSlow(ActionID action)
 	{
 		if (ActionTooltip.TryStated((uint)action, StatedSlowPercent, out var percent))
@@ -427,8 +459,7 @@ public partial class CustomRotation
 	/// </para>
 	/// <para>
 	/// Reprisal carries one figure at every level: its Enhanced trait extends the debuff from 10s to
-	/// 15s and leaves the 10% alone. An earlier version of this method split it by level into 10%
-	/// and 15%, which was wrong, and the level it read now serves only
+	/// 15s and leaves the 10% alone. The level serves only
 	/// <see cref="MitigationDebuffDuration"/>, where the trait does change the answer.
 	/// </para>
 	/// </remarks>

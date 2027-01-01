@@ -160,8 +160,8 @@ def ui_settings(text):
     found = {}
     for m in UI_BLOCK.finditer(text):
         # The captured member stops before `{ get; set; }`, so the name is simply its last word -
-        # looking for `<name> { get` finds nothing, which is how an earlier version of this check
-        # silently reported no global settings at all.
+        # looking for `<name> { get` finds nothing, and the check would silently report no
+        # global settings at all.
         tail = re.search(r'(\w+)\s*$', m.group('member').strip())
         if tail is None:
             continue

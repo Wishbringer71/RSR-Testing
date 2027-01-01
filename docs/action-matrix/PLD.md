@@ -1,6 +1,6 @@
 # PLD — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `PaladinRotation`
 - Rotation: `RotationSolver/Rotations/Tank/Paladin/PLD_Reborn.cs`
@@ -134,7 +134,6 @@ direkt: 41 · nur gelesen: 2 · ungenutzt: 1 · über andere Aktion: 3
 | Reprisal | Regel sperrt vorher | Divine Veil |
 | Reprisal | Regel sperrt vorher | Passage of Arms |
 | Requiescat | Regel prüft | Fight or Flight |
-| Requiescat | Regel prüft | Holy Circle |
 | Riot Blade | ComboIds | Fast Blade |
 | Riot Blade | Regel prüft | Fast Blade |
 | Riot Blade | Regel prüft | Rage of Halone |

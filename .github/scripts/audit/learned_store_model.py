@@ -94,7 +94,8 @@ def spread(into, other):
 
 
 def combine(into, other, defects, label_from_other=True):
-    """Adds the readings of another history: counts summed."""
+    """Adds the readings of another history: counts summed. Which of the clean readings stay the evidence the next version
+    is measured against is rule 2's, played through in learned_revision_model.py; no check here reads them."""
     if into is None:
         return copy.deepcopy(other)
     result = copy.deepcopy(into)

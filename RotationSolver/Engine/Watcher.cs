@@ -47,6 +47,7 @@ public static partial class Watcher
 			+ $" | area series with a learned span {OtherConfiguration.AreaSeriesSpan.Count} ({OtherConfiguration.AreaSeriesSpanState})"
 			+ $" | area table revisions: {OtherConfiguration.AreaRevisionState}"
 			+ $" | tankbuster table revisions: {OtherConfiguration.TankbusterRevisionState}"
+			+ $" | aimed hit table revisions: {OtherConfiguration.AimedHitRevisionState}"
 			+ $" | series revisions: {OtherConfiguration.SeriesRevisionState}"
 			+ $" | crucible revisions: {OtherConfiguration.CrucibleRevisionState}");
 
@@ -125,7 +126,7 @@ public static partial class Watcher
 			else if (category == ActionRejectedCategory && p2 == 1 && entityId == Player.Object?.EntityId)
 			{
 				DataCenter.AddActionRejected(p3);
-				DynamicRotation.ServerRejected(p3, p1);
+				DynamicRotation.ServerRejected(p3, p1, p4, p5);
 				if (Service.Config.InDebug)
 				{
 					PluginLog.Debug($"[Watcher] The server rejected action {p3} (log message {p1}).");
@@ -212,6 +213,7 @@ public static partial class Watcher
 			// every filter below.
 			ObserveStuns(set);
 			FamiliarAreas.Observe(set, playerObject.GameObjectId);
+			ActionTargetInfo.ObserveOrder(set, playerObject.GameObjectId);
 			ObserveSleep(set, playerObject.GameObjectId);
 			// Concept 23, G7 (A994): which enemies the party hits, for the deep dungeons' sleep.
 			DeepDungeonCrowd.ObservePartyHit(set, playerObject.GameObjectId);
@@ -262,7 +264,7 @@ public static partial class Watcher
 				}
 			}
 
-			// Whom an enemy struck, and when: the provoke delay ends with its first hit on the member it turned to (A500).
+			// Whom an enemy struck, and when: the provoke delay ends at the latest with its first hit on the member it turned to (A500).
 			if (IsHostileSource(set) && set.Source is IBattleChara striker)
 			{
 				foreach (var effect in set.TargetEffects)
@@ -298,6 +300,11 @@ public static partial class Watcher
 					if (ReachedTarget(effect))
 					{
 						TankSwapWatch.RecordAutoAttack(swinger.GameObjectId, effect.TargetID);
+						if (swing.Range > 0 && IsHostileSource(set))
+						{
+							DataCenter.SwingReachByEnemy[swinger.GameObjectId] = swing.Range;
+						}
+
 						break;
 					}
 				}
@@ -315,11 +322,14 @@ public static partial class Watcher
 				// Wehklagen went into the tankbuster table and to the tank swap that way (traces of 22. and 23.10.2026,
 				// A337). It still confirms the marker; that error leans the safe way (concept 09, "Tankbuster-Marker:
 				// Erkennung und Negativliste").
-				var partyWide = TankbusterTable.IsPartyWide(marked.RowId);
+				// A listed action that hit tanks alone with another member in its reach is no raidwide (concept 13).
+				_ = ReachedTargets(set);
+				var tanksAlone = TankbusterTable.LandedOnTanksAlone(marked, source, _reachedTargets);
+				var partyWide = !tanksAlone && TankbusterTable.IsPartyWide(marked.RowId);
 				ScoreSmallCastHold(set, marked);
 				var markedForPlayer = false;
 				var tankbusterForPlayer = 0u;
-				var reached = -1;
+				var reached = _reachedTargets.Count;
 				_tankbusterTargets.Clear();
 				foreach (var effect in set.TargetEffects)
 				{
@@ -327,7 +337,7 @@ public static partial class Watcher
 					if (ReachedTarget(effect) && _tankbusterTargets.Add(effect.TargetID))
 					{
 						var isMarked = TankbusterMarkerWatch.RecordHit(effect.TargetID, marked.RowId, partyWide) && !partyWide;
-						var isTankbuster = isMarked || OtherConfiguration.HostileCastingTank.Contains(marked.RowId);
+						var isTankbuster = tanksAlone || isMarked || OtherConfiguration.HostileCastingTank.Contains(marked.RowId);
 						if (effect.TargetID == playerObject.GameObjectId)
 						{
 							markedForPlayer = isMarked;
@@ -343,15 +353,10 @@ public static partial class Watcher
 						if (!partyWide && TankbusterTable.MayCount(source, effect.TargetID, marked, isTankbuster)
 							&& Svc.Objects.SearchById(effect.TargetID) is Dalamud.Game.ClientState.Objects.SubKinds.IPlayerCharacter struck)
 						{
-							if (reached < 0)
-							{
-								reached = ReachedTargets(set);
-							}
-
 							counted = TankbusterTable.Record(marked, struck, source,
 								DamageShareOn(set, effect.TargetID, Math.Max(1u, struck.MaxHp)),
 								struck.IsJobCategory(JobRole.Tank) ? StatusesAppliedTo(set, effect.TargetID) : _noStatuses, isTankbuster, reached,
-								AbsorbedDamage.Follow(set, struck));
+								AbsorbedDamage.Follow(set, struck), IsSoftenedOn(set, effect.TargetID));
 						}
 
 						// Before the tank swap asks, below: what this tankbuster laid on the tank it hit (A1379).
@@ -420,12 +425,17 @@ public static partial class Watcher
 						DataCenter.CheckUnnamedTankbuster(marked.Name.ToString());
 					}
 					HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, UnmitigatedShare(hitShare, marked.RowId, playerObject, source),
-						DamagedPartyMembers(set) > 1);
+						DamagedPartyMembers(set) > 1, source.GameObjectId, DataCenter.OutOfSyncReason(source) != null, IsSoftenedOn(set, playerObject.GameObjectId));
 					AddAbsorbedToSeriesAndSwap(set, playerObject, source, marked.RowId,
 						tankbusterForPlayer != 0 ? tankbusterForPlayer : marked.RowId, hitShare);
 				}
+				else if (!playerObject.IsDead)
+				{
+					RaiseProtection.NoteMissOfPlayer(marked.RowId);
+				}
 
 				// Before the source filter below: the follow-up often comes from an untargetable helper.
+				NoteGroupHit(set, marked);
 				RecordFollowUpOfEmptyLanding(set, marked, playerObject, hitPlayer);
 			}
 
@@ -479,9 +489,8 @@ public static partial class Watcher
 						{
 							// The Add sits in the condition above: it reports whether it actually added,
 							// so the membership test and the insertion are one lookup instead of a walk
-							// over the set followed by an insertion. Upstream now carries that form too,
-							// so the second Add this fork used to have here would always report false
-							// - the id having just been inserted - and the store would never be saved.
+							// over the set followed by an insertion. A second Add here would always report
+							// false - the id having just been inserted - and the store would never be saved.
 							_ = OtherConfiguration.SaveHostileCastingKnockback();
 						}
 					}
@@ -582,7 +591,7 @@ public static partial class Watcher
 							reachedMembers++;
 						}
 
-						NoteAreaHit(landing, set, member, FullAmount(damageEffect), battle);
+						NoteAreaHit(landing, set, member, damageEffect, battle);
 					}
 
 					if (intakeOpen && reachedMembers == partyMemberCount
@@ -630,6 +639,7 @@ public static partial class Watcher
 							if (damagedMembers == 0 && !reachedPlayer)
 							{
 								_emptyLandingByName[landedName] = set.Action!.Value.RowId;
+								_lastEmptyLanding = new EmptyLanding(set.Action!.Value.RowId);
 							}
 							else
 							{
@@ -710,6 +720,7 @@ public static partial class Watcher
 			var tar = set.Target;
 
 			DataCenter.AddActionRec(action!.Value);
+			OwnBurstPresses.Note(action.Value.RowId);
 			TankbusterForecast.RecordOwnAction(action.Value.RowId, tar?.GameObjectId ?? 0);
 
 			// The game's judgement of a positional: the bonus percent in its damage entry (concept 02, "Positionals", A819).
@@ -836,7 +847,7 @@ public static partial class Watcher
 				{
 					foreach (var effect in set.TargetEffects)
 					{
-						if (!effect.GetSpecificTypeEffect(ActionEffectType.Damage, out _))
+						if (!HasDamage(effect))
 						{
 							continue;
 						}

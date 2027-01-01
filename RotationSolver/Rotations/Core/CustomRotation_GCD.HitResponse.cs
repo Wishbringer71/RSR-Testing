@@ -18,9 +18,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Stops the cast of an enemy that is not a boss - an area attack reaching the party, any cast the game marks
-	/// interruptible, a cast on one target a sleep has stopped before, or a cast seen to lay a harmful status on a member or
-	/// to strengthen or heal an enemy (SleepInterruptWatch.IsCastWorthStopping) - while
+	/// Stops the cast of an enemy that is not a boss, or of one BossModReborn's module says to stun - an area attack reaching the party, any cast the game marks
+	/// interruptible, a cast on one target a sleep has stopped before, a cast seen to lay a harmful status on a member or
+	/// to strengthen or heal an enemy, or one that module names (SleepInterruptWatch.IsCastWorthStopping) - while
 	/// enough of it is left: first with the job's own stopper (<see cref="StopEnemyCastByJob"/>),
 	/// otherwise with Sleep or Repose. The stop is the melee interrupt's counterpart, and a job's own stun - Holy's -
 	/// goes before a sleep (concept 08, "Ein gegnerisches Wirken stoppen"). Healers and casters together: the
@@ -50,7 +50,7 @@ public partial class CustomRotation
 		List<(IBattleChara Enemy, float Left)> casts = [];
 		foreach (var enemy in DataCenter.AllHostileTargets)
 		{
-			if (enemy != null && enemy.IsCasting && !enemy.IsBossFromIcon() && SleepInterruptWatch.IsCastWorthStopping(enemy))
+			if (enemy != null && enemy.IsCasting && (!enemy.IsBossFromIcon() || BossModOrder.ShouldBeStunned(enemy)) && SleepInterruptWatch.IsCastWorthStopping(enemy))
 			{
 				casts.Add((enemy, enemy.TotalCastTime - enemy.CurrentCastTime));
 			}
@@ -132,13 +132,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834, A836): in a deep dungeon, a healer or caster whose party two
-	/// or more awake enemies attack puts one that is not fought (the player's target, a party tank's) to sleep - not
-	/// one about to die, not one taking damage over time, not one a sleep cannot reach - so the player fights one at a
-	/// time. Not while a party member is about to die (a healer's GCD is theirs), Swiftcast stands (kept for raises) or a
-	/// raise takes the Dualcast running (A1605).
-	/// The sleeper is spared by RSR's areas and attacked last; whether its kind sleeps is learned by
-	/// SleepInterruptWatch from the game's answer.
+	/// Puts an enemy not fought by the player or a tank to sleep in a deep dungeon while two or more awake ones attack
+	/// the party, or renews a sleep about to end while any does. For healers and casters. Not with Swiftcast up, while
+	/// a raise takes the Dualcast, or for a healer with a member in danger; spares dying, burning and unsleepable ones.
 	/// </summary>
 	private bool SleepFurtherAttacker(out IAction? act)
 	{
@@ -388,13 +384,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether an area action of <paramref name="radius"/> around <paramref name="center"/> would reach an enemy that is
-	/// not fighting yet while "Don't pull new enemies with AoE" is on, or in a deep dungeon "Deep dungeons: damage doesn't
-	/// pull new enemies" (A834). A stop is an area action like any other, and the setting says "never".
+	/// True when an area action of radius around center would reach another enemy, not fighting yet, that must be
+	/// spared: while "Don't pull new enemies with AoE" or its deep dungeon counterpart is on, or, outside deep dungeons
+	/// and PvP, because the engage setting does not attack that enemy. False for a radius of zero.
 	/// </summary>
 	/// <param name="center">The centre of the area.</param>
 	/// <param name="radius">Its radius, zero for a single target.</param>
-	/// <returns>True when the setting forbids the action.</returns>
 	protected static bool AreaReachesNewMob(IBattleChara center, float radius)
 	{
 		if (!DataCenter.AreaMaySparePull(false) || radius <= 0f || center == null)

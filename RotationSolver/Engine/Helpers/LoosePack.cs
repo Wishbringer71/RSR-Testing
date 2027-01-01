@@ -46,7 +46,10 @@ internal static class LoosePack
 		return true;
 	}
 
-	/// <summary>Whether the player is a tank in his stance and not in the critical class, which the hit turned back would fell.</summary>
+	/// <summary>
+	/// True while the player is in combat outside PvP, a tank in his stance and not in the critical class, which the
+	/// hit turned back would fell. Out of combat it also forgets the fight's counts of hits and areas.
+	/// </summary>
 	internal static bool TankMayRecall(IBattleChara player)
 	{
 		if (!DataCenter.InCombat)
@@ -58,6 +61,10 @@ internal static class LoosePack
 		return DataCenter.Role == JobRole.Tank && !DataCenter.IsPvP && CustomRotation.HasTankStance && !player.IsInCriticalClass();
 	}
 
+	/// <summary>
+	/// Clears what was gathered on the loose enemies of a pull: area hits, own hits, held enemies and those whose
+	/// enmity the player leads in vain.
+	/// </summary>
 	private static void Forget()
 	{
 		_areasOn.Clear();
@@ -179,6 +186,35 @@ internal static class LoosePack
 		}
 	}
 
+	/// <summary>
+	/// Whether an area around the player hits an enemy he has to hold besides <paramref name="single"/>, which his single-target
+	/// combo would hit as well: one that attacks another living tank, of the party or the alliance, is not his (concept 02,
+	/// "Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden", A1739). True when nobody can tell whom it hits.
+	/// </summary>
+	internal static bool AnyToHold(IBattleChara[]? hit, IBattleChara? single)
+	{
+		if (hit == null)
+		{
+			return true;
+		}
+
+		foreach (var enemy in hit)
+		{
+			if (enemy.GameObjectId != single?.GameObjectId
+				&& !(enemy.TargetObject is IBattleChara { IsDead: false } holder && holder.GameObjectId != Player.Object?.GameObjectId
+					&& holder.IsJobCategory(JobRole.Tank)))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
+	/// True when the enemy's target is a living party member who is no tank; false without a target or when it attacks
+	/// anyone outside the party list.
+	/// </summary>
 	private static bool AttacksNoTank(IBattleChara enemy)
 	{
 		if (enemy.TargetObjectId == 0)

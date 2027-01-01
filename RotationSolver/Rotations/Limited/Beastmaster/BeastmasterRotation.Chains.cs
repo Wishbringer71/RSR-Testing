@@ -14,7 +14,10 @@ public partial class BeastmasterRotation
 	// (Rallying Cheer, 44904). Read from the running version's effect text: the two differ in their standard figure.
 	private static readonly Regex StandardRestore = new(@"Standard (?:Familiar )?TP Gauge Increase: (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StackRestore = new(@"increases (?:Familiar )?TP Gauge by (?<value>\d+)", RegexOptions.Compiled);
-	private static readonly Dictionary<(ActionID Action, int Level), (int Standard, int Each)> _restores = [];
+	private static readonly Dictionary<(ActionID Action, (int Job, int Level) Text), (int Standard, int Each)> _restores = [];
+
+	// "Deals additional damage with a potency of 1,000 to targets suffering from Deep Freeze" (The Lion's Breath, 45009).
+	private static readonly Regex FrozenPotency = new(@"potency of (?<value>[\d,]+) to targets suffering from Deep Freeze", RegexOptions.Compiled);
 
 	/// <summary>
 	/// TP that <paramref name="action"/> (Rally or Rallying Cheer) gives with <paramref name="stacks"/> stacks, as its
@@ -22,7 +25,7 @@ public partial class BeastmasterRotation
 	/// </summary>
 	internal static int RestoredByStacks(ActionID action, int stacks)
 	{
-		var key = (action, DataCenter.PlayerSyncedLevel());
+		var key = (action, ActionTooltip.TextState());
 		if (!_restores.TryGetValue(key, out var restore))
 		{
 			var text = ActionTooltip.Text((uint)action);

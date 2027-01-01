@@ -185,6 +185,12 @@ internal static partial class StateUpdater
 			return true;
 		}
 
+		if (DataCenter.InCombat && Service.Config.UseAoeDefense && TankbusterHelp.AimedHitsOnSeveral()
+			&& !DataCenter.IsTyrantCastingSpecialIndicator())
+		{
+			return true;
+		}
+
 		// The same question asked of a cast the filter above drops for being interruptible. It only
 		// answers for an action whose measured share is at or above what the largest barrier absorbs,
 		// so it cannot reopen the enemy-count fallback A9 removed. See IsHostileCastingLargeArea.
@@ -209,7 +215,7 @@ internal static partial class StateUpdater
 		}
 
 		if (DataCenter.InCombat && Service.Config.UseBmrTimeline
-			&& DataCenter.BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow
+			&& (DataCenter.BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow || FacingHold.ShieldBefore(DataCenter.BMRNextRaidwideIn))
 			&& DataCenter.PressReachesBeforeSnapshot(DataCenter.BMRNextRaidwideIn))
 		{
 			// "Skip mitigation for small area casts" promises that a learned area cast which leaves everybody
@@ -256,7 +262,7 @@ internal static partial class StateUpdater
 		// other sources, which stay as they are, so that the pull rule and the hold reader see it too (A361).
 		// A818: attacked means hit in this fight as well - a training dummy holds the player as its target and never hits.
 		DataCenter.UnhealedUnderAttack = Service.Config.SpendDefenceWithoutHealer && !DataCenter.AnyLivingHealer(false)
-			&& EnemyAttacksPlayer() && DataCenter.EnemyHitPlayerThisFight;
+			&& DataCenter.AnyEnemyAttacks(Player.Object?.GameObjectId ?? 0) && DataCenter.EnemyHitPlayerThisFight;
 
 		// A measured cast aimed at the player, a non-tank, that calls for a defence; for a healer also one aimed at another
 		// member who is no tank - his help goes to that member (concept 13, "Auf einen Nicht-Tank gezielt", A540).
@@ -307,7 +313,8 @@ internal static partial class StateUpdater
 			var playerId = Player.Object?.GameObjectId ?? 0;
 			if (playerId != 0)
 			{
-				foreach (var hostile in DataCenter.AllHostileTargets)
+				// Every living enemy, one RSR may not attack included: it strikes all the same (concept 07, "Die Aggro", A1846).
+				foreach (var hostile in DataCenter.LivingEnemies)
 				{
 					if (hostile.TargetObjectId == playerId && hostile.DistanceToPlayer() <= 3)
 					{
@@ -354,13 +361,9 @@ internal static partial class StateUpdater
 			// no tank alive to eat it. That proxy alone opened a Summoner's Radiant Aegis for a
 			// tankbuster on a tank RSR did not count as one (a Duty Support tank with "Heal and raise
 			// Party NPCs" off is not a party member here) (A220).
-			if (DataCenter.BMRTankbusterImminent)
+			if (DataCenter.BMRTankbusterReachesPlayer)
 			{
-				var hitsMe = DataCenter.BMRTankbusterHitsPlayer;
-				if (hitsMe ?? DataCenter.PartyTank == null)
-				{
-					return true;
-				}
+				return true;
 			}
 		}
 
@@ -369,28 +372,6 @@ internal static partial class StateUpdater
 		// on him is due (BaseAction, "KeptForTheNextTankbuster"): a tankbuster takes more than the auto-attacks in the
 		// same window, and what covers it covers those too (A361).
 		return DataCenter.UnhealedUnderAttack;
-	}
-
-	// An enemy holding the player as its target: it attacks him, or is on its way to. Whether its hits land is the
-	// health history's question, which the defence does not need to ask - a mitigation pressed a moment early still
-	// covers most of its window.
-	private static bool EnemyAttacksPlayer()
-	{
-		var playerId = Player.Object?.GameObjectId ?? 0;
-		if (playerId == 0)
-		{
-			return false;
-		}
-
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile.TargetObjectId == playerId)
-			{
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	private static bool NonHealerHealLogic()
@@ -582,13 +563,12 @@ internal static partial class StateUpdater
 		if (DataCenter.InCombat && Service.Config.UseKnockback && DataCenter.AreHostilesCastingKnockback)
 		{
 			return DataCenter.KnockbackReachingPlayer is { } cast
-				? $"{cast.Action.Name.ToString()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback"
+				? $"{cast.Action.Name.ToString()} #{cast.Action.RowId} by {cast.Caster.Name.TextValue} reaches you, listed knockback, lands in {DataCenter.KnockbackIn:F1} s"
 				: "a listed knockback reaches you";
 		}
 
 		if (DataCenter.InCombat && Service.Config.UseBmrTimeline
-			&& DataCenter.BMRNextKnockbackIn <= Service.Config.BMRKnockbackWindow
-			&& DataCenter.PressReachesBeforeSnapshot(DataCenter.BMRNextKnockbackIn))
+			&& DataCenter.KnockbackCallsNow(DataCenter.BMRNextKnockbackIn, Service.Config.BMRKnockbackWindow))
 		{
 			return $"BossMod's timeline: a knockback in {DataCenter.BMRNextKnockbackIn:F1} s ({DataCenter.BMRActiveModuleName ?? "no module"}), whom it hits unnamed";
 		}

@@ -70,7 +70,8 @@ public partial class BlueMageRotation
 	/// </summary>
 	public override MedicineType MedicineType => MedicineType.Intelligence;
 
-	private protected sealed override IBaseAction Raise => AngelWhisperPvE;
+	// Only while it is in the set: without it he raises nobody, and nothing is kept for a raise (A1825).
+	private protected sealed override IBaseAction? Raise => AngelWhisperPvE.Info.IsOnSlot ? AngelWhisperPvE : null;
 	private protected sealed override IBaseAction TankStance => MightyGuardPvE;
 
 	/// <summary>
@@ -734,9 +735,8 @@ public partial class BlueMageRotation
 	{
 		setting.AttackTypeOverride = AttackType.Magic;
 		setting.AspectOverride = Aspect.Unaspected;
-		// StatusProvide = [Conked] used to sit here. It never fired - Conked is the debuff on the
-		// target and StatusProvide is read against the player - and firing is not what one would
-		// want either: Magic Hammer is a 250-potency area attack that also restores 1000 MP, used
+		// No StatusProvide = [Conked]: Conked is the debuff on the target, and StatusProvide is read
+		// against the player. Nor would a lockout on the target help: Magic Hammer is a 250-potency area attack that also restores 1000 MP, used
 		// from BLU_Reborn.UseFiller. Conked is its side effect, not its purpose, so a lockout while
 		// Conked is up would cost damage and MP to avoid refreshing a debuff nobody waits on.
 

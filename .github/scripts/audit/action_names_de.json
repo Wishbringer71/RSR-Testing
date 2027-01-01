@@ -2412,6 +2412,118 @@
       "kind": "status",
       "source": "xivapi v2, sheet Status, language=de, 2026-12-24",
       "note": "Swallowed by an enemy."
+    },
+    {
+      "de": "Mondflöte",
+      "en": "Moon Flute",
+      "identifier": "MoonFlutePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11415 language=de, 2026-12-31"
+    },
+    {
+      "de": "Dreizack",
+      "en": "Triple Trident",
+      "identifier": "TripleTridentPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 23264 language=de, 2026-12-31"
+    },
+    {
+      "de": "Matra-Magie",
+      "en": "Matra Magic",
+      "identifier": "MatraMagicPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 23285 language=de, 2026-12-31"
+    },
+    {
+      "de": "Pfeife",
+      "en": "Whistle",
+      "identifier": "WhistlePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18309 language=de, 2026-12-31"
+    },
+    {
+      "de": "Kribbeln",
+      "en": "Tingle",
+      "identifier": "TinglePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 23265 language=de, 2026-12-31"
+    },
+    {
+      "de": "Borstigkeit",
+      "en": "Bristle",
+      "identifier": "BristlePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11393 language=de, 2026-12-31"
+    },
+    {
+      "de": "Weißer Rösselsprung",
+      "en": "White Knight's Tour",
+      "identifier": "WhiteKnightsTourPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18310 language=de, 2026-12-31"
+    },
+    {
+      "de": "Schwarzer Rösselsprung",
+      "en": "Black Knight's Tour",
+      "identifier": "BlackKnightsTourPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18311 language=de, 2026-12-31"
+    },
+    {
+      "de": "Fächertanz I",
+      "en": "Fan Dance",
+      "identifier": "FanDancePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 16007 language=de, 2026-12-31"
+    },
+    {
+      "de": "Assimilation",
+      "en": "Transfusion",
+      "identifier": "TransfusionPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11409 language=de, 2026-12-31"
+    },
+    {
+      "de": "Kampfinstinkt",
+      "en": "Basic Instinct",
+      "identifier": "BasicInstinctPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 23276 language=de, 2026-12-31"
+    },
+    {
+      "de": "Totalabwehr",
+      "en": "Mighty Guard",
+      "identifier": "MightyGuardPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11417 language=de, 2026-12-31"
+    },
+    {
+      "de": "Gobhaut",
+      "en": "Gobskin",
+      "identifier": "GobskinPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18304 language=de, 2026-12-31"
+    },
+    {
+      "de": "Bestialischer Zorn",
+      "en": "Wild Rage",
+      "identifier": "WildRagePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 34568 language=de, 2026-12-31"
+    },
+    {
+      "de": "Verschlingen",
+      "en": "Devour",
+      "identifier": "DevourPvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 18320 language=de, 2026-12-31"
+    },
+    {
+      "de": "Spucksardine",
+      "en": "Flying Sardine",
+      "identifier": "FlyingSardinePvE",
+      "kind": "action",
+      "source": "game data, xivapi v2 Action 11423 language=de, 2026-12-31"
     }
   ]
 }

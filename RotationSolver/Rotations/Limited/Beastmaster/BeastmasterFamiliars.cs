@@ -5,9 +5,9 @@ using Lumina.Excel.Sheets;
 namespace RotationSolver.Rotations.Limited.Beastmaster;
 
 /// <summary>
-/// What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill Trick
-/// orders) and its Tempered Release, their shape and potency, and whether it heals or protects you (concept 01, "Begleiter
-/// nach Lage", A485).
+/// What a familiar brings, read from the game's sheets at the player's synced level: its Trick (the instinctual skill
+/// Trick orders) and its Tempered Release, their shape and potency, what the Trick adds on an enemy in Deep Freeze, and
+/// whether it heals or protects you (concept 01, "Begleiter nach Lage", A485).
 /// </summary>
 /// <param name="Pet">The familiar, as the battlehorn slots hold it.</param>
 /// <param name="TrickId">The action its Trick executes.</param>
@@ -46,6 +46,10 @@ public sealed record FamiliarProfile(BeastmasterPet Pet, uint TrickId, uint Rele
 	/// <summary>The Trick lays Nightmare on the target and the enemies around it, which stops them and does not end with a hit
 	/// (concept 01, C1, A1258).</summary>
 	internal bool TrickStops { get; init; }
+
+	/// <summary>The potency the Trick adds on a target in Deep Freeze (The Lion's Breath, 1,000); 0 when its text states none
+	/// (concept 01, B3, A1748).</summary>
+	internal float TrickFrozenPotency { get; init; }
 }
 
 public partial class BeastmasterRotation
@@ -63,24 +67,27 @@ public partial class BeastmasterRotation
 	private static readonly Dictionary<(ushort Model, byte Base), BeastmasterPet> _familiarByModel = [];
 	private static string _familiarCatalogState = "not built yet";
 
-	// The profiles read so far at _profileLevel, only for the familiars asked for - the three on the horns.
+	// The profiles read so far for the job and level of _profileState, only for the familiars asked for - the three on the horns.
 	private static readonly Dictionary<byte, FamiliarProfile> _profiles = [];
-	private static int _profileLevel = -1;
+	private static (int Job, int Level) _profileState = (-1, -1);
 
 	/// <summary>How the familiar catalog was built, for the trace.</summary>
 	public static string FamiliarCatalogState => _familiarCatalogState;
 
 	/// <summary>
-	/// The profile of <paramref name="pet"/> at the player's synced level, null for none or when the catalog could not be
-	/// built - the rotation then keeps its configured horn order.
+	/// Returns the kin of pet by the sheets (XBMPet's Classification); 0 when not known or the catalog could not be
+	/// built.
 	/// </summary>
-	/// <summary>K4 (A587): the kin of <paramref name="pet"/> by the sheets (XBMPet's Classification); 0 when not known.</summary>
 	public static BeastmasterKinType KinOf(BeastmasterPet pet)
 	{
 		_familiarRows ??= BuildFamiliarRows();
 		return _familiarRows.TryGetValue((byte)pet, out var row) ? row.Kin : 0;
 	}
 
+	/// <summary>
+	/// Returns what the familiar's Trick, Release and Borrow do at the player's synced level, kept until the job or level
+	/// of its texts changes; null for None or a familiar missing from the game data.
+	/// </summary>
 	public static FamiliarProfile? FamiliarOf(BeastmasterPet pet)
 	{
 		if (pet == BeastmasterPet.None)
@@ -89,12 +96,13 @@ public partial class BeastmasterRotation
 		}
 
 		_familiarRows ??= BuildFamiliarRows();
-		var level = DataCenter.PlayerSyncedLevel();
-		if (level != _profileLevel)
+		var state = ActionTooltip.TextState();
+		if (state != _profileState)
 		{
-			// What an action brings follows the level: while he levels, and in every level sync.
+			// What an action brings follows the job and level its text is evaluated with: while leveling, in every level
+			// sync, and in the moment the text module still holds the state before (A1843).
 			_profiles.Clear();
-			_profileLevel = level;
+			_profileState = state;
 		}
 
 		if (_profiles.TryGetValue((byte)pet, out var known))
@@ -108,8 +116,15 @@ public partial class BeastmasterRotation
 		}
 
 		var profile = ReadProfile(pet, row);
+		if (ActionTooltip.Text(row.TrickId).Length == 0 || ActionTooltip.Text(row.ReleaseId).Length == 0
+			|| ActionTooltip.Text((uint)BeastModeOf(row.Kin)).Length == 0)
+		{
+			// A text that is not there says neither that it heals nor that it does not: read again with the next question.
+			return profile;
+		}
+
 		_profiles[(byte)pet] = profile;
-		DefenseTrace.Line($"beastmaster familiar {pet} at level {level}: Trick {profile.TrickPotency:F0}"
+		DefenseTrace.Line($"beastmaster familiar {pet} at level {state.Level}: Trick {profile.TrickPotency:F0}"
 			+ $"{(profile.TrickRadius > 0f ? $" in {profile.TrickRadius:F0} y" : " single")}"
 			+ $"{(profile.TrickHeals ? ", Trick heals" : string.Empty)}{(profile.TrickStops ? ", Trick stops" : string.Empty)}, Release {profile.ReleasePotency:F0}"
 			+ $"{(profile.ReleaseRadius > 0f ? $" in {profile.ReleaseRadius:F0} y" : " single")}"
@@ -133,8 +148,20 @@ public partial class BeastmasterRotation
 		return horn != HornOrder.None && index < pets.Length ? (BeastmasterPet)pets[index] : BeastmasterPet.None;
 	}
 
-	/// <summary>Whether <paramref name="horn"/> can be used now, as the game answers it.</summary>
-	public static bool HornReady(HornOrder horn) => horn switch
+	/// <summary>
+	/// Whether RSR calls with <paramref name="horn"/>: learned and switched on. Nothing may count on the familiar of another one - it would
+	/// be chosen and never come, or the one out sent off for it (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1860).
+	/// </summary>
+	private protected static bool HornPressed(HornOrder horn) => DataCenter.CurrentRotation is BeastmasterRotation beasts && horn switch
+	{
+		HornOrder.FirstBattlehorn => Presses(beasts.FirstBattlehornPvE),
+		HornOrder.SecondBattlehorn => Presses(beasts.SecondBattlehornPvE),
+		HornOrder.ThirdBattlehorn => Presses(beasts.ThirdBattlehornPvE),
+		_ => false,
+	};
+
+	/// <summary>Whether RSR calls with <paramref name="horn"/> at all and it can be used now, as the game answers it.</summary>
+	public static bool HornReady(HornOrder horn) => HornPressed(horn) && horn switch
 	{
 		HornOrder.FirstBattlehorn => FirstBattleHornReady,
 		HornOrder.SecondBattlehorn => SecondBattleHornReady,
@@ -182,8 +209,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// The seconds until a horn's running recast ends, as the game counts it. A horn not ready for another reason - its
-	/// level, its familiar out - has no recast running and never comes back in time (float.MaxValue).
+	/// Returns the seconds until a horn's running recast ends; float.MaxValue while none runs, so also for a horn that
+	/// is ready now or held back by its level or its familiar being out, or that RSR does not call with.
 	/// </summary>
 	protected static unsafe float HornRecastRemaining(HornOrder horn)
 	{
@@ -195,7 +222,7 @@ public partial class BeastmasterRotation
 			_ => default,
 		});
 		var manager = ActionManager.Instance();
-		return id == 0 || !manager->IsRecastTimerActive(ActionType.Action, id)
+		return id == 0 || !HornPressed(horn) || !manager->IsRecastTimerActive(ActionType.Action, id)
 			? float.MaxValue
 			: manager->GetRecastTime(ActionType.Action, id) - manager->GetRecastTimeElapsed(ActionType.Action, id);
 	}
@@ -207,10 +234,10 @@ public partial class BeastmasterRotation
 	public static bool ReleaseRetreatsFamiliar => FamiliarOf(CurrentPet)?.ReleaseRetreats == true;
 
 	/// <summary>
-	/// What <paramref name="profile"/>'s Trick brings against the enemies around <paramref name="target"/>: its potency
-	/// times the enemies it reaches - one for a single-target Trick, else the target and every other hostile in combat
-	/// within its radius of the target. A cone or a line counts like a circle around the target: where the familiar will
-	/// stand is not known when it is called.
+	/// Returns what profile's Trick brings around target: its potency times the enemies it reaches (one, or every
+	/// hostile in combat within its radius of the target, cones and lines too); in the Crucible each hit on a weakness
+	/// counts with the weakness bonus, and an enemy in Deep Freeze with what the Trick adds on it. Without a target the
+	/// potency alone, 1 where none is stated.
 	/// </summary>
 	public static float TrickValue(FamiliarProfile profile, IBattleChara? target, bool release = true)
 	{
@@ -241,11 +268,17 @@ public partial class BeastmasterRotation
 			if (hostile != null && !hostile.IsDead && (hostile.GameObjectId == target.GameObjectId || hostile.InCombat())
 				&& Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius <= profile.TrickRadius)
 			{
-				hits += Hit(hostile);
+				hits += Hit(hostile) * (potency + (profile.TrickFrozenPotency > 0f && IsDeepFrozen(hostile) ? profile.TrickFrozenPotency : 0f));
 			}
 		}
 
-		return potency * Math.Max(1f, hits);
+		return Math.Max(potency, hits);
+	}
+
+	/// <summary>Whether <paramref name="enemy"/> still stands in Deep Freeze after the next GCD (A1748).</summary>
+	internal static bool IsDeepFrozen(IBattleChara enemy)
+	{
+		return enemy.StatusTime(false, StatusID.DeepFreeze_1731) > DataCenter.DefaultGCDTotal;
 	}
 
 	// C1 counts a stopping Release against a pack (concept 01, A491): one attacker alone is the elite or boss case, where an
@@ -255,6 +288,10 @@ public partial class BeastmasterRotation
 
 	// A1238: whether the stop of `profile` is known to land on `enemy`: by its row on a board, else by a stun that landed on
 	// its kind in this session.
+	/// <summary>
+	/// True when the stop of profile is known to land on enemy: with byTrick, when a Nightmare is known to hold its
+	/// kind; else by its row on a board, or by a stun that landed on its kind this session.
+	/// </summary>
 	private static bool StopKnownToLand(FamiliarProfile profile, IBattleChara enemy, bool byTrick)
 	{
 		if (byTrick)
@@ -268,13 +305,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// C1 of concept 01 (A491): whether <paramref name="profile"/>'s Tempered Release would stop every enemy attacking you -
-	/// at least two of them in combat, each within its radius of <paramref name="target"/>, none with a boss icon, and for
-	/// a stun none immune or stunned since its last immunity (the next stun is halved).
-	/// </summary>
-	/// <summary>
-	/// Whether the lower accuracy <paramref name="profile"/>'s Tempered Release states lands on the enemies in combat: none of
-	/// them resists Blind by the sheet (concept 21, K5 stage 2, A644). Outside the Crucible no resistance is known.
+	/// True when profile's Tempered Release states a lower accuracy and no enemy in combat resists Blind by the sheet;
+	/// outside the Crucible no resistance is known.
 	/// </summary>
 	public static bool LowersAttackersAccuracy(FamiliarProfile profile)
 	{
@@ -283,7 +315,7 @@ public partial class BeastmasterRotation
 			return false;
 		}
 
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat()
 				&& CrucibleBoard.Resists(hostile.NameId, CrucibleBoard.Ailment.Blind) == true)
@@ -302,11 +334,12 @@ public partial class BeastmasterRotation
 
 	/// <summary>
 	/// C1 of concept 01 (A1258): whether <paramref name="profile"/>'s Trick would stop with its Nightmare every enemy attacking
-	/// you that carries none yet, by the conditions of <see cref="StopsAttackers"/>.
+	/// you that carries none yet, by the conditions of <see cref="StopsAttackers"/>; with <paramref name="proven"/> only where
+	/// one has landed on the kind of each in this session.
 	/// </summary>
-	internal static bool TrickStopsAttackers(FamiliarProfile profile, IBattleChara? target)
+	internal static bool TrickStopsAttackers(FamiliarProfile profile, IBattleChara? target, bool proven = false)
 	{
-		return StopsPack(profile, target, false, false, byTrick: true);
+		return StopsPack(profile, target, false, false, byTrick: true, proven);
 	}
 
 	// A1258: whether a Nightmare holds `enemy`'s kind: as this session has shown, else by its row on a board - the sheets file
@@ -325,7 +358,12 @@ public partial class BeastmasterRotation
 		return StopsPack(profile, target, DataCenter.NoTankBeside, true);
 	}
 
-	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false)
+	/// <summary>
+	/// True when the familiar's Release or Trick would stop every relevant enemy: all in radius around the target, none
+	/// a boss or known to resist, and enough of them, or fewer if the stop is known to land and it is not the pull.
+	/// </summary>
+	private static bool StopsPack(FamiliarProfile profile, IBattleChara? target, bool anyInCombat, bool atPull, bool byTrick = false,
+		bool proven = false)
 	{
 		var player = Player;
 		var radius = byTrick ? profile.TrickRadius : profile.ReleaseRadius;
@@ -336,7 +374,7 @@ public partial class BeastmasterRotation
 
 		var attackers = 0;
 		IBattleChara? last = null;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile == null || hostile.IsDead || !hostile.InCombat()
 				|| (!anyInCombat && hostile.TargetObjectId != player.GameObjectId))
@@ -351,8 +389,9 @@ public partial class BeastmasterRotation
 
 			if (Vector3.Distance(hostile.Position, target.Position) - hostile.HitboxRadius > radius
 				|| hostile.IsBossFromIcon()
+				|| hostile.HasInvincibleStatus()
 				|| (byTrick
-					? TrickStopsKind(hostile) == false
+					? (proven ? NightmareWatch.HoldsKind(hostile) != true : TrickStopsKind(hostile) == false)
 					: (profile.ReleaseStopsByStun && (!StunWatch.CanStillBeStunned(hostile) || StunWatch.Applications(hostile) > 0))
 						|| CrucibleBoard.Resists(hostile.NameId, StopOf(profile)) == true))
 			{
@@ -524,7 +563,8 @@ public partial class BeastmasterRotation
 	/// <summary>
 	/// Concept 01, "Zweites Anfreunden" (A1259): whether <paramref name="target"/>, marked by you, is due one more Capture at
 	/// the lower health it holds now: its corrected time to kill is within what remains of the running weaponskill, one more
-	/// and the landing. Once per enemy, and not where the game has not taken one in this session.
+	/// and the landing, or since just before the first Capture it lost as much health as it has left - one more fall like that
+	/// kills it (A1749). Once per enemy, and not where the game has not taken one in this session.
 	/// </summary>
 	internal static bool SecondCaptureDue(IBattleChara target)
 	{
@@ -532,6 +572,12 @@ public partial class BeastmasterRotation
 			|| !watch.Marked || watch.SecondAt != default)
 		{
 			return false;
+		}
+
+		var held = target.GetHealthRatio();
+		if (watch.HeldBefore - held >= held)
+		{
+			return true;
 		}
 
 		var ttk = target.GetCorrectedTTK();
@@ -578,8 +624,13 @@ public partial class BeastmasterRotation
 
 	// An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when RSR
 	// last chose Capture on it (A528).
+	/// <summary>
+	/// An enemy in combat that would be a familiar the player lacks, followed until it falls (A2's trace, A523); when
+	/// RSR last chose Capture on it (A528); the health it held just before the first Capture (A1749).
+	/// </summary>
 	private readonly record struct CaptureWatch(string Name, BeastmasterPet Pet, bool Aimed, DateTime AimedAt, bool Marked,
-		float Ttk, float MarkLeft = 0f, DateTime MarkPressedAt = default, DateTime SecondAt = default, bool SecondJudged = false);
+		float Ttk, float MarkLeft = 0f, DateTime MarkPressedAt = default, DateTime SecondAt = default, bool SecondJudged = false,
+		float HeldBefore = float.NaN);
 
 	private static readonly Dictionary<ulong, CaptureWatch> _captureWatch = [];
 	private static readonly HashSet<ulong> _captureSeen = [];
@@ -597,9 +648,10 @@ public partial class BeastmasterRotation
 	{
 		var pet = CapturableFamiliar(target);
 		var now = DateTime.UtcNow;
+		var held = target.GetHealthRatio();
 		_captureWatch[target.GameObjectId] = _captureWatch.TryGetValue(target.GameObjectId, out var known)
-			? known with { Aimed = true, AimedAt = now }
-			: new CaptureWatch(target.Name.TextValue, pet, true, now, false, target.GetCorrectedTTK());
+			? known with { Aimed = true, AimedAt = now, HeldBefore = known.Marked || CapturePressedWithinGcd() ? known.HeldBefore : held }
+			: new CaptureWatch(target.Name.TextValue, pet, true, now, false, target.GetCorrectedTTK(), HeldBefore: held);
 	}
 
 	/// <summary>
@@ -676,6 +728,10 @@ public partial class BeastmasterRotation
 			if (marked)
 			{
 				watch = FollowSecondCapture(hostile, watch);
+			}
+			else if (!watch.Marked && !CapturePressedWithinGcd())
+			{
+				watch = watch with { HeldBefore = hostile.GetHealthRatio() };
 			}
 
 			_captureWatch[id] = watch with { Marked = watch.Marked || marked, Ttk = hostile.GetCorrectedTTK() };
@@ -876,6 +932,7 @@ public partial class BeastmasterRotation
 		{
 			ReleaseWardsElements = DamageTakenElements(releaseText, out _),
 			TrickStops = trickText.Contains("with Nightmare", StringComparison.Ordinal),
+			TrickFrozenPotency = ActionTooltip.TryStated(row.TrickId, FrozenPotency, out var frozen) ? frozen : 0f,
 		};
 	}
 
@@ -935,6 +992,7 @@ public partial class BeastmasterRotation
 	// elements are known, and there they count for those (concept 21, K5 stage 3, A1242). In the order of Aspect, from Fire.
 	private static readonly string[] Elements = ["fire", "ice", "wind", "earth", "lightning", "water"];
 
+	/// <summary>True when the effect text lowers damage taken in general, not only that of single elements.</summary>
 	private static bool LowersAllDamageTaken(string text)
 	{
 		_ = DamageTakenElements(text, out var general);
@@ -994,6 +1052,10 @@ public partial class BeastmasterRotation
 	private static byte[] _assignLast = [];
 	private static DateTime _assignSentAt;
 
+	/// <summary>
+	/// True when the game's battlehorn slots hold exactly the awaited familiars, in order; false when fewer slots are
+	/// readable.
+	/// </summary>
 	private static bool SlotsShow(byte[] awaited)
 	{
 		var slots = CurrentPets;

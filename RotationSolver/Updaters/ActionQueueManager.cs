@@ -159,41 +159,26 @@ namespace RotationSolver.Updaters
 
 								if (_useActionHook?.Original != null && matchingAction.IsIntercepted && ((ActionUpdater.NextAction != null && matchingAction != ActionUpdater.NextAction) || ActionUpdater.NextAction == null))
 								{
-									if (!matchingAction.EnoughLevel)
+									// Concept 03, "Was mit einem abgefangenen Tastendruck geschieht" (A1694): what RSR cannot take over
+									// belongs to the game; an unsafe move goes nowhere; the rest is RSR's, and the setting says whether
+									// the game gets it as well.
+									if (!matchingAction.EnoughLevel || !CanInterceptAction(matchingAction))
 									{
-										if (Service.Config.InterceptPassing)
-										{
-											goto passOn;
-										}
+										goto passOn;
 									}
-									else if (!CanInterceptAction(matchingAction))
-									{
-										if (Service.Config.InterceptPassing)
-										{
-											goto passOn;
-										}
-									}
-									else if (matchingAction is IBaseAction baseMovAction && baseMovAction.Setting.SpecialType == SpecialActionType.ObjectBasedMovement && Service.Config.BmrSafetyCheckIntercept)
-									{
-										if (baseMovAction.TargetInfo.ShouldCheckMoveSafety() && baseMovAction.Setting.ObjectBasedMovementObjectOID != 0
-											&& (!ObjectHelper.TryGetOwnedObjectPosition(baseMovAction.Setting.ObjectBasedMovementObjectOID, out var position)
-												|| !DataCenter.IsMovementDestinationSafe(position)))
-										{
-											return false;
-										}
 
-										HandleInterceptedAction(matchingAction, actionID, pressedTarget);
-										return false;
-									}
-									else
+									if (matchingAction is IBaseAction pressed && PressedMoveIsUnsafe(pressed, targetObjectID))
 									{
-										HandleInterceptedAction(matchingAction, actionID, pressedTarget);
-										if (Service.Config.InterceptPassing)
-										{
-											goto passOn;
-										}
 										return false;
 									}
+
+									HandleInterceptedAction(matchingAction, actionID, pressedTarget);
+									if (Service.Config.InterceptPassing)
+									{
+										goto passOn;
+									}
+
+									return false;
 								}
 								else
 								{

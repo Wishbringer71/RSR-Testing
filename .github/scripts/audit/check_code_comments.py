@@ -6,7 +6,8 @@ A comment says what the code is meant to do and why: the game mechanic, the meas
 proposed or decided something, a quote from the conversation, or a session or recording of the player cited with its
 date explains no code: a default justified by the person who set it does not say why the value plays better, and the
 note ages with every new instruction. Where a reason came from belongs in the concept and the archive; a reference
-there (a concept, an A number) stays.
+there (a concept, an A number) stays. What a place did before is the
+code's history and belongs there too.
 
 Scanned: every comment in the C# files under RotationSolver*/ (generated files included; their text comes from the
 generator, whose own comments and docstrings are scanned with the scripts), and every comment and docstring of the
@@ -60,6 +61,11 @@ PERSONAL = re.compile(r"""
   | \b(?-i:I)\s+(?:found|find|wrote|write|built|build|changed|measured|read|missed|chose|decided|had|have|was|did|saw|took|left
         |set|added|add|removed|fixed|broke|checked|tested|thought|assumed|believe|think|got|invented|named|called
         |made|picked)\b
+  | \b(?:this|it|they|that|these|those|fork|code|rule|line|lines|check|branch|branches|method|pick|duration|half|reading)
+      \s+(?:\w+\s+)?used\s+to\b(?!\s+(?:determine|identify|check\s+whether))
+  | \bused\s+to\s+(?:sit|live)\s+here\b
+  | \bearlier\s+versions?\s+of\s+this\s+(?:remark|note|comment|method|function|rule|code|file|check|script)\b
+  | \bthis\s+(?:remark|note|comment)\s+previously\b
   | [„“]
   | (?-i:"[a-zäöü][^"\n]*\b(?:der|die|das|und|nicht|ist|ich|wenn|bei|mit|auch|soll|muss|wird|sind|zu|im|auf|ein|eine
         |dass|oder|kein|nur|immer|noch|schon|dann|alle|nach)\b[^"\n]*")
@@ -213,11 +219,25 @@ def self_test():
         '// His ranking of healer before tank applies at equal danger.',
         '// Its old default was a figure I invented.',
     ]
+    # The history of the code: what a place did before says nothing about what it does.
+    personal += [
+        '/// This used to ask CanBeRaised, which is the wrong question for an item.',
+        '// It used to be TargetType.LowHP.',
+        '// The pick used to come first and the threshold after it.',
+        '/// The branches used\n/// to build two sets of healers.',
+        '// StatusProvide = [Conked] used to sit here.',
+        '/// An earlier version of this method split it by level.',
+        '/// This remark previously said the enum was out of reach.',
+    ]
     for comment in personal:
         if not check('RotationSolver/X.cs', 'int x;\n' + comment + '\nint y;'):
             raise AssertionError('a personal remark went unnoticed: %r' % comment)
 
     neutral = [
+        '/// Gets the row ID, used to check quest requirements.',
+        '/// An enumerator that can be used to iterate through the collection.',
+        '// Sleep can potentially be used to interrupt casting.',
+        '// A lock from an earlier version does not count; the earlier versions of this game patch its sheets.',
         # A title broken over two lines, and a word that ends one comment and a word that begins the next one apart.
         '// once per frame (concept 24, "Ein Ergebnis gilt, bis sich seine\n// Grundlage ändert"); a ttlMs throttles',
         '// the tank keeps his\nint q;\n// logs are rotated daily',

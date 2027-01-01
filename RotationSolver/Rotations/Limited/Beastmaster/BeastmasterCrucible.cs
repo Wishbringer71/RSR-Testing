@@ -143,10 +143,9 @@ public partial class BeastmasterRotation
 	private static uint _waveTracedFight;
 
 	/// <summary>
-	/// A558: on a board, whether Quelling Wave deals more than the axe combo's mean step on <paramref name="target"/> - its
-	/// stated potency times one plus the measured weakness bonus when its element is the target's weakness, against the mean
-	/// of Smash Axe's potency and the combo potencies of Axeblade Bite and Shieldsplitter, each with the bonus where it hits
-	/// the weakness. It preserves the combo, so it pushes the combo one GCD later; false before the bonus is measured.
+	/// Returns whether, on a board, Quelling Wave deals more on target than the axe combo's mean step: its potency with
+	/// the measured weakness bonus against the mean of Smash Axe, Axeblade Bite and Shieldsplitter, each with the bonus
+	/// where it hits the weakness. False where the Wave does not hit the weakness or the bonus is unmeasured.
 	/// </summary>
 	internal static bool WaveBeatsCombo(IBattleChara? target)
 	{

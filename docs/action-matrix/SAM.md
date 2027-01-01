@@ -1,6 +1,6 @@
 # SAM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SamuraiRotation`
 - Rotation: `RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs`
@@ -158,6 +158,7 @@ direkt: 43 · nur gelesen: 2 · über andere Aktion: 1
 | Tendo Setsugekka | Regel prüft | Hagakure |
 | Tendo Setsugekka | StatusNeed Tendo | Meikyo Shisui |
 | Tendo Setsugekka | Regel prüft | Midare Setsugekka |
+| Tenka Goken | Regel prüft | Yukikaze |
 | Yukikaze | ComboIds | Gyofu |
 | Yukikaze | ComboIds | Hakaze |
 | Zanshin | StatusNeed ZanshinReady_3855 | Status ZanshinReady_3855 |

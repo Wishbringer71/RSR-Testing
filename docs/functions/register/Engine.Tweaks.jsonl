@@ -1,0 +1,35 @@
+{"k":"AnimationLockTweak","c":"e621bec3537c","t":"36c047f06e5c","x":"Shortens the player's animation lock after instant actions by the measured part of the delay between request and server answer: the zone's least delay less the mean deviation plus a self-adjusting extra, never beyond its longest delay. Casts carry no such delay. Holds for the zone when another tool changes the lock; also measures the weave window.","why":"Neither 'clamping to specified min/max values' nor 'exponential average' exists: Learn uses a running mean, mean deviation, minimum and a controller, RotationSolver/Engine/Tweaks/AnimationLockTweak.Timing.cs:200-226; AnimationLockTweak.cs:77-80","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"AnimationLockTweak.AbilityWindow(uint)","c":"611a59b20236","t":"6cc32107e314","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.Apply(uint, float, float, float, float, out float)","c":"de7841403370","t":"670d919de90a","x":"Returns how much the caller should take off the animation lock, 0 unless this answer belongs to the request recorded last and the reduction is allowed; delay is the time since that request. Consumes the recorded request, learns the delay for the zone and holds the reduction when another tool changed the lock.","why":"Does not apply anything itself and hides that it writes state: SanityCheck, Learn, DelayAverage and clearing the recorded request, so a second call gives 0, RotationSolver/Engine/Tweaks/AnimationLockTweak.cs:72-85","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"AnimationLockTweak.ConflictingTool","c":"da4f8be6a279","t":"a9497a704450","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.DelayEstimate","c":"cd426948a216","t":"c374167f3429","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.DelayMost","c":"ae1aa74e025c","t":"8effbf824f6a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.FightTiming","c":"5d99ce41dd2f","t":"9982e4f40fef","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.Frame(ActionManager*, float)","c":"935642ec8fe2","t":"3e33f13931b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.GiveBackOtherTools()","c":"e1dbe2a6d453","t":"f2b7e69c36ce","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.HasTakenOver(string)","c":"66d5ed58e29f","t":"4f0432eb09c5","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"AnimationLockTweak.KeptEstimate","c":"9ac2b3934ea2","t":"44793d150e54","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.Learn(float)","c":"8af36be24dd7","t":"4ba11367f8fb","w":"session-1753","s":"2027-01-01T05:01Z","v":[]}
+{"k":"AnimationLockTweak.LookForOtherTools()","c":"ee93a5d234c7","t":"6447093c4b4e","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.NoClippyCompensation()","c":"134a42902c85","t":"55a085a35095","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.NoteAnswer(ushort)","c":"651965a9d0c3","t":"1a001a61ae8d","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"AnimationLockTweak.NoteReduction(float)","c":"c09168bc33aa","t":"b794e2919dfe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.NoteRequest(ActionManager*, ActionType, uint)","c":"7f9591c236de","t":"09920eb15308","w":"reader-09-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
+{"k":"AnimationLockTweak.Observe(uint, bool, float, float, float)","c":"1f9a564fc547","t":"42edcd59ab77","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.RecordRequest(uint, float)","c":"cd1727e64e70","t":"c9236d0cbc8b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.ReductionAllowed","c":"2c96e6df1b9d","t":"931efb125e92","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.ResetOnZoneChange()","c":"30226462e3a0","t":"e33e303c6a44","w":"session-1753","s":"2027-01-01T05:01Z","v":[]}
+{"k":"AnimationLockTweak.RestLeftBy(float)","c":"54d4be418a6a","t":"8f150b580e91","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.SanityCheck(float, float, float)","c":"96c97e43f203","x":"Compares the animation lock in the packet, after it and in the game, in seconds. If they differ or the value is no multiple of a hundredth, another tool changes it: RSR's lock reduction then stays off until the area changes.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.SawRequest(ushort)","c":"7dcc079fd2b8","t":"beefbf3354b6","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.ScheduleOtherTools(bool)","c":"8663e49c4288","t":"d43e6beb848b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.TakeOverOtherTools()","c":"ab57dc6838dd","t":"2fa3e127b296","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.TakeOverWanted","c":"950590cc1c4e","s":"2026-12-31T18:00Z"}
+{"k":"AnimationLockTweak.TraceFight()","c":"1f5a88625404","t":"84c81ed2716a","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"AnimationLockTweak.TraceUnanswered(ushort)","c":"70ff4a5b517f","t":"61acc0fd276e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"AnimationLockTweak.XivAlexanderLoaded()","c":"59773cb78c7e","t":"12c5d8cb0f87","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"CooldownDelayTweak","c":"5ddcfd96c5fe","t":"5bfc73ebe404","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CooldownDelayTweak.CalculateAdjustment(float, float, float)","c":"5eb69baa0cea","x":"Returns the seconds by which a frame overshot the moment the action was ready, to be credited to its cooldown: 0 when the setting is off or nothing had to be waited for, at most one mean frame.","w":"writer-06-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"CooldownDelayTweak.MaxCooldownAdjust","c":"751befe6fd6c","t":"8f201cad32ae","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CooldownDelayTweak.StartAdjustment(float, float, float)","c":"8eec113fa6b5","t":"c29c6e0c3d33","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CooldownDelayTweak.StopAdjustment()","c":"f7126cf149c4","t":"a5d92e7f6abd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

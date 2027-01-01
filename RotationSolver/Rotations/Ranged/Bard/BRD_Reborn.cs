@@ -62,9 +62,11 @@ public sealed partial class BRD_Reborn : BardRotation
 	private float MAGERemainTime => SongDuration(MagesBalladPvE) - MAGETime;
 	private float ARMYRemainTime => SongDuration(ArmysPaeonPvE) - ARMYTime;
 
-	private bool InBurstStatus => (!BattleVoicePvE.Info.EnoughLevelAndQuest() && HasRagingStrikes)
-		|| (BattleVoicePvE.EnoughLevel && !RadiantFinalePvE.EnoughLevel && HasRagingStrikes && HasBattleVoice)
-		|| (MinstrelsCodaTrait.EnoughLevel && HasRagingStrikes && HasRadiantFinale && HasBattleVoice);
+	// Every buff that comes at all is up: one not learned, switched off or held with the burst is not waited for (concept 14, A1858).
+	private bool InBurstStatus => (HasRagingStrikes || HasBattleVoice || HasRadiantFinale)
+		&& (HasRagingStrikes || !Presses(RagingStrikesPvE, inBurst: true))
+		&& (HasBattleVoice || !Presses(BattleVoicePvE, inBurst: true))
+		&& (HasRadiantFinale || !Presses(RadiantFinalePvE, inBurst: true));
 
 	#endregion
 
@@ -151,8 +153,7 @@ public sealed partial class BRD_Reborn : BardRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRRaidwideIn, TroubadourPvE)
-			&& TroubadourPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(TroubadourPvE, BMRRaidwideIn, out act))
 		{
 			return true;
 		}
@@ -168,8 +169,7 @@ public sealed partial class BRD_Reborn : BardRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRTankbusterIn, TroubadourPvE)
-			&& TroubadourPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(TroubadourPvE, DataCenter.BMRTankbusterTakenOnPlayerIn, out act))
 		{
 			return true;
 		}
@@ -367,15 +367,10 @@ public sealed partial class BRD_Reborn : BardRotation
 			}
 		}
 
-		if (RadiantFinalePvE.EnoughLevel && RadiantFinalePvE.Cooldown.IsCoolingDown && WaitsFor(BattleVoicePvE, inBurst: true))
-		{
-			return base.AttackAbility(nextGCD, out act);
-		}
-
 		// On cooldown, not held for Raging Strikes: with a 15 s recast nearly every wait costs a use, and with the burst
 		// off Raging Strikes is never pressed (concept 01, "Empyreal Arrow auf Abklingzeit"). Repertoire only comes while
-		// a song plays.
-		if (Song != Song.None && EmpyrealArrowPvE.CanUse(out act))
+		// a song plays, so without one it waits for a song that is near.
+		if (!SongIsNear && EmpyrealArrowPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -461,14 +456,15 @@ public sealed partial class BRD_Reborn : BardRotation
 	#region GCD Logic
 	protected override bool GeneralGCD(out IAction? act)
 	{
-		if (IronJawsPvE.CanUse(out act))
+		if (IronJawsPvE.CanUse(out act) && !DotPlanner.YieldsToArea(IronJawsPvE, FillerArea))
 		{
 			return true;
 		}
 
 		if (IronJawsPvE.CanUse(out act, skipStatusProvideCheck: true) && (IronJawsPvE.Target.Target?.WillStatusEnd(30, true, IronJawsPvE.Setting.TargetStatusProvide ?? []) ?? false))
 		{
-			if (StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes) && StatusHelper.PlayerWillStatusEndGCD(1, 1, true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes))
+			if (StatusHelper.PlayerHasStatus(true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes) && StatusHelper.PlayerWillStatusEndGCD(1, 1, true, StatusID.BattleVoice, StatusID.RadiantFinale, StatusID.RagingStrikes)
+				&& !DotPlanner.YieldsToArea(IronJawsPvE, FillerArea))
 			{
 				return true;
 			}
@@ -621,7 +617,8 @@ public sealed partial class BRD_Reborn : BardRotation
 	// Both bites where they are laid at all; a pack and an enemy the settings leave out get none (concept 01, A1603).
 	private bool DotsReadyForBurst => DOTBarrage
 		|| (DOTBoss && AttackTarget?.IsBossFromIcon() != true)
-		|| (AttackTarget?.HasStatus(true, StatusID.Windbite, StatusID.Stormbite) == true && AttackTarget?.HasStatus(true, StatusID.VenomousBite, StatusID.CausticBite) == true)
+		|| (BiteLiesOrNeverComes(StormbitePvE, WindbitePvE, StatusID.Windbite, StatusID.Stormbite)
+			&& BiteLiesOrNeverComes(CausticBitePvE, VenomousBitePvE, StatusID.VenomousBite, StatusID.CausticBite))
 		|| QuickNockPvE.CanUse(out _, skipStatusProvideCheck: true)
 		|| LadonsbitePvE.CanUse(out _, skipStatusProvideCheck: true);
 
@@ -690,31 +687,16 @@ public sealed partial class BRD_Reborn : BardRotation
 
 	private bool BetterBloodletterLogic(out IAction? act)
 	{
-
-		if (HeartbreakShotPvE.CanUse(out act, usedUp: true))
+		act = null;
+		if (!InBurstStatus)
 		{
-			if (InBurstStatus)
-			{
-				return true;
-			}
+			return false;
 		}
 
-		if (RainOfDeathPvE.CanUse(out act, usedUp: true))
-		{
-			if (InBurstStatus)
-			{
-				return true;
-			}
-		}
-
-		if (BloodletterPvE.CanUse(out act, usedUp: true))
-		{
-			if (InBurstStatus)
-			{
-				return true;
-			}
-		}
-		return false;
+		// Rain of Death first, as against the overcap: its own target count says whether it beats the single hit (A1700).
+		return RainOfDeathPvE.CanUse(out act, usedUp: true)
+			|| HeartbreakShotPvE.CanUse(out act, usedUp: true)
+			|| BloodletterPvE.CanUse(out act, usedUp: true);
 	}
 	#endregion
 }

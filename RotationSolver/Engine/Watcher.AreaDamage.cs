@@ -59,13 +59,14 @@ public static partial class Watcher
 		public bool CasterTargetable { get; } = caster is { IsTargetable: true };
 		public bool Strengthened { get; } = caster?.CarriesDamageUp() == true;
 		public DateTime At { get; } = DateTime.UtcNow;
-		public bool OutOfSync { get; } = DataCenter.OutOfContentSync;
+		public string? OutOfSyncReason { get; } = DataCenter.OutOfSyncReason(caster);
+		public bool OutOfSync => OutOfSyncReason != null;
 
 		public Dictionary<ulong, float> Shares { get; } = [];
 
-		// Whom it struck under a vulnerability, and which of those struck are tanks: what the others took is the clean reading
-		// (SoundSum).
-		public HashSet<ulong> Vulnerable { get; } = [];
+		// Whose reading is no clean one - struck under a vulnerability, or the hit blocked or parried -, and which of those
+		// struck are tanks: what the others took is the clean reading (SoundSum).
+		public HashSet<ulong> Unsound { get; } = [];
 		public HashSet<ulong> Tanks { get; } = [];
 		public int BeyondHealth { get; set; }
 		public float HardestBeyond { get; set; }
@@ -104,8 +105,9 @@ public static partial class Watcher
 	// The share is stored unmitigated (A441), as the tankbuster table stores its hits (UnmitigatedScale). Read raw, a raidwide
 	// whose first landing the party took under three mitigations stood too low until a hit under less raised it
 	// (Seelenüberfluss, 26.10.2026: 25 % measured, about 34 % unmitigated, A419).
-	private static void NoteAreaHit(AreaLanding landing, ActionEffectSet set, IBattleChara member, uint amount, IBattleChara? caster)
+	private static void NoteAreaHit(AreaLanding landing, ActionEffectSet set, IBattleChara member, EffectEntry entry, IBattleChara? caster)
 	{
+		var amount = FullAmount(entry);
 		landing.Entries++;
 		if (member.MaxHp == 0)
 		{
@@ -123,11 +125,13 @@ public static partial class Watcher
 			return;
 		}
 
-		var scale = UnmitigatedScale(landing.ActionId, member, caster);
-		var vulnerable = member.CarriesVulnerabilityUp();
+		// Stored for White Mage's pool, the smallest: the same hit is up to 9 % less of a melee's, so a party of melee would
+		// otherwise read an unchanged hit as a weakened one (concept 13, rule 2).
+		var scale = UnmitigatedScale(landing.ActionId, member, caster) * TankbusterTable.HpPool(member);
+		var unsound = member.CarriesVulnerabilityUp() || IsSoftened(entry);
 		if (AbsorbedDamage.Follow(set, member) is not { } hit)
 		{
-			AddAreaShare(landing, id, reported, scale, vulnerable, tank);
+			AddAreaShare(landing, id, reported, scale, unsound, tank);
 			return;
 		}
 
@@ -139,12 +143,16 @@ public static partial class Watcher
 			landing.Absorbed += taken.Share > 0f ? 1 : 0;
 			landing.MostAbsorbed = Math.Max(landing.MostAbsorbed, taken.Share);
 			landing.WithoutLoss += amount == 0 && taken.Share <= 0f && taken.Exact ? 1 : 0;
-			AddAreaShare(landing, id, reported + taken.Share, scale, vulnerable, tank);
+			AddAreaShare(landing, id, reported + taken.Share, scale, unsound, tank);
 			FinishAreaLandings();
 		});
 	}
 
-	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool vulnerable, bool tank)
+	/// <summary>
+	/// Enters what an area hit took from a member, scaled to an unmitigated hit and capped at his whole health; the
+	/// highest value per member stays. Also marks him as giving no clean reading or as a tank. A share of zero is ignored.
+	/// </summary>
+	private static void AddAreaShare(AreaLanding landing, ulong member, float share, float scale, bool unsound, bool tank)
 	{
 		if (share <= 0f)
 		{
@@ -152,9 +160,9 @@ public static partial class Watcher
 		}
 
 		landing.Shares[member] = Math.Max(landing.Shares.GetValueOrDefault(member), Math.Min(1f, Math.Min(1f, share) * scale));
-		if (vulnerable)
+		if (unsound)
 		{
-			_ = landing.Vulnerable.Add(member);
+			_ = landing.Unsound.Add(member);
 		}
 
 		if (tank)
@@ -163,6 +171,10 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>
+	/// Queues a landing of an area action for measurement and processes every one whose absorbed damage is known by
+	/// now.
+	/// </summary>
 	private static void SubmitAreaLanding(AreaLanding landing)
 	{
 		_areaLandings.Add(landing);
@@ -204,6 +216,11 @@ public static partial class Watcher
 		var highest = SeriesShare(landing, out var span, out var sound);
 		var from = landing.IsFollowUp ? $", from #{landing.ActionId}" : string.Empty;
 		var clean = IsCleanAreaReading(landing);
+		if (highest > 0f)
+		{
+			DataCenter.NotePartyHit(highest, landing.Shares.Keys);
+		}
+
 		if (highest > 0f && !landing.OutOfSync)
 		{
 			// The highest share protects the vulnerable member too, so it raises the figure whoever took it; the clean reading is
@@ -213,7 +230,7 @@ public static partial class Watcher
 			if (counts && sound < highest)
 			{
 				OtherConfiguration.MeasureAreaShare(id, sound, true);
-				DefenseTrace.Line($"area cast {landing.Name} #{id}: {highest:P0} unmitigated under a vulnerability, {sound:P0} on the others - the clean reading");
+				DefenseTrace.Line($"area cast {landing.Name} #{id}: {highest:P0} unmitigated under a vulnerability or on a tank, {sound:P0} on the others - the clean reading");
 			}
 
 			RecordAreaSeriesSpan(id, span);
@@ -223,17 +240,15 @@ public static partial class Watcher
 		// A landing that took neither health nor barrier from anyone: an action without damage - Impakt (#36794, Eliminator) put
 		// a damage entry of zero on all four, and unrated it drew Temperance at every cast (A366). Rated 0, it is a small cast;
 		// a later landing with damage raises it, as any rating. From two members on, so one alone does not speak for the party.
+		// Only once nothing followed within a global cooldown: the damage may come as a hit of its own (RateHarmlessLandings).
 		if (highest <= 0f && !landing.IsFollowUp && !landing.OutOfSync && landing.BeyondHealth == 0 && landing.WithoutLoss > 1
 			&& landing.WithoutLoss == landing.Entries && !OtherConfiguration.HostileCastingAreaPotential.ContainsKey(id))
 		{
-			OtherConfiguration.MeasureAreaShare(id, 0f, clean);
-			MarkMeasuredUnmitigated(id);
-			DataCenter.RecordAreaMeasurementOutcome(id, "measured", $" at no damage on {landing.WithoutLoss} party members");
-			DefenseTrace.Line($"area cast {landing.Name} #{id}: neither health nor barrier lost on {landing.WithoutLoss} party members - rated 0 %");
+			_harmlessLandings.Add((landing, clean));
 		}
 		else if (highest > 0f && landing.OutOfSync)
 		{
-			DataCenter.RecordAreaMeasurementOutcome(id, $"not measured - {DataCenter.OutOfContentSyncReason}",
+			DataCenter.RecordAreaMeasurementOutcome(id, $"not measured - {landing.OutOfSyncReason}",
 				$" ({highest:P0} of max HP unmitigated){from}");
 		}
 		else if (highest > 0f)
@@ -257,7 +272,7 @@ public static partial class Watcher
 			DefenseTrace.Line($"follow-up of #{id}: {landing.Name} #{landing.ActionId}, reached you {landing.ReachedPlayer},"
 				+ $" {landing.Damaged} party members damaged, highest {highest:P0} of max HP unmitigated{absorbed}"
 				+ (landing.BeyondHealth > 0 ? $", {landing.BeyondHealth} hit beyond max HP not measured" : string.Empty)
-				+ (highest > 0f && landing.OutOfSync ? $" - not stored, {DataCenter.OutOfContentSyncReason}" : string.Empty));
+				+ (highest > 0f && landing.OutOfSync ? $" - not stored, {landing.OutOfSyncReason}" : string.Empty));
 		}
 		else if (landing.BeyondHealth > 0 || absorbed.Length > 0)
 		{
@@ -317,21 +332,21 @@ public static partial class Watcher
 
 	// A landing that can give a clean reading: no damage up on the caster, and no hit whose absorbed part stayed open - the
 	// mitigation divided out does not know it, and it raises the figure (concept 13, rule 2). A vulnerability raises it as
-	// well, but only for the member who carries it: SoundSum leaves him out.
+	// well, but only for the member who carries it, as a block or a parry lowers it only for his: SoundSum leaves both out.
 	private static bool IsCleanAreaReading(AreaLanding landing)
 		=> !landing.Strengthened && landing.Unconfirmed == 0;
 
-	// The highest sum among the members no landing of the series struck under a vulnerability; 0 where only tanks are left
-	// beside vulnerable ones, whose share of the same hit is smaller than the party's. A vulnerability the hit itself lays
+	// The highest sum among the members no landing of the series struck under a vulnerability, blocked or parried; 0 where
+	// only tanks are left, whose share of the same hit is smaller than the party's. A vulnerability the hit itself lays
 	// counts where it already stands when the effect arrives: one clean reading too few, which only holds a later lowering
 	// back.
 	private static float SoundSum(AreaSeries series)
 	{
 		var sound = 0f;
-		var party = series.Vulnerable.Count == 0;
+		var party = false;
 		foreach (var (member, sum) in series.Sums)
 		{
-			if (!series.Vulnerable.Contains(member))
+			if (!series.Unsound.Contains(member))
 			{
 				sound = Math.Max(sound, sum);
 				party |= !series.Tanks.Contains(member);
@@ -363,8 +378,8 @@ public static partial class Watcher
 		public readonly Dictionary<ulong, float> Sums = [];
 		public readonly Dictionary<ulong, DateTime> LandedBy = [];
 
-		// Whom a landing of it struck under a vulnerability, and which of those struck are tanks (SoundSum).
-		public readonly HashSet<ulong> Vulnerable = [];
+		// Who gives no clean reading, and which of those struck are tanks (SoundSum).
+		public readonly HashSet<ulong> Unsound = [];
 		public readonly HashSet<ulong> Tanks = [];
 
 		// Whether its landings were measured (RecordAreaSeriesSpan): only then is its whole span a reading when it ends.
@@ -379,7 +394,8 @@ public static partial class Watcher
 		public bool Clean = true;
 		public bool Owed;
 
-		// The fight ended or nobody in the party was left alive before it was over: its figures may be a part (A1548).
+		// The fight ended, the caster died or nobody in the party was left alive before it was over: its figures may be a part
+		// (A1548).
 		public bool Cut;
 	}
 
@@ -387,6 +403,12 @@ public static partial class Watcher
 	// counted clean it would spread the readings so far that no rule could ever lower a weakened series. The whole series goes
 	// in clean when it ends (CloseAreaSeries). A single landing of an action not known as a series is its own whole
 	// (concept 13, "Stufe 3", Flächenserien, A1401).
+	/// <summary>
+	/// Returns whether a landing goes in as a clean reading at once: a single landing of an action not known as a
+	/// series does, a running sum of a series does not, as the whole series goes in clean when it ends
+	/// (CloseAreaSeries). Also stores the sum in the open series, whether all its landings were clean, and that the sum
+	/// is owed.
+	/// </summary>
 	private static bool NoteSeriesReading(uint listed, float sound, bool clean)
 	{
 		if (!_areaSeries.TryGetValue(listed, out var series))
@@ -400,6 +422,10 @@ public static partial class Watcher
 		return clean && !series.Owed;
 	}
 
+	/// <summary>
+	/// Stores what a finished series of area hits shows: its span in seconds and, if every landing was clean and it was
+	/// not cut short, its summed damage as a clean reading. Does nothing for a series that was never measured.
+	/// </summary>
 	private static void CloseAreaSeries(uint listed, AreaSeries series)
 	{
 		if (!series.Measured)
@@ -420,9 +446,10 @@ public static partial class Watcher
 	}
 
 	/// <summary>
-	/// Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it any
-	/// more. Asked every frame, so the last series of a fight is measured too. One with a landing whose absorbed part is still
-	/// open waits for it.
+	/// Closes every area series whose last landing lies further back than the action's cast time: nothing can follow it
+	/// any more. Asked every frame, so the last series of a fight is measured too. One with a landing whose absorbed
+	/// part is still open waits for it. Before that, marks as cut short each one during which the fight ended, a caster
+	/// died or nobody in the party was left alive.
 	/// </summary>
 	internal static void CloseEndedAreaSeries()
 	{
@@ -435,7 +462,7 @@ public static partial class Watcher
 		var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
 		foreach (var (listed, series) in _areaSeries)
 		{
-			series.Cut |= cut && (now - series.Last).TotalSeconds <= series.CastSeconds;
+			series.Cut |= (cut || AnyDead(series.LandedBy.Keys)) && (now - series.Last).TotalSeconds <= series.CastSeconds;
 			if ((now - series.Last).TotalSeconds > series.CastSeconds && !HasOpenLanding(listed))
 			{
 				_ = _areaSeries.Remove(listed);
@@ -444,6 +471,27 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>Returns whether the object table shows any of these casters dead.</summary>
+	private static bool AnyDead(Dictionary<ulong, DateTime>.KeyCollection casters)
+	{
+		foreach (var caster in casters)
+		{
+			if (IsDead(caster))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>Whether the object table shows this figure dead; one that is gone from it is not known to be.</summary>
+	internal static bool IsDead(ulong id) => id != 0 && Svc.Objects.SearchById(id) is IBattleChara { IsDead: true };
+
+	/// <summary>
+	/// True while a landing of this listed action still waits for its measurement, so its series must not be closed
+	/// yet.
+	/// </summary>
 	private static bool HasOpenLanding(uint listed)
 	{
 		foreach (var landing in _areaLandings)
@@ -459,6 +507,11 @@ public static partial class Watcher
 
 	// The span is the time from the series' first landing to this one: how long after its first hit the series still hits.
 	// Sound: the highest sum on a member without a vulnerability, 0 without one.
+	/// <summary>
+	/// Adds the landing to its running series, or closes that and starts a new one, and returns the highest damage sum
+	/// on any member, at most 1. span: seconds from the series' first landing to this one. sound: the highest sum on a
+	/// member without a vulnerability, 0 without one.
+	/// </summary>
 	private static float SeriesShare(AreaLanding landing, out float span, out float sound)
 	{
 		var listed = landing.Listed;
@@ -498,7 +551,7 @@ public static partial class Watcher
 			highest = Math.Max(highest, sum);
 		}
 
-		series.Vulnerable.UnionWith(landing.Vulnerable);
+		series.Unsound.UnionWith(landing.Unsound);
 		series.Tanks.UnionWith(landing.Tanks);
 		sound = SoundSum(series);
 		return highest;
@@ -518,16 +571,26 @@ public static partial class Watcher
 
 	private static readonly Dictionary<string, FirstPart> _firstPartByName = [];
 
-	/// <summary>Forgets the casts that wait for a hit of the same name, at the end of a fight.</summary>
+	/// <summary>
+	/// Forgets, at the end of a fight, the casts that wait for a hit of their own or another name, the group hits noted by
+	/// name and the landings without damage that still wait for one: a hit that wipes the party ends the fight itself.
+	/// </summary>
 	internal static void ClearLandings()
 	{
 		lock (_emptyLandingByName)
 		{
 			_emptyLandingByName.Clear();
+			_lastEmptyLanding = null;
 			_firstPartByName.Clear();
+			_lastGroupHitByName.Clear();
+			_harmlessLandings.Clear();
 		}
 	}
 
+	/// <summary>
+	/// Remembers which party members a listed area cast has just reached, under its name, so that a later action of the
+	/// same name can be recognised as its next part. Forgets the name when it reached fewer than two.
+	/// </summary>
 	private static void NoteFirstPart(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
 		var name = action.Name.ToString();
@@ -556,11 +619,9 @@ public static partial class Watcher
 	}
 
 	/// <summary>
-	/// Whether this hit is the second part of a listed area cast that has just hit: the same name, sooner after the last
-	/// part than the cast takes, on every living member the cast reached, two at least. Its damage then belongs to the
-	/// cast: rated by the first part alone, a cast that takes 14 % and 43 % a second later passed as a small one, and the
-	/// group met it without mitigation. A namesake that hits one or two of them is the penalty of a missed mechanic and
-	/// would rate the cast too high for everyone (concept 13, "Treffer unter einer anderen Id als der Cast", A1383).
+	/// Returns whether this hit is the second part of a listed area cast that has just hit, and that cast's id: same
+	/// name, sooner after the last part than the cast takes, on every living member the cast reached, two at least; a
+	/// namesake on one or two is a missed mechanic's penalty. A match restarts the time for a further part.
 	/// </summary>
 	private static bool IsSecondPart(ActionEffectSet set, string name, out uint listed)
 	{
@@ -606,6 +667,10 @@ public static partial class Watcher
 
 	// Whether a landing that missed the player hit at least two others - more than a single target, as in
 	// DataCenter.AreaCastReachesParty.
+	/// <summary>
+	/// Records for an area action that its landing missed the player and hit at least two others, more than a single
+	/// target, as in DataCenter.AreaCastReachesParty; any other landing removes the record.
+	/// </summary>
 	private static void NoteReachedOthers(uint actionId, bool reachedPlayer, int damagedMembers)
 	{
 		if (!reachedPlayer && damagedMembers >= 2)
@@ -619,19 +684,15 @@ public static partial class Watcher
 	}
 
 	/// <summary>
-	/// Reads a same-named hit after an empty landing as that landing: whether it reached the player, for
-	/// "Skip area defence for casts that missed you", and how hard it hit, for the damage table.
+	/// Reads a hit after an empty landing as that landing, under the same name or, within a global cooldown and without
+	/// a cast of its own, under another: whether it reached the player, for "Skip area defence for casts that missed
+	/// you", and how hard it hit, for the damage table. Counts from two party members on, or the player when alone.
 	/// </summary>
-	/// <remarks>
-	/// Without it the empty landing stood as "missed you": the next cast opened no area defence for the hit
-	/// that does come, and the table never rated the cast, so every other rule treated it as unknown. A
-	/// wind-up nothing follows keeps its "missed you", which is right - it hurt nobody. The second part of a cast that
-	/// hit is read the same way (<see cref="IsSecondPart"/>).
-	/// </remarks>
 	private static void RecordFollowUpOfEmptyLanding(ActionEffectSet set, Lumina.Excel.Sheets.Action action,
 		IBattleChara player, bool hitPlayer)
 	{
 		uint listed;
+		int damaged;
 		lock (_emptyLandingByName)
 		{
 			if (!DataCenter.InCombat)
@@ -645,17 +706,22 @@ public static partial class Watcher
 				return;
 			}
 
-			var name = action.Name.ToString();
-			if (!_emptyLandingByName.TryGetValue(name, out listed) && !IsSecondPart(set, name, out listed))
+			// On one of several it is the penalty of a missed mechanic and says nothing about the party.
+			damaged = DamagedPartyMembers(set);
+			if (damaged < 2 && !(hitPlayer && DataCenter.PartyMembers.Count <= 1))
 			{
 				return;
 			}
-		}
 
-		var damaged = DamagedPartyMembers(set);
-		if (damaged == 0 && !hitPlayer)
-		{
-			return;
+			var name = action.Name.ToString();
+			if (_emptyLandingByName.TryGetValue(name, out listed))
+			{
+				_lastEmptyLanding?.NoteNamesake(listed);
+			}
+			else if (!IsSecondPart(set, name, out listed) && !IsHitOfOtherName(action, name, damaged, out listed))
+			{
+				return;
+			}
 		}
 
 		// Reached once is reached: a mechanic resolved in several sets need not hit him in the first.
@@ -681,7 +747,7 @@ public static partial class Watcher
 			{
 				if (effect.TargetID == member.GameObjectId && TryGetDamageEntry(effect, out var entry))
 				{
-					NoteAreaHit(landing, set, member, FullAmount(entry), set.Source as IBattleChara);
+					NoteAreaHit(landing, set, member, entry, set.Source as IBattleChara);
 				}
 			}
 		}
@@ -711,6 +777,10 @@ public static partial class Watcher
 		DataCenter.ScoreSmallCastHold(action, most, DamagedPartyMembers(set));
 	}
 
+	/// <summary>
+	/// Returns the damage an action did to one target as a share of the given maximum HP, all its hits summed; barriers
+	/// are not included. 0 when it was not hit; can exceed 1.
+	/// </summary>
 	private static float DamageShareOn(ActionEffectSet set, ulong targetId, uint denom)
 	{
 		float share = 0;
@@ -729,6 +799,25 @@ public static partial class Watcher
 		}
 
 		return share;
+	}
+
+	// A block or a parry takes part of the hit off, and no status carries it: the reading is smaller than the hit.
+	private static bool IsSoftened(EffectEntry entry)
+		=> entry.type is ActionEffectType.BlockedDamage or ActionEffectType.ParriedDamage;
+
+	/// <summary>Whether any damage an action did to one target was blocked or parried.</summary>
+	private static bool IsSoftenedOn(ActionEffectSet set, ulong targetId)
+	{
+		var softened = false;
+		foreach (var effect in set.TargetEffects)
+		{
+			if (effect.TargetID == targetId)
+			{
+				effect.ForEach(entry => softened |= IsSoftened(entry));
+			}
+		}
+
+		return softened;
 	}
 
 	// The statuses an effect set puts on one target: the entry's value is the status id.
@@ -756,6 +845,12 @@ public static partial class Watcher
 
 	// What an own action did, for OwnHitWatch: the damage on its main target, against the potency its text states; and for
 	// the Blue Mage, whether a spell of the fixed-or-lethal class did anything and which states the targets resisted (A507).
+	/// <summary>
+	/// Hands what an own action did to its watchers: damage on the main target against its stated potency
+	/// (OwnHitWatch), PvP hits, parries, for a tank outside PvP the enemies hit (LoosePack); for the Blue Mage also
+	/// whether a fixed-or-lethal spell did anything, which states were resisted, and interrupts in the Masked
+	/// Carnivale.
+	/// </summary>
 	private static void ObserveOwnHits(ActionEffectSet set, Lumina.Excel.Sheets.Action action)
 	{
 		var mainId = set.Target?.GameObjectId ?? 0;

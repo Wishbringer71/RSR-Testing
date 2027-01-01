@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Text;
 using System.Text.RegularExpressions;
-using Dalamud.Game;
 using ECommons.DalamudServices;
 using ECommons.UIHelpers.AtkReaderImplementations;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
@@ -57,6 +56,10 @@ public partial class BeastmasterRotation
 			=> new() { Hp = 1f, Taken = 1f, Physical = 1f, Magic = 1f, _player = 1f, _familiar = 1f, FamiliarFeed = feed,
 				_share = basis.Share, _auto = basis.Auto };
 
+		/// <summary>
+		/// Multiplies one piece of beast gear into the running factors for maximum HP, damage taken and damage dealt by
+		/// player and familiar; recovery and curing are added up.
+		/// </summary>
 		public void Add(CrucibleGear piece, (float Share, float Physical, float FamiliarPhysical, float CritGain, float Auto) basis)
 		{
 			Hp *= 1f + piece.MaxHp;
@@ -82,7 +85,10 @@ public partial class BeastmasterRotation
 		/// <summary>A1023: what the gear adds to his damage beyond its stats (added and counter damage, statuses).</summary>
 		public void ScalePlayer(float factor) => _player *= factor;
 
-		/// <summary>The team's pace: his share of its damage at his factor, the familiars' at theirs; 1 without gear.</summary>
+		/// <summary>
+		/// Returns the team's pace: the player's share of its damage at his factor, the familiars' share at theirs
+		/// times their feed; 1 without gear only while no feed adds damage, and 1 while no share is measured.
+		/// </summary>
 		public readonly float Pace => _share > 0f ? (_share * _player) + ((1f - _share) * _familiar * FamiliarFeed) : 1f;
 
 		/// <summary>
@@ -208,10 +214,26 @@ public partial class BeastmasterRotation
 	private static (int Run, List<ushort> Gear)? _gearTaken;
 
 	/// <summary>
-	/// K13 (A808): the gear a window of the board shows held - the main HUD, a treasure, the spoils of a fight, a shop - on each
-	/// refresh; it replaces what was known, and each change goes to the trace.
+	/// Stores the gear a window of the board shows held, with its slots, adding every
+	/// piece RSR took from a treasure in this run that no window has listed yet; sets the worn block, TP, recast and
+	/// critical values and ends the no-gear bonus. Does nothing outside the Crucible; traces each change.
 	/// </summary>
 	internal static void NoteGearHeld(List<ushort> gear, int slots)
+	{
+		// From here on the windows alone say whether a listed piece is still worn: it may be sold.
+		if (_gearTaken is { } listed && listed.Run == CrucibleBoard.Run)
+		{
+			_ = listed.Gear.RemoveAll(gear.Contains);
+		}
+
+		StoreGearHeld(gear, slots);
+	}
+
+	/// <summary>
+	/// Stores the gear held, with every piece RSR took from a treasure in this run that no window has listed yet, and what
+	/// follows from it. Does nothing outside the Crucible; traces each change.
+	/// </summary>
+	private static void StoreGearHeld(List<ushort> gear, int slots)
 	{
 		if (!DataCenter.IsInCrucible)
 		{
@@ -317,7 +339,7 @@ public partial class BeastmasterRotation
 			return false;
 		}
 
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
+		_ = EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet);
 		foreach (var id in seen.Gear)
 		{
 			if (sheet?.GetRowOrDefault(id) is { } row && string.Equals(row.Unknown2.ToString(), name, StringComparison.OrdinalIgnoreCase))
@@ -419,11 +441,10 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K13 (A670): what an Auto-potion item (Beast Potion Kit) is worth, as a share of your HP - of what you can still heal,
-	/// <paramref name="healable"/>, the part that would take you below its line, of that the share of the heaviest fight in
-	/// its duration from the start (as the gear gives it), and of that the expected restores: the first sure, each further one
-	/// with the chance the effect did not expire (less under the status it gains from, as held), each at most what is left;
-	/// and that duration and chance.
+	/// Returns what an Auto-potion item is worth as a share of your HP, with its duration and the chance that the
+	/// effect expires at each restore: of what you can still heal, the part below its line, for the share of the
+	/// heaviest fight it lasts, over the expected restores - the first sure, each further one only if the effect
+	/// stayed.
 	/// </summary>
 	private static (float Value, double Seconds, float Expires) AutoPotionValue(CrucibleItem item, List<CrucibleGear> gear,
 		List<ushort> held, float healable, float recovery)
@@ -498,9 +519,9 @@ public partial class BeastmasterRotation
 	private const int ShopSellGearCallback = 4;
 
 	/// <summary>
-	/// A1027 (concept 21, "Plätze über das Brett"): in the last shop - no fight before the final fight - a piece of the pool
-	/// goes for tokens without a purchase: it does nothing after this shop. Not where the pool keeps it from tokens (Habitual
-	/// Hoarder, Walking Armory), not an item while Economic Ethos stands (whether a sale counts as a use is not known).
+	/// True while this is the last shop before the final fight and a piece of the sale pool may go for tokens without a
+	/// purchase: not where the pool keeps it from tokens, not an item while the no-item bonus stands. Whether it can
+	/// still act in the final fight is not checked here.
 	/// </summary>
 	private static bool LastShopSells((ushort Id, bool Gear, int Price, bool ForTokens) piece)
 		=> SpoilsAhead() is 0 && piece.ForTokens && (piece.Gear || !NoItemBonusAtStake);
@@ -563,14 +584,15 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1061: whether a piece can still act in the final fight - gear while worn, an item that heals, protects or raises HP
-	/// in a fight. Not a cure or serum (one the scale gives a worth is never in the pool), a smoke bomb, the
-	/// Blessed Horn (between fights only), or an item for tokens or spoils.
+	/// True when a piece counts as able to act in the final fight: gear while worn, an item that heals, protects,
+	/// cures a familiar or raises HP, or a tome that turns the damage to another kind. False for a cure or serum, a smoke
+	/// bomb, the Blessed Horn, an item for tokens or spoils, and a damage or buff item (never in the sale pool).
 	/// </summary>
 	private static bool ActsInFinalFight(ushort id, bool gear)
 		=> gear || CrucibleItems.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Heal or CrucibleItemKind.AutoPotion
 			or CrucibleItemKind.Mitigate or CrucibleItemKind.NullifyPhysical or CrucibleItemKind.ReflectMagic
-			or CrucibleItemKind.AbsorbElement or CrucibleItemKind.CureFamiliar or CrucibleItemKind.MaxHp;
+			or CrucibleItemKind.AbsorbElement or CrucibleItemKind.CureFamiliar or CrucibleItemKind.MaxHp
+			or CrucibleItemKind.Convert;
 
 	/// <summary>K10: sell what the list sells (A1027), then buy the recommended rows, one at a time, each checked before the next.</summary>
 	public static void RequestCrucibleShop()
@@ -622,6 +644,11 @@ public partial class BeastmasterRotation
 	private const int ShopStockFirstValue = 3;
 	private const int ShopStockRowValues = 5;
 
+	/// <summary>
+	/// Runs every frame for the Crucible shop window: keeps the purchase recommendation current and carries on a
+	/// requested purchase or sale one step at a time, waiting while the game asks for confirmation. Clears everything
+	/// when the shop is closed, in combat or with recommendations off.
+	/// </summary>
 	internal static unsafe void FollowCrucibleShop(bool recommend)
 	{
 		var shop = (AtkUnitBase*)Svc.GameGui.GetAddonByName("XBMContentsItemShop").Address;
@@ -796,17 +823,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		ReadOnlySpan<int> sent = [gear ? ShopSellGearCallback : ShopSellItemCallback, slot];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
 		_shopLastSell = (id, gear, name, HeldCount(id, gear, reader), DateTime.UtcNow);
-		shop->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(shop, [gear ? ShopSellGearCallback : ShopSellItemCallback, slot]);
 		CrucibleShopStatus = Loc.Say($"selling {name}...");
 		DefenseTrace.Line($"crucible shop: selling {name} (slot {slot} of the {(gear ? "gear" : "items")})");
 	}
@@ -878,6 +896,31 @@ public partial class BeastmasterRotation
 			: null;
 	}
 
+	/// <summary>The items in the board's inventory and its slots; none off a board.</summary>
+	private static unsafe void ReadInventory(out List<ushort> heldItems, out int slots)
+	{
+		heldItems = [];
+		slots = 0;
+		var crucible = CrucibleInventory();
+		if (crucible == null)
+		{
+			return;
+		}
+
+		slots = crucible->Inventory.Length;
+		for (var i = 0; i < slots; i++)
+		{
+			if (crucible->Inventory[i].ItemId != 0)
+			{
+				heldItems.Add(crucible->Inventory[i].ItemId);
+			}
+		}
+	}
+
+	/// <summary>
+	/// Takes the next step of the requested purchases: confirms the last one or stops when it did not go through, drops
+	/// rows no longer recommended, stops when something must be sold first, else sends the buy click for one row.
+	/// </summary>
 	private static unsafe void BuyNext(AtkUnitBase* shop, List<ReaderXBMContentsItemShop.StockEntry> stock, List<int> wanted)
 	{
 		if (_shopLastBuy is { } last)
@@ -965,25 +1008,14 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		ReadOnlySpan<int> sent = [ShopBuyCallback, row];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		shop->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(shop, [ShopBuyCallback, row]);
 		_shopLastBuy = (row, DateTime.UtcNow);
 	}
 
 	/// <summary>
-	/// K10 (A569, A570): the purchases, safety first, while tokens and slots last: a second life while none is held; cover
-	/// against each status of the board's fights that ends in death; protective and healing gear by the HP the player comes
-	/// out with from a stretch of fights that ends with the heaviest; cover against the other statuses of the board's fights
-	/// that take control; healing items, the strongest first; protective items. Never feed, never gear that inflicts a status
-	/// on its bearer, nothing for damage.
+	/// Weighs the open shop when tokens, holdings or loads changed and sets the recommended purchases, sales, feed and
+	/// tokens left: second life, a fallen familiar's horn, cover against statuses that kill, then that take control,
+	/// then gear and items by HP per token. While the no-spending bonus is kept, only cover against death.
 	/// </summary>
 	private static unsafe void RecommendPurchases(ReaderXBMContentsItemShop reader, List<ReaderXBMContentsItemShop.StockEntry> stock)
 	{
@@ -991,21 +1023,7 @@ public partial class BeastmasterRotation
 		var gear = CrucibleGearTable;
 
 		// What is held: the items in the director's ten slots, the gear the shop lists as owned.
-		var heldItems = new List<ushort>();
-		var itemSlots = 0;
-		var director = EventFramework.Instance() is var framework && framework != null ? framework->GetInstanceContentDirector() : null;
-		if (director != null && director->InstanceContentType == InstanceContentType.CrucibleOfTheUnbroken)
-		{
-			var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
-			itemSlots = crucible->Inventory.Length;
-			for (var i = 0; i < itemSlots; i++)
-			{
-				if (crucible->Inventory[i].ItemId != 0)
-				{
-					heldItems.Add(crucible->Inventory[i].ItemId);
-				}
-			}
-		}
+		ReadInventory(out var heldItems, out var itemSlots);
 
 		var gearSlots = 0;
 		var listed = new List<ushort>();
@@ -1400,9 +1418,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 and K13 (A569, A570, A578): the offers in the order safety asks - see <see cref="RecommendPurchases"/> - as far as
-	/// <paramref name="budget"/>, the slots and <paramref name="maxPicks"/> go. <paramref name="owned"/> and
-	/// <paramref name="heldItems"/> grow with each pick. <paramref name="spentAll"/> is what the picks cost together.
+	/// Returns the offers to take in the order safety asks, within budget, slots and maxPicks; with measured fights
+	/// gear and items share one scale, and it may also choose held pieces to sell. owned and heldItems change with
+	/// picks and sales; spentAll is what the picks cost less what those sales bring.
 	/// </summary>
 	private static unsafe List<CrucibleShopPick> RankOffers(List<(int Row, ushort Item, int Price)> offers, int budget, int maxPicks,
 		List<CrucibleGear> owned, int gearSlots, List<ushort> heldItems, int itemSlots, uint board, out int spentAll, bool oneScale = false,
@@ -1644,7 +1662,7 @@ public partial class BeastmasterRotation
 			foreach (var ailment in harms)
 			{
 				var name = StatusName(ailment);
-				if (StatusHelper.EndsInDeath((StatusID)ailment) != death || name.Length == 0 || Covered(name))
+				if (StatusHelper.EndsInDeath((StatusID)ailment) != death || name.Length == 0 || CoversAilment(owned, heldItems, name))
 				{
 					continue;
 				}
@@ -1809,9 +1827,7 @@ public partial class BeastmasterRotation
 				var open = new List<(int Row, ushort Item, int Price)>();
 				foreach (var offer in offers)
 				{
-					if (!bought.Contains(offer.Row) && !passed.Contains(offer.Row) && offer.Price <= tokens
-						&& (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
-							: items.ContainsKey(offer.Item) && itemsLeft > 0))
+					if (!bought.Contains(offer.Row) && !passed.Contains(offer.Row) && Buyable(offer, tokens, gearLeft, itemsLeft))
 					{
 						open.Add(offer);
 					}
@@ -1891,6 +1907,11 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		// What the tokens left pay for and a free slot of its kind takes; never gear that harms its bearer.
+		bool Buyable((int Row, ushort Item, int Price) offer, int tokens, int gearLeft, int itemsLeft)
+			=> offer.Price <= tokens && (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
+				: items.ContainsKey(offer.Item) && itemsLeft > 0);
+
 		(List<(int Row, ushort Item, int Price, float Value, Phrase Why)> Chosen, float Value, int Cost) ScaleFrom(int seed)
 		{
 			var chosen = new List<(int Row, ushort Item, int Price, float Value, Phrase Why)>();
@@ -1911,9 +1932,7 @@ public partial class BeastmasterRotation
 				{
 					// A668: every item, the scale weighs what it brings - a serum heals once a crimson ribbon is chosen, a buff
 					// counts what it adds to an item held.
-					if (!bought.Contains(offer.Row) && !chosen.Exists(c => c.Row == offer.Row) && offer.Price <= tokens
-						&& (gear.TryGetValue(offer.Item, out var piece) ? !piece.SelfHarm && gearLeft > 0
-							: items.ContainsKey(offer.Item) && itemsLeft > 0))
+					if (!bought.Contains(offer.Row) && !chosen.Exists(c => c.Row == offer.Row) && Buyable(offer, tokens, gearLeft, itemsLeft))
 					{
 						open.Add(offer);
 					}
@@ -2065,28 +2084,6 @@ public partial class BeastmasterRotation
 			return true;
 		}
 
-		bool Covered(string ailment)
-		{
-			foreach (var piece in owned)
-			{
-				if (GearResistsAilment(piece, ailment))
-				{
-					return true;
-				}
-			}
-
-			foreach (var id in heldItems)
-			{
-				if (items.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ResistAilment && item.Status.Length > 0
-					&& ailment.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
-				{
-					return true;
-				}
-			}
-
-			return false;
-		}
-
 		List<(int Row, ushort Item, int Price)> ByValue(List<(int Row, ushort Item, int Price)> all,
 			Func<(int Row, ushort Item, int Price), float> value)
 		{
@@ -2110,6 +2107,10 @@ public partial class BeastmasterRotation
 		return value.Left > than.Left || (value.Left == than.Left && value.Effective > than.Effective);
 	}
 
+	/// <summary>
+	/// True when the gear piece makes immune to the ailment; the names match when either contains the other, case
+	/// ignored.
+	/// </summary>
 	private static bool GearResistsAilment(CrucibleGear piece, string ailment)
 	{
 		foreach (var resisted in piece.Resists)
@@ -2130,10 +2131,9 @@ public partial class BeastmasterRotation
 		float HeavyOther, float Healed, float Stretch);
 
 	/// <summary>
-	/// The load of the board's fights for <paramref name="owned"/> (K10 step 3), from their enemies' sheet strength against
-	/// intelligence - every fight of the Crucible while the board is not known -, and the statuses that take control or kill in the
-	/// fights still reachable on the way (A1011: a serum against the Catoblepas of fight 17 was kept on a way without it); all
-	/// of the board's while the way is not read.
+	/// Returns the load the gear is weighed against: the measured fights taken back to no gear, or before the first a
+	/// full HP bar split by the enemies' sheet strength against intelligence (every Crucible fight while the board is
+	/// unknown). harms: the statuses that take control or kill in fights still reachable, else all of the board's.
 	/// </summary>
 	private static ShopLoad BoardLoad(List<CrucibleGear> owned, uint board, out HashSet<uint> harms)
 	{
@@ -2164,8 +2164,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 step 3 (A570): the measured fights taken back to the player without his gear; before the first, a fight counts as
-	/// a full HP bar split by the board's enemies' strength against intelligence, and without a measured stretch one fight.
+	/// Returns the measured fights taken back to the player without his gear and sets the shop's basis text; before the
+	/// first measurement, or without a player, a fight counts as a full HP bar split by the board's enemies' strength
+	/// against intelligence, and without a measured stretch one fight.
 	/// </summary>
 	private static ShopLoad LoadOf(List<CrucibleGear> owned, (CrucibleBoard.FightLoad Mean, CrucibleBoard.FightLoad Heaviest, bool HereOnly)? loads,
 		float strength, float intelligence, float stretch, bool boardKnown)
@@ -2206,17 +2207,10 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K10 step 3 (A570), with <paramref name="gear"/> held: the share of his maximum HP the player comes out with from a
-	/// stretch of fights that ends with the heaviest - each fight before it costs its mean damage less his own healing and
-	/// the HP back at its end, the heaviest its damage less his healing -, and his effective HP against the heaviest fight's
-	/// mix. Pieces multiply (concept 21, K10 Laden: an assumption, as is evasion as a chance to escape a physical hit).
-	/// </summary>
-	/// <summary>
-	/// K13 (A656): every offer on one scale - the share of your HP it brings over the rest of the board. Gear: the damage it
-	/// prevents in the fights left on the shortest way to the final fight (mean load for a fight, heaviest for elite and boss),
-	/// its extra healing on the healing items held, its recovery after each fight up to what a fight costs. A healing item: its
-	/// heal with your gear's extra healing. A protective item: its share of your heaviest fight. What the scale does not
-	/// measure is named, not left out.
+	/// Weighs every offer on one scale, the share of your HP it brings over the rest of the board: gear by damage
+	/// prevented in the fights left, its healing and other yield; healing, of gear and items alike, at most what can
+	/// still be needed, one demand counted once per piece; a protective item by its share of the heaviest fight. What
+	/// is not measured is named; harmful gear counts 0.
 	/// </summary>
 	private static List<(int Row, ushort Item, float Value, Phrase Why)> OfferScale(List<(int Row, ushort Item, int Price)> offers,
 		List<CrucibleGear> owned, ShopLoad load, List<ushort> heldItems, float healedChosen)
@@ -2316,10 +2310,15 @@ public partial class BeastmasterRotation
 				List<CrucibleGear> withPiece = [.. owned, piece];
 				var with = RawLoad(withPiece, load);
 				var prevented = Math.Max(0f, (normal * (now.Mean - with.Mean)) + (heavy * (now.Heavy - with.Heavy)));
-				var healing = piece.Recovery * held;
 				var curing = piece.Curing > 0f
 					? (normal * Math.Min(piece.Curing, with.Mean)) + (heavy * Math.Min(piece.Curing, with.Heavy))
 					: 0f;
+
+				// A1759: what you can still heal is one demand - the damage the piece prevents and what it heals after the fights
+				// come off first, then each further heal counts only up to what the ones before it left.
+				var need = Math.Max(0f, healable - prevented - curing);
+				var healing = Math.Min(piece.Recovery * held, need);
+				need -= healing;
 
 				// A668: what the piece lets the items held do - heal (a soul serum with a crimson ribbon), up to what you can
 				// still heal, or stand longer (a tannin with an ice shield), on the heaviest fight with the piece.
@@ -2351,7 +2350,7 @@ public partial class BeastmasterRotation
 					}
 				}
 
-				var healingEnabled = Math.Min(enabled * (1f + with.Recovery), healable);
+				var healingEnabled = Math.Min(enabled * (1f + with.Recovery), need);
 
 				// A669: an item at each rest (Chemist's Satchel) - the least it can be, at each campsite on every way to the
 				// final fight, up to what you can still heal besides.
@@ -2361,7 +2360,7 @@ public partial class BeastmasterRotation
 				{
 					rests = campsites;
 					restHealing = Math.Min(campsites * LeastHealOf(piece.RestItem) * (1f + with.Recovery),
-						Math.Max(0f, healable - healingEnabled));
+						need - healingEnabled);
 				}
 
 				// A671: an offered escape the way window tells you to take spares that fight - its chance on every enemy fight on
@@ -2421,7 +2420,7 @@ public partial class BeastmasterRotation
 						+ $"at {_valuePerToken:P2} a token: ~{bought:P0}"));
 				}
 
-				var poison = GearResistsAilment(piece, PoisonName) && !CoversPoison(owned, heldItems) ? PoisonAhead() : 0f;
+				var poison = GearResistsAilment(piece, PoisonName) && !CoversAilment(owned, heldItems, PoisonName) ? PoisonAhead() : 0f;
 				if (poison > 0f)
 				{
 					parts.Add(Loc.Say($"keeps poison off you: ~{poison:P0} on the way"));
@@ -2475,7 +2474,7 @@ public partial class BeastmasterRotation
 				// A1255: a serum against poison keeps one fight's off; an antidote heals in a fight that poisons you.
 				var ward = value > 0f ? 0f
 					: item.Kind == CrucibleItemKind.ResistAilment && PoisonName.Contains(item.Status, StringComparison.OrdinalIgnoreCase)
-						&& item.Status.Length > 0 && !CoversPoison(owned, heldItems) ? Math.Min(PoisonShare, PoisonAhead())
+						&& item.Status.Length > 0 && !CoversAilment(owned, heldItems, PoisonName) ? Math.Min(PoisonShare, PoisonAhead())
 					: item.Kind == CrucibleItemKind.CurePoison && !HoldsKind(heldItems, CrucibleItemKind.CurePoison) && PoisonAhead() > 0f
 						? Math.Min(item.Value * (1f + now.Recovery), healLine) : 0f;
 				value += ward;
@@ -2590,11 +2589,12 @@ public partial class BeastmasterRotation
 		}) ?? 0f;
 	}
 
-	private static bool CoversPoison(List<CrucibleGear> gear, List<ushort> heldItems)
+	/// <summary>True when a worn piece of gear or a held resistance item protects against the ailment.</summary>
+	private static bool CoversAilment(List<CrucibleGear> gear, List<ushort> heldItems, string ailment)
 	{
 		foreach (var piece in gear)
 		{
-			if (GearResistsAilment(piece, PoisonName))
+			if (GearResistsAilment(piece, ailment))
 			{
 				return true;
 			}
@@ -2603,7 +2603,7 @@ public partial class BeastmasterRotation
 		foreach (var id in heldItems)
 		{
 			if (CrucibleItems.TryGetValue(id, out var item) && item.Kind == CrucibleItemKind.ResistAilment && item.Status.Length > 0
-				&& PoisonName.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
+				&& ailment.Contains(item.Status, StringComparison.OrdinalIgnoreCase))
 			{
 				return true;
 			}
@@ -2612,6 +2612,7 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	/// <summary>True when any of the held items is of the given kind.</summary>
 	private static bool HoldsKind(List<ushort> heldItems, CrucibleItemKind kind)
 	{
 		foreach (var id in heldItems)
@@ -2630,7 +2631,8 @@ public partial class BeastmasterRotation
 	// accumulation, rapid recast, movement) and the resistances steps 2 and 4 weigh.
 	private static string UncountedEffects(ushort id)
 	{
-		var text = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English)?.GetRowOrDefault(id)?.Unknown3.ToString();
+		_ = EnglishSheet.TryRow<Lumina.Excel.Sheets.XBMItem>(id, out var row);
+		var text = row?.Unknown3.ToString();
 		if (string.IsNullOrEmpty(text))
 		{
 			return string.Empty;
@@ -2779,6 +2781,10 @@ public partial class BeastmasterRotation
 			: ClientItemName(id, $"#{id}");
 	}
 
+	/// <summary>
+	/// Rates a gear set against a board load: the share of HP left at the end of the stretch between rests, which can
+	/// be negative, and an effective HP factor against the heaviest hits, or in general when none is measured.
+	/// </summary>
 	private static (float Left, float Effective) ShopValue(List<CrucibleGear> gear, ShopLoad load)
 	{
 		var fold = Fold(gear);
@@ -2863,7 +2869,7 @@ public partial class BeastmasterRotation
 
 	private static Dictionary<ushort, CrucibleFeed>? _crucibleFeed;
 	private static string _feedTraced = string.Empty;
-	private static Dictionary<ushort, CrucibleFeed> CrucibleFeedTable => _crucibleFeed ??= ReadCrucibleFeed();
+	private static Dictionary<ushort, CrucibleFeed> CrucibleFeedTable => (_crucibleFeed ??= ReadCrucibleFeed()) ?? [];
 
 	// K14 (A657, A662): each familiar's feed slots as the familiar window last showed them in this run - how many it holds, how
 	// many it can hold, which - and its name in the client's language; counted up at each change for the shop's key.
@@ -3003,6 +3009,10 @@ public partial class BeastmasterRotation
 	private readonly record struct FeedContext(float Physical, float Magic, float Other, Dictionary<BeastmasterPet, float> Shares,
 		Dictionary<BeastmasterPet, string> Health);
 
+	/// <summary>
+	/// Collects what choosing feed needs: the physical and magic share of the final fight's enemies, or all as other
+	/// damage when they are unknown, and each team familiar's current HP share.
+	/// </summary>
 	private static unsafe FeedContext ReadFeedContext()
 	{
 		float strength = 0f, intelligence = 0f;
@@ -3037,6 +3047,10 @@ public partial class BeastmasterRotation
 
 	// K14 (A662): a familiar as the familiar window shows it - its name and HP ("Kolibri 374/487") - so that it is not taken
 	// for one of a like name.
+	/// <summary>
+	/// Returns a familiar's name with its HP as last measured leaving a fight, which can be ahead of what the familiar
+	/// window shows; the name alone while its HP is not known.
+	/// </summary>
 	private static string Shown(BeastmasterPet pet, FeedContext context)
 	{
 		return context.Health.TryGetValue(pet, out var hp) ? $"{FamiliarName(pet)} {hp}" : FamiliarName(pet);
@@ -3162,6 +3176,7 @@ public partial class BeastmasterRotation
 		return best;
 	}
 
+	/// <summary>True when the list of eaten feeds already contains one with exactly this name.</summary>
 	private static bool AteAlready(List<CrucibleFeed> eaten, string name)
 	{
 		foreach (var feed in eaten)
@@ -3178,6 +3193,11 @@ public partial class BeastmasterRotation
 	// K14 (A631, A657): for the free feed slots of the final fight's plan, healers and protectors first, the feed on offer
 	// that keeps each familiar longest in the final fight on top of what it holds - a slot each in turn - then what adds only
 	// damage. Never a feed that adds neither, never one that harms its eater.
+	/// <summary>
+	/// Sets the feed list and note for the final fight's plan: piece by piece, each feed where it gains most, healers
+	/// and protectors first until none of them gains, then the others, then feed that adds only damage. No feed while
+	/// the no-feed bonus stands and the run needs none; never one that harms its eater.
+	/// </summary>
 	private static void RecommendFeed(List<(int Row, ushort Item, int Price)> offers, int left)
 	{
 		var feeds = CrucibleFeedTable;
@@ -3264,8 +3284,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K14 (A631, A657): for the feed being given, the familiar of the final fight's plan with a free feed slot - as the
-	/// window shows them now - it keeps longest, else the one it adds most damage to; or why none.
+	/// Returns the text for whom a feed goes to: the healer or protector it gains most for, another familiar only where
+	/// none of them gains, then the one whose damage it raises most; or why it goes to none.
 	/// </summary>
 	internal static Phrase FeedTargetText(ushort item)
 	{
@@ -3308,55 +3328,96 @@ public partial class BeastmasterRotation
 			: Loc.Say($"Feed {name}: it adds no HP or counted damage to a familiar of the final fight's plan with a free feed slot.");
 	}
 
-	private static Dictionary<ushort, CrucibleFeed> ReadCrucibleFeed()
+	/// <summary>The stats an item's text changes, as shares; what lowers the damage taken counts as positive (A830).</summary>
+	private record struct StatedStats(float MaxHp, float Taken, float Physical, float Magic, float Evasion, float Movement, float Slow,
+		float Dealt, float PhysicalDealt, float MagicDealt, float Crit, float Haste);
+
+	/// <summary>
+	/// Sums the stat changes an item's English text states ("Maximum HP +10%"). Whole words only: "Physical Damage Dealt
+	/// +25%" (Egg Simular) is no "Damage Dealt".
+	/// </summary>
+	private static StatedStats ReadStats(string text)
 	{
-		var feeds = new Dictionary<ushort, CrucibleFeed>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		var kinds = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItemType>(ClientLanguage.English);
-		if (sheet == null || kinds == null)
+		var stats = new StatedStats();
+		foreach (Match stat in GearStat.Matches(text))
 		{
-			return feeds;
+			var share = Percent(stat.Groups["share"].Value) * (stat.Groups["sign"].Value == "-" ? -1f : 1f);
+			switch (stat.Groups["stat"].Value)
+			{
+				case "Maximum HP": stats.MaxHp += share; break;
+				case "Damage Taken": stats.Taken -= share; break;
+				case "Physical Vulnerability": stats.Physical -= share; break;
+				case "Magic Vulnerability": stats.Magic -= share; break;
+				case "Evasion": stats.Evasion += share; break;
+				case "Movement Speed": stats.Movement += share; break;
+				case "Damage Dealt": stats.Dealt += share; break;
+				case "Physical Damage Dealt": stats.PhysicalDealt += share; break;
+				case "Magic Damage Dealt": stats.MagicDealt += share; break;
+				case "Critical Hit Rate": stats.Crit += share; break;
+				case "Haste": stats.Haste += share; break;
+				default: stats.Slow += share; break;
+			}
 		}
 
-		var feedKind = uint.MaxValue;
+		return stats;
+	}
+
+	/// <summary>A share as a ratio, from the digits of a percentage; 0 when they are none.</summary>
+	private static float Percent(string digits)
+	{
+		_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
+		return percent / 100f;
+	}
+
+	/// <summary>
+	/// The rows of the English XBMItem sheet whose kind - XBMItemType, Lumina's Unknown13 - has this English name; null when a
+	/// sheet could not be read.
+	/// </summary>
+	private static List<Lumina.Excel.Sheets.XBMItem>? ItemsOfKind(string name)
+	{
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet) || !EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItemType>(out var kinds))
+		{
+			return null;
+		}
+
+		var wanted = uint.MaxValue;
 		foreach (var kind in kinds)
 		{
-			if (kind.Unknown0.ToString() == "Feed")
+			if (kind.Unknown0.ToString() == name)
 			{
-				feedKind = kind.RowId;
+				wanted = kind.RowId;
 			}
 		}
 
+		var rows = new List<Lumina.Excel.Sheets.XBMItem>();
 		foreach (var row in sheet)
 		{
-			if (row.Unknown13 != feedKind)
+			if (row.Unknown13 == wanted)
 			{
-				continue;
+				rows.Add(row);
 			}
+		}
 
+		return rows;
+	}
+
+	/// <summary>
+	/// Reads every familiar feed from the English XBMItem sheet: stat changes as shares, HP restored, self-harm,
+	/// special effects and the kins it suits. Reductions of damage taken count as positive; null when a sheet could not
+	/// be read.
+	/// </summary>
+	private static Dictionary<ushort, CrucibleFeed>? ReadCrucibleFeed()
+	{
+		var feeds = new Dictionary<ushort, CrucibleFeed>();
+		if (ItemsOfKind("Feed") is not { } rows)
+		{
+			return null;
+		}
+
+		foreach (var row in rows)
+		{
 			var text = row.Unknown3.ToString();
-			float maxHp = 0f, taken = 0f, physical = 0f, magic = 0f, evasion = 0f, damage = 0f;
-			float physicalDealt = 0f, magicDealt = 0f, crit = 0f, haste = 0f;
-			foreach (Match stat in GearStat.Matches(text))
-			{
-				var share = Percent(stat.Groups["share"].Value) * (stat.Groups["sign"].Value == "-" ? -1f : 1f);
-				switch (stat.Groups["stat"].Value)
-				{
-					case "Maximum HP": maxHp += share; break;
-					case "Damage Taken": taken -= share; break;
-					case "Physical Vulnerability": physical -= share; break;
-					case "Magic Vulnerability": magic -= share; break;
-					case "Evasion": evasion += share; break;
-
-					// A830: whole words only - "Physical Damage Dealt +25%" (Egg Simular) is no "Damage Dealt".
-					case "Damage Dealt": damage += share; break;
-					case "Physical Damage Dealt": physicalDealt += share; break;
-					case "Magic Damage Dealt": magicDealt += share; break;
-					case "Critical Hit Rate": crit += share; break;
-					case "Haste": haste += share; break;
-					default: break;
-				}
-			}
+			var stats = ReadStats(text);
 
 			var kins = new HashSet<string>();
 			if (FeedKins.Match(text) is { Success: true } suits)
@@ -3371,73 +3432,35 @@ public partial class BeastmasterRotation
 				}
 			}
 
-			feeds[(ushort)row.RowId] = new CrucibleFeed(row.Unknown2.ToString(), maxHp, taken, physical, magic, evasion,
-				FeedRestore.Match(text) is { Success: true } restore ? Percent(restore.Groups["share"].Value) : 0f, damage,
+			feeds[(ushort)row.RowId] = new CrucibleFeed(row.Unknown2.ToString(), stats.MaxHp, stats.Taken, stats.Physical, stats.Magic, stats.Evasion,
+				FeedRestore.Match(text) is { Success: true } restore ? Percent(restore.Groups["share"].Value) : 0f, stats.Dealt,
 				GearSelfHarm.IsMatch(text) || text.Contains("on self", StringComparison.Ordinal),
 				text.Contains(FeedPreservesText, StringComparison.Ordinal), kins,
-				text.Contains(FeedFillsAtRestText, StringComparison.Ordinal), physicalDealt, magicDealt, crit, haste);
+				text.Contains(FeedFillsAtRestText, StringComparison.Ordinal), stats.PhysicalDealt, stats.MagicDealt, stats.Crit, stats.Haste);
 		}
 
 		return feeds;
-
-		static float Percent(string digits)
-		{
-			_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
-			return percent / 100f;
-		}
 	}
 
-	private static Dictionary<ushort, CrucibleGear> CrucibleGearTable => _crucibleGear ??= ReadCrucibleGear();
+	private static Dictionary<ushort, CrucibleGear> CrucibleGearTable => (_crucibleGear ??= ReadCrucibleGear()) ?? [];
 
-	private static Dictionary<ushort, CrucibleGear> ReadCrucibleGear()
+	/// <summary>
+	/// Reads every piece of beast gear from the English XBMItem sheet: stat changes as shares, resisted ailments,
+	/// revival, statuses granted on events and other effects. Reductions of damage taken count as positive; null when
+	/// a sheet could not be read.
+	/// </summary>
+	private static Dictionary<ushort, CrucibleGear>? ReadCrucibleGear()
 	{
 		var gear = new Dictionary<ushort, CrucibleGear>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		var kinds = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItemType>(ClientLanguage.English);
-		if (sheet == null || kinds == null)
+		if (ItemsOfKind("Beast Gear") is not { } rows)
 		{
-			return gear;
+			return null;
 		}
 
-		// The kind of an item is its XBMItemType (Lumina's Unknown13): beast gear by the English name of that row.
-		var gearKind = uint.MaxValue;
-		foreach (var kind in kinds)
+		foreach (var row in rows)
 		{
-			if (kind.Unknown0.ToString() == "Beast Gear")
-			{
-				gearKind = kind.RowId;
-			}
-		}
-
-		foreach (var row in sheet)
-		{
-			if (row.Unknown13 != gearKind)
-			{
-				continue;
-			}
-
 			var text = row.Unknown3.ToString();
-			float maxHp = 0f, taken = 0f, physical = 0f, magic = 0f, evasion = 0f, movement = 0f, slow = 0f;
-			float dealt = 0f, physicalDealt = 0f, magicDealt = 0f, crit = 0f, haste = 0f;
-			foreach (Match stat in GearStat.Matches(text))
-			{
-				var share = Percent(stat.Groups["share"].Value) * (stat.Groups["sign"].Value == "-" ? -1f : 1f);
-				switch (stat.Groups["stat"].Value)
-				{
-					case "Maximum HP": maxHp += share; break;
-					case "Damage Taken": taken -= share; break;
-					case "Physical Vulnerability": physical -= share; break;
-					case "Magic Vulnerability": magic -= share; break;
-					case "Evasion": evasion += share; break;
-					case "Movement Speed": movement += share; break;
-					case "Damage Dealt": dealt += share; break;
-					case "Physical Damage Dealt": physicalDealt += share; break;
-					case "Magic Damage Dealt": magicDealt += share; break;
-					case "Critical Hit Rate": crit += share; break;
-					case "Haste": haste += share; break;
-					default: slow += share; break;
-				}
-			}
+			var stats = ReadStats(text);
 
 			var resists = new List<string>();
 			foreach (Match resist in GearResists.Matches(text))
@@ -3448,7 +3471,8 @@ public partial class BeastmasterRotation
 			var kill = GearKillStack.Match(text);
 			var absorb = ReadAbsorb(text);
 			var procs = ReadProcs(text);
-			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ToString(), maxHp, taken, physical, magic, evasion, movement, slow,
+			gear[(ushort)row.RowId] = new CrucibleGear(row.Unknown2.ToString(), stats.MaxHp, stats.Taken, stats.Physical, stats.Magic, stats.Evasion,
+				stats.Movement, stats.Slow,
 				GearRecovery.Match(text) is { Success: true } recovery ? Percent(recovery.Groups["share"].Value) : 0f,
 				GearCuring.Match(text) is { Success: true } curing ? Percent(curing.Groups["share"].Value) : 0f,
 				text.StartsWith("Revives beastmaster upon KO", StringComparison.Ordinal), GearSelfHarm.IsMatch(text), resists,
@@ -3458,19 +3482,13 @@ public partial class BeastmasterRotation
 				kill.Success ? kill.Groups["status"].Value : string.Empty,
 				kill.Success ? Percent(kill.Groups["share"].Value) : 0f,
 				kill.Success ? CountOf(kill.Groups["max"].Value) : 0,
-				dealt, physicalDealt, magicDealt, crit, haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
+				stats.Dealt, stats.PhysicalDealt, stats.MagicDealt, stats.Crit, stats.Haste, text.Contains(AlsoFamiliarText, StringComparison.Ordinal),
 				ReadBlockStrength(text), absorb.Chance, absorb.Aspect, procs.Count > 0 ? procs : null,
 				PotencyOf(GearAutoAdd, text), PotencyOf(GearCounter, text), ShareOf(GearLootRate, text), ShareOf(GearTokenRate, text),
 				ShareOf(GearTPAccumulation, text), ShareOf(GearTPRecover, text), ShareOf(GearRapidRecast, text), PotencyOf(GearCritPower, text));
 		}
 
 		return gear;
-
-		static float Percent(string digits)
-		{
-			_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
-			return percent / 100f;
-		}
 
 		// A671: a count as the text writes it ("two"), by the words the item texts use (CountWords).
 		static int CountOf(string count)

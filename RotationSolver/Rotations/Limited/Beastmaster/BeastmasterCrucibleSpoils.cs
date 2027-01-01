@@ -76,6 +76,10 @@ public partial class BeastmasterRotation
 		static bool IsTrue(AtkValue value) => value.Type == AtkValueType.Bool && value.Byte != 0;
 	}
 
+	/// <summary>
+	/// Marks for each spoil after a Crucible fight whether to take it and why, by bonus, safety, free slots or a trade
+	/// for a weaker piece held, and sets the take-all recommendation. Recomputes only when offers or holdings change.
+	/// </summary>
 	private static void RecommendSpoils(List<(int Row, ushort Item, int Price)> offers)
 	{
 		ReadHoldings(out var heldItems, out var itemSlots, out var owned, out var gearSlots, out var board);

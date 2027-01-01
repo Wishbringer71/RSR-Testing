@@ -15,6 +15,11 @@ public static partial class Watcher
 {
 	// Concept 03, "Zielart ohne Tank und Heiler" (A541, A582): an enemy's damage on the player, the party members and the
 	// player's own objects, and its heals on other enemies, into its danger per second.
+	/// <summary>
+	/// Adds an enemy's damage on the player, party members and the player's own objects, and its heals on other
+	/// enemies, to its danger per second. Also notes the hit bursts on the player and his objects, every hit on a
+	/// member for the floor of heals over time, and in the Crucible what the player takes, nullifies or evades.
+	/// </summary>
 	private static void RecordEnemyDanger(ActionEffectSet set, IBattleChara source, IBattleChara player)
 	{
 		foreach (var effect in set.TargetEffects)
@@ -99,19 +104,25 @@ public static partial class Watcher
 		var marks = HarmfulCast.None;
 		var shown = 0u;
 		var reached = HarmfulCast.None;
+		var harmedOutside = false;
+		var aimedAt = TankbusterTable.AimedAtPlayer(source.GameObjectId, action.RowId);
 		foreach (var effect in set.TargetEffects)
 		{
 			var onYourSide = IsOnYourSide(effect.TargetID, player);
 			var onEnemy = !onYourSide && DataCenter.AllHostileTargetIds.Contains(effect.TargetID);
 			if (!onYourSide && !onEnemy)
 			{
+				harmedOutside = harmedOutside || LaysHarmfulStatus(effect, statuses);
 				continue;
 			}
 
 			// Stage 7 (concept 13, A1049): where each mark could have shown. A status on a member only where the hit did
-			// damage - turned away by an invulnerability, an evasion or a resistance, it may have kept the status off; aid to
-			// an enemy on any target, since a status on the caster comes with the entry of whoever the effect names.
-			reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
+			// damage - turned away by an invulnerability, an evasion or a resistance, it may have kept the status off - and, of
+			// a cast aimed at a player, only on him: it may lay the status on its target alone. Aid to the caster on any target,
+			// since a status on it comes with the entry of whoever the effect names; aid to another enemy on one.
+			reached |= HarmfulCast.AidsEnemy
+				| (onEnemy && effect.TargetID != source.GameObjectId ? HarmfulCast.AidsOther : HarmfulCast.None)
+				| (onYourSide && (aimedAt == 0 || aimedAt == effect.TargetID) && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
 
 			effect.ForEach(entry =>
 			{
@@ -123,15 +134,16 @@ public static partial class Watcher
 					// A status on the source lies on the enemy that cast it, whoever the effect names.
 					var onCaster = entry.type == ActionEffectType.ApplyStatusEffectSource;
 					found = status.StatusCategory == (byte)StatusCategory.Detrimental && onYourSide && !onCaster ? HarmfulCast.HarmsMember
-						: status.StatusCategory == (byte)StatusCategory.Beneficial && (onEnemy || onCaster) ? HarmfulCast.AidsEnemy
+						: status.StatusCategory == (byte)StatusCategory.Beneficial && (onEnemy || onCaster)
+							? AidOf(onCaster || effect.TargetID == source.GameObjectId)
 						: HarmfulCast.None;
 				}
 				else if (entry.type == ActionEffectType.Heal && onEnemy && FullAmount(entry) > 0)
 				{
-					found = HarmfulCast.AidsEnemy;
+					found = AidOf(effect.TargetID == source.GameObjectId);
 				}
 
-				if (found != HarmfulCast.None && (marks & found) == HarmfulCast.None)
+				if ((found & ~marks) != HarmfulCast.None)
 				{
 					marks |= found;
 					shown = entry.type == ActionEffectType.Heal ? 0u : entry.value;
@@ -139,7 +151,21 @@ public static partial class Watcher
 			});
 		}
 
-		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);
+		// A harmful status on a player outside the party shows that the action still lays one.
+		HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, harmedOutside ? reached & ~HarmfulCast.HarmsMember : reached);
+	}
+
+	/// <summary>The mark of a beneficial status on an enemy or a heal of one: on the caster itself or on another enemy.</summary>
+	private static HarmfulCast AidOf(bool onCaster)
+		=> onCaster ? HarmfulCast.AidsEnemy : HarmfulCast.AidsEnemy | HarmfulCast.AidsOther;
+
+	/// <summary>Whether the effect lays a detrimental status the game shows on its target.</summary>
+	private static bool LaysHarmfulStatus(TargetEffect effect, Lumina.Excel.ExcelSheet<Lumina.Excel.Sheets.Status> statuses)
+	{
+		var found = false;
+		effect.ForEach(entry => found |= entry.type == ActionEffectType.ApplyStatusEffectTarget && entry.value != 0
+			&& statuses.GetRowOrDefault(entry.value) is { Icon: not 0, StatusCategory: (byte)StatusCategory.Detrimental });
+		return found;
 	}
 
 	// The player, a party member, or an object the player owns.
@@ -176,6 +202,10 @@ public static partial class Watcher
 		return false;
 	}
 
+	/// <summary>
+	/// Gets the first damage entry an action has on a target; false, with an empty entry, when it did no damage there.
+	/// Further damage entries are not returned.
+	/// </summary>
 	private static bool TryGetDamageEntry(TargetEffect effect, out EffectEntry entry)
 	{
 		var found = false;
@@ -218,8 +248,11 @@ public static partial class Watcher
 	// second: it never reaches the party. Read as untargetable combatants only, the parts and helpers of other
 	// kinds went unread everywhere below (trace of 18.10.2026, A327); without the helper kind, the helpers of trials
 	// and raids still did (A334).
-	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held. And
-	// the hit a marker on him announced, for the movement lock (A1338).
+	// A818: whether an enemy's packet dealt damage to the player - the fight's proof that he is attacked, not only held.
+	/// <summary>
+	/// Notes in combat that an enemy's action dealt damage to the player: proof for this fight that he is attacked, not
+	/// only held. Also notes the hits the head markers announced (<see cref="NoteMarkerHits"/>).
+	/// </summary>
 	private static void NoteHitOnPlayer(ActionEffectSet set, IBattleChara player)
 	{
 		if (!DataCenter.InCombat || !IsHostileSource(set))
@@ -232,16 +265,51 @@ public static partial class Watcher
 			if (effect.TargetID == player.GameObjectId && TryGetDamageEntry(effect, out _))
 			{
 				DataCenter.EnemyHitPlayerThisFight = true;
-				if (set.Action?.GetActionCate() != ActionCate.Autoattack)
-				{
-					DataCenter.NoteOwnMarkerHit();
-				}
+				break;
+			}
+		}
 
-				return;
+		NoteMarkerHits(set);
+	}
+
+	/// <summary>
+	/// The head markers an enemy's action resolves, for the movement lock (A1338): those on everyone it reached. Not an
+	/// auto-attack; and of an action that reached every living member of several only the marker on the one it was aimed at.
+	/// A raidwide between a marker and its hit would otherwise hold the player in the group as the spread comes, while a stack
+	/// everybody came to is aimed at the marked member.
+	/// </summary>
+	private static void NoteMarkerHits(ActionEffectSet set)
+	{
+		if (!DataCenter.AnyMarkerPending || set.Action?.GetActionCate() == ActionCate.Autoattack)
+		{
+			return;
+		}
+
+		var living = 0;
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			living += member is { IsDead: false } ? 1 : 0;
+		}
+
+		if (living > 1 && DamagedPartyMembers(set) >= living)
+		{
+			DataCenter.NoteMarkerHit(set.Target?.GameObjectId ?? 0);
+			return;
+		}
+
+		foreach (var effect in set.TargetEffects)
+		{
+			if (ReachedTarget(effect))
+			{
+				DataCenter.NoteMarkerHit(effect.TargetID);
 			}
 		}
 	}
 
+	/// <summary>
+	/// True when the action comes from an enemy, or from an enemy-side figure that is untargetable or whose action
+	/// reached a party member.
+	/// </summary>
 	private static bool IsHostileSource(ActionEffectSet set)
 	{
 		return set.Source is IBattleChara source
@@ -294,6 +362,11 @@ public static partial class Watcher
 	// What a set did to stuns, target by target, for StunWatch: a stun put on, a stun the game reports as
 	// fully resisted, one it reports as without effect while a longer stun runs, and damage - an action that
 	// stunned before and now only damages has met immunity.
+	/// <summary>
+	/// Passes to StunWatch what a set did to stuns, target by target: a stun put on, one fully resisted, or damage,
+	/// with whether the game reported a stun as without effect because a longer one runs; an action that stunned before
+	/// and now only damages has met immunity. Notes Nightmare put on or resisted for NightmareWatch as well.
+	/// </summary>
 	private static void ObserveStuns(ActionEffectSet set)
 	{
 		if (set.Action is not { } action || set.TargetEffects.Length == 0)

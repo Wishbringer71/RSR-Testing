@@ -1,6 +1,6 @@
 # BLM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BlackMageRotation`
 - Rotation: `RotationSolver/Rotations/Magical/BlackMage/BLM_Reborn.cs`
@@ -100,24 +100,7 @@ direkt: 40
 | Fire | Regel prüft | Fire III |
 | Fire | Regel sperrt vorher | Fire III |
 | Foul | Regel prüft | Xenoglossy |
-| Ley Lines | Regel sperrt vorher | Blizzard III |
-| Ley Lines | Regel sperrt vorher | Despair |
-| Ley Lines | Regel sperrt vorher | Fire II |
-| Ley Lines | Regel sperrt vorher | Fire III |
-| Ley Lines | Regel sperrt vorher | Fire IV |
-| Ley Lines | Regel sperrt vorher | Fire |
-| Ley Lines | Regel sperrt vorher | Flare |
-| Ley Lines | Regel sperrt vorher | Flare Star |
-| Ley Lines | Regel sperrt vorher | Freeze |
-| Ley Lines | Regel sperrt vorher | High Thunder II |
-| Ley Lines | Regel sperrt vorher | High Thunder |
-| Ley Lines | Regel sperrt vorher | Paradox |
-| Ley Lines | Regel sperrt vorher | Thunder II |
-| Ley Lines | Regel sperrt vorher | Thunder III |
-| Ley Lines | Regel sperrt vorher | Thunder IV |
-| Ley Lines | Regel sperrt vorher | Thunder |
 | Lucid Dreaming | Regel prüft | Blizzard III |
-| Retrace | Regel prüft | Ley Lines |
 | Retrace | StatusNeed LeyLines | Ley Lines |
 | Swiftcast | Regel prüft | Blizzard III |
 | Swiftcast | Regel prüft | Transpose |

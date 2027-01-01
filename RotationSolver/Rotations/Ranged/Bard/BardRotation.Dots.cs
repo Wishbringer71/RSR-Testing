@@ -31,6 +31,10 @@ public partial class BardRotation
 		}
 	}
 
+	/// <summary>
+	/// Builds the effect the DoT planner weighs a Bard DoT by: its duration in seconds, its hit and tick potency, and
+	/// as filler the potency of Burst Shot, or Heavy Shot below its level.
+	/// </summary>
 	private static DotEffect Dot(ActionID action, float seconds, Func<float> tick)
 	{
 		return new DotEffect()

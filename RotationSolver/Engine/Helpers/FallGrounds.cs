@@ -24,6 +24,10 @@ internal static class FallGrounds
 	// How long a hit says what the next one may take (concept 08, A1574).
 	private const long MemoryMs = 30_000;
 
+	/// <summary>
+	/// The latest health sample of a party member as a 0..1 ratio, with the times in milliseconds of that sample and of
+	/// his last two drops.
+	/// </summary>
 	private struct Course
 	{
 		public float Ratio;
@@ -69,7 +73,7 @@ internal static class FallGrounds
 				continue;
 			}
 
-			var ratio = member.GetHealthRatio();
+			var ratio = member.GetActualHealthRatio();
 			// A gap in the samples hides what happened in it.
 			if (!_courses.TryGetValue(id, out var course) || now - course.At > 2 * interval)
 			{
@@ -139,7 +143,11 @@ internal static class FallGrounds
 		return member.GetHealthRatio() - _largest[Kind(member)] <= line;
 	}
 
-	/// <summary>Every frame, after the party list: whether a member whose heal was held came near death.</summary>
+	/// <summary>
+	/// Watches, every frame after the party list, the members whose heal was held: one dead or near death switches the
+	/// rule off in this area, so every fall counts again; one past his watch time or gone from the party is no longer
+	/// watched.
+	/// </summary>
 	internal static void Update()
 	{
 		if (_held.Count == 0)
@@ -165,7 +173,7 @@ internal static class FallGrounds
 			if (member != null && !_off && (member.IsDead || member.StandsNearDeath()))
 			{
 				_off = true;
-				DefenseTrace.Line($"forecast held: {member.Name.TextValue} {(member.IsDead ? "dead" : $"at {member.GetHealthRatio():P0}")}"
+				DefenseTrace.Line($"forecast held: {member.Name.TextValue} {(member.IsDead ? "dead" : $"at {member.GetActualHealthRatio():P0}")}"
 					+ " within the reach of the heal held back; off in this area");
 			}
 

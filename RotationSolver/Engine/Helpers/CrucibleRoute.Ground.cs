@@ -59,6 +59,10 @@ internal static partial class CrucibleRoute
 		}
 	}
 
+	/// <summary>
+	/// Returns the spaces' places on the ground for the board, read once and kept until another board is asked; points
+	/// are null when the ground could not be read or was dropped as contradicting the game.
+	/// </summary>
 	private static (uint Board, Vector2?[]? Points, float Reach) Ground(uint board, Board route)
 	{
 		if (_ground.Board != board)
@@ -71,6 +75,10 @@ internal static partial class CrucibleRoute
 		return _ground;
 	}
 
+	/// <summary>
+	/// Reads the spaces' places from the current zone's planmap.lgb - the pop ranges in its route layers - and matches
+	/// them to the board's grid. Returns no points when the file is missing, they do not fit or reading fails.
+	/// </summary>
 	private static (uint Board, Vector2?[]? Points, float Reach) ReadGround(uint board, Board route)
 	{
 		var none = (board, (Vector2?[]?)null, 0f);
@@ -200,6 +208,10 @@ internal static partial class CrucibleRoute
 		return groups.Count == count ? groups : null;
 	}
 
+	/// <summary>
+	/// Returns half the smallest distance between two placed spaces in yalms, within which the player counts as
+	/// standing on one; half of float.MaxValue with fewer than two.
+	/// </summary>
 	private static float Reach(Vector2?[] placed)
 	{
 		var least = float.MaxValue;

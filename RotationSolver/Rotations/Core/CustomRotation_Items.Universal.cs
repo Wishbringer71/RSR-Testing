@@ -1,4 +1,3 @@
-using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using Lumina.Excel.Sheets;
 
@@ -8,13 +7,13 @@ public partial class CustomRotation
 {
 	/// <summary>
 	/// Whether "Tincture usage" allows a tincture in this content. A tincture is for a hard fight, to come through it and
-	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag and what asks for the
-	/// running Savage tier's item level (A1455) - not a training dummy, where nothing is survived or ended.
+	/// end it sooner; it costs money (A501). Under "high-end only" that is the game's own high-end flag, what asks for the
+	/// running Savage tier's item level (A1455), the criterion dungeons and the two hard Forked Towers (A1734) - not a training dummy, where nothing is survived or ended.
 	/// </summary>
 	internal static bool TinctureAllowedHere => DataCenter.CurrentTinctureUseType switch
 	{
 		TinctureUseType.Anywhere => true,
-		TinctureUseType.InHighEndDuty => DataCenter.Territory?.IsHardForNow ?? false,
+		TinctureUseType.InHighEndDuty => DataCenter.IsInHardContent,
 		_ => false,
 	};
 
@@ -42,6 +41,9 @@ public partial class CustomRotation
 		return _tinctureHoldWritten is not (TinctureHold.NoneHeld or TinctureHold.SwitchedOff);
 	}
 
+	/// <summary>
+	/// Forgets which reason for a missing tincture was last written to the trace, when a new pull has begun.
+	/// </summary>
 	private static void ResetTinctureHoldOnNewPull()
 	{
 		var now = DataCenter.CombatTimeRaw;
@@ -55,8 +57,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Writes once per pull and reason why the tincture was held. Formats the line only when the reason changes: the rule
-	/// asks every frame in a burst.
+	/// Writes to the trace why the tincture was held, whenever the reason differs from the last one written in this
+	/// pull, so an earlier reason can be written again. Does nothing out of combat or for None. Formats the line only
+	/// on a change: the rule asks every frame in a burst.
 	/// </summary>
 	private void TraceTinctureHold(TinctureHold reason)
 	{
@@ -75,7 +78,7 @@ public partial class CustomRotation
 		_tinctureHoldWritten = reason;
 		var why = reason switch
 		{
-			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.Territory?.IsHardForNow ?? false})",
+			TinctureHold.NotAllowed => $"\"Tincture usage\" {DataCenter.CurrentTinctureUseType} allows none here (high-end {DataCenter.IsInHardContent})",
 			TinctureHold.NoneHeld => $"no {MedicineType} tincture in the bags",
 			TinctureHold.SwitchedOff => $"the {MedicineType} tincture held is switched off in the item list",
 			TinctureHold.Pause => "the burst waits for the end of a pause",
@@ -115,6 +118,10 @@ public partial class CustomRotation
 
 	// The longest effect of the tinctures known (all last the same today); 0 before the item list is read - then every
 	// ask after another is a new burst, as with no tincture to cover them.
+	/// <summary>
+	/// Returns the longest effect in seconds of the tinctures known (all last the same today); 0 only when the item
+	/// sheet gives none - then every ask after another is a new burst, as with no tincture to cover them.
+	/// </summary>
 	internal static float TinctureSeconds()
 	{
 		var longest = 0f;
@@ -140,8 +147,9 @@ public partial class CustomRotation
 	/// </summary>
 	internal static bool TinctureWaitsForLaterBurst(float effectSeconds, float recastSeconds)
 	{
-		// The first burst seen in a fight joined at load is not the pull's (concept 03, "Ein Kampf, der vor dem Laden begann").
-		if (DataCenter.CombatStartUnknown)
+		// The first burst seen in a fight joined at load or later is not the pull's (concept 03, "Ein Kampf, der vor dem Laden
+		// begann", A1755).
+		if (DataCenter.CombatStartUnknown || DataCenter.CombatJoinedLate)
 		{
 			return false;
 		}
@@ -184,8 +192,9 @@ public partial class CustomRotation
 	private static readonly Dictionary<uint, (int Count, float Shortest, float Longest)> _victories = [];
 
 	/// <summary>
-	/// The duty is completed: the fight running, or the one that just ended, was won. A wipe says nothing about how long the
-	/// next victory takes (concept 03, "Opener oder später, alle Jobs").
+	/// Records the length of the fight running, or just ended, as a victory in this territory when the duty is
+	/// completed: count, shortest and longest of the session. Records nothing without a length or for a running fight
+	/// joined at plugin load. A wipe says nothing about how long the next victory takes.
 	/// </summary>
 	internal static void NoteVictory()
 	{
@@ -215,9 +224,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The tincture's window for a job without a burst of its own, or without one at the synced level (concept 03, "Im Kampf
-	/// trinken", A1454): a raid buff another member set lies on the player or on the enemy attacked; any time when nobody in
-	/// the party brings one. Not all of them at once (<see cref="HasBuffs"/>): they overlapped in 37 % of 489 burst phases.
+	/// True in combat while a raid buff another member set lies on the player or the enemy attacked, or nobody in the
+	/// party brings one; always false out of combat. The tincture's window for a job without a burst of its own at its
+	/// level. Not all buffs at once (HasBuffs): they overlapped in 37 % of 489 burst phases.
 	/// </summary>
 	private protected static bool GroupBurstWindow
 	{
@@ -314,14 +323,7 @@ public partial class CustomRotation
 	private static bool CostsTheTincture(BaseItem potion, float? tinctureDue)
 		=> tinctureDue is { } due && !float.IsNaN(due) && potion.RecastSeconds > due;
 
-	/// <summary>
-	/// With no healer alive the player falls before the next weave window (the forecast of the potion's own threshold): the
-	/// tincture is lost with the player, so the potion goes.
-	/// </summary>
-	private static bool FallsBeforeTheNextWeave()
-		=> !DataCenter.AnyLivingHealer(false) && ObjectHelper.GetForecastPlayerHealthRatio() <= 0f;
-
-	private static HashSet<uint>? _rehabilitationIds;
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _rehabilitation = new();
 
 	/// <summary>
 	/// Whether a Rehabilitation runs on the player - the regeneration of a content potion, any of the status rows of that
@@ -329,32 +331,7 @@ public partial class CustomRotation
 	/// </summary>
 	private static bool PlayerRegenerates()
 	{
-		if (_rehabilitationIds == null)
-		{
-			var ids = new HashSet<uint>();
-			var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-			if (sheet != null)
-			{
-				foreach (var row in sheet)
-				{
-					if (row.Name.ToString() == "Rehabilitation")
-					{
-						_ = ids.Add(row.RowId);
-					}
-				}
-			}
-
-			_rehabilitationIds = ids;
-		}
-
-		foreach (ref readonly var status in ECommons.GameHelpers.Player.Object.GetStatuses())
-		{
-			if (_rehabilitationIds.Contains(status.StatusId))
-			{
-				return true;
-			}
-		}
-
-		return false;
+		return ECommons.GameHelpers.Player.Object is { } player && StatusHelper.Carries(player,
+			static id => StatusHelper.NamedInEnglish(_rehabilitation, id, "Rehabilitation"));
 	}
 }

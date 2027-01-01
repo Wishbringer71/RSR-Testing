@@ -1,5 +1,3 @@
-using ECommons.DalamudServices;
-
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>How a status on the player binds its facing (concept 03, "Blickrichtung halten vor einem Zwangsmarsch", A1007).</summary>
@@ -48,44 +46,14 @@ public static partial class StatusHelper
 	];
 
 	/// <summary>
-	/// How <paramref name="statusId"/> binds the player's facing, by its English text; none when the sheet cannot be read. A
-	/// failed read is not kept, so the next call reads again (A1001, the same for death counters).
+	/// Returns how a status binds the player's facing: Order for those of the fixed list FacingThrowStatus, whose text
+	/// does not say so, otherwise by its English text; none when the sheet cannot be read.
 	/// </summary>
 	internal static FacingBound FacingBoundOf(uint statusId)
 	{
-		if (_facingBound.TryGetValue(statusId, out var known))
-		{
-			return known;
-		}
-
-		foreach (var id in FacingThrowStatus)
-		{
-			if ((uint)id == statusId)
-			{
-				return _facingBound[statusId] = FacingBound.Order;
-			}
-		}
-
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-			if (sheet == null)
-			{
-				return FacingBound.None;
-			}
-
-			if (!sheet.TryGetRow(statusId, out var row))
-			{
-				return _facingBound[statusId] = FacingBound.None;
-			}
-
-			var text = row.Description.ToString();
-			return _facingBound[statusId] = MarchOrder.IsMatch(text) || AlongFacing.IsMatch(text) ? FacingBound.Order
-				: Marching.IsMatch(text) ? FacingBound.March : FacingBound.None;
-		}
-		catch (Exception)
-		{
-			return FacingBound.None;
-		}
+		return Array.IndexOf(FacingThrowStatus, (StatusID)statusId) >= 0 ? FacingBound.Order
+			: TextAnswer(_facingBound, statusId, static text =>
+				MarchOrder.IsMatch(text) || AlongFacing.IsMatch(text) ? FacingBound.Order
+				: Marching.IsMatch(text) ? FacingBound.March : FacingBound.None);
 	}
 }

@@ -1,3 +1,4 @@
+using System.Collections.Concurrent;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 
@@ -10,27 +11,36 @@ namespace RotationSolver.Engine.State;
 /// </summary>
 internal static partial class DataCenter
 {
-	// Whether a head marker came upon the player that no hit on him has followed yet.
-	private static bool _ownMarkerPending;
+	// The party members, the player included, with a head marker no hit on them has followed yet.
+	private static readonly ConcurrentDictionary<ulong, byte> _markersPending = new();
 
-	/// <summary>A tracked effect appeared: a head marker on the player waits for its hit from now on.</summary>
-	internal static void NoteOwnMarker(VfxNewData vfx)
+	/// <summary>
+	/// A tracked effect appeared: a head marker on the player waits for his next hit from now on, one on another member for
+	/// that member's, unless it announces a tankbuster - that one is not the player's to solve.
+	/// </summary>
+	internal static void NoteMarker(VfxNewData vfx)
 	{
-		if (Player.Object is { } player && vfx.ObjectId == player.GameObjectId)
+		if (IsOwnPartyMarker(vfx.ObjectId) && (vfx.ObjectId == Player.Object?.GameObjectId || !IsTankbusterMarkerPath(vfx.Path)))
 		{
-			_ownMarkerPending = true;
+			_markersPending[vfx.ObjectId] = 0;
 		}
 	}
 
 	/// <summary>
-	/// The marker before it has resolved: an enemy's action other than an auto-attack hit the player, or the fight is over.
+	/// The marker on this member has resolved: an enemy's action other than an auto-attack resolved it (Watcher.NoteMarkerHits).
 	/// </summary>
-	internal static void NoteOwnMarkerHit() => _ownMarkerPending = false;
+	internal static void NoteMarkerHit(ulong member) => _ = _markersPending.TryRemove(member, out _);
+
+	/// <summary>The fight is over, and every marker with it.</summary>
+	internal static void ClearMarkers() => _markersPending.Clear();
+
+	/// <summary>Whether a marker on any member still waits for its hit.</summary>
+	internal static bool AnyMarkerPending => !_markersPending.IsEmpty;
 
 	/// <summary>
-	/// Whether the game shows a mechanic the player may have to walk for within <paramref name="window"/> seconds: a head
-	/// marker on him whose hit has not come, whatever its kind; a marker on another member of the party that is no
-	/// tankbuster's; or a harmful status on him that runs out in that time.
+	/// True in combat when a mechanic may need the player to walk: a head marker on him whose hit has not come, one but a
+	/// tankbuster's on another living party member whose hit has not come, or a harmful status on him that runs out
+	/// within the window in seconds. reason names which.
 	/// </summary>
 	internal static bool MechanicNeedsFeet(float window, out string reason)
 	{
@@ -46,18 +56,24 @@ internal static partial class DataCenter
 			return false;
 		}
 
-		if (_ownMarkerPending)
+		if (AnyMarkerPending)
 		{
-			reason = "a marker stands on you";
-			return true;
-		}
-
-		foreach (var vfx in VfxDataQueue)
-		{
-			if (!string.IsNullOrEmpty(vfx.Path) && !IsTankbusterMarkerPath(vfx.Path) && IsOwnPartyMarker(vfx.ObjectId))
+			if (_markersPending.ContainsKey(player.GameObjectId))
 			{
-				reason = "a marker stands on the party";
+				reason = "a marker stands on you";
 				return true;
+			}
+
+			foreach (var (member, _) in _markersPending)
+			{
+				// A dead member's marker, or that of one who left, resolves no more.
+				if (Svc.Objects.SearchById(member) is IBattleChara { IsDead: false })
+				{
+					reason = "a marker stands on the party";
+					return true;
+				}
+
+				NoteMarkerHit(member);
 			}
 		}
 

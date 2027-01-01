@@ -52,6 +52,15 @@ public readonly record struct DefensiveValue(
 		return 1f - ((1f - Self) * (1f - split));
 	}
 
+	/// <summary>
+	/// The share the attacker deals less of a hit of <paramref name="attackType"/>: the physical or the
+	/// magical figure; neither physical nor magical counts the smaller one.
+	/// </summary>
+	public float EnemyAgainst(uint attackType)
+		=> AttackTypeKind.IsPhysical(attackType) ? EnemyPhysical
+			: AttackTypeKind.IsMagic(attackType) ? EnemyMagical
+			: Math.Min(EnemyPhysical, EnemyMagical);
+
 	/// <summary>Whether it protects its bearer at all: mitigation, barrier, raised maximum HP or block.</summary>
 	public bool ProtectsBearer => Self > 0f || SelfPhysical > 0f || SelfMagical > 0f || Barrier > 0f || MaxHp > 0f || Guards;
 }

@@ -197,6 +197,7 @@ internal static class SplatoonProjection
 		}
 	}
 
+	/// <summary>True when any of the figures is casting this action now.</summary>
 	private static bool Casts(List<IBattleChara> casters, uint actionId)
 	{
 		for (var i = 0; i < casters.Count; i++)
@@ -264,6 +265,9 @@ internal static class SplatoonProjection
 		}
 	}
 
+	/// <summary>
+	/// Traces once that Splatoon's projection settings cannot be read, with the reason; later calls do nothing.
+	/// </summary>
 	private static void TraceUnreadable(string why)
 	{
 		if (_tracedUnreadable)

@@ -581,29 +581,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return base.HealAreaGCD(out act);
 		}
 
-		// If emergency tactics is up we are using succor for raidwide recovery not shields
-		if (HasEmergencyTactics && SuccorPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		// Only have all 3 checks in case players have added their own custom configurations based on current level.
-		if (AccessionPvE.CanUse(out act, skipCastingCheck: true))
-		{
-			return true;
-		}
-
-		if (ConcitationPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (SuccorPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		return base.HealAreaGCD(out act);
+		return AreaBarrierSpell(true, out act) || base.HealAreaGCD(out act);
 	}
 
 	[RotationDesc(ActionID.AdloquiumPvE, ActionID.ManifestationPvE, ActionID.PhysickPvE)]
@@ -650,23 +628,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return base.DefenseAreaGCD(out act);
 		}
 
-		// Only have all 3 checks in case players have added their own custom configurations.
-		if (AccessionPvE.CanUse(out act, skipCastingCheck: true))
-		{
-			return true;
-		}
-
-		if (ConcitationPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (SuccorPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		return base.DefenseAreaGCD(out act);
+		return AreaBarrierSpell(false, out act) || base.DefenseAreaGCD(out act);
 	}
 
 	[RotationDesc(ActionID.ResurrectionPvE)]
@@ -702,7 +664,7 @@ public sealed partial class SCH_Reborn : ScholarRotation
 
 		// Recitation about to run out, Excogitation on cooldown (EmergencyAbility): a critical Adloquium on the tank,
 		// whose barrier the next hits on him use up (A314).
-		if (HasRecitation && !WaitsFor(ExcogitationPvE)
+		if (HasRecitation && !ManifestationReady && !WaitsFor(ExcogitationPvE)
 			&& IsLastChanceBeforeStatusEnds(AdloquiumPvE, StatusID.Recitation)
 			&& AdloquiumPvE.CanUse(out act, targetOverride: TargetType.Tank))
 		{
@@ -936,8 +898,15 @@ public sealed partial class SCH_Reborn : ScholarRotation
 			return true;
 		}
 
+		// Under Seraphism Adloquium and Concitation are Manifestation and Accession: Recitation makes neither critical and is
+		// not spent by them (measured, A1738), so it would run out for nothing.
+		if (ManifestationReady)
+		{
+			return false;
+		}
+
 		// Or if we're desperate and hard casting Adlo (or potentially succor)
-		IAction[] recitationActions = ReciteSuccor ? [AccessionPvE, ConcitationPvE, SuccorPvE, AdloquiumPvE, ManifestationPvE] : [AdloquiumPvE, ManifestationPvE];
+		IAction[] recitationActions = ReciteSuccor ? [ConcitationPvE, SuccorPvE, AdloquiumPvE] : [AdloquiumPvE];
 		return nextGCD.IsTheSameTo(true, recitationActions);
 	}
 

@@ -538,7 +538,8 @@ public partial class CustomRotation
 	/// <list type="bullet">
 	/// <item>Scans hostile targets once for Addle, Feint, and Dismantle.</item>
 	/// <item>Scans party members for active raid/party-wide mitigation statuses (e.g. Sacred Soil, Temperance, Troubadour).</item>
-	/// <item>Handles mixed scaling for effects whose value differs by damage school (e.g. Addle, Feint, Dark Missionary).</item>
+	/// <item>Handles mixed scaling for effects whose value differs by damage school (e.g. Addle, Feint, Dark Missionary): the
+	/// higher value only where the hit under way is of that school alone, the lower one otherwise.</item>
 	/// </list>
 	/// Performance impact is minimal given normal FFXIV party sizes.
 	/// </remarks>
@@ -547,10 +548,13 @@ public partial class CustomRotation
 		var damageFactor = 1.0f;
 
 		var partyEnum = PartyMembers;
-		var hostileEnum = AllHostileTargets;
+		var hostileEnum = DataCenter.LivingEnemies;
 
-		// Determine (heuristically) if the imminent AoE is magical.
-		var incomingMagical = IsMagicalDamageIncoming;
+		// A value that differs by damage school counts at its higher figure only where the school of the hit under way is
+		// certain; with nobody casting, both schools at once, or breath and sound, each counts at its lower one, so no
+		// reader takes more protection for granted than there is (concept 08, "Die Schadensart aus BossModReborn ist benutzbar").
+		var incomingMagical = IsMagicalDamageIncoming && !IsPhysicalDamageIncoming;
+		var incomingPhysical = IsPhysicalDamageIncoming && !IsMagicalDamageIncoming;
 
 		// Enemy debuffs (scan once).
 		var addle = false;
@@ -584,7 +588,7 @@ public partial class CustomRotation
 					dismantle = true;
 				}
 
-				// Reprisal: -10% all damage (missing previously)
+				// Reprisal: -10% all damage
 				if (!reprisal && e.HasStatus(false, StatusHelper.ReprisalStatus))
 				{
 					reprisal = true;
@@ -604,7 +608,8 @@ public partial class CustomRotation
 
 		if (feint)
 		{
-			damageFactor *= incomingMagical ? 0.95f : 0.90f;
+			var stated = DefensiveValues.For((uint)ActionID.FeintPvE);
+			damageFactor *= 1f - (incomingPhysical ? stated.EnemyPhysical : stated.EnemyMagical);
 		}
 
 		if (dismantle)
@@ -691,8 +696,7 @@ public partial class CustomRotation
 
 		// 15% for all three, as the job guide states for Troubadour, Tactician and Shield Samba alike
 		// ("Reduces damage taken by self and nearby party members by 15%", read 27.09.2026). The effect
-		// texts in the generated resources leave the figure blank, so DefensiveValues cannot carry it;
-		// the 10% this line used to hold had no source.
+		// texts in the generated resources leave the figure blank, so DefensiveValues cannot carry it.
 		if (HasPartyStatus(StatusID.Troubadour)
 			|| HasPartyStatus(StatusID.ShieldSamba)
 			|| HasPartyStatus(StatusID.Tactician_1951))
@@ -700,7 +704,7 @@ public partial class CustomRotation
 			damageFactor *= 0.85f;
 		}
 
-		// Confession from Plenary Indulgence, missing here before. Its figure comes from its own effect
+		// Confession from Plenary Indulgence. Its figure comes from its own effect
 		// text through the generated values rather than a number of its own.
 		if (HasPartyStatus(StatusID.Confession))
 		{

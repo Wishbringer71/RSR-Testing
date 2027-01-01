@@ -5,15 +5,10 @@ using System.Text;
 namespace RotationSolver.Updaters;
 
 /// <summary>
-/// Writes the Blue Mage's active set to <c>DefenseTrace.log</c> whenever it changes, and every own Blue Mage spell that
-/// lands although it is not in the set read that frame (concept 01, "Blaumagier", stage 0, A506).
+/// Traces the Blue Mage's set: the active set whenever it changes and every own Blue Mage spell that lands without
+/// being in it, so a cast from outside the set can be explained. Also writes the enemies the Masked Carnivale briefing
+/// shows, once per stage.
 /// </summary>
-/// <remarks>
-/// 1000 Needles was cast although it was not in the active set. RSR's basic check refuses
-/// every Blue Mage spell outside the set it reads (<c>ActionBasicInfo.IsOnSlot</c>), and nothing in the repository
-/// writes the set. Which of the three readings holds - the active set does hold it, the read gives something else, or a
-/// path goes past the check - only a client in play can show; these two lines show it.
-/// </remarks>
 internal static class BlueMageSetTrace
 {
 	private static readonly uint[] _lastSet = new uint[DataCenter.BluSlots.Length];
@@ -131,6 +126,9 @@ internal static class BlueMageSetTrace
 		DefenseTrace.Line(text.ToString());
 	}
 
+	/// <summary>
+	/// Returns the action's name in the client's language, "empty" for id 0 and "unknown" for an id without a row.
+	/// </summary>
 	private static string Name(uint id)
 	{
 		if (id == 0)

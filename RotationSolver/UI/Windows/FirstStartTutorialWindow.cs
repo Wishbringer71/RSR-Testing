@@ -1415,6 +1415,12 @@ internal sealed partial class FirstStartTutorialWindow : M3Window
 			return (Loc.Text("Off"), s.OnSurfaceVariant);
 		}
 
+		// Before Manual: Henched runs with the target left to the player as well and sets both.
+		if (DataCenter.IsHenched)
+		{
+			return (Loc.Text("Henched"), s.Primary);
+		}
+
 		if (DataCenter.IsManual)
 		{
 			return (Loc.Text("Manual"), s.Tertiary);
@@ -1428,11 +1434,6 @@ internal sealed partial class FirstStartTutorialWindow : M3Window
 		if (DataCenter.IsAutoDuty)
 		{
 			return (Loc.Text("AutoDuty"), s.Primary);
-		}
-
-		if (DataCenter.IsHenched)
-		{
-			return (Loc.Text("Henched"), s.Primary);
 		}
 
 		return DataCenter.IsPvPStateEnabled

@@ -3,6 +3,13 @@ namespace RotationSolver.Rotations.Ranged.Dancer;
 
 public partial class DancerRotation
 {
+	/// <summary>
+	/// Whether the 50 Esprit of Tillana would run over a gauge Saber Dance spends; with Saber Dance switched off Tillana goes at any Esprit
+	/// (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1858).
+	/// </summary>
+	private static bool TillanaRunsOver => Esprit > 50
+		&& (DataCenter.CurrentRotation is not DancerRotation dancing || Presses(dancing.SaberDancePvE));
+
 	// Concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", Tanzabschlüsse (A1428). No finish while
 	// it would reach an enemy it has to spare; no dance begins then either, because it could not be ended. Every finish
 	// reaches the same 15 yalms, so the standard one answers for the dance. In a countdown the dance begins all the same.
@@ -79,19 +86,27 @@ public partial class DancerRotation
 	private static bool IsHamperedPartner(IBattleChara member)
 		=> member.HasStatus(false, StatusID.DamageDown_2911, StatusID.DamageDown, StatusID.Weakness, StatusID.BrinkOfDeath);
 
-	// Also not another dancer, nor another dancer's partner - the first choice skips both
-	// (ActionTargetInfo.FindDancePartner). Counted as available, with a second dancer in the party a
-	// partner of the other ranked above ours ended our partnership every 30 s, and Closed Position then
-	// picked the same partner again (review of A186). And not out of Closed Position's range, for the
-	// same reason: the choice skips them too (A223).
+	// Another dancer and another dancer's partner count by their rank: two partnerships work beside each other. What this
+	// takes as available has to be what the first choice (ActionTargetInfo.FindDancePartner) would take: a member only this
+	// one counted ended the partnership every 30 s, and Closed Position then picked the same partner again. So nobody out of
+	// Closed Position's range either (A223).
+	/// <summary>
+	/// Returns whether a member can be the dance partner now: not the player, alive, without Weakness, Brink of Death
+	/// or Damage Down, targetable and within the given range. Another dancer and another dancer's partner count too.
+	/// </summary>
 	private static bool IsAvailablePartner(IBattleChara member, float range)
 		=> member != Player && !member.IsDead && !IsHamperedPartner(member) && !member.IsConditionCannotTarget()
-			&& member.DistanceToPlayer() <= range
-			&& !member.HasStatus(false, StatusID.DancePartner, StatusID.ClosedPosition);
+			&& member.DistanceToPlayer() <= range;
 
 	// A member's place in the dance partner priority: the index of the first job of theirs in the list.
-	private static int DancePartnerRank(IBattleChara member)
+	// The partner named in the settings stands before all of them (concept 01, DNC, "Tanzpartner neu wählen", A1695).
+	private static int DancePartnerRank(IBattleChara member, string namedPartner)
 	{
+		if (namedPartner.Length > 0 && member.Name.ToString() == namedPartner)
+		{
+			return -1;
+		}
+
 		var priority = OtherConfiguration.DancePartnerPriority;
 		for (var i = 0; i < priority.Count; i++)
 		{
@@ -102,6 +117,27 @@ public partial class DancerRotation
 		}
 
 		return int.MaxValue;
+	}
+
+	/// <summary>
+	/// The member named in the rotation's settings while he can be the partner now, else null: the priority list then chooses.
+	/// </summary>
+	private protected IBattleChara? NamedDancePartner(string namedPartner)
+	{
+		if (namedPartner.Length == 0)
+		{
+			return null;
+		}
+
+		foreach (var member in PartyMembers)
+		{
+			if (member.Name.ToString() == namedPartner && IsAvailablePartner(member, ClosedPositionPvE.TargetInfo.Range))
+			{
+				return member;
+			}
+		}
+
+		return null;
 	}
 
 	// The partner is looked up among everyone targetable, not only the party list: a Duty Support
@@ -141,18 +177,13 @@ public partial class DancerRotation
 
 	/// <summary>
 	/// Whether the current dance partnership should be ended so Closed Position can pick again (concept 01, DNC,
-	/// "Tanzpartner neu wählen"): while the partner is dead the partnership is lifted; while they carry the weakness of
-	/// a raise, whoever would deal the most damage is chosen again; and once it has run out, the choice is made again.
+	/// "Tanzpartner neu wählen"): the partner is dead or gone; or Closed Position is ready, the partner loses nothing
+	/// by it (PartnerKeepsBuffs) and another member can be the partner while this one carries Weakness, Brink of Death
+	/// or Damage Down or stands behind him in rank. The member named in the settings stands before every rank, then the
+	/// dance partner priority list. Never while dancing.
 	/// </summary>
 	/// <param name="namedPartner">The partner named in the rotation's settings. A partner by that name is
 	/// only replaced for death or weakness, never for a higher place in the priority list.</param>
-	/// <remarks>
-	/// "Who deals the most damage" is the dance partner priority list, the same order the first choice
-	/// reads. Ending for a replacement waits until Closed Position is ready again (30 s recast): ended
-	/// earlier, the buffs would go to nobody until then. Death ends it at once - the buffs are lost on a
-	/// dead partner anyway. Never while dancing, so the finish still reaches the partner. A living partner keeps what
-	/// Ending would take until the next finish or Devilment is due (<see cref="PartnerKeepsBuffs"/>, A1269).
-	/// </remarks>
 	protected bool DancePartnerNeedsChange(string namedPartner)
 	{
 		if (!HasClosedPosition || IsDancing || !EndingPvE.EnoughLevel)
@@ -172,8 +203,7 @@ public partial class DancerRotation
 		}
 
 		var hampered = IsHamperedPartner(partner);
-		var isNamed = namedPartner.Length > 0 && partner.Name.ToString() == namedPartner;
-		var partnerRank = DancePartnerRank(partner);
+		var partnerRank = DancePartnerRank(partner, namedPartner);
 		foreach (var member in PartyMembers)
 		{
 			if (member == partner || !IsAvailablePartner(member, ClosedPositionPvE.TargetInfo.Range))
@@ -181,7 +211,7 @@ public partial class DancerRotation
 				continue;
 			}
 
-			if (hampered || (!isNamed && DancePartnerRank(member) < partnerRank))
+			if (hampered || DancePartnerRank(member, namedPartner) < partnerRank)
 			{
 				return true;
 			}

@@ -32,6 +32,12 @@ internal sealed partial class OtherConfiguration
 	public static HashSet<uint> HostileCastingKnockback = [];
 
 	/// <summary>
+	/// The gaze casts, by action, RSR leaves to the player because their packet hit who looked the safe way. Learned in play,
+	/// never downloaded; read through <see cref="IsGazeRefuted"/>.
+	/// </summary>
+	internal static Dictionary<uint, RefutedGaze> RefutedGazes = [];
+
+	/// <summary>
 	/// Tankbuster marker paths the fight has shown not to be followed by a hit on the marked member (concept 09,
 	/// "Tankbuster-Marker: Erkennung und Negativliste"). Learned in play, never downloaded; a later hit after the same
 	/// marker takes the path out again. Paths are kept in lower case.
@@ -475,7 +481,7 @@ internal sealed partial class OtherConfiguration
 	/// with the status, on its target without it, and whether the running version refuted it (concept 13, "Stufe 4", 4c).
 	/// </summary>
 	/// <remarks>
-	/// Kept beside <see cref="ActionPenaltyCasts"/>, which only rises on every save. Written over on every save, with a
+	/// Kept beside <see cref="ActionPenaltyCasts"/>, which only gains actions on every save. Written over on every save, with a
 	/// backup, as <see cref="SleepLocks"/>. Changed on the game thread under <see cref="ActionPenaltyGate"/>.
 	/// </remarks>
 	internal static Dictionary<uint, Sighting> ActionPenaltySightings = [];
@@ -951,17 +957,17 @@ internal sealed partial class OtherConfiguration
 	// a series refutes the old figure instead of keeping it for good. A clean reading is a whole series; a rise in the
 	// middle of one goes in unclean, raising the figure at once without counting for a refutation.
 	private static readonly RevisedStore<int> HitSeriesRevision = new(nameof(HitSeriesOnPlayer), 1, Math.Max,
-		count => count > 1, count => count, () => HitSeriesOnPlayer, HitSeriesGate, "hit series");
+		count => count > 1, count => count, () => HitSeriesOnPlayer, HitSeriesGate, "hit series", fixedFigure: false);
 
 	private static readonly RevisedStore<int> HitSeriesGapRevision = new(nameof(HitSeriesGapOnPlayer), 1, Math.Max,
-		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap");
+		gap => gap > 0, gap => gap, () => HitSeriesGapOnPlayer, HitSeriesGate, "hit series gap", fixedFigure: false);
 
 	private static readonly RevisedStore<float> HitSeriesShareRevision = new(nameof(HitSeriesShareOnPlayer), DamageMethod, Math.Max,
 		share => float.IsFinite(share) && share > 0f, share => share, () => HitSeriesShareOnPlayer, HitSeriesGate,
-		"hit series damage");
+		"hit series damage", fixedFigure: false);
 
 	private static readonly RevisedStore<float> AreaSeriesSpanRevision = new(nameof(AreaSeriesSpan), 1, Math.Max,
-		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span");
+		span => float.IsFinite(span) && span > 0f, span => span, () => AreaSeriesSpan, null, "area series span", fixedFigure: false);
 
 	// Stage 7 (concept 13, A1050): the Crucible's values by rank revise over game versions - at one rank the team is as
 	// strong, so a new version, not the team, tells the readings apart. The runs counted beside them pass through; the
@@ -1002,8 +1008,8 @@ internal sealed partial class OtherConfiguration
 		new OrderList(nameof(AdloquiumTankPriority), JobPriorityLists.AdloquiumTankPriority, () => AdloquiumTankPriority, v => AdloquiumTankPriority = v),
 		new MapList<string>(nameof(NoHostileNames), TerritoryLists.NoHostileNames, () => NoHostileNames, v => NoHostileNames = v),
 		new MapList<string>(nameof(NoProvokeNames), TerritoryLists.NoProvokeNames, () => NoProvokeNames, v => NoProvokeNames = v),
-		// Upstream's list, the casts cactbot announces and those BossModReborn's modules name (concept 13, "Die mitgelieferten Listen", A620, A1682).
-		new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),
+		// Upstream's list, the casts cactbot announces, those BossModReborn's modules name and what all three miss (concept 13, "Die mitgelieferten Listen", A620, A1682).
+		new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea, .. EncounterGuard.UnlistedAreaCasts], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),
 		// The game thread is the only writer of this table, and the copy is taken there.
 		new LearnedFile<float>(nameof(HostileCastingAreaPotential),
 			() => new Dictionary<uint, float>(HostileCastingAreaPotential), v => HostileCastingAreaPotential = v,
@@ -1025,7 +1031,7 @@ internal sealed partial class OtherConfiguration
 			v => { lock (AimedHitPotentialGate) { AimedHitPotential = v; } },
 			TankbusterReading.Higher, state => AimedHitStoreState = state, "rated aimed hit(s) on non-tanks", TankbusterReading.IsValid,
 			revision: AimedHitRevision),
-		new LearnedFile<SleepReading>(nameof(SleepOutcomes), () => CopySleepStore(SleepOutcomes),
+		new LearnedFile<SleepReading>(nameof(SleepOutcomes), CopySleepOutcomes,
 			v => { lock (SleepStoreGate) { SleepOutcomes = v; } },
 			SleepReading.Higher, state => SleepStoreState = state, "slept action(s)"),
 		new LearnedFile<int>(nameof(SleepResistantKinds), () => CopySleepStore(SleepResistantKinds),
@@ -1102,7 +1108,8 @@ internal sealed partial class OtherConfiguration
 			DotArea.Merge, state => DotStoreState = state, "area(s) with learned damage over time"),
 		new LearnedFile<uint>(nameof(ActionPenaltyCasts), CopyActionPenaltyCasts,
 			v => { lock (ActionPenaltyGate) { ActionPenaltyCasts = v; } },
-			Math.Max, state => ActionPenaltyStoreState = state, "enemy action(s) laying a status that damages every action"),
+			// The status last seen: the value is an id, and a higher one is not more (A1795).
+			(inMemory, _) => inMemory, state => ActionPenaltyStoreState = state, "enemy action(s) laying a status that damages every action"),
 		new SetList(nameof(HostileCastingTank), [.. ActionLists.HostileCastingTank, .. CactbotCasts.HostileCastingTank, .. BossModCasts.HostileCastingTank], () => HostileCastingTank, v => HostileCastingTank = v,
 			13364, 13365, 13367, 13371, 13375, 13385, 13388, 13438, 13444, 13452, 13454, 13462, 13475),
 		new MapList<Vector3>(nameof(BeneficialPositions), TerritoryLists.BeneficialPositions, () => BeneficialPositions, v => BeneficialPositions = v),
@@ -1111,6 +1118,7 @@ internal sealed partial class OtherConfiguration
 		new SetList(nameof(HostileCastingKnockback), ActionLists.HostileCastingKnockback, () => HostileCastingKnockback, v => HostileCastingKnockback = v),
 		// Learned in play, like the damage tables: no built-in list.
 		new LocalFile<HashSet<string>>(nameof(TankbusterMarkerWithoutHit), () => TankbusterMarkerWithoutHit, v => TankbusterMarkerWithoutHit = v),
+		new LocalFile<Dictionary<uint, RefutedGaze>>(nameof(RefutedGazes), () => RefutedGazes, v => RefutedGazes = v),
 		new LocalFile<Dictionary<string, string>>(nameof(TankbusterMarkerWithoutHitGame), () => TankbusterMarkerWithoutHitGame,
 			v => TankbusterMarkerWithoutHitGame = v),
 		new LocalFile<Dictionary<string, TankbusterMarkerHit>>(nameof(TankbusterMarkerHits), () => TankbusterMarkerHits, v => TankbusterMarkerHits = v),
@@ -1214,9 +1222,9 @@ internal sealed partial class OtherConfiguration
 	/// Whether a learned area share is one the measurement stores: at most the member's whole maximum HP.
 	/// </summary>
 	/// <remarks>
-	/// The measurement leaves out a hit beyond a member's health and barrier - it kills from full health
+	/// The measurement leaves out a hit beyond a member's maximum health - it kills from full health
 	/// whatever is done, the hit of a kill mechanic on the one who missed it - and counts one he survived
-	/// only behind his barrier as his whole health (Watcher.TryAreaShare, A298). Anything above that in the
+	/// only behind his barrier as his whole health (Watcher.NoteAreaHit, A298). Anything above that in the
 	/// file is a reading from before, Megadeath at 941 % among them; since the table only ever rises, it
 	/// would otherwise stand for good, and on every save the merge would write it back.
 	/// </remarks>
@@ -1635,10 +1643,8 @@ internal sealed partial class OtherConfiguration
 
 	public static void ResetOccultWeaknessRecords()
 	{
-		NorthHornWeaknessRecords = [];
-		SouthHornWeaknessRecords = [];
-		_ = SaveNorthHornWeaknessRecords();
-		_ = SaveSouthHornWeaknessRecords();
+		ResetFile(nameof(NorthHornWeaknessRecords));
+		ResetFile(nameof(SouthHornWeaknessRecords));
 	}
 
 	public static bool RecordOccultWeakness(uint nameId, StatusID weakness)

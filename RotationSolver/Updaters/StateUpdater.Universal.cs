@@ -24,14 +24,14 @@ internal static partial class StateUpdater
 
 		foreach (var caster in DataCenter.AreaCasters)
 		{
-			if (caster == null || !DataCenter.IsCastingTankbuster(caster) || DataCenter.IsHostileCastingListedTank(caster))
+			if (caster == null || !DataCenter.IsCastingTankbuster(caster) || DataCenter.IsKnownTankbusterCast(caster))
 			{
 				continue;
 			}
 
 			var target = caster.CastTargetObjectId;
 			if (DataCenter.PartyMembers.Exists(member => member.GameObjectId == target)
-				&& (caster.IsBossFromIcon() || !DataCenter.AllHostileTargets.Exists(
+				&& (caster.IsBossFromIcon() || !DataCenter.LivingEnemies.Exists(
 					other => other.TargetObjectId == target && other.GameObjectId != caster.GameObjectId)))
 			{
 				return true;

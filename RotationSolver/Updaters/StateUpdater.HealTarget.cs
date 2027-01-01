@@ -33,8 +33,9 @@ internal static partial class StateUpdater
 	private static float AreaHotRatio(int partyCount) => partyCount > 2 ? PartyHealingOfTimeRatio() : 0f;
 
 	/// <summary>
-	/// Whether <paramref name="member"/> calls for a single-target heal spell, by the decision that sets
-	/// <see cref="AutoStatus.HealSingleSpell"/> for him - for a reader that weighs one cast against its target.
+	/// Returns whether the member's health calls for a single-target heal spell, by the thresholds of the single heal
+	/// spell flag, but also where the flag leaves him to his heal over time. A share of his maximum HP can be left out
+	/// of his health, or added when negative.
 	/// </summary>
 	/// <param name="member">The member asked about.</param>
 	/// <param name="without">A share of his maximum HP to leave out of his health; negative for one a heal would add.</param>
@@ -44,6 +45,20 @@ internal static partial class StateUpdater
 		// (concept 07, "Ohne Gefahr trägt der HoT", A1041).
 		return ShouldHealSingle(member, Service.Config.HealthSingleSpell,
 			Service.Config.HealthSingleSpellHot, false, leaveToHot: false, without: without);
+	}
+
+	/// <summary>
+	/// Returns whether the member's health calls for an area heal spell: below the area spell threshold or the single one, as
+	/// either calls for it once the party's average or three members are; one whom an area heal brings nothing does not.
+	/// </summary>
+	/// <param name="member">The member asked about.</param>
+	/// <param name="without">A share of his maximum HP to leave out of his health.</param>
+	internal static bool NeedsAreaHealSpell(IBattleChara member, float without = 0f)
+	{
+		return ShouldHealSingle(member, Service.Config.HealthAreaSpell, Service.Config.HealthAreaSpellHot, false, restorable: true,
+				leaveToHot: false, without: without)
+			|| ShouldHealSingle(member, Service.Config.HealthSingleSpell, Service.Config.HealthSingleSpellHot, false, restorable: true,
+				leaveToHot: false, without: without);
 	}
 
 	// Whether some member below the area threshold is not left to his heal over time: the area heal is for him. Asked once

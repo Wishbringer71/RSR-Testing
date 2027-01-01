@@ -25,6 +25,11 @@ public partial class ReaperRotation
 			|| (PlentifulHarvestPvP.CanUse(out act) && !WaitsForDeathWarrant());
 	}
 
+	/// <summary>
+	/// Returns whether Plentiful Harvest should wait for the next Death Warrant: its added damage share outweighs the
+	/// use time lost on all targets struck. False when Death Warrant is on the target already, disabled or states no
+	/// share.
+	/// </summary>
 	private bool WaitsForDeathWarrant()
 	{
 		if (HasDeathWarrantPvP || !DeathWarrantPvP.IsEnabled

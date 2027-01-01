@@ -23,12 +23,14 @@ internal static class PullGuard
 	private static bool _heldWritten;
 	private static bool _openedWritten;
 
+	/// <summary>Starts listening for ready checks in the game's log and for area changes.</summary>
 	internal static void Enable()
 	{
 		Svc.Chat.LogMessage += OnLogMessage;
 		Svc.ClientState.TerritoryChanged += OnTerritoryChanged;
 	}
 
+	/// <summary>Stops listening for ready checks and area changes and forgets an open ready check.</summary>
 	internal static void Disable()
 	{
 		Svc.Chat.LogMessage -= OnLogMessage;
@@ -39,6 +41,10 @@ internal static class PullGuard
 	/// <summary>Whether a ready check is open: begun, and not yet complete, left behind in another area or ended by a fight.</summary>
 	internal static bool ReadyCheckOpen => _openSince != null;
 
+	/// <summary>
+	/// Tracks the ready check from the game's log messages: one begun by anyone opens it, its completion closes it.
+	/// Works in every client language.
+	/// </summary>
 	private static void OnLogMessage(ILogMessage message)
 	{
 		switch (message.LogMessageId)
@@ -88,8 +94,8 @@ internal static class PullGuard
 
 	/// <summary>
 	/// RSR's own action <paramref name="action"/> just went out. Out of combat on an enemy not fighting yet it opened the
-	/// fight: one line until the next fight starts, with the engage setting, the countdown, the ready check and whether a
-	/// priority rule chose the enemy - the line that tells an opening by RSR from one by the player's own press.
+	/// fight: one line until the next fight starts, with the engage setting, the countdown, the ready check and what admits the
+	/// enemy beside the setting - a priority rule, a name set over IPC, the mode Henched - the line that tells an opening by RSR from one by the player's own press.
 	/// </summary>
 	internal static void NoteOwnAction(IAction action)
 	{
@@ -110,7 +116,8 @@ internal static class PullGuard
 			: Service.Config.HostileType.ToString();
 		DefenseTrace.Line($"pull: RSR opened the fight with {act.Name} #{act.Info.ID} on {target.Name}, not fighting yet | engage {engage}"
 			+ $" | countdown {Service.CountDownTime:F1} s | ready check {OpenText}"
-			+ $" | party {DataCenter.PartyMembers.Count} | priority rule {target.IsTopPriorityHostile()}");
+			+ $" | party {DataCenter.PartyMembers.Count} | priority rule {target.IsTopPriorityHostile()}"
+			+ $" | name set over IPC {target.IsTopPriorityNamedHostile()} | Henched {DataCenter.IsHenched}");
 	}
 
 	// The enemy not fighting yet that the action reaches: its target, or one in its area (an area around the player has

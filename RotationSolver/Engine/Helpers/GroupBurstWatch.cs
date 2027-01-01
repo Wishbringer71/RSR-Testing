@@ -4,15 +4,16 @@ using ECommons.Hooks.ActionEffectTypes;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "F · Über den Augenblick hinaus", K3 (A904): when the group's raid buffs come, read from the other members'
-/// actions - an action that lays a raid buff's status (<see cref="StatusHelper.RaisesDamageDealt"/>) on more members than
-/// its caster and one other, or one that raises the damage an enemy takes (<see cref="StatusHelper.RaisesDamageTaken"/>).
-/// It comes back after its recast from the action sheet; an action that is itself a GCD (Technical Finish, whose recast
-/// Technical Step carries) after the measured gap between the caster's last two uses of the same status. A first step: it
-/// observes and traces; nothing waits on it yet (Gegenthese 6).
+/// Observes when the group's raid buffs come, from other members' actions: one that raises the damage dealt on more
+/// than two members, or the damage an enemy takes. It comes back after the sheet's recast, a GCD after the measured gap
+/// between two uses. Own burst buffs, tinctures and the downtime forecast read it.
 /// </summary>
 internal static partial class GroupBurstWatch
 {
+	/// <summary>
+	/// One raid buff use of another member in this fight: caster, status, action, the combat second it was used, its
+	/// recast in seconds and whether it lies on an enemy.
+	/// </summary>
 	private sealed class Use
 	{
 		internal ulong Caster;
@@ -28,6 +29,11 @@ internal static partial class GroupBurstWatch
 	// The scan of one target's effect entries, without a closure per call: Observe runs on the game's thread only.
 	private static bool _onMember;
 	private static uint _found;
+	/// <summary>
+	/// Reads one effect entry of a target and keeps, in _found, the first status it applies that raises the damage
+	/// dealt when the target is a party member, or the damage taken when it is an enemy. _onMember tells which and is
+	/// set, with _found cleared, before each target. A static callback, so no closure is created per action.
+	/// </summary>
 	private static readonly Action<EffectEntry> FindRaidStatus = static entry =>
 	{
 		if (_found == 0 && entry.type == ActionEffectType.ApplyStatusEffectTarget && entry.value != 0
@@ -40,8 +46,8 @@ internal static partial class GroupBurstWatch
 	private static float _combatSeen = float.MaxValue;
 
 	/// <summary>
-	/// Seconds until the earliest raid buff of the group observed in this fight comes back; NaN while none is observed or
-	/// none has a known recast.
+	/// Returns the seconds until the earliest raid buff of the group observed in this fight comes back, 0 while one is
+	/// up to a GCD overdue; NaN while none is observed, none has a known recast, or all are more than a GCD overdue.
 	/// </summary>
 	internal static float NextIn
 	{
@@ -183,6 +189,7 @@ internal static partial class GroupBurstWatch
 		return true;
 	}
 
+	/// <summary>True when the object id belongs to a party member.</summary>
 	private static bool IsMember(ulong id)
 	{
 		foreach (var member in DataCenter.PartyMembers)

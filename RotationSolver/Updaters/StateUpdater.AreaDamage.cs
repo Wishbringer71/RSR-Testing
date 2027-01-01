@@ -20,6 +20,11 @@ internal static partial class StateUpdater
 	// raidwide big enough, and a heal landing on full health heals nobody (A292). Where nothing is
 	// announced or its size has not been measured, the answer is false and the flags behave exactly
 	// as before.
+	/// <summary>
+	/// Returns whether an area cast that reaches the party is announced, with its measured share recorded on the way;
+	/// false with the heal-ahead option off. Says nothing about its size: whether the hit endangers a member and calls
+	/// for a heal first, the caller asks separately.
+	/// </summary>
 	private static bool AnnouncedAreaCastIsUpForHealing()
 	{
 		if (!Service.Config.HealAheadOfAnnouncedHit)

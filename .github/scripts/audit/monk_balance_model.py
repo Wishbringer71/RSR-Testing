@@ -14,7 +14,7 @@ weaponskills under Riddle of Fire and Brotherhood - the Monk's own damage?
 The choices of MNK_Reborn are mirrored by hand from RotationSolver/Rotations/Melee/Monk/MNK_Reborn.cs
 (EmergencyAbility, AttackAbility, GeneralGCD, WeakestSolarStep) and the action checks of MonkRotation: RSR as the
 rotation stands since A963 (the Solar sequence from weakest to strongest by the potency its tooltip states with the
-form's Fury, without Leaping Opo's critical factor), RSR_A412 before it, RSR_BEFORE as of c6ed70be4. A change there needs the same change here (TODO, technical debt). What the model found
+form's Fury, Leaping Opo's certain critical hit at the least critical factor, 1.4), RSR_A412 before it, RSR_BEFORE as of c6ed70be4. check_model_mirrors.py reports a change there. What the model found
 (A412): MNK_Reborn pressed the even window's Perfect Balance only while Brotherhood came back within 3 s, and pressed
 Brotherhood itself up to 3 s ahead of Riddle of Fire - when the opo-opo weaponskill fell after that, the window went
 without its first Perfect Balance, the second came too late for Brotherhood, and a charge ran over. Figures: job guide, patch 7.5 (na.finalfantasyxiv.com/jobguide/
@@ -45,6 +45,7 @@ PB_RECAST, PB_CHARGES, PB_STACKS, PB_TIME = 40.0, 2, 3, 20.0
 FORMLESS_TIME = 30.0
 REPLY_ENDING = 5.0                # MNK_Reborn: PlayerWillStatusEnd(5, ...)
 BLITZ_HOLD = 42.0                 # MNK_Reborn: RiddleOfFirePvE.Cooldown.JustUsedAfter(42)
+BLITZ_TIME = 20.0                 # the three chakras run out after this, and the Blitz with them
 ODD_PB_GAP = 20.0                 # MNK_Reborn: PerfectBalancePvE.Cooldown.JustUsedAfter(20)
 EVEN_PB_ROF_GCDS, EVEN_PB_BH = 3, 3.0   # MNK_Reborn: WillHaveOneChargeGCD(3), WillHaveOneCharge(3)
 BH_AHEAD = 3.0                    # MNK_Reborn: Brotherhood once RiddleOfFirePvE.Cooldown.WillHaveOneCharge(3)
@@ -76,6 +77,7 @@ def new_state():
     s.formless_until = FORMLESS_TIME      # Form Shift before the pull
     s.opo_fury = s.raptor_fury = s.coeurl_fury = 0
     s.beast = []
+    s.beast_full = -1e9           # when the third chakra opened
     s.solar = s.lunar = False
     s.pb_charges = float(PB_CHARGES)
     s.pb_stacks = 0
@@ -174,6 +176,9 @@ def next_blitz_is_solar(s):
     return not s.solar
 
 
+LEAST_CRITICAL = 1.4
+
+
 def solar_step(s, t, policy, crit_lo):
     """The next weaponskill of a Solar sequence under Perfect Balance."""
     options = []
@@ -187,14 +192,20 @@ def solar_step(s, t, policy, crit_lo):
         # "order the three GCDs from weakest to strongest"
         options.sort(key=lambda g: value(s, g, crit_lo))
     elif policy["solar_order"] == "potency":
-        # MNK_Reborn since A963: the stated potency with the form's Fury; the critical factor is the player's
-        options.sort(key=lambda g: value(s, g, 1.0))
+        # MNK_Reborn: the stated potency with the form's Fury, a certain critical hit at the least factor the game has
+        options.sort(key=lambda g: value(s, g, LEAST_CRITICAL))
     return options[0]
 
 
-def choose_gcd(s, t, policy, crit_lo):
+def blitz_lasts(s, t, gcd):
+    """MNK_Reborn.BlitzLastsToRiddleOfFire, without a pause: the Blitz outlives the recast by a weaponskill."""
+    return BLITZ_TIME - (t - s.beast_full) > max(s.rof_ready - t, 0.0) + gcd
+
+
+def choose_gcd(s, t, gcd, policy, crit_lo):
     """MNK_Reborn.GeneralGCD for one boss target (policy 'rsr'), or The Balance's use ('balance')."""
-    if len(s.beast) == PB_STACKS and (policy["gcd_order"] == "balance" or rof(s, t) or t - s.rof_used < BLITZ_HOLD):
+    if len(s.beast) == PB_STACKS and (policy["gcd_order"] == "balance" or rof(s, t) or t - s.rof_used < BLITZ_HOLD
+                                       or not blitz_lasts(s, t, gcd)):
         return blitz_kind(s)
     fr_ok = fires(s, t) and ((not pb(s, t) and not formless(s, t)
                               and (s.last_gcd if policy["gcd_order"] == "rsr" else s.last_form_gcd) in OPO)
@@ -237,6 +248,8 @@ def do_gcd(s, t, g, crit_lo):
         if pb(s, t):
             s.pb_stacks -= 1
             s.beast.append("opo" if g in OPO else "raptor" if g in RAPTOR else "coeurl")
+            if len(s.beast) == PB_STACKS:
+                s.beast_full = t
         elif formless(s, t):
             s.formless_until = -1.0
         if g == "dk" and bonus:
@@ -375,7 +388,7 @@ def run(minutes, gcd, policy, crit_lo=1.0, no_pb=False, late=None):
     end = minutes * 60.0
     while t < end:
         tick(s, t)
-        g = choose_gcd(s, t, policy, crit_lo)
+        g = choose_gcd(s, t, gcd, policy, crit_lo)
         do_gcd(s, t, g, crit_lo)
         for slot, off in enumerate(s.weave):
             w = t + off

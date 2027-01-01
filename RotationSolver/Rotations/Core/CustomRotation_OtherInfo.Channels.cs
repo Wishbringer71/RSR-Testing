@@ -33,15 +33,12 @@ public partial class CustomRotation
 	/// them on nothing otherwise (concept 03, "Zuschlagen können"). It answers for this moment, not for the buff's whole time.
 	/// </summary>
 	[Description("In combat, a hostile in your range and no need to leave your spot")]
-	public static bool CanStrikeNow => InCombat && HasHostilesInRange && !MovementLock.PreCastYields(DataCenter.DefaultGCDTotal, out _);
+	public static bool CanStrikeNow => InCombat && HasHostilesInRange && !DataCenter.BMRIsMoving && !MovementLock.MustLeaveWithin(DataCenter.DefaultGCDTotal);
 
 	/// <summary>
-	/// True in the last decision in which <paramref name="action"/> still goes off inside the window of
-	/// <paramref name="statusIDs"/>. Chosen now, it goes off when the GCD rolls; the next chance comes a
-	/// GCD after that, and by then the window would end before the action and its cast. For a rule that
-	/// holds a window back for an alignment (burst, a debuff) and must not lose it: the universal half
-	/// of "use it before it runs out" (concept 14, "Werden die Fenster genutzt?"); what the window waits
-	/// for is the job's rule.
+	/// True when the window of statusIDs would end before action, chosen one GCD later, went off with its cast: now is
+	/// the last chance. Also true when the player does not have the status, so the caller asks that first. For a rule
+	/// that holds a window back for an alignment and must not lose it.
 	/// </summary>
 	protected static bool IsLastChanceBeforeStatusEnds(IBaseAction action, params StatusID[] statusIDs)
 	{
@@ -57,25 +54,10 @@ public partial class CustomRotation
 	/// The reach of the four tank gap closers (Intervene, Onslaught, Shadowstride, Trajectory), the longest of them from
 	/// the action sheet - 20 yalms for each today (A340).
 	/// </summary>
-	private static float TankGapCloserRangeYalms => _tankGapCloserRange ??= LongestRange(
+	private static float TankGapCloserRangeYalms => ActionHelper.Longest(ref _tankGapCloserRange, static row => row.Range,
 		ActionID.IntervenePvE, ActionID.OnslaughtPvE, ActionID.ShadowstridePvE, ActionID.TrajectoryPvE);
 
-	private static float? _tankGapCloserRange;
-
-	private static float LongestRange(params ActionID[] actions)
-	{
-		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
-		float longest = 0;
-		foreach (var action in actions)
-		{
-			if (sheet.TryGetRow((uint)action, out var row))
-			{
-				longest = Math.Max(longest, row.Range);
-			}
-		}
-
-		return longest;
-	}
+	private static float _tankGapCloserRange;
 
 	/// <summary>
 	/// Whether the party's tank is within gap-closer range of enough hostiles to be pulling them, used
@@ -218,9 +200,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// A healer's pull upkeep: an instant HoT or barrier kept on the tank through a dungeon pull and
-	/// renewed as soon as it runs out or is used up. One rule for every healer (the white mage's Regen,
-	/// the astrologian's Aspected Benefic, the sage's Eukrasian Diagnosis); only the action differs.
+	/// Offers an instant HoT or barrier for the party's tank through a dungeon pull once it ran out, was used up or is
+	/// due. Only with MP above the raise's reserve and his forecast health above floorHealthRatio. One rule for every
+	/// healer; it checks the remaining duration itself, as the target override skips that check.
 	/// </summary>
 	/// <param name="action">The instant HoT or barrier.</param>
 	/// <param name="prePullMinimumHostileCount">See <see cref="TankApproachingMobGroup"/>.</param>
@@ -233,11 +215,6 @@ public partial class CustomRotation
 	/// <param name="heldBy">Statuses that already do the upkeep's job on the tank, where the action's
 	/// own list is narrower (a barrier that cannot stack with a sibling). Null: the action's own list.</param>
 	/// <param name="act">The action aimed at the tank, when due.</param>
-	/// <remarks>
-	/// The target override bypasses the candidate status check (FindTankTarget does not call
-	/// CheckStatus), so the remaining duration is checked here. A barrier is removed by the game when
-	/// it is used up, so the same check renews it on breaking as on running out.
-	/// </remarks>
 	protected static bool TryPullUpkeepOnTank(IBaseAction action, int prePullMinimumHostileCount, int wallToWallMinimumHostileCount,
 		float floorHealthRatio, IBaseAction? raise, StatusID[]? heldBy, out IAction? act)
 	{
@@ -413,14 +390,15 @@ public partial class CustomRotation
 	/// Whether Rampart goes out for a predicted tankbuster: only when the job's big mitigation does not take
 	/// it - one of the two per tankbuster, plus the short ones (The Balance, "one of Rampart or your 40%
 	/// cooldown, plus your short cooldown"). Stacked on one tankbuster, both were gone for the next: trace of
-	/// 01.10.2026, tankbusters about every 61 s, 30 % under both, then 85 % with neither ready (A243).
+	/// 01.10.2026, tankbusters about every 61 s, 30 % under both, then 85 % with neither ready (A243). A ready big one takes
+	/// it even while its own window is still shut: Rampart lasts longer, so its window opens first (A1830).
 	/// </summary>
 	/// <param name="big">The job's big mitigation at the player's level (Damnation, Guardian, Shadowed
 	/// Vigil, Great Nebula or their lower forms).</param>
 	/// <param name="bigStatus">Its status on the player.</param>
 	protected static bool RampartTakesPredictedTankbuster(IBaseAction big, StatusID bigStatus)
-		=> !big.EnoughLevel
-			|| (!StatusHelper.PlayerHasStatus(true, bigStatus) && !IsLastAction(false, big));
+		=> !Presses(big)
+			|| (big.Cooldown.IsCoolingDown && !CoversHitIn(DataCenter.BMRTankbusterTakenOnPlayerIn, big, bigStatus));
 
 	/// <summary>
 	/// Whether a tankbuster on the player lands within <paramref name="seconds"/> and can hurt him - the
@@ -442,7 +420,16 @@ public partial class CustomRotation
 			return true;
 		}
 
+		return AnnouncedTankbusterOnMeWithin(seconds);
+	}
+
+	/// <summary>
+	/// True when BossModReborn predicts a tankbuster on the player within the seconds: one that names him, or, where it names
+	/// nobody, any while his own target attacks him.
+	/// </summary>
+	private static bool AnnouncedTankbusterOnMeWithin(float seconds)
+	{
 		return BMRTankbusterWithin(seconds)
-			&& (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf());
+			&& (DataCenter.BMRTankbusterTargetsKnown ? DataCenter.BMRTankbusterOnPlayerIn <= seconds : ObjectHelper.PlayerIsTargetOnSelf());
 	}
 }

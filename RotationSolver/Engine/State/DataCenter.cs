@@ -410,7 +410,11 @@ internal static partial class DataCenter
 		}
 	}
 
-	internal static void RemovePlannedActions()
+	/// <summary>
+	/// Takes the actions BossMod planned out of the queue of commanded actions, or only <paramref name="only"/>; a press
+	/// of the player's own that the planned one replaced comes back while its time has not run out.
+	/// </summary>
+	internal static void RemovePlannedActions(IAction? only = null)
 	{
 		lock (_nextActsLock)
 		{
@@ -418,7 +422,7 @@ internal static partial class DataCenter
 			for (var i = NextActs.Count - 1; i >= 0; i--)
 			{
 				var next = NextActs[i];
-				if (!next.FromPlan)
+				if (!next.FromPlan || (only != null && next.Act.ID != only.ID))
 				{
 					continue;
 				}

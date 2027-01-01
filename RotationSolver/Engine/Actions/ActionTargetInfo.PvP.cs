@@ -10,9 +10,9 @@ public partial struct ActionTargetInfo
 		PvPDamageTaken.DamageToKill(a).CompareTo(PvPDamageTaken.DamageToKill(b));
 
 	/// <summary>
-	/// In PvP leaves out the enemies no hit kills before this action lands (<see cref="StatusHelper.OutlivesHit"/>) as long
-	/// as another one stands within reach. At 1 HP such an enemy would draw every attack that goes for the lowest health
-	/// (concept 25, "PvP: Ziele unter Guard und Unverwundbarkeit", A1344).
+	/// Narrows the PvP targets in place: leaves out enemies no hit kills before this action lands while another one
+	/// stands within reach. First keeps only the best target for Bravery, and for Chain Stratagem and Phantom Dart,
+	/// whose list can end empty. Other friendly actions and PvE lists stay as they are.
 	/// </summary>
 	private readonly void PreferMortalTargets(List<IBattleChara> targets)
 	{

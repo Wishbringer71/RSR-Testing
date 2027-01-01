@@ -12,9 +12,11 @@ Steps that need the upstream remote (fetched by a shell step in the workflow) ex
 present locally as `upstream`.
 
 The models (the workflow's MODELS line) run as the workflow runs them: only when their code or the code of a local
-module they import changed (model_code_changed.py, one place for both, A1190) - here against the branch's upstream, so
-uncommitted and unpushed edits count - and all of them with --models. They read no plugin code, so a run without a
-change to them says nothing new (A323).
+module they import changed (model_code_changed.py, one place for both, A1190) - here against --base REV, which the
+pre-push gate sets to what the remote branch holds, else the branch's upstream, else where HEAD left origin/main; so
+uncommitted and unpushed edits count. Without any of them, and with --models, all run. Never against HEAD: a clean tree
+equals it, and no changed model would ever run (A1878). They read no plugin code, so a run without a change to them says
+nothing new (A323).
 
 New files must be staged first: the scripts take their file lists from git's index (`git ls-files`),
 so a file git does not track yet is invisible to them, and the run would pass where the workflow on
@@ -91,12 +93,21 @@ def working_read(rev, name):
     return path.read_text(encoding='utf-8') if path.exists() else None
 
 
-def changed_models(names, read=working_read):
-    """The models whose code, or the code of a local module they import, differs between the branch's upstream (or
-    HEAD without one) and the working tree."""
-    base = subprocess.run(['git', 'rev-parse', '--abbrev-ref', '@{upstream}'], capture_output=True, text=True)
-    against = base.stdout.strip() if base.returncode == 0 else 'HEAD'
-    return [name for name in names if model_code_changed.changed(read, against, None, name)]
+def git_line(*args):
+    """The one line git answers, or '' where it fails."""
+    out = subprocess.run(['git', *args], capture_output=True, text=True)
+    return out.stdout.strip() if out.returncode == 0 else ''
+
+
+def model_base(given, ask=git_line):
+    """The revision the models are compared with, or '' where none is known."""
+    return (given or ask('rev-parse', '--abbrev-ref', '@{upstream}') or ask('merge-base', 'HEAD', 'origin/main'))
+
+
+def changed_models(names, against, read=working_read):
+    """The models whose code, or the code of a local module they import, differs between against and the working tree;
+    all of them where there is nothing to compare with."""
+    return [name for name in names if not against or model_code_changed.changed(read, against, None, name)]
 
 
 def run_step(command):
@@ -155,10 +166,21 @@ def self_test():
                ('base', 'n'): 'print(1)\n', (None, 'n'): 'print(1)  # reworded\n'}
     def read(rev, name):
         return sources.get(('base' if rev is not None else None, name))
-    assert changed_models(['m', 'n'], read) == ['m'], 'an imported module\'s code runs a model, a comment does not'
+    assert changed_models(['m', 'n'], 'base', read) == ['m'], 'an imported module\'s code runs a model, a comment does not'
+    assert changed_models(['m', 'n'], '', read) == ['m', 'n'], 'without a base every model runs'
+    # A1878: a detached checkout and a new branch have no upstream; the base is then where HEAD left main, never HEAD.
+    answers = {'rev-parse': '', 'merge-base': 'left-main'}
+    def ask(*args):
+        return answers[args[0]]
+    assert model_base('', ask) == 'left-main', 'without an upstream the base is where HEAD left main'
+    assert model_base('pushed', ask) == 'pushed', 'the revision the gate names comes first'
+    answers.update({'rev-parse': 'origin/b'})
+    assert model_base('', ask) == 'origin/b', 'the branch\'s upstream comes before main'
+    answers.update({'rev-parse': '', 'merge-base': ''})
+    assert model_base('', ask) == '', 'no base is no base, not HEAD'
     print('self-test ok: single-line Python steps and blocks of nothing else are read with their arguments; a script the '
           'workflow names and nothing runs here is reported; other tools are left out; a model missing from the list is reported; a model runs on changed code of an imported module, '
-          'not on a comment')
+          'not on a comment, and is compared with what the remote holds or where the branch left main, never with HEAD')
 
 
 def untracked_files():
@@ -191,7 +213,12 @@ def main():
     if unlisted:
         print('model(s) missing from the MODELS line of the workflow, so nothing runs them:', ', '.join(unlisted))
         return 2
-    chosen = named if '--models' in sys.argv[1:] else changed_models(named)
+    args = sys.argv[1:]
+    given = next((args[i + 1] for i, a in enumerate(args) if a == '--base' and i + 1 < len(args)), '')
+    if '--base' in args and not given:
+        print('--base needs a revision')
+        return 2
+    chosen = named if '--models' in args else changed_models(named, model_base(given))
     found += [f'python3 {AUDIT}{name}.py' for name in chosen]
     skipped = [name for name in named if name not in chosen]
     if skipped:
@@ -203,7 +230,6 @@ def main():
 
     # --skip NAME leaves out the step whose script is NAME.py, said out loud (the pre-push gate on main: the release text
     # lives in the working branch until it merges, A895).
-    args = sys.argv[1:]
     skip = {args[i + 1] for i, a in enumerate(args) if a == '--skip' and i + 1 < len(args)}
     if '--skip' in args and not skip:
         print('--skip needs the name of a check')

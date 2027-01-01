@@ -66,6 +66,7 @@ public static partial class Watcher
 		}
 	}
 
+	/// <summary>True when the status id is one of the known stuns.</summary>
 	private static bool IsStun(uint statusId)
 	{
 		foreach (var stun in StatusHelper.StunStatus)

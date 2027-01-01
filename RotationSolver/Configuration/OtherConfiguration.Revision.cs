@@ -24,7 +24,7 @@ internal partial class OtherConfiguration
 
 	// The scatter of a marker's delay to its hit, in seconds (concept 13, "Stufe 6", A1262): where the hit follows at a set
 	// time it is at most 0.14 s, at 5 s as at 13 s; markers before several hits scatter by 0.31 s and more.
-	private const float MarkerDelayScatter = 0.2f;
+	internal const float MarkerDelayScatter = 0.2f;
 
 	/// <summary>A copy of a learned store taken under its lock, for the save that runs beside the game thread.</summary>
 	private static Dictionary<uint, T> CopyUnder<T>(object gate, Dictionary<uint, T> store)
@@ -60,9 +60,13 @@ internal partial class OtherConfiguration
 	/// <summary>What the tankbuster table's revisions hold now, for the trace's head line.</summary>
 	internal static string TankbusterRevisionState => TankbusterRevision.Summary();
 
+	/// <summary>What the revisions of the hits aimed at members who are no tanks hold now, for the trace's head line.</summary>
+	internal static string AimedHitRevisionState => AimedHitRevision.Summary();
+
 	/// <summary>
-	/// One area reading - the share a landing measured, or the rating 0 of an action without a value - into the table's
-	/// revisions; the table the readers see takes the highest valid reading, as before (concept 13, "Stufe 1").
+	/// Puts one area reading - the share a landing measured, or the rating 0 of an action without a value - into the
+	/// table's revisions and saves. The table the readers see takes the higher of the running and the taken-over layer;
+	/// a taken-over value the running version refuted no longer counts, so it can fall.
 	/// </summary>
 	/// <param name="clean">No damage up on the caster and no vulnerability on a member measured.</param>
 	internal static void MeasureAreaShare(uint actionId, float share, bool clean) => AreaRevision.Measure(actionId, share, clean);
@@ -86,9 +90,10 @@ internal partial class OtherConfiguration
 	/// One reading of a series of hits on the player into its revisions (concept 13, "Stufe 6"): how many hits it counted,
 	/// the longest gap between two of them in milliseconds, and the damage all its hits did to him, unmitigated (concept
 	/// 08, "Die Menge der Serie"). <paramref name="clean"/> for a whole series, at its end; a rise in the middle of one goes
-	/// in unclean - it raises the figure, and only whole series confirm it or count for a refutation.
+	/// in unclean - it raises the figure, and only whole series confirm it or count for a refutation. The damage is clean
+	/// only by <paramref name="shareClean"/>: a blocked or parried hit makes it smaller, not the count or the gap.
 	/// </summary>
-	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, float share, bool clean)
+	internal static void MeasureHitSeries(uint actionId, int count, int gapMilliseconds, float share, bool clean, bool shareClean)
 	{
 		HitSeriesRevision.Measure(actionId, count, clean);
 		if (gapMilliseconds > 0)
@@ -98,7 +103,7 @@ internal partial class OtherConfiguration
 
 		if (share > 0f)
 		{
-			HitSeriesShareRevision.Measure(actionId, share, clean);
+			HitSeriesShareRevision.Measure(actionId, share, shareClean);
 		}
 	}
 
@@ -120,7 +125,8 @@ internal partial class OtherConfiguration
 	/// Markertreffer). Another action than stored replaces the entry. The same action confirms the stored delay unless it
 	/// comes later by more than the tolerance; the shorter delay stays, and the longest is kept beside it. In another game version, three readings in a row
 	/// later than that and within the tolerance of each other refute it - the steady drop of stage 3, with the delay's
-	/// reciprocal as the figure -, and the shortest of them becomes the delay. Returns whether the entry changed;
+	/// reciprocal as the figure -, and the shortest of them becomes the delay. Not where readings of one version ever lay
+	/// further apart than the tolerance: there the marker stands before several hits, and three late ones in a row are chance. Returns whether the entry changed;
 	/// <paramref name="refuted"/> is the trace line of a refutation.
 	/// </summary>
 	internal static bool MeasureMarkerHit(string key, uint actionId, float delay, out string? refuted)
@@ -129,12 +135,17 @@ internal partial class OtherConfiguration
 		var game = GameVersion;
 		if (!TankbusterMarkerHits.TryGetValue(key, out var known) || known.ActionId != actionId)
 		{
-			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Longest = delay, Game = game };
+			TankbusterMarkerHits[key] = new TankbusterMarkerHit { ActionId = actionId, Delay = delay, Longest = delay, Game = game, Scatters = false };
+			_ = NoteSpread(TankbusterMarkerHits[key], delay, game);
 			return true;
 		}
 
+		// Read before the longest delay rises with this reading: an entry from before the note tells by it.
+		var scatters = known.IsScattered;
+		scatters |= NoteSpread(known, delay, game);
 		// The end of the plan follows every later hit at once, in any version; when the defence has to stand follows below.
-		var changed = delay > known.Latest || known.Missed;
+		var changed = delay > known.Latest || known.Missed || known.Scatters != scatters;
+		known.Scatters = scatters;
 		known.Longest = Math.Max(known.Latest, delay);
 		known.Missed = false;
 
@@ -157,7 +168,6 @@ internal partial class OtherConfiguration
 				known.LaterGame = null;
 				known.LaterReadings = 0;
 				known.LaterShortest = 0f;
-				known.LaterLongest = 0f;
 				changed = true;
 			}
 
@@ -175,16 +185,15 @@ internal partial class OtherConfiguration
 			known.LaterGame = game;
 			known.LaterReadings = 1;
 			known.LaterShortest = delay;
-			known.LaterLongest = delay;
 		}
 		else
 		{
 			known.LaterReadings++;
 			known.LaterShortest = Math.Min(known.LaterShortest, delay);
-			known.LaterLongest = Math.Max(known.LaterLongest, delay);
 		}
 
-		if (known.LaterReadings >= SteadyReadings && known.LaterLongest <= known.LaterShortest + MarkerDelayScatter)
+		// Readings of the running version further apart than the tolerance scatter: those that count here lie together.
+		if (!scatters && known.LaterReadings >= SteadyReadings)
 		{
 			refuted = $"tankbuster marker {key}: hit #{actionId} {known.Delay:F1} s after it, taken over from game"
 				+ $" {known.Game ?? "unknown"}, refuted by {known.LaterReadings} later reading(s) in game {game}; now {known.LaterShortest:F1} s";
@@ -193,10 +202,27 @@ internal partial class OtherConfiguration
 			known.LaterGame = null;
 			known.LaterReadings = 0;
 			known.LaterShortest = 0f;
-			known.LaterLongest = 0f;
 		}
 
 		return true;
+	}
+
+	/// <summary>
+	/// Adds the reading to the shortest and longest delay of the running game version and returns whether they now lie
+	/// further apart than a set delay scatters. Not in a version that cannot be read.
+	/// </summary>
+	private static bool NoteSpread(TankbusterMarkerHit known, float delay, string? game)
+	{
+		if (game == null)
+		{
+			return false;
+		}
+
+		var here = known.SpreadGame == game;
+		known.SpreadGame = game;
+		known.SpreadShortest = here ? Math.Min(known.SpreadShortest, delay) : delay;
+		known.SpreadLongest = here ? Math.Max(known.SpreadLongest, delay) : delay;
+		return known.SpreadLongest > known.SpreadShortest + MarkerDelayScatter;
 	}
 
 	/// <summary>
@@ -241,6 +267,10 @@ internal partial class OtherConfiguration
 	/// </summary>
 	internal static string? GameVersion => _gameVersion ??= ReadGameVersion();
 
+	/// <summary>
+	/// Returns the client's game version joined with its expansion versions by slashes, or null while the main version
+	/// cannot be read. Expansion slots without a valid version are left out; a failure is logged once per session.
+	/// </summary>
 	private static unsafe string? ReadGameVersion()
 	{
 		try
@@ -284,6 +314,7 @@ internal partial class OtherConfiguration
 
 	private static bool _gameVersionFailureLogged;
 
+	/// <summary>True for a text of ASCII digits and dots with at least one digit; false for null or empty.</summary>
 	private static bool IsVersionText(string? text)
 	{
 		if (string.IsNullOrEmpty(text))
@@ -322,11 +353,13 @@ internal partial class OtherConfiguration
 	/// again, the backup, an unreadable version - is played through in learned_store_model.py, and against this code in
 	/// revision_harness/run.sh, refutations included. With <paramref name="revised"/>, only the keys it accepts have layers;
 	/// the others pass from the old file to the table as they are - the run counts beside the values in the Crucible's stores
-	/// by rank (concept 13, "Stufe 7", A1050), written by their own code.
+	/// by rank (concept 13, "Stufe 7", A1050), written by their own code. <paramref name="fixedFigure"/> is false for a figure
+	/// that falls without a change of the game - the player walked out of the series -: the clear drop, rule 5b, which lowers
+	/// after one reading, does not apply to it.
 	/// </remarks>
 	private sealed class RevisedStore<TValue>(string name, int method, Func<TValue, TValue, TValue> higher,
 		Func<TValue, bool> valid, Func<TValue, float?> cleanFigure, Func<Dictionary<uint, TValue>> table, object? gate,
-		string noun, Func<uint, bool>? revised = null)
+		string noun, Func<uint, bool>? revised = null, bool fixedFigure = true)
 		where TValue : notnull
 	{
 		// The table's own lock where its readers take one, so the readers never see an entry half set.
@@ -626,10 +659,10 @@ internal partial class OtherConfiguration
 			}
 		}
 
-		/// <summary>The game version, the entries per state, and how the last load and save went.</summary>
 		/// <summary>
-		/// One clean reading at least in the running layer, taken in the running game version with the running method.
-		/// Nothing is confirmed while the version cannot be read; it is read again here as long as it is missing.
+		/// True when the entry has at least one clean reading in the running layer, taken in the running game version
+		/// with the running method. Nothing is confirmed while the version cannot be read; it is read again here as
+		/// long as it is missing.
 		/// </summary>
 		public bool Confirmed(uint id)
 		{
@@ -641,6 +674,11 @@ internal partial class OtherConfiguration
 			}
 		}
 
+		/// <summary>
+		/// Returns a status line on the table: game version, method, the number of entries measured, confirmed, known
+		/// only from earlier versions, refuted and set aside, and how the last load and save went. Reads the game
+		/// version again if it was missing.
+		/// </summary>
 		public string Summary()
 		{
 			lock (_memory)
@@ -685,7 +723,8 @@ internal partial class OtherConfiguration
 		}
 
 		// A version or method other than the running layer's: its readings join the taken-over layer. Not while the
-		// version cannot be read - the running layer may well belong to the version that runs.
+		// version cannot be read - the running layer may well belong to the version that runs. What a refutation left of the
+		// evidence begun before becomes the taken-over layer first; its readings are counted in the refuted one.
 		private bool Transition(RevisionEntry<TValue> entry, string? game)
 		{
 			if (game == null || entry.Current is not { } current || (current.Game == game && current.Method == method))
@@ -693,40 +732,75 @@ internal partial class OtherConfiguration
 				return false;
 			}
 
-			entry.Inherited = Combine(entry.Inherited, current, true);
+			if (entry.Inherited == null && entry.Begun is { } left)
+			{
+				left.Count = 0;
+				entry.Inherited = left;
+				entry.Begun = null;
+			}
+
+			var taken = entry.Inherited;
+			entry.Inherited = Combine(taken, current, true);
 			entry.Current = null;
+			if (taken != null)
+			{
+				KeepEvidence(entry, taken, current);
+			}
+
 			return true;
+		}
+
+		// What the next version is measured against (concept 13, rule 2): not the sum over all versions, which no weakened hit
+		// would ever reach. The ending version becomes the evidence when it met the value and knows at least as much; one that
+		// knows less only widens the spread; one that saw nothing near the value leaves its readings as begun evidence.
+		private void KeepEvidence(RevisionEntry<TValue> entry, RevisionLayer<TValue> taken, RevisionLayer<TValue> ended)
+		{
+			var joined = entry.Inherited!;
+			if (ended.Clean == 0)
+			{
+				return;
+			}
+
+			if (cleanFigure(taken.Value!) is { } was && ended.High * Roll < was)
+			{
+				(joined.Clean, joined.Low, joined.High) = (taken.Clean, taken.Low, taken.High);
+				entry.Begun = Combine(entry.Begun, ended, true);
+				return;
+			}
+
+			if (ended.Clean >= Math.Max(taken.Clean, SpreadReadings))
+			{
+				(joined.Low, joined.High) = (ended.Low, ended.High);
+			}
+
+			// Two single readings of two versions show a spread as well as two of one.
+			joined.Clean = Math.Max(Math.Max(taken.Clean, ended.Clean), Math.Min(taken.Clean + ended.Clean, SpreadReadings));
+			entry.Begun = null;
 		}
 
 		// Stage 3 (concept 13, rules 5 and 5b, the steady drop for old-file layers): the running layer of the running
 		// version refutes the taken-over one, which moves to the refuted place - kept, never read. Returns the trace line.
+		/// <summary>
+		/// Checks whether the running version's clean readings, alone or together with the evidence earlier versions
+		/// began, refute the taken-over layer by rule 5, rule 5b or the steady drop (concept 13). If so it moves that
+		/// layer to the refuted place - kept, never read - and returns the trace line; else null. The evidence begun
+		/// stays and is read with the running layer.
+		/// </summary>
 		private string? Refute(uint id, RevisionEntry<TValue> entry)
 		{
 			if (_game == null || entry.Current is not { } current || entry.Inherited is not { } taken
-				|| current.Game != _game || current.Method != method || current.Clean == 0
-				|| cleanFigure(current.Value!) is not { } now || cleanFigure(taken.Value!) is not { } was)
+				|| current.Game != _game || current.Method != method || current.Clean == 0)
 			{
 				return null;
 			}
 
-			string? rule = null;
-			if (taken.OldFile)
+			// On its own, or with what earlier versions began.
+			var against = current;
+			var rule = RuleAgainst(current, taken);
+			if (rule == null && entry.Begun is { } begun)
 			{
-				if (current.Clean >= SteadyReadings && Spread(current) <= Roll && current.High * Roll < was)
-				{
-					rule = "steady drop";
-				}
-			}
-			else if (current.Clean >= Math.Max(taken.Clean, SpreadReadings) && Spread(current) * Roll >= Spread(taken)
-				&& now * Roll < was)
-			{
-				rule = "rule 5";
-			}
-			else if (taken.Clean >= SpreadReadings
-				? Spread(taken) <= Roll && current.High * Roll < taken.Low
-				: current.Clean >= SpreadReadings && Spread(current) <= Roll && current.High * Roll < (taken.Clean > 0 ? taken.High : was))
-			{
-				rule = "rule 5b";
+				against = Combine(begun, current, true);
+				rule = RuleAgainst(against, taken);
 			}
 
 			if (rule == null)
@@ -736,8 +810,36 @@ internal partial class OtherConfiguration
 
 			entry.Refuted = Combine(entry.Refuted, taken, true);
 			entry.Inherited = null;
-			return $"{noun} #{id}: taken-over {Text(taken.Value!)} refuted ({rule}) by {current.Clean} clean reading(s)"
-				+ $" {current.Low:0.###}-{current.High:0.###} in this game version - now {Text(current.Value!)}";
+			_ = TryShow(entry, out var shown);
+			return $"{noun} #{id}: taken-over {Text(taken.Value!)} refuted ({rule}) by {against.Clean} clean reading(s)"
+				+ $" {against.Low:0.###}-{against.High:0.###} in this game version"
+				+ (against == current ? string.Empty : " and those before it") + $" - now {Text(shown)}";
+		}
+
+		// The rule by which these readings refute the taken-over layer, null when none does.
+		private string? RuleAgainst(RevisionLayer<TValue> current, RevisionLayer<TValue> taken)
+		{
+			if (cleanFigure(current.Value!) is not { } now || cleanFigure(taken.Value!) is not { } was)
+			{
+				return null;
+			}
+
+			if (taken.OldFile)
+			{
+				return current.Clean >= SteadyReadings && Spread(current) <= Roll && current.High * Roll < was
+					? "steady drop" : null;
+			}
+
+			if (current.Clean >= Math.Max(taken.Clean, SpreadReadings) && Spread(current) * Roll >= Spread(taken)
+				&& now * Roll < was)
+			{
+				return "rule 5";
+			}
+
+			return fixedFigure && (taken.Clean >= SpreadReadings
+				? Spread(taken) <= Roll && current.High * Roll < taken.Low
+				: current.Clean >= SpreadReadings && Spread(current) <= Roll && current.High * Roll < (taken.Clean > 0 ? taken.High : was))
+				? "rule 5b" : null;
 		}
 
 		// Highest clean reading over the lowest; 1 with fewer than two.
@@ -781,6 +883,10 @@ internal partial class OtherConfiguration
 			SetAside,
 		}
 
+		/// <summary>
+		/// Adds one reading to the layer: raises its value and count and, for a clean reading with a figure to compare,
+		/// its clean count and its lowest and highest clean figure.
+		/// </summary>
 		private void Add(RevisionLayer<TValue> layer, TValue value, bool clean)
 		{
 			layer.Value = layer.Count == 0 ? value : higher(layer.Value!, value);
@@ -830,6 +936,10 @@ internal partial class OtherConfiguration
 		}
 
 		// Called before the clean counts are joined: a side without a clean reading has no figures to give.
+		/// <summary>
+		/// Widens the first layer's lowest and highest clean reading, in place, by those of the second; a side without
+		/// a clean reading gives none. Has to run before the clean counts are joined.
+		/// </summary>
 		private static void Spread(RevisionLayer<TValue> into, RevisionLayer<TValue> other)
 		{
 			if (other.Clean == 0)
@@ -848,6 +958,11 @@ internal partial class OtherConfiguration
 			into.High = Math.Max(into.High, other.High);
 		}
 
+		/// <summary>
+		/// Merges the entries on disk into those of memory and returns the memory dictionary, changed in place. The
+		/// same history keeps the higher counts, different ones are added up; a taken-over layer this session refuted
+		/// joins the refuted place; of two different pieces of begun evidence this session's stays.
+		/// </summary>
 		private Dictionary<uint, RevisionEntry<TValue>> Merge(Dictionary<uint, RevisionEntry<TValue>> mine,
 			Dictionary<uint, RevisionEntry<TValue>> onDisk)
 		{
@@ -899,6 +1014,13 @@ internal partial class OtherConfiguration
 							: Combine(entry.Inherited, inherited, false);
 				}
 
+				if (theirs.Begun is { } begun)
+				{
+					// The evidence begun under the same versions, seen twice; of two different ones this session's.
+					entry.Begun = entry.Begun == null ? begun
+						: SameHistory(entry.Begun, begun) ? MergeSame(entry.Begun, begun) : entry.Begun;
+				}
+
 				if (theirs.Quarantined is { } set)
 				{
 					entry.Quarantined ??= set;
@@ -911,6 +1033,11 @@ internal partial class OtherConfiguration
 
 		// What a save may not do against the file it replaces (concept 13, rule 7): lose an entry, a layer, a set-aside
 		// value or a reading, or lower the highest value.
+		/// <summary>
+		/// Returns what a save would lose against the file it replaces, in words, or null when nothing: an entry, all
+		/// its readings, its set-aside value, its highest value (the refuted place counts) or part of its number of
+		/// readings. Joining a layer into another is no loss.
+		/// </summary>
 		private string? Broken(Dictionary<uint, RevisionEntry<TValue>> merged, Dictionary<uint, RevisionEntry<TValue>> onDisk)
 		{
 			foreach (var (id, before) in onDisk)
@@ -946,6 +1073,9 @@ internal partial class OtherConfiguration
 			return null;
 		}
 
+		/// <summary>
+		/// Returns the number of readings in an entry over its running, taken-over, refuted and set-aside parts.
+		/// </summary>
 		private static int Readings(RevisionEntry<TValue> entry)
 			=> (entry.Current?.Count ?? 0) + (entry.Inherited?.Count ?? 0) + (entry.Refuted?.Count ?? 0)
 				+ (entry.Quarantined?.Count ?? 0);
@@ -967,18 +1097,29 @@ internal partial class OtherConfiguration
 		private static bool SameHistory(RevisionLayer<TValue> first, RevisionLayer<TValue> second)
 			=> first.Game == second.Game && first.Method == second.Method;
 
-		// What the readers see: the higher of the two layers. The set-aside value never.
+		// What the readers see: the highest of the two layers and the evidence begun, which stands alone after a refutation.
+		// The set-aside value never.
 		private bool TryShow(RevisionEntry<TValue> entry, out TValue value)
 		{
-			if (entry.Current is { } current && entry.Inherited is { } inherited)
-			{
-				value = higher(current.Value!, inherited.Value!);
-				return true;
-			}
+			var found = false;
+			value = default!;
+			Raise(entry.Current, ref value, ref found);
+			Raise(entry.Inherited, ref value, ref found);
+			Raise(entry.Begun, ref value, ref found);
+			return found;
+		}
 
-			var layer = entry.Current ?? entry.Inherited;
-			value = layer != null ? layer.Value! : default!;
-			return layer != null;
+		/// <summary>
+		/// Raises value to the layer's where there is one, by the store's rule for the higher of two, and notes that a
+		/// value was found.
+		/// </summary>
+		private void Raise(RevisionLayer<TValue>? layer, ref TValue value, ref bool found)
+		{
+			if (layer != null)
+			{
+				value = found ? higher(value, layer.Value!) : layer.Value!;
+				found = true;
+			}
 		}
 
 		// A layer without a value or with one no reader may take - a file edited by hand - is set aside, on both sides of
@@ -1035,11 +1176,25 @@ internal partial class OtherConfiguration
 					entry.Inherited = null;
 					setAside++;
 				}
+
+				if (entry.Begun is { } begun && (begun.Value is null || !valid(begun.Value)))
+				{
+					if (begun.Value is not null)
+					{
+						Quarantine(entry, begun.Value);
+					}
+
+					entry.Begun = null;
+					setAside++;
+				}
 			}
 
 			return setAside;
 		}
 
+		/// <summary>
+		/// Sets an invalid value aside in the entry as text, replacing the one set aside before, and counts it.
+		/// </summary>
 		private static void Quarantine(RevisionEntry<TValue> entry, TValue value)
 		{
 			entry.Quarantined ??= new RevisionQuarantine();

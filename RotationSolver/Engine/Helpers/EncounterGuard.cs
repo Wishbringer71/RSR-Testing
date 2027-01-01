@@ -15,6 +15,13 @@ internal static class EncounterGuard
 	private const uint DivineRuination = 14424;
 	private const uint Jagadishwari = 9026;
 
+	/// <summary>
+	/// Area hits of these encounters that none of the shipped lists carries: BossModReborn's module draws Mortal Blow as a circle
+	/// to step out of, yet its 30 yalms cover the arena. Listed, mitigation and heals go in the first half of its cast and the
+	/// shield in the second, in the first fight already.
+	/// </summary>
+	internal static readonly uint[] UnlistedAreaCasts = [MortalBlow];
+
 	// The shield took every hit up to 42 degrees off the facing and none from 52 on: the quarter circle in front.
 	private const double ShieldHalfAngle = Math.PI / 4;
 
@@ -33,7 +40,7 @@ internal static class EncounterGuard
 		}
 
 		var facing = player.GetFaceVector();
-		var hostiles = DataCenter.AllHostileTargets;
+		var hostiles = DataCenter.CastingEnemies;
 		for (var i = 0; i < hostiles.Count; i++)
 		{
 			var h = hostiles[i];
@@ -75,7 +82,7 @@ internal static class EncounterGuard
 			return false;
 		}
 
-		var hostiles = DataCenter.AllHostileTargets;
+		var hostiles = DataCenter.CastingEnemies;
 		for (var i = 0; i < hostiles.Count; i++)
 		{
 			if (IsPendingShieldHit(hostiles[i], player))
@@ -87,6 +94,7 @@ internal static class EncounterGuard
 		return false;
 	}
 
+	/// <summary>True while Heavenly Shield was the last action and its recast has not run out since.</summary>
 	private static bool JustPressedShield()
 		=> IActionHelper.IsLastAction(ActionID.HeavenlyShieldPvE)
 			&& Service.GetSheet<Lumina.Excel.Sheets.Action>()?.GetRowOrDefault((uint)ActionID.HeavenlyShieldPvE) is { } shield
@@ -104,7 +112,8 @@ internal static class EncounterGuard
 	}
 
 	/// <summary>
-	/// Alluring Embrace kills everyone without Vril and has no cast; Jagadishwari, also without one, comes before it.
+	/// Notes that Alluring Embrace is announced when Jagadishwari lands in Lakshmi's duties, as neither has a cast;
+	/// EmbraceAhead reads it. Alluring Embrace kills everyone without Vril. Every other packet is ignored.
 	/// </summary>
 	internal static void ObserveLanding(in ActionEffectSet set)
 	{

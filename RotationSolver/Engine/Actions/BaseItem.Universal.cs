@@ -22,6 +22,10 @@ public partial class BaseItem : IBaseItem
 	/// </summary>
 	internal float RecastSeconds => _item.Cooldowns;
 
+	/// <summary>
+	/// Writes to the trace that an item was used, with its quality as far as a high quality one is still in the bag,
+	/// and the area.
+	/// </summary>
 	private unsafe void TracePress()
 	{
 		var hq = InventoryManager.Instance()->GetInventoryItemCount(ID, true) > 0;
@@ -32,6 +36,10 @@ public partial class BaseItem : IBaseItem
 	// item and area - a reason CanUse does not read yet shows here.
 	private static readonly HashSet<(uint Item, uint Area)> _refusalsTraced = [];
 
+	/// <summary>
+	/// Writes to the trace that the game refused an item, with its status code for both qualities, once per item and
+	/// area in a session.
+	/// </summary>
 	private unsafe void TraceRefusal()
 	{
 		if (!_refusalsTraced.Add((ID, DataCenter.TerritoryID)))

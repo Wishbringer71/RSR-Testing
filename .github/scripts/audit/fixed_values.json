@@ -546,16 +546,6 @@
    "reason": "Upstream's radius for Shackled Healing, moved unchanged from CustomRotation_GCD so every heal path obeys one test; the status text says only 'those nearby', no sheet states the radius (A340)."
   },
   {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "code": "if (StatusHelper.PlayerWillStatusEndGCD(3, 0, true, StatusID.RefulgentLux))",
-   "values": [
-    "3"
-   ],
-   "status": "exception",
-   "loop": "A340",
-   "reason": "Upstream's lead for Lux Solaris before Refulgent Lux runs out; the fork reordered the block around it. Upstream's rule, derived nowhere else (A340)."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/ObjectHelper.HealTarget.cs",
    "code": "&& battleChara.GetForecastEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f;",
    "values": [
@@ -857,16 +847,6 @@
    "reason": "The setting's own condition, \"Experimental Pot Usage(used up to 5 seconds before SerpentsIre comes off cooldown)\": a span named by the option text, not a tunable; it replaces the elapsed 115 s of the 120 s recast, which left out the time Serpent's Ire stands ready (A343)."
   },
   {
-   "file": "RotationSolver/Rotations/Ranged/Machinist/MachinistRotation.cs",
-   "code": "AoeCount = 2,",
-   "values": [
-    "2"
-   ],
-   "status": "exception",
-   "loop": "A380",
-   "reason": "Default AoE count of Flamethrower: The Balance, Machinist Basic Guide, \"If gauge is not usable, beats filler on 2+\". Recomputed (machinist_balance_model.py, job guide 7.5): 120 potency per second for 10 s on every enemy in the cone, 600 per 2.5-s GCD on two, against the Heated combo's 320 on one, 596 with the Heat and Battery it brings - even with the gauge, far ahead without; one enemy loses either way. The runtime tooltip cannot carry the comparison: the English text does not state the per-second rate, only the German one (\"im Sekundentakt\"). The count stays his setting's lower bound (A380)."
-  },
-  {
    "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.cs",
    "code": "AoeCount = 2,",
    "values": [
@@ -978,16 +958,6 @@
    "reason": "Upstream's opener branch (a1013370d), unchanged in its values; the fork changes only how the elapsed time is asked, so a fight joined at plugin load has no opener (A1033). 60 is the Battery of Air Anchor, Chain Saw and Excavator at 20 each, the three tool GCDs before the opener's Queen; 15 s bounds the branch to the opener, about six GCDs, after which the Battery steps below decide."
   },
   {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "return FatedCirclePvE.EnoughLevel ? pack < 3 : ChainOutdamagesAreaCombo(pack);",
-   "values": [
-    "3"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Stop using Gnashing Fang on 3 or more targets'. The break-even of a three-GCD single-target chain against Fated Circle on the pack, computed there; the tooltips give potencies per hit, not the chain against the filler it replaces (A471)."
-  },
-  {
    "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs",
    "code": "if (gnashingFangInPack && AmmoComboStep == 0 && GnashingFangPvE.CanUse(out act, skipComboCheck: true, usedUp: HasNoMercy || GnashingFangPvE.Cooldown.WillHaveXChargesGCD(2, 1)))",
    "values": [
@@ -996,37 +966,6 @@
    "status": "exception",
    "loop": "A471",
    "reason": "Upstream's charge check (both charges within a GCD), unchanged; the fork only added the pack guard in front (A471)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "if (pack < 3)",
-   "values": [
-    "3"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), Sonic Break at 3 targets only for half its duration, below that always (A471)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "if (pack > 5)",
-   "values": [
-    "5"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Use Sonic Break on up to 5 targets' (A471)."
-  },
-  {
-   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.Universal.cs",
-   "code": "return ttk >= (pack == 3 ? duration / 2f : duration);",
-   "values": [
-    "3",
-    "2"
-   ],
-   "status": "exception",
-   "loop": "A471",
-   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026): at 3 targets Sonic Break needs half its stated duration, at 4 and 5 the whole; the duration itself is read from the tooltip (A471)."
   },
   {
    "file": "RotationSolver/Rotations/Limited/Beastmaster/BeastmasterFamiliars.cs",
@@ -1402,7 +1341,7 @@
    "reason": "The game's command of XBMContentsTreasure to take offer i ([2, i]; Daedalus 74659a6, CrucibleAutoPilot.TakeTreasure and CrucibleAutoPilotRules, recorded 25.10.2026 in field use). Not a tuned value; RSR sends it only on his click."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs",
    "code": "private const uint StageEntriesBuilt = 2;",
    "values": [
     "2"
@@ -1433,7 +1372,7 @@
   },
   {
    "file": "RotationSolver/Engine/Helpers/CrucibleBoard.cs",
-   "code": "private const float WeaknessBonusStart = 0.27f;",
+   "code": "internal const float WeaknessBonusStart = 0.27f;",
    "values": [
     "0.27f"
    ],
@@ -1688,17 +1627,6 @@
    "reason": "Territory identities of the deep dungeons (TerritoryType rows with intended use 31: Palace of the Dead, Heaven-on-High, Eureka Orthos, Pilgrim's Traverse; xivapi 06.11.2026), the form every duty rotation names its territories in (DutyTerritoryAttribute); identities, not tunables (A614)."
   },
   {
-   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
-   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
-   "values": [
-    "41147",
-    "41763"
-   ],
-   "status": "exception",
-   "loop": "A620",
-   "reason": "Upstream's own retired ids of its area list, unchanged; the line is the fork's only because it now ships cactbot's casts beside upstream's list. Action ids the game names, not quantities to derive."
-  },
-  {
    "file": "RotationSolver/Engine/Data/ActionStatus.cs",
    "code": "NotInLineOfSight = 562,",
    "values": [
@@ -1720,7 +1648,7 @@
   },
   {
    "file": "RotationSolver/Engine/State/DataCenter.AreaDamage.cs",
-   "code": "|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId));",
+   "code": "|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId",
    "values": [
     "0xE0000000"
    ],
@@ -3152,7 +3080,7 @@
    "reason": "The runs kept per Crucible board for Score's odds (Z29): odd so a majority never ties, the smallest odd count above twice the spread threshold (SpreadRuns 2, A729) so a majority stands on more runs than that threshold; more would hold an earlier game version longer. A count of the store, chosen against that trade-off, not a figure of the game (A1062)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs",
    "code": "var worstClicks = 2 * Horns.Length;",
    "values": [
     "2"
@@ -3162,7 +3090,7 @@
    "reason": "Clicks the worst horn order needs on the Crucible horn screen: each horn cleared once and picked once (K6, 'Klicks'). A count of the toggle mechanics, not a figure of the game (A1188)."
   },
   {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
+   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.HornPlan.cs",
    "code": "if (_hornScreenClicks >= 2 * worstClicks)",
    "values": [
     "2"
@@ -3343,7 +3271,7 @@
   },
   {
    "file": "RotationSolver/Configuration/OtherConfiguration.Revision.cs",
-   "code": "private const float MarkerDelayScatter = 0.2f;",
+   "code": "internal const float MarkerDelayScatter = 0.2f;",
    "values": [
     "0.2"
    ],
@@ -3480,7 +3408,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
-   "code": "const float SameElement = 1.8f;",
+   "code": "private const float SameElement = 1.8f;",
    "values": [
     "1.8"
    ],
@@ -3490,7 +3418,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
-   "code": "const float OtherElement = 0.7f;",
+   "code": "private const float OtherElement = 0.7f;",
    "values": [
     "0.7"
    ],
@@ -4143,16 +4071,6 @@
    "reason": "The German sheet's number for a noun's gender (0 masculine, 1 feminine, 2 neuter), an identifier, not a size; checked on nine names with their gender (2 for 'kämpferisch[a] System', xivapi v2, 23.12.2026)."
   },
   {
-   "file": "RotationSolver/Engine/State/DataCenter.TankProtection.cs",
-   "code": "var named = System.Numerics.BitOperations.PopCount(BMRNextDamagePlayers & 0xFE);",
-   "values": [
-    "0xFE"
-   ],
-   "status": "exception",
-   "loop": "A1357",
-   "reason": "Bits 1 to 7 of BossModReborn's party mask: its PartyState fixes slot 0 for the player and a party of eight (MaxPartySize = 8); a contract of its interface, not a figure of the game."
-  },
-  {
    "file": "RotationSolver/Rotations/Tank/DarkKnight/DRK_Reborn.BlackestNight.cs",
    "code": "private static bool MpOverflowsNextGcd => CurrentMp >= 8500;",
    "values": [
@@ -4311,16 +4229,6 @@
    "status": "exception",
    "loop": "A1422",
    "reason": "The game's number for MP in the cost column of the Action sheet (Dia, Blizzard III); an identity, no threshold."
-  },
-  {
-   "file": "RotationSolver/Rotations/Ranged/Dancer/DancerRotation.cs",
-   "code": "setting.ActionCheck = () => Esprit <= 50 && TillanaPvEReady && FinishHitsOrRunsOut(StatusID.FlourishingFinish);",
-   "values": [
-    50
-   ],
-   "status": "exception",
-   "loop": "A1428",
-   "reason": "Tillana adds 50 Esprit (effect text) to a gauge of 100: above 50 part of it would be lost"
   },
   {
    "file": "RotationSolver/Engine/State/DataCenter.BlackestNight.cs",
@@ -4753,18 +4661,6 @@
    "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
   },
   {
-   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
-   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));",
-   "values": [
-    "3",
-    "8542",
-    "8543"
-   ],
-   "status": "exception",
-   "loop": "A1486",
-   "reason": "Upstream's lead of three seconds before the landing; the ids are casts of Lakshmi from the Action sheet, named in concept 03."
-  },
-  {
    "file": "RotationSolver/Rotations/Duties/OrbonneRotation.cs",
    "code": "var halfAngleRad = 60 * Math.PI / 180.0;",
    "values": [
@@ -5099,6 +4995,49 @@
    "loop": "A1533",
    "reason": "Two weave slots to a GCD: the plan counts in them."
   },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "const int pack = 3;",
+  "values": [
+   "3"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "const float pause = 7f; // the median pause between two fights outside the boards",
+  "values": [
+   "7"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "foreach (var seconds in new[] { 6, 11, 20, 35 })",
+  "values": [
+   "6",
+   "11",
+   "20",
+   "35"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
+ {
+  "file": ".github/tools/tpplan/TPPlan.cs",
+  "code": "for (var fight = 0; fight < 12; fight++)",
+  "values": [
+   "12"
+  ],
+  "status": "exception",
+  "loop": "A1713",
+  "reason": "The model's world, not a rule of the plugin: chains of short fights as measured outside the boards - median fight 11 s, 88 % under 60 s, median pause 7 s (concept 01, \"Die Rotation als Ganzes: Wohin die TP gehen\")."
+ },
   {
    "file": ".github/tools/tpplan/TPPlan.cs",
    "code": "const float Slot = 1.25f;",
@@ -5605,16 +5544,6 @@
    "reason": "The factor by the place in the chain: the first two measured on 426 combos to three digits, the rest from the community wiki; no effect text states one."
   },
   {
-   "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
-   "code": "if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine",
-   "values": [
-    "6"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
    "file": "RotationSolver/Rotations/Healer/Astrologian/AST_Reborn.cs",
    "code": "|| !WaitsFor(DivinationPvE, inBurst: true, notWithin: 45)",
    "values": [
@@ -5625,40 +5554,10 @@
    "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
   },
   {
-   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
-   "code": "if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))",
-   "values": [
-    "20"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
-   "file": "RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs",
-   "code": "if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))",
-   "values": [
-    "20"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
    "file": "RotationSolver/Rotations/Magical/RedMage/RDM_Reborn.cs",
    "code": "if (HasEmbolden || !WaitsFor(EmboldenPvE, inBurst: true, notWithin: 30))",
    "values": [
     "30"
-   ],
-   "status": "exception",
-   "loop": "A1540",
-   "reason": "Upstream's figure, unchanged; the line only asks now whether RSR presses the action it waits for."
-  },
-  {
-   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))",
-   "values": [
-    "19"
    ],
    "status": "exception",
    "loop": "A1540",
@@ -5696,7 +5595,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
-   "code": "if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))",
+   "code": "if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && !ShroudKeptForEnshroud(100) && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))",
    "values": [
     "100",
     "4",
@@ -5759,7 +5658,7 @@
   },
   {
    "file": "RotationSolver/Updaters/TargetUpdater.cs",
-   "code": "if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))",
+   "code": "if (member.DistanceToPlayer() >= 48)",
    "values": [
     "48"
    ],
@@ -5782,16 +5681,6 @@
    "code": "private bool KassatsuWindow => InTrickAttack || !TrickComes || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));",
    "values": [
     "5"
-   ],
-   "status": "exception",
-   "loop": "A1557",
-   "reason": "Upstream's number, unchanged; the line only asks the burst switch and whether the window comes"
-  },
-  {
-   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;",
-   "values": [
-    "2"
    ],
    "status": "exception",
    "loop": "A1557",
@@ -5830,7 +5719,7 @@
   },
   {
    "file": "RotationSolver/Rotations/Melee/Reaper/RPR_Reborn.cs",
-   "code": "if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)",
+   "code": "if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && !ShroudKeptForEnshroud(90))",
    "values": [
     "90"
    ],
@@ -5847,26 +5736,6 @@
    "status": "exception",
    "loop": "A1559",
    "reason": "unit: the sheet's Recast100ms counts tenths of a second, 100 ms each"
-  },
-  {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
-   "code": "if (act is IBaseAction b && LeapDistance(b) > 5)",
-   "values": [
-    "5"
-   ],
-   "status": "exception",
-   "loop": "1564",
-   "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
-  },
-  {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
-   "code": "if (action is IBaseAction b && LeapDistance(b) > 5)",
-   "values": [
-    "5"
-   ],
-   "status": "exception",
-   "loop": "1564",
-   "reason": "Upstream's threshold in the GCD slot of the move-forward command, unchanged; only how the distance is measured changed"
   },
   {
    "file": "RotationSolver/Engine/Helpers/LastResortHeal.cs",
@@ -5980,17 +5849,6 @@
    "reason": "Upstream's opening seconds in which both charges go; only the window beside it is new."
   },
   {
-   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
-   "code": "if (Ninki == 100 || Ninki + ActionTooltip.GaugeGain(nextGCD.AdjustedID) > 100)",
-   "values": [
-    "100",
-    "100"
-   ],
-   "status": "exception",
-   "loop": "A1603",
-   "reason": "The capacity of the Ninki gauge, a constant of the game; the threshold itself follows from the next weaponskill's tooltip."
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/PositionalMove.cs",
    "code": "private const float EdgeBuffer = 0.5f;",
    "values": [
@@ -5999,6 +5857,705 @@
    "status": "exception",
    "loop": "A1613",
    "reason": "The width of BossMod's option \"Small\" (GoToPositional, 0.5 y), which RSR's preset names; BossMod does not report it."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "private const int ShortTokens = 45;",
+   "values": [
+    "45"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: up to this many tokens and characters a body fits on about one line and is its own description (concept 27)."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "private const int ShortText = 160;",
+   "values": [
+    "160"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: up to this many tokens and characters a body fits on about one line and is its own description (concept 27)."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": ".Where(static f => !f.Item2.AsSpan(0, Math.Min(400, f.Item2.Length)).Contains(\"<auto-generated\", StringComparison.Ordinal));",
+   "values": [
+    "400"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: a generated file says so in its head."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "return Keys.Flat(value.Value.ToString()) is { Length: <= ShortText / 2 } short_ ? short_ : local;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1700",
+   "reason": "The documentation tool, no value of the game: a value named in an extract takes at most half of the line the extract stands on."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(string.Join(' ', tokens.Select(static t => t.Text)))))[..12];",
+   "values": [
+    "12"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: twelve hex digits of the hash, 48 bits, make a chance match of an outdated text practically impossible."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "if (member is EnumDeclarationSyntax { Members.Count: > 0 and <= 6 } small)",
+   "values": [
+    "6"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: an enumeration this small is described by its members (concept 27)."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "var isText = loose.Count(static c => c == ' ') >= 2 && !lines.Any(static l => l.EndsWith(';') || l.EndsWith('{') || l == \"}\") && !loose.StartsWith(\"--\") && !loose.StartsWith(\"==\");",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: a loose comment of three words is a sentence."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": ".SelectMany(static m => m.Groups[2].Captures.Prepend<Capture>(m.Groups[1]))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: the number of a group in the pattern."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "return missed.Count * 100 > pairs.Count ? 1 : 0;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "The documentation tool, no value of the game: one percent of names the compiler may leave unresolved before the call graph counts as broken."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "Expect(\"an expression that fills more than a line says nothing\", Derived(\"int F(int a) => a\" + string.Concat(Enumerable.Repeat(\"+a\", 25)) + \";\") == \"\");",
+   "values": [
+    "25"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "A constructed case of the self-test, not a value of the game."
+  },
+  {
+   "file": ".github/tools/funcdocs/FuncDocs.cs",
+   "code": "Expect(\"a concept named inside\", Scan.Of([(\"a.cs\", \"class C { int F() { // concept 08, \\\"X\\\" and concepts 07 and 13\\n return 1; } }\")]).Single(static e => e.Key == \"C.F()\").Concepts is [7, 8, 13]);",
+   "values": [
+    "7",
+    "8",
+    "13"
+   ],
+   "status": "exception",
+   "loop": "A1691",
+   "reason": "A constructed case of the self-test, not a value of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/EncounterImmunity.cs",
+   "code": "new(\"Resistance statuses\", static () => DataCenter.TerritoryID is 281 or 359,",
+   "values": [
+    "281",
+    "359"
+   ],
+   "status": "exception",
+   "loop": "A1694",
+   "reason": "Identities of the Whorleater, Hard and Extreme (TerritoryType, xivapi v2, 31.12.2026); no tunables. The Void Ark has its own entry behind its own setting."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.HealTarget.cs",
+   "code": "internal static bool CanCleanse => JobCleanses || Rotations.Duties.DutyRotation.OracleLevel >= 2;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1694",
+   "reason": "The phantom level at which the Oracle has Recuperation, the figure its own action check uses (upstream, DutyRotation.ModifyRecuperationPvE); without the rotation of the duty there is no action to read it from."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/StatusHelper.HealTarget.cs",
+   "code": "=> battleChara.AnyOutlasts(DataCenter.GCDTime(2), statusIDs);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1695",
+   "reason": "Upstream's lead, unchanged in length: a heal is held while the protection covers the next GCD and the one after it, the GCD in which a cast heal lands. A1695 changed only which of several protections it is measured against."
+  },
+  {
+   "file": "RotationSolver/UI/MainWindow/MainWindow.Hints.cs",
+   "code": "private const int ThanksEvery = 5;",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A1696",
+   "reason": "How often the tip banner thanks a supporter, upstream's cadence, now named once; no quantity of the game."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/BossModOrder.cs",
+   "code": "private const int Forbidden = -4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1702",
+   "reason": "BossModReborn's own rank for an enemy whose hit is likely to wipe the party (AIHints.Enemy, PriorityForbidden), sent as a number over its interface. Not a figure of the game; check_bmr_contract.py holds it against BossModReborn's source."
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint InfernoOfIfrit = 25852;",
+   "values": [
+    "25852"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Inferno, executed on Summon Ifrit II. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint EarthenFuryOfTitan = 25853;",
+   "values": [
+    "25853"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Earthen Fury, executed on Summon Titan II. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint AerialBlastOfGaruda = 25854;",
+   "values": [
+    "25854"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Aerial Blast, executed on Summon Garuda II. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint KamaitachiOfShadow = 25775;",
+   "values": [
+    "25775"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Phantom Kamaitachi as the shadow executes it. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "private const uint AethericBurst = 44934;",
+   "values": [
+    "44934"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "row of the Action sheet: Aetheric Burst, executed on Parting Blow. A figure executes it, so ActionID has no name for it, and the sheet of the order does not name what it triggers"
+  },
+  {
+   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.OrderedArea.cs",
+   "code": "&& Vector3.Cross(axis, toEnemy).Length() - enemy.HitboxRadius <= row.XAxisModifier / 2f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1708",
+   "reason": "XAxisModifier is a line's full width; half of it is the distance to either edge, geometry rather than a claim about the game"
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/PhantomDefault.Oracle.cs",
+   "code": "private const float StarfallCost = 0.9f;",
+   "values": [
+    "0.9"
+   ],
+   "status": "exception",
+   "loop": "A1717",
+   "reason": "The share of the maximum HP Starfall takes, as its effect text states it (41640: up to 90% of maximum HP); the text is generated as a comment only, the client has no column for it."
+  },
+  {
+   "file": "RotationSolver/Rotations/Duties/PhantomDefault.Oracle.cs",
+   "code": "var heal = rejuvenation > 0f && rejuvenation <= gcd ? rejuvenation : DataCenter.AnyLivingHealer(false) ? 2f * gcd : 0f;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1717",
+   "reason": "A heal spell started in the GCD after Starfall lands at the latest one GCD later: two GCDs, the lead CanBeHealed uses."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "private const uint PlainEnemyAttack = 870;",
+   "values": [
+    "870"
+   ],
+   "status": "exception",
+   "loop": "A1719",
+   "reason": "identity: the sheet row of the plain enemy auto-attack; its reach is read from the sheet"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Knockback.cs",
+   "code": "if (_listedKnockback.Value is not { } cast || !KnockbackCallsNow(cast.Left, GCDTime(2)))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1720",
+   "reason": "Two GCDs: one may already be taken by a spell that fills it, the next has a slot. The answer lasts 6 s and is pressed once, so a longer window costs nothing."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "private const byte CrossCastType = 11;",
+   "values": [
+    "11"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "The sheet's own number for a cross; the client's data names no types."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "private const byte ChargeCastType = 8;",
+   "values": [
+    "8"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "The sheet's own number for a charge; the client's data names no types."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "return new(true, h.Position, Vector3.Normalize(direction), act.EffectRange, act.XAxisModifier / 2f, 0, true);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "XAxisModifier is the full width of each arm of the cross; half of it is the distance to either edge, geometry rather than a claim about the game"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "return new(true, h.Position, length > 0f ? way / length : CastDirection(h), length, act.XAxisModifier / 2f, 0);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1722",
+   "reason": "XAxisModifier is the charge's full width; half of it is the distance to either edge, geometry rather than a claim about the game"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaDamage.cs",
+   "code": "if (damaged < 2 && !(hitPlayer && DataCenter.PartyMembers.Count <= 1))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1723",
+   "reason": "The least number that makes a hit a party's and not one member's; of several members struck alone, one missed a mechanic (1 of 24 in the recordings)"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaFollowUp.cs",
+   "code": "return damaged >= 2 && HasNoCastOfItsOwn(action) && _lastEmptyLanding?.TryFollow(name, out listed) == true;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1723",
+   "reason": "The least number that makes a hit a party's and not one member's: on a single member it is mostly an auto-attack or a missed mechanic"
+  },
+  {
+   "file": "RotationSolver/Engine/Watcher.AreaFollowUp.cs",
+   "code": "if (!DataCenter.InCombat || DamagedPartyMembers(set) < 2)",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1723",
+   "reason": "The least number that makes a hit a party's and not one member's"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.AreaDamage.cs",
+   "code": "if (IsCastResolving(AreaCasters[i], 3f, \"Blissful Spear\", 8532, 8534) && CastReachesPlayer(AreaCasters[i]))",
+   "values": [
+    "3",
+    "8532",
+    "8534"
+   ],
+   "status": "exception",
+   "loop": "A1729",
+   "reason": "the action ids are identities of Lakshmi's attacks in the game's sheet; 3 s is the window of the rule around them: Vril lasts 50 s and a press arrives within a second, so the charge is spent only on a cast that is under way (concept 03, \"Götterdämmerung und Zenit der Götter, Lakshmi: Vril\")"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (IsCastResolving(h, 3f, \"Lakshmi\", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId)",
+   "values": [
+    "3",
+    "8542",
+    "8543"
+   ],
+   "status": "exception",
+   "loop": "A1486",
+   "reason": "the action ids are identities of Lakshmi's attacks in the game's sheet; 3 s is the window of the rule around them: Vril lasts 50 s and a press arrives within a second, so the charge is spent only on a cast that is under way (concept 03, \"Götterdämmerung und Zenit der Götter, Lakshmi: Vril\")"
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Combat.cs",
+   "code": "|| (Role == JobRole.Healer && IsCastResolving(h, 3f, \"Lakshmi\", 8525)))))",
+   "values": [
+    "3",
+    "8525"
+   ],
+   "status": "exception",
+   "loop": "A1729",
+   "reason": "the action ids are identities of Lakshmi's attacks in the game's sheet; 3 s is the window of the rule around them: Vril lasts 50 s and a press arrives within a second, so the charge is spent only on a cast that is under way (concept 03, \"Götterdämmerung und Zenit der Götter, Lakshmi: Vril\")"
+  },
+  {
+   "file": "RotationSolver/Configuration/OtherConfiguration.cs",
+   "code": "new SetList(nameof(HostileCastingArea), [.. ActionLists.HostileCastingArea, .. CactbotCasts.HostileCastingArea, .. BossModCasts.HostileCastingArea, .. EncounterGuard.UnlistedAreaCasts], () => HostileCastingArea, v => HostileCastingArea = v, 41147, 41763),",
+   "values": [
+    "41147",
+    "41763"
+   ],
+   "status": "exception",
+   "loop": "A620",
+   "reason": "Upstream's own retired ids of its area list, unchanged; the line is the fork's only because it now ships cactbot's casts beside upstream's list. Action ids the game names, not quantities to derive."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.HardFight.cs",
+   "code": "private const byte RaidEncounterType = 4;",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1734",
+   "reason": "Row of DynamicEventType, which the game gives no name, only icons. Of the sheet's 66 encounters it stands on five: Castrum Lacus Litore, the Dalriada and the three Forked Towers (xivapi v2, 01.01.2027)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/GazeWatch.Markers.cs",
+   "code": "private const float MarkerHalfAngleDegrees = 76f;",
+   "values": [
+    "76"
+   ],
+   "status": "exception",
+   "loop": "A1737",
+   "reason": "Half width of the facings to avoid for a 'No Look' head marker. The game data names no angle; measured on six evenings of December 2026: 22 of 23 members hit looked within 60 degrees of the eye, 39 of 40 spared at least 76 degrees beside it. Used only while a safe direction is left, otherwise the 45 degrees of a cast gaze."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/BlackMage/BlackMageRotation.Thunder.cs",
+   "code": "var flares = UmbralHeartTrait.EnoughLevel ? 2 : 1;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1739",
+   "reason": "Flares one Umbral Ice pays for: Flare takes all remaining MP, with Umbral Hearts one third less, which leaves the 800 MP a second needs (effect texts of Freeze and Flare, xivapi v2, 01.01.2027). The figure only prices the GCD an area Thunder displaces; the rotation counts its Flares by MP."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GunbreakerRotation.TankEnmity.cs",
+   "code": "private protected const int ReferencePack = 3;",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A471",
+   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Stop using Gnashing Fang on 3 or more targets' and Sonic Break held for Fated Circle 'at 3+ targets'. The tooltips give potencies per hit, not the chain against the filler it replaces."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GunbreakerRotation.TankEnmity.cs",
+   "code": "if (pack > 5)",
+   "values": [
+    "5"
+   ],
+   "status": "exception",
+   "loop": "A471",
+   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026), 'Use Sonic Break on up to 5 targets'."
+  },
+  {
+   "file": "RotationSolver/Rotations/Tank/Gunbreaker/GunbreakerRotation.TankEnmity.cs",
+   "code": "return ttk >= (pack == ReferencePack ? duration / 2f : duration);",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A471",
+   "reason": "Reference rule: The Balance, Gunbreaker Basic Guide (31.10.2026): at 3 targets Sonic Break needs half its stated duration, at 4 and 5 the whole; the duration itself is read from the tooltip."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes && !SuitonFollowsKassatsu;",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1557",
+   "reason": "Upstream's number, unchanged; the line only asks the burst switch, whether the window comes and whether Suiton follows on a charge of its own"
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.cs",
+   "code": "AoeCount = 2,",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1742",
+   "reason": "Default AoE count of Harvest Moon: the least that hits more than one enemy. By potency it beats the combo step on one enemy too (800 against 490 at level 100, job guide 7.5), but there it is kept for a retreat, where nothing else but Harpe reaches (The Balance, Reaper Basic Guide); on two it brings 1280. The count is the player's setting."
+  },
+  {
+   "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.Spells.cs",
+   "code": "&& tingle + ((bare + added) * (1f + (share / 100f))) > bare + filler + filler;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1751",
+   "reason": "Unit conversion: the text states Whistle's raise in percent."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const int Falls = 17;",
+   "values": [
+    "17"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "Samples of the span: five lie as far apart as whole recasts and miss where the number of uses changes; 17 reach the loss of the measured quantiles within 0.02 s (burst_downtime_model.py, with_error)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float FirstFall = 0.5f;",
+   "values": [
+    "0.5"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "Half the forecast to two and a half times it, where eight of ten measured falls lie (0.4 to 2.7): loses 0.80 s alone and 0.19 s in a group per downtime with the measured error of GetCorrectedTTK, against 1.80 and 0.63 s with the forecast itself and 1.07 and 0.26 s without a hold (burst_downtime_model.py, with_error)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float LastFall = 2.5f;",
+   "values": [
+    "2.5"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "See FirstFall; a span up to one and a half times the forecast loses 0.84 and 0.25 s, more out of reach and before a dance too."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float ShortestUnknown = 60f;",
+   "values": [
+    "60"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "No measurement, no forecast: a boss fight that lasts one to ten more minutes. Loses 0.85 s alone and 0.24 s in a group per downtime against 6.01 and 1.55 s with the hold by one GCD (burst_downtime_model.py, with_error)."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/DowntimeHold.cs",
+   "code": "private const float LongestUnknown = 600f;",
+   "values": [
+    "600"
+   ],
+   "status": "exception",
+   "loop": "A1760",
+   "reason": "See ShortestUnknown."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.cs",
+   "code": "private const int TextJobParameter = 67;",
+   "values": [
+    "67"
+   ],
+   "status": "exception",
+   "loop": "A1763",
+   "reason": "The place of the player's job in the game's list of text parameters (FFXIVClientStructs, MacroDecoder.cs; the effect texts ask for it as parameter 68). A layout of the client, nothing it states."
+  },
+  {
+   "file": "RotationSolver/Engine/Helpers/ActionTooltip.cs",
+   "code": "private const int TextLevelParameter = 71;",
+   "values": [
+    "71"
+   ],
+   "status": "exception",
+   "loop": "A1763",
+   "reason": "The place of the synced level in the same list (parameter 72 in the texts)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.Ninki.cs",
+   "code": "private const byte NinkiMax = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1764",
+   "reason": "The capacity of the Ninki gauge, a constant of the game that no tooltip states; what overflows follows from the tooltip's gain."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiWithRoom(out act))",
+   "values": [
+    "19"
+   ],
+   "status": "exception",
+   "loop": "A1764",
+   "reason": "Upstream's figure, unchanged; the line now only spends Ninki first where Meisui's would overflow."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NIN_Reborn.cs",
+   "code": "if ((!TenChiJinPvE.Cooldown.IsCoolingDown || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ShadowWalker)) && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiWithRoom(out act))",
+   "values": [
+    "2"
+   ],
+   "status": "exception",
+   "loop": "A1764",
+   "reason": "Upstream's figure, unchanged; two GCDs leave room for the spender and for Meisui itself."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "state.Familiar = 100;",
+   "values": [
+    "100"
+   ],
+   "status": "exception",
+   "loop": "A1765",
+   "reason": "Test input of the law of the combos: the familiar's TP Trick needs, as the sheet states them; compared with the measured damage, never read by the plugin."
+  },
+  {
+   "file": ".github/tools/tpplan/TPPlan.cs",
+   "code": "Is(\"a Trick after the Universality, which ends the chain\", BeastmasterTPPlan.Play(ref state, Step.Trick, rules), 500);",
+   "values": [
+    "500"
+   ],
+   "status": "exception",
+   "loop": "A1765",
+   "reason": "Expected value of the measured law: after a Universality Trick deals its own least potency and no combo."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "=> DutyRotation.ChemistLevel >= 3",
+   "values": [
+    "3"
+   ],
+   "status": "exception",
+   "loop": "A1789",
+   "reason": "Level at which the phantom Chemist learns Revive (sheet MKDSupportJob, LevelUnlock). Moved from CanRaise; PhantomRotation opens the action itself at the same level, and one of the two read from the sheet would let them differ."
+  },
+  {
+   "file": "RotationSolver/Engine/State/DataCenter.Universal.cs",
+   "code": "|| DutyRotation.WhiteMageLevel >= 4",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1789",
+   "reason": "Level at which the phantom White Mage learns Occult Raise (sheet MKDSupportJob, LevelUnlock). Moved from CanRaise; PhantomRotation opens the action itself at the same level, and one of the two read from the sheet would let them differ."
+  },
+  {
+   "file": "RotationSolver/Rotations/Magical/Pictomancer/PictomancerRotation.cs",
+   "code": "setting.ActionCheck = () => !HasSubtractivePalette && (PaletteGauge >= 50 || HasSubtractiveSpectrum) && !TonesKeptForComet;",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Palette Gauge cost of Subtractive Palette (34683, action sheet); Upstream's number, the line changed only in what the tones hold back (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.Universal.cs",
+   "code": "private static bool KazematoiFullForAeolianEdge => Kazematoi > 4",
+   "values": [
+    "4"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Armor Crush grants 2 of at most 5 Kazematoi, one may run over (3563, A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.Universal.cs",
+   "code": "private static bool DokumoriRunsOver => Ninki > 60",
+   "values": [
+    "60"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Dokumori brings 40 of at most 100 Ninki (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Ninja/NinjaRotation.cs",
+   "code": "setting.ActionCheck = () => !DokumoriRunsOver && IsLongerThan(10) && !HasTenChiJin;",
+   "values": [
+    "10"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's least length of the fight for Dokumori; the line changed only in its Ninki limit (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs",
+   "code": "private static bool ShroudRunsOver => Shroud > 90 && EnshroudPressed;",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: a reaving strike brings 10 of at most 100 Shroud (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs",
+   "code": "private static bool SoulSliceRunsOver => Soul > 50 && SoulIsSpent;",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Soul Slice and Soul Scythe bring 50 of at most 100 Soul (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Reaper/ReaperRotation.Universal.cs",
+   "code": "private static bool HarvestMoonRunsOver => Soul > 90 && SoulIsSpent;",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Harvest Moon brings 10 of at most 100 Soul (A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Melee/Viper/ViperRotation.Universal.cs",
+   "code": "private static bool CoilsOverflowOffering => SerpentOffering > 90",
+   "values": [
+    "90"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Hunter's Coil and Swiftskin's Coil bring 5 each of at most 100 Serpent Offerings (34621, 34622, A1858)."
+  },
+  {
+   "file": "RotationSolver/Rotations/Ranged/Dancer/DancerRotation.Universal.cs",
+   "code": "private static bool TillanaRunsOver => Esprit > 50",
+   "values": [
+    "50"
+   ],
+   "status": "exception",
+   "loop": "A1858",
+   "reason": "Upstream's limit: Tillana brings 50 of at most 100 Esprit (A1858)."
   }
  ]
 }

@@ -57,29 +57,24 @@ internal partial class HpPotionItem : BaseItem
 
 	/// <summary>
 	/// The player's health that "Use HP potions below this HP" reads (concept 03, "Die Schwelle nach der Vorhersage, wo
-	/// kein Heiler lebt", A641): now, and - with no healer alive in the party - the lower forecast for the next weave
-	/// window, a GCD on, as the critical class reads it. Nobody else turns the measured fall around then, and a potion
-	/// that misses this window goes a GCD later. The board's healing items read the same.
+	/// kein Heiler lebt", A641, A1732): now, or 0 where he falls before the next weave window. The board's healing items
+	/// read the same.
 	/// </summary>
-	internal static float ThresholdHealthRatio()
-	{
-		var now = ObjectHelper.GetPlayerHealthRatio();
-		return DataCenter.AnyLivingHealer(false) ? now : Math.Min(now, ObjectHelper.GetForecastPlayerHealthRatio());
-	}
+	internal static float ThresholdHealthRatio() => FallsBeforeTheNextWeave() ? 0f : ObjectHelper.GetPlayerHealthRatio();
 
 	/// <summary>
-	/// Names the first condition that currently stops this potion, or "ready" when none does.
+	/// With no healer alive the player falls before the next weave window, a GCD on: nobody else turns the measured fall
+	/// around, and a potion that misses this window comes too late. A forecast that only crosses the threshold does not
+	/// count: it came true in 6 of 25 cases within 2.5 s, and the potion would have healed the same a GCD later (A641).
 	/// </summary>
-	/// <remarks>
-	/// <see cref="CanUse"/> answers one bit, and six independent conditions produce that bit: the
-	/// global setting, this item's own enable flag, the health threshold, the missing-health guard,
-	/// having one in the bag, and - outside this class - the heal flag at the call site. A player
-	/// asking "why did no potion go out" cannot tell those apart from a False, and neither can a
-	/// reading of the code from somewhere else: which of them holds depends on that player's
-	/// configuration and inventory, which is not observable from the repository.
-	///
-	/// So the item states its own reason. The two conditions it cannot see are named by the caller.
-	/// </remarks>
+	internal static bool FallsBeforeTheNextWeave()
+		=> !DataCenter.AnyLivingHealer(false) && ObjectHelper.GetForecastPlayerHealthRatio() <= 0f;
+
+	/// <summary>
+	/// Names the first condition of the item itself that stops this potion - global setting, its switch, the bag, no
+	/// player, the health threshold, missing health below what it heals, the game's refusal - or "ready". What
+	/// UseHpPotion asks beyond it, such as combat, time to kill, a living healer or the feather, is not covered.
+	/// </summary>
 	public string DescribeBlock()
 	{
 		if (!Service.Config.UseHpPotions)
@@ -105,8 +100,8 @@ internal partial class HpPotionItem : BaseItem
 		var ratio = ThresholdHealthRatio();
 		if (ratio > Service.Config.UseHpPotionsPercent)
 		{
-			return $"health {ratio:P0} (now or, with no healer alive, at the next weave) is above the threshold "
-				+ $"{Service.Config.UseHpPotionsPercent:P0}";
+			return $"health {ratio:P0} is above the threshold {Service.Config.UseHpPotionsPercent:P0}"
+				+ (DataCenter.AnyLivingHealer(false) ? string.Empty : ", and no fall before the next weave is in sight");
 		}
 
 		var missing = Player.Object.MaxHp - Player.Object.CurrentHp;

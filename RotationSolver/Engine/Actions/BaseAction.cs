@@ -239,7 +239,7 @@ public partial class BaseAction : IBaseAction
 			return ActionTracer.Reject(this, "CastRunsIntoGCD");
 		}
 
-		if (Setting.SpecialType == SpecialActionType.MeleeRangedAttack && IActionHelper.LastActionMovedForward())
+		if (Setting.SpecialType == SpecialActionType.MeleeRangedAttack && DashLanding.CarriedToTarget())
 		{
 			return ActionTracer.Reject(this, "MeleeRangedAfterMove");
 		}
@@ -260,6 +260,11 @@ public partial class BaseAction : IBaseAction
 		if (PreviewTarget == null)
 		{
 			return ActionTracer.Reject(this, "NoTarget");
+		}
+
+		if (IBaseAction.AimedAt is { } aimed)
+		{
+			PreviewTarget = new TargetResult(aimed, [aimed], aimed.Position);
 		}
 
 		// A1035 (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen"): every path of a friendly area that deals
@@ -314,7 +319,8 @@ public partial class BaseAction : IBaseAction
 		// An outward mitigation in the single defence - Reprisal, which lowers what the enemies around the player deal -
 		// when the hit misses him and goes only to members whose tankbuster needs nothing from him: under Hallowed Ground
 		// past it, or a measured hit small enough (TankbusterHelp). Help aimed at those members stays out by the target
-		// selection; this is the same decision for what aims at no member. A BossModReborn prediction keeps it (A374).
+		// selection; this is the same decision for what aims at no member. A BossModReborn prediction without a target
+		// keeps the action in (A374, A1796).
 		if (IBaseAction.SelfProtectionHitsMe == false && !IBaseAction.ForceEnable && !IBaseAction.AreaDefenceRunning
 			&& !IBaseAction.HealPathRunning && !IBaseAction.CommandedDefenceRunning && Info.EffectRange > 0
 			&& DefensiveValues.For(ID) != default && TankbusterHelp.OnlyForMembersNeedingNothing())
@@ -439,7 +445,8 @@ public partial class BaseAction : IBaseAction
 		var adjustId = AdjustedID;
 		if (TargetInfo.IsTargetArea)
 		{
-			if (!target.Position.HasValue)
+			// UseActionLocation is not queued: before the full recast the server refuses it (ChargeReturned). Asked again next frame.
+			if (!target.Position.HasValue || !Cooldown.ChargeReturned)
 			{
 				return false;
 			}

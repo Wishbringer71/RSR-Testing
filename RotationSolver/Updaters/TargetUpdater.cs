@@ -68,12 +68,18 @@ internal static partial class TargetUpdater
 	{
 		DataCenter.TargetsByRange.Clear();
 		DataCenter.AllTargets = GetAllTargets();
+		FightStart.Frame(Environment.TickCount64);
 
 		if (DataCenter.AllTargets == null || DataCenter.AllTargets.Count == 0)
 		{
 			DataCenter.PartyMembers.Clear();
 			DataCenter.AllianceMembers.Clear();
 			DataCenter.AllHostileTargets.Clear();
+			DataCenter.LivingEnemies.Clear();
+			DataCenter.SpikedHostiles = [];
+			DataCenter.InvincibleHostiles = [];
+			DataCenter.UntouchableHostiles = [];
+			DataCenter.CounteringHostiles = [];
 			ReportedDamage.Update(true);
 			HealToDefeat.Update();
 			HostileMovement.Clear();
@@ -100,6 +106,7 @@ internal static partial class TargetUpdater
 			EnemyDanger.Clear();
 			HitBurst.Clear();
 			DataCenter.LastStrikeByEnemy.Clear();
+			DataCenter.SwingReachByEnemy.Clear();
 			// Through the delays, so their timers start again with the next target instead of carrying this one over.
 			_ = _provokeDelay.Delay(false);
 			_ = _interruptDelay.Delay(false);
@@ -157,7 +164,7 @@ internal static partial class TargetUpdater
 		// "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612). The delay counts from the first one, as before, and
 		// never outlasts the point where the provoke could come too late (A500): taking the enemy from a co-tank
 		// - in danger, or ahead of a tankbuster - does not wait at all, and an enemy that turned to another member waits
-		// only until its first hit on him.
+		// only until it can strike him.
 		FillReady(DataCenter.ProvokeCandidates, _provokeQualified, _provokeDelay.Delay(_provokeQualified.Count > 0), ProvokeCannotWait);
 		ForgetProvokeTurns();
 		DataCenter.ProvokeTarget = DataCenter.ProvokeCandidates.Count > 0 ? DataCenter.ProvokeCandidates[0] : null;
@@ -169,6 +176,7 @@ internal static partial class TargetUpdater
 		CollectTargets(DataCenter.SpikedHostiles, _interruptQualified, ObjectHelper.CanInterrupt);
 		FillReady(DataCenter.InterruptCandidates, _interruptQualified, _interruptDelay.Delay(_interruptQualified.Count > 0),
 			caster => caster.TotalCastTime - caster.CurrentCastTime <= DataCenter.DefaultGCDTotal);
+		NamedInterruptsFirst(DataCenter.InterruptCandidates);
 		DataCenter.InterruptTarget = DataCenter.InterruptCandidates.Count > 0 ? DataCenter.InterruptCandidates[0] : null;
 
 		if (DataCenter.IsInOccultCrescentOp && Service.Config.ElementalWeaknessTracking)
@@ -186,6 +194,9 @@ internal static partial class TargetUpdater
 		List<IBattleChara> partyMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> allianceMembers = new(capacity: allTargets.Count);
 		List<IBattleChara> hostileTargets = new(capacity: allTargets.Count);
+		// Refilled, not made anew each frame (concept 24, "Speicher").
+		var livingEnemies = DataCenter.LivingEnemies;
+		livingEnemies.Clear();
 		List<IBattleChara> spikedHostiles = [];
 		List<IBattleChara> invincibleHostiles = [];
 		List<IBattleChara> restingHostiles = [];
@@ -206,6 +217,7 @@ internal static partial class TargetUpdater
 		// Concept 03, "Tötungsregeln" (A588): which enemies a kill rule holds back, from every battle character - a held
 		// one leaves the list below, so the rules cannot read it.
 		KillOrder.Update(allTargets);
+		BossModOrder.Update(allTargets);
 		// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A836): the party and the enemies it fights, before a sleeper is
 		// held back.
 		DeepDungeonCrowd.Update(allTargets);
@@ -221,7 +233,20 @@ internal static partial class TargetUpdater
 						continue;
 					}
 
-					if (member.DistanceToPlayer() < 48 && member.CanSeeFrom(playerEye.Value))
+					if (member.DistanceToPlayer() >= 48)
+					{
+						continue;
+					}
+
+					// Whoever strikes the party counts as striking it, attackable or not (concept 07, "Die Aggro", A1826). In
+					// PvP nobody hits through a wall.
+					var seen = member.CanSeeFrom(playerEye.Value);
+					if (!member.IsDead && (seen || !DataCenter.IsPvP) && !DeepDungeonCrowd.IsHeldAsleep(member))
+					{
+						livingEnemies.Add(member);
+					}
+
+					if (seen)
 					{
 						// Concept 03, "Gegner, die keine Fläche treffen darf" (A572): what no attack may hit, area ones
 						// included - whether or not it is a target.
@@ -251,7 +276,7 @@ internal static partial class TargetUpdater
 							continue;
 						}
 
-						if (member.IsGuardedZuEgg() || KillOrder.IsHeld(member))
+						if (member.IsHeldBack())
 						{
 							continue;
 						}
@@ -323,7 +348,7 @@ internal static partial class TargetUpdater
 		Approach.Update(hostileTargets);
 
 		// Which party members an enemy is pointing at, collected once here rather than asked per
-		// member later. The hostile list is built in this loop anyway and each enemy names its
+		// member later. The list of living enemies is built in this loop anyway and each enemy names its
 		// target outright, so the cost is one pass over the enemies and the answer becomes a lookup.
 		// Asking it the other way round - "is any enemy aiming at this member" - would walk every
 		// enemy for every member.
@@ -337,11 +362,8 @@ internal static partial class TargetUpdater
 		// Filtered against the party, so an entry means what a reader will take it to mean. Enemies
 		// point at pets, at other enemies and at nothing at all, and an unfiltered set is therefore
 		// never empty - a later reader asking "is anyone under fire" would always get yes.
-		// Built here from the finished party list rather than filled inside the loop above. It used
-		// to be filled there, next to the alliance checks that needed the same lookup - upstream has
-		// since dropped those, the variable went with them, and this reader was left naming something
-		// that no longer existed. One pass over at most eight members costs nothing and does not
-		// depend on how that loop is written next time.
+		// Built here from the finished party list rather than filled inside the loop above: one pass
+		// over at most eight members costs nothing and does not depend on how that loop is written.
 		HashSet<ulong> partyIds = new(capacity: partyMembers.Count);
 		for (var i = 0; i < partyMembers.Count; i++)
 		{
@@ -349,14 +371,8 @@ internal static partial class TargetUpdater
 		}
 
 		HashSet<ulong> targeted = new(capacity: partyIds.Count);
-		for (var i = 0; i < hostileTargets.Count; i++)
+		foreach (var hostile in livingEnemies)
 		{
-			var hostile = hostileTargets[i];
-			if (hostile == null)
-			{
-				continue;
-			}
-
 			if (partyIds.Contains(hostile.TargetObjectId))
 			{
 				_ = targeted.Add(hostile.TargetObjectId);
@@ -577,13 +593,11 @@ internal static partial class TargetUpdater
 		}
 
 		// H2 as its option text states it: "Raise non-healers from the bottom of the party list up".
-		// Healers keep the list order; the tank, off-healer and remaining lists turn.
-		if (Service.Config.H2)
-		{
-			deathTanks.Reverse();
-			deathOffHealers.Reverse();
-			deathOthers.Reverse();
-		}
+		// Healers go from the top in any case.
+		SortByPartyList(deathHealers, false);
+		SortByPartyList(deathTanks, Service.Config.H2);
+		SortByPartyList(deathOffHealers, Service.Config.H2);
+		SortByPartyList(deathOthers, Service.Config.H2);
 
 		if (raiseType == RaiseType.PartyAndAllianceHealers && deathHealers.Count > 0)
 		{
@@ -608,11 +622,11 @@ internal static partial class TargetUpdater
 
 	private static IBattleChara? GetDispelTarget()
 	{
-		if (Player.Job is Job.WHM or Job.SCH or Job.AST or Job.SGE or Job.BRD or Job.CNJ)
+		if (DataCenter.CanCleanse)
 		{
 			var weakenPeople = _dispelCandidates;
 			weakenPeople.Clear();
-			AddDispelTargets(DataCenter.PartyMembers, weakenPeople);
+			AddDispelTargets(DataCenter.PartyMembers, weakenPeople, CleansableFrom());
 
 			_dispelPartyTargets.Delay(weakenPeople);
 
@@ -697,14 +711,13 @@ internal static partial class TargetUpdater
 
 	private static readonly Dictionary<uint, int> _dotBearers = [];
 
-	private static void AddDispelTargets(List<IBattleChara>? members, List<IBattleChara> targetList)
+	private static void AddDispelTargets(List<IBattleChara>? members, List<IBattleChara> targetList, float minRemaining)
 	{
 		if (members == null)
 		{
 			return;
 		}
 
-		var minRemaining = 1 + DataCenter.DefaultGCDRemain;
 		foreach (var member in members)
 		{
 			// Each cleanse another player has landed on him takes one of these; only what is left after them is ours to
@@ -770,7 +783,7 @@ internal static partial class TargetUpdater
 			var member = party[i];
 			if (member != null && member.CurrentHp != 0)
 			{
-				currentHPs[member.GameObjectId] = member.GetHealthRatio();
+				currentHPs[member.GameObjectId] = member.GetActualHealthRatio();
 				_ = DataCenter.RecordedPartyIds.Add(member.GameObjectId);
 			}
 		}
@@ -833,6 +846,7 @@ internal static partial class TargetUpdater
 				continue;
 			}
 
+			var learned = false;
 			foreach (var weakness in StatusHelper.OccultWeaknessStatuses)
 			{
 				if (hostile.HasStatus(false, weakness))
@@ -840,8 +854,14 @@ internal static partial class TargetUpdater
 					if (OtherConfiguration.RecordOccultWeakness(hostile.NameId, weakness))
 					{
 						foundNew = true;
+						learned = true;
 					}
 				}
+			}
+
+			if (learned)
+			{
+				StatusHelper.KeepShownWeaknesses(hostile);
 			}
 		}
 

@@ -19,8 +19,16 @@ internal static class PositionalWatch
 	// Front, flank and rear meet half a quarter turn off the target's front and back.
 	internal static readonly float HalfQuarter = MathF.Atan(1f);
 
+	/// <summary>
+	/// What a learned positional bonus belongs to: action, whether it was pressed in combo, and the player's level.
+	/// </summary>
 	private readonly record struct Key(uint Action, bool Comboed, int Level);
 
+	/// <summary>
+	/// A positional action sent and awaiting the game's answer: target, needed side, margin inside that side in radians
+	/// (negative outside), whether deep in the right or wrong side, True North, and whether the server already knew the
+	/// place.
+	/// </summary>
 	private readonly record struct Press(Key Key, ulong TargetId, EnemyPositional Needed, float Margin, bool Deep, bool DeepWrong,
 		bool TrueNorth, bool Reported);
 
@@ -132,6 +140,9 @@ internal static class PositionalWatch
 		UncertainOnly = false;
 	}
 
+	/// <summary>
+	/// Records a bonus percent as seen for this action, combo state and level, in the table given (hits or misses).
+	/// </summary>
 	private static void Add(Dictionary<Key, HashSet<byte>> learned, Key key, byte bonus)
 	{
 		if (!learned.TryGetValue(key, out var values))

@@ -1,6 +1,5 @@
 using Dalamud.Game.ClientState.Statuses;
 using ECommons.Automation;
-using ECommons.DalamudServices;
 using ECommons.GameFunctions;
 using ECommons.GameHelpers;
 using ECommons.Logging;
@@ -16,25 +15,9 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool RestrictsResurrection(uint statusId)
 	{
-		return _restrictsResurrection.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return false;
-				}
-
-				var text = row.Description.ToString();
-				return text.Contains("resurrection", StringComparison.OrdinalIgnoreCase)
-					&& text.Contains("by certain means", StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return TextAnswer(_restrictsResurrection, statusId, static text =>
+			text.Contains("resurrection", StringComparison.OrdinalIgnoreCase)
+				&& text.Contains("by certain means", StringComparison.OrdinalIgnoreCase));
 	}
 
 	// Status lists this part reads; they read no other static at start, so no order binds them to another file (concept 24).

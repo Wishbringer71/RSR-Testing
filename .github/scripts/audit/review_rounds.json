@@ -110,5 +110,11 @@
       "date": "2026-11-15",
       "requirements": "92394344d55e73a4"
     }
+  ],
+  "docs/rotation-flow/27-function-documentation.md": [
+    {
+      "date": "2026-12-31",
+      "requirements": "0e3b41ad6e46c749"
+    }
   ]
 }

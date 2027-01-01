@@ -92,9 +92,9 @@ public sealed partial class NIN_Reborn : NinjaRotation
 	private bool SuitonWindow => ShadowWalkerNeeded && TrickAttackPvE.Cooldown.WillHaveOneCharge(10);
 	private bool KassatsuWindow => InTrickAttack || !TrickComes || (IsShadowWalking && TrickAttackPvE.Cooldown.WillHaveOneCharge(5));
 
-	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes;
+	private bool KeepKassatsuinBurst => !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu) && HasKassatsu && !InTrickAttack && !IsExecutingMudra && !_sawActiveNinjutsu && TrickComes && !SuitonFollowsKassatsu;
 	private bool HoldEnhancedKassatsu => !IsExecutingMudra && !_sawActiveNinjutsu
-		&& TrickComes
+		&& TrickComes && !SuitonFollowsKassatsu
 		&& !StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.Kassatsu)
 		&& TrickAttackPvE.Cooldown.ReadyWithin(StatusHelper.PlayerStatusTime(true, StatusID.Kassatsu));
 
@@ -247,7 +247,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			return true;
 		}
 
-		if ((!TenChiJinPvE.Cooldown.IsCoolingDown || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ShadowWalker)) && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiPvE.CanUse(out act))
+		if ((!TenChiJinPvE.Cooldown.IsCoolingDown || StatusHelper.PlayerWillStatusEndGCD(2, 0, true, StatusID.ShadowWalker)) && TrickAttackPvE.Cooldown.IsCoolingDown && MeisuiWithRoom(out act))
 		{
 			return true;
 		}
@@ -297,7 +297,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			}
 
 			// If Trick Attack is on cooldown but will not be ready soon, considers using Meisui to recover Ninki.
-			if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiPvE.CanUse(out act))
+			if ((!Presses(TrickAction) || (TrickAttackPvE.Cooldown.IsCoolingDown && !TrickAttackPvE.Cooldown.WillHaveOneCharge(19))) && !WaitsFor(TenChiJinPvE) && MeisuiWithRoom(out act))
 			{
 				return true;
 			}
@@ -365,13 +365,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		if ((!InMug || InTrickAttack)
 			&& (!WaitsFor(BunshinPvE, notWithin: 10) || HasPhantomKamaitachi || MugPvE.Cooldown.WillHaveOneCharge(2) || SavedForNothing(BunshinPvE)))
 		{
-			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
-				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))
-			{
-				return true;
-			}
-
-			if (BhavacakraPvE.CanUse(out act))
+			if (SpendNinki(out act))
 			{
 				return true;
 			}
@@ -383,15 +377,9 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		}
 
 		// Before the next GCD puts the gauge over 100, by the gain its tooltip states (concept 01, A1603).
-		if (Ninki == 100 || Ninki + ActionTooltip.GaugeGain(nextGCD.AdjustedID) > 100)
+		if (Ninki == NinkiMax || NinkiOverflowsWith(nextGCD.AdjustedID))
 		{
-			if (HellfrogMediumPvE.CanUse(out act, skipAoeCheck: !BhavacakraPvE.EnoughLevel)
-				&& (!BhavacakraPvE.EnoughLevel || HellfrogOutdamagesBhavacakra(HellfrogMediumPvE.Target.AffectedTargets.Length)))
-			{
-				return true;
-			}
-
-			if (BhavacakraPvE.CanUse(out act))
+			if (SpendNinki(out act))
 			{
 				return true;
 			}
@@ -451,9 +439,9 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			var canKaton = CanPrepare(KatonPvE) && CanPrepare(ChiPvE);
 			var canRaiton = CanPrepare(RaitonPvE) && CanPrepare(ChiPvE);
 
-			if (!IsShadowWalking && SuitonWindow && !TrickWaits && !InTrickAttack && TrickComes && CanPrepare(JinPvE))
+			if (!IsShadowWalking && SuitonWindow && !TrickWaits && !InTrickAttack && TrickComes && !SuitonFollowsKassatsu && CanPrepare(JinPvE))
 			{
-				if (hasKatonTargets && CanPrepare(HutonPvE))
+				if (HasMudraTargets(HutonPvE) && CanPrepare(HutonPvE))
 				{
 					SetNinjutsu(HutonPvE);
 					return;
@@ -499,20 +487,18 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		{
 			var hasKatonTargets = HasMudraTargets(KatonPvE);
 			var canUseJin = JinPvE.CanUse(out _, usedUp: true);
-			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickComes
+			var poolForTrick = ShadowWalkerNeeded && !InTrickAttack && CanPrepare(JinPvE) && TrickComes && !TrickWaits
 				&& !TenPvE.Cooldown.WillHaveXChargesGCD(TenPvE.Cooldown.MaxCharges, 1, 0);
-			if (hasKatonTargets)
+			if (!poolForTrick)
 			{
-				// Doton only where the enemies live through it (A345) and stay - a pack still following its tank walks out
-				// of the area (A350); else Katon.
-				var dotonHolds = DotonOutlived && (!Service.Config.DamageAreasWhereEnemiesStay || DamageAreaSettled(DotonPvE));
-				if (dotonHolds && canUseJin && CanPrepare(DotonPvE) && !HasDoton && !IsMoving && !IsLastGCD(true, DotonPvE)
+				// Each by its own number of enemies. Doton only where they live through it and stay, else Katon.
+				if (DotonHolds && canUseJin && CanPrepare(DotonPvE) && !HasDoton && !IsMoving && !IsLastGCD(true, DotonPvE)
 					&& !WaitsFor(TenChiJinPvE, notWithin: 6)
 					&& HasMudraTargets(DotonPvE))
 				{
 					SetNinjutsu(DotonPvE);
 				}
-				else if (CanPrepare(KatonPvE) && CanPrepare(ChiPvE))
+				else if (hasKatonTargets && CanPrepare(KatonPvE) && CanPrepare(ChiPvE))
 				{
 					SetNinjutsu(KatonPvE);
 				}
@@ -521,7 +507,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			//Vulnerable
 			if (SuitonWindow && !TrickWaits && !IsShadowWalking && !HasTenChiJin && canUseJin && TrickComes)
 			{
-				if (hasKatonTargets && CanPrepare(HutonPvE))
+				if (HasMudraTargets(HutonPvE) && CanPrepare(HutonPvE))
 				{
 					SetNinjutsu(HutonPvE);
 				}
@@ -579,7 +565,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 				&& !IsLastAction(false, FumaShurikenPvE_18875, FumaShurikenPvE_18873))
 			{
 				//AOE
-				if (!HasDoton && HasMudraTargets(DotonPvE))
+				if (!HasDoton && HasMudraTargets(DotonPvE) && (DotonHolds || HasMudraTargets(KatonPvE)))
 				{
 					if (FumaShurikenPvE_18875.CanUse(out act))
 					{
@@ -1158,7 +1144,7 @@ public sealed partial class NIN_Reborn : NinjaRotation
 			return true;
 		}
 
-		if (DeathBlossomPvE.CanUse(out act))
+		if (!FinishesComboFirst(DeathBlossomPvE, AeolianEdgePvE) && DeathBlossomPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -1166,8 +1152,8 @@ public sealed partial class NIN_Reborn : NinjaRotation
 		//Single
 		if (AeolianEdgePvE.EnoughLevel)
 		{
-			// If ArmorCrushPvE is not yet available, checks if AeolianEdgePvE can be used.
-			if (!ArmorCrushPvE.EnoughLevel)
+			// Without Armor Crush, not learned or switched off, no Kazematoi comes and Aeolian Edge ends every combo.
+			if (!Presses(ArmorCrushPvE))
 			{
 				if (AeolianEdgePvE.CanUse(out act))
 				{
@@ -1193,6 +1179,10 @@ public sealed partial class NIN_Reborn : NinjaRotation
 					return true;
 				}
 				else if (Kazematoi < 4 && ArmorCrushPvE.CanUse(out act))
+				{
+					return true;
+				}
+				else if (!Presses(AeolianEdgePvE) && ArmorCrushPvE.CanUse(out act))
 				{
 					return true;
 				}

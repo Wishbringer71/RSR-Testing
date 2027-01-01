@@ -42,7 +42,9 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			+ "second healer while you deal damage.\nA member about to fall still gets your GCD heal either way.")]
 	public bool GCDHeal { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use DOT while moving even if it does not need refresh (disabling is a damage down)")]
+	[RotationConfig(CombatType.PvE, Name = "Use DOT while moving even if it does not need refresh (disabling is a damage down)",
+		Tooltip = "In a fight: while you move and no spell can start, Dia goes again before it runs out, as long as you have MP to spare.\n"
+			+ "The less MP you have, the later; near the Lucid Dreaming line not at all, so the MP stay for heals and raises.")]
 	public bool DOTUpkeep { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use a lily instead of an early Dia while moving",
@@ -458,6 +460,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AfflatusRapturePvE.CanUse(out act))
 		{
+			MiseryBeforeLily(ref act);
 			return true;
 		}
 
@@ -517,6 +520,7 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AfflatusSolacePvE.CanUse(out act))
 		{
+			MiseryBeforeLily(ref act);
 			return true;
 		}
 
@@ -630,7 +634,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return true;
 		}
 
-		if (StatusHelper.PlayerHasStatus(true, StatusID.Confession) && StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.Confession))
+		if (StatusHelper.PlayerHasStatus(true, StatusID.Confession) && StatusHelper.PlayerWillStatusEndGCD(1, 0, true, StatusID.Confession)
+			&& BloodLily < AfflatusMiseryPvE.Action.PrimaryCostValue)
 		{
 			if (AfflatusRapturePvE.CanUse(out act))
 			{
@@ -697,7 +702,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 			return true;
 		}
 
-		if (AfflatusMiseryPvE.EnoughLevel && UseLilyDowntime && (liliesNearlyFull || liliesFullNoBlood))
+		if (AfflatusMiseryPvE.EnoughLevel && UseLilyDowntime && (liliesNearlyFull || liliesFullNoBlood)
+			&& BloodLily < AfflatusMiseryPvE.Action.PrimaryCostValue)
 		{
 			if (AfflatusRapturePvE.CanUse(out act, skipAoeCheck: true))
 			{
@@ -731,17 +737,15 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 		if (AeroPvE.EnoughLevel)
 		{
-			// Put on again before it is due only while the filler heal would not heal (concept 03, "Ein DoT vor seiner Zeit").
-			var upkeep = DOTUpkeep && !FillerHealDue;
-			if (DiaPvE.EnoughLevel && DiaPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
+			// Before it is due only where the MP allow it (concept 03, "Ein DoT vor seiner Zeit").
+			var dot = DiaPvE.EnoughLevel ? DiaPvE : AeroIiPvE.EnoughLevel ? AeroIiPvE : AeroPvE;
+			if (dot.CanUse(out act))
 			{
 				return true;
 			}
-			if (AeroIiPvE.EnoughLevel && !DiaPvE.EnoughLevel && AeroIiPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
-			{
-				return true;
-			}
-			if (AeroPvE.EnoughLevel && !AeroIiPvE.EnoughLevel && AeroPvE.CanUse(out act, skipStatusProvideCheck: upkeep))
+
+			if (DOTUpkeep && CastStartBlocked && dot.CanUse(out act, skipStatusProvideCheck: true)
+				&& DotWorthWhileCastBlocked(dot, dot.Target.Target))
 			{
 				return true;
 			}

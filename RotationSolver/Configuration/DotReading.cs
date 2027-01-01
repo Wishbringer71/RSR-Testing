@@ -134,6 +134,10 @@ internal sealed class DotReading
 		return (running with { Count = running.Count + 1, Value = Math.Max(running.Value, value) }, before);
 	}
 
+	/// <summary>
+	/// Joins the two layers of two readings: the newest game version becomes the running layer and the newest older
+	/// version with readings the one before. Layers of one version keep the higher count and the higher value.
+	/// </summary>
 	private static (Layer Running, Layer Before) Merge(Layer a, Layer b, Layer c, Layer d)
 	{
 		// Running: the layer of the newer version of the two running ones; of one version, both joined.
@@ -169,12 +173,14 @@ internal sealed class DotReading
 		return new(one.Game, Math.Max(one.Count, other.Count), Math.Max(one.Value, other.Value));
 	}
 
+	/// <summary>Writes the running and the previous layer of the tick strength into the stored properties.</summary>
 	private void SetTick(Layer running, Layer before)
 	{
 		(TickGame, Ticks, TickAmount) = (running.Game, running.Count, running.Value);
 		(PreviousTickGame, PreviousTicks, PreviousTickAmount) = (before.Game, before.Count, before.Value);
 	}
 
+	/// <summary>Writes the running and the previous layer of the status lifetime into the stored properties.</summary>
 	private void SetEnd(Layer running, Layer before)
 	{
 		(EndGame, Ends, Lifetime) = (running.Game, running.Count, running.Value);

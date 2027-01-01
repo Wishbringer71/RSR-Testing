@@ -169,9 +169,7 @@ internal static class BeastmasterTPPlan
 
 		if (state.Heart != NoHeart && --state.HeartLeft <= 0)
 		{
-			state.Heart = NoHeart;
-			state.Combos = 0;
-			state.Glow = false;
+			EndChain(ref state);
 		}
 
 		state.RallyIn = Math.Max(0, state.RallyIn - 1);
@@ -181,7 +179,16 @@ internal static class BeastmasterTPPlan
 		return potency;
 	}
 
-	// The combo a skill completes, and what it leaves: a stack for its side, its heart, one more combo in the chain.
+	/// <summary>Ends the combo chain of a planned state: no heart, no combos counted, no glow.</summary>
+	private static void EndChain(ref State state)
+	{
+		state.Heart = NoHeart;
+		state.Combos = 0;
+		state.Glow = false;
+	}
+
+	// The combo a skill completes, and what it leaves: a stack for its side, its heart, one more combo in the chain. A
+	// Universality takes the finisher's heart away and leaves none: the chain ends with it.
 	private static float Close(ref State state, float factor, float potency, int heart, in Rules rules, bool familiar)
 	{
 		var combo = 0f;
@@ -207,6 +214,11 @@ internal static class BeastmasterTPPlan
 
 		state.Heart = heart;
 		state.HeartLeft = rules.HeartLasts;
+		if (factor == Infinitive)
+		{
+			EndChain(ref state);
+		}
+
 		return combo;
 	}
 
@@ -231,6 +243,10 @@ internal static class BeastmasterTPPlan
 		return rules.TrickAffinity == NoHeart ? FinisherHeart : (rules.TrickAffinity + Affinities - 1) % Affinities;
 	}
 
+	/// <summary>
+	/// Interpolates linearly from least at the needed TP to most at full TP, clamped at both ends; returns least when
+	/// full is not above need.
+	/// </summary>
 	private static float Between(float tp, int need, int full, float least, float most)
 	{
 		return full > need ? least + ((most - least) * Math.Clamp((tp - need) / (full - need), 0f, 1f)) : least;
@@ -242,6 +258,10 @@ internal static class BeastmasterTPPlan
 
 	private enum Way { Stacks, Pairs, Alone }
 
+	/// <summary>
+	/// Returns the next step of the TP plan under the given strategy (stacks, pairs or alone), or Wait when that step
+	/// is not ready in this state.
+	/// </summary>
 	private static Step Next(Way way, in State state, in Rules rules)
 	{
 		var step = way switch

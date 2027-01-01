@@ -35,6 +35,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class TankbusterMarkerWatch
 {
+	/// <summary>
+	/// A tankbuster marker seen on a party member and followed until its hit comes or stays out: who, marker path,
+	/// when, the enemies then, the end of running casts, and what hit after which delay.
+	/// </summary>
 	private sealed class Watch
 	{
 		public required ulong Target { get; init; }
@@ -225,6 +229,7 @@ internal static partial class TankbusterMarkerWatch
 	[System.Text.RegularExpressions.GeneratedRegex(@"(?<=[a-z_])(?<seconds>\d{1,2})s(?:ec|k\d|_)", System.Text.RegularExpressions.RegexOptions.IgnoreCase)]
 	private static partial System.Text.RegularExpressions.Regex SecondsInPath();
 
+	/// <summary>Returns the seconds a marker's effect path names until its hit; 0 when it names none.</summary>
 	private static float NamedSeconds(string path)
 		=> SecondsInPath().Match(path) is { Success: true } match
 			&& float.TryParse(match.Groups["seconds"].Value, System.Globalization.CultureInfo.InvariantCulture, out var seconds)
@@ -277,6 +282,9 @@ internal static partial class TankbusterMarkerWatch
 		return DataCenter.TankbusterMarkerKey(vfx.Path);
 	}
 
+	/// <summary>
+	/// True when the hit announced by this marker has arrived; false when it has not or the marker is not watched.
+	/// </summary>
 	private static bool HasLanded(VfxNewData vfx)
 	{
 		foreach (var watch in _open)
@@ -294,13 +302,15 @@ internal static partial class TankbusterMarkerWatch
 	/// The hit learned for a tankbuster marker standing on <paramref name="objectId"/> (not on the list of markers without
 	/// a hit), with the seconds left until it by the shortest learned time - the marker whose hit comes first when several
 	/// stand. From then until the longest learned time none are left: the hit is due any moment (A1321). None once it landed.
-	/// For the tank plan when no cast comes with the marker (concept 09, A340).
+	/// For the tank plan when no cast comes with the marker (concept 09, A340); wait: the seconds after that in which the
+	/// hit can still come, where its delay scatters.
 	/// </summary>
-	public static bool LearnedHitOn(ulong objectId, out uint actionId, out float remaining, out float delay)
+	public static bool LearnedHitOn(ulong objectId, out uint actionId, out float remaining, out float delay, out float wait)
 	{
 		actionId = 0;
 		remaining = float.MaxValue;
 		delay = 0f;
+		wait = 0f;
 		var queue = DataCenter.VfxDataQueue;
 		if (queue == null || queue.IsEmpty)
 		{
@@ -333,6 +343,7 @@ internal static partial class TankbusterMarkerWatch
 				actionId = hit.ActionId;
 				remaining = left;
 				delay = hit.Delay;
+				wait = Math.Max(0f, hit.Delay + hit.Scatter - stood - left);
 			}
 		}
 
@@ -381,6 +392,7 @@ internal static partial class TankbusterMarkerWatch
 		}
 	}
 
+	/// <summary>True when this marker already has an open watch.</summary>
 	private static bool IsWatched(VfxNewData vfx)
 	{
 		foreach (var watch in _open)
@@ -394,6 +406,7 @@ internal static partial class TankbusterMarkerWatch
 		return false;
 	}
 
+	/// <summary>True when the watch's marker is still in the queue of effects given.</summary>
 	private static bool InQueue(IEnumerable<VfxNewData> queue, Watch watch)
 	{
 		foreach (var vfx in queue)
@@ -407,9 +420,10 @@ internal static partial class TankbusterMarkerWatch
 		return false;
 	}
 
+	/// <summary>The object ids of all living enemies at this moment, those RSR may not attack included: each may be the one that strikes (A1870).</summary>
 	private static ulong[] EnemiesNow()
 	{
-		var enemies = DataCenter.AllHostileTargets;
+		var enemies = DataCenter.LivingEnemies;
 		var ids = new ulong[enemies.Count];
 		for (var i = 0; i < ids.Length; i++)
 		{
@@ -419,6 +433,9 @@ internal static partial class TankbusterMarkerWatch
 		return ids;
 	}
 
+	/// <summary>
+	/// True when every one of these enemies still exists, lives and can be targeted; true for an empty list.
+	/// </summary>
 	private static bool AllStillStand(ulong[] enemies)
 	{
 		foreach (var id in enemies)
@@ -432,12 +449,13 @@ internal static partial class TankbusterMarkerWatch
 		return true;
 	}
 
-	// The targetable enemies and the untargetable helpers: a helper often casts the hit a marker announces, and read
-	// from the hostile list alone the window closed one GCD after the marker left the queue, before such a hit (A334).
+	// Every casting figure of the enemy side: a helper often casts the hit a marker announces (A334), or a boss no attack may
+	// hit for a phase (A1846), and read from the hostile list alone the window closes one GCD after the marker left the queue,
+	// before such a hit.
 	private static float LongestEnemyCastRemaining()
 	{
-		var longest = DataCenter.LongestHelperCastRemaining;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		var longest = 0f;
+		foreach (var hostile in DataCenter.CastingEnemies)
 		{
 			if (hostile != null && hostile.IsValid() && hostile.IsCasting)
 			{

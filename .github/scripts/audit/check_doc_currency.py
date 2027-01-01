@@ -35,7 +35,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 FOREIGN = Path(__file__).resolve().parent / "doc_quotes_foreign.json"
-EXEMPT = ("AUDIT_LOG.md", "CHANGELOG.md", "docs/action-matrix/", "docs/rotation-flow/06-fork-audit.md")
+EXEMPT = ("AUDIT_LOG.md", "CHANGELOG.md", "docs/action-matrix/", "docs/functions/", "docs/rotation-flow/06-fork-audit.md")
 CONCEPTS = "docs/rotation-flow/"
 CONCEPT_EXEMPT = ("docs/rotation-flow/README.md", "docs/rotation-flow/06-fork-audit.md")
 

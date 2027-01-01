@@ -28,44 +28,15 @@ Code-Review; was diese finden, kommt wieder hierher und in dieselbe Reihenfolge,
 
 ## Defekte
 
+Keine.
+
 ## Offene Arbeit
+
+Keine.
 
 ## Technische Schuld
 
 Ohne Wirkung im Kampf oder bewusst eingegangen; je Kosten und Auflösungsbedingung.
-
-### Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach · R
-*Kosten:* Ändert sich die Buchung in `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder `BurstPhaseHeldByAnother`,
-rechnet `searing_light_coverage.py` weiter die alte Regel, und Konzept 12 argumentiert mit ihren Zahlen. *Auflösung:*
-jede solche Änderung trägt im selben Commit die Anpassung der Modi in `PLUGIN_MODES`, vor allem `plugin_narrow`, den die
-Spalte „plugin" rechnet. *Konzept:* 12.
-
-### Die Minderungsbilanz kennt zwei Schadensarten, die Datenquelle mehr · N, R
-`GetCurrentMitigationPercent` rechnet „kein Cast", breath und sound als physisch; einziger Leser ist die Debug-Anzeige.
-`IsPhysicalDamageIncoming` hat keinen Kampfleser. *Auflösung:* ein Verbraucher im Kampf; dann „unbekannt" eigens führen.
-*Konzept:* 08.
-
-### Doppelte Zustandswahl in den Zustandskommandos · N
-`AdjustStateType` und die fünf `Cycle*`-Methoden lösen dieselbe Aufgabe; `DTRAllAuto` mit `ToggleAuto` kollabiert auf
-zwei Zustände. *Auflösung:* erst mit Laufzeitbeobachtung des Zustandsautomaten; `DTRType` und `CycleType` sind
-Ordinalvertrag. *Konzept:* 03.
-
-### Zwei Werte des Dunkelritters hängen nicht an ihrer Strategie · N
-`BlackestNightMinHostiles` und `BlackestNightHealthRatio` erscheinen ohne `Parent`; `ParentValue` kennt nur einen Wert.
-*Auflösung:* beim Tooltip belassen, solange kein zweiter Fall auftritt. *Konzept:* 10.
-
-### VPR: doppelter Vorspann in der Wahl von Swiftskin's Bite · U
-`VPR_Reborn`: Vor `!IsSwift` prüft `!IsHunter && !IsSwift` dieselbe Aktion; ohne Wirkung im Kampf. An der Stelle von
-Swiftskin's Sting fehlt der Vorspann. *Auflösung:* Adressat Upstream; bewusst nicht gelöscht, weil offen ist, welche
-der beiden Stellen die beabsichtigte ist (A11). *Konzept:* 19.
-
-### Die Modelle von Maschinist, Samurai, Monk und Beschwörer bilden ihre Rotation von Hand nach · R
-*Kosten:* Ändert sich der Ruf der Königin oder die GCD-Folge in `MCH_Reborn`, die GCD-Folge oder der Meikyo-Zweig in
-`SAM_Reborn`, Perfect Balance, die Buffs oder die GCD-Folge in `MNK_Reborn`, die Folge der Beschwörungen in `GeneralGCD`
-und `AttackAbility` von `SMN_Reborn`, rechnen `machinist_balance_model.py`, `samurai_balance_model.py`,
-`monk_balance_model.py` und `smn_phase_potency.py` weiter die alte Regel, und die Konzepte 01 (MCH, SAM, MNK, SMN), 12
-und 14 („Maschinist“) nennen ihre Ergebnisse. *Auflösung:* jede solche Änderung trägt im selben Commit die Anpassung des
-Modells. *Konzept:* 01, 12, 14, 24.
 
 ### Fork-Member in Dateien von Upstream · U
 Die Member in `fork_placement.json`, vor allem statische Felder mit Startwert und Einstellungen, die stehen bleiben müssen, dazu Structs, Interfaces und kleinere Dateien. *Kosten:* Ein Sync, der neben ihnen ändert, kann einen
@@ -78,15 +49,12 @@ gelernten Tabellen, ein eigener angezeigter Name nimmt BossModReborn die Verbind
 Reborn"); beides kostet im Spiel, solange nicht beide Installationen gebraucht werden (A533). *Auflösung:* wenn er beide
 nebeneinander braucht: neuer interner Name mit Übernahme des Ordners, angezeigter Name bleibt. *Konzept:* 24.
 
-## Warten auf Daten oder Fremde
+### Agenten-Hooks laufen nur unter Linux · U
+`rule_inject.py` importiert `fcntl`, das es unter Windows nicht gibt, und mit ihm fällt `session_brief.py` aus; die Hook-Befehle rufen `python3`, und ohne `.gitattributes` bekommen die
+Shell-Skripte dort CRLF. *Kosten:* Eine Claude-Code-Sitzung auf einem Windows-Rechner begänne ohne Brief und Regelladen und könnte keine Datei ändern; im Kampf keine
+Wirkung. *Auflösung:* vor der ersten Sitzung unter Windows. *Konzept:* 24, „Ein Prüfmittel, das nicht gemessen hat, sagt es“.
 
-### BossMods neue Vorhersagen: geteilter Schaden, alle Treffer, Unterbrechungsziele · N
-Die nächste Fassung meldet mehr: den nächsten geteilten Treffer, alle vorhergesagten Treffer mit Zeit und Getroffenen, die verbotenen
-Blickrichtungen und welcher Gegner zu tanken, zu unterbrechen oder zu betäuben ist. RSR kennt die Getroffenen heute nur beim allerersten
-Treffer; ein Tankbuster kurz nach einem Raidwide nennt nicht, wen er trifft.
-Ort: `BossModUpdater`, Blickwache, Wahl des Unterbrechungsziels.
-Auflösungsbedingung: BossModReborn veröffentlicht eine Fassung nach 7.5.8.39; dann je Meldung im Loop prüfen, welche Regel sie verbessert.
-Konzept 08, „Die proaktive Schicht hängt fast vollständig an BossModReborn“.
+## Warten auf Daten oder Fremde
 
 ### PvP: Guard-Vorhersage an einer PvP-Partie prüfen · N
 
@@ -134,8 +102,7 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
   (17.11.2026): „nebenthema zuende. wird irgendwann von mir neu angesprochen“. Auflösung: sein neuer Auftrag.
 
 - **Crucible: Flucht, Tötungsstapel und Zauberbücher an seinem Log nachprüfen** (A671, A677, A678; seine Vorgabe vom
-  07.11.2026: „vorab im vollen kritischen loop prüfen, und auch nach einspielung der logs"). Lager, Weg, Endkampfplan
-  und die übrigen Gegenstandsregeln liefen in seinen sechs Läufen vom 08.11.2026 (A683). Im Kampf ungesehen blieben drei
+  07.11.2026: „vorab im vollen kritischen loop prüfen, und auch nach einspielung der logs"). Im Kampf ungesehen sind drei
   Regeln:
   - die Flucht mit der Rauchbombe über das Brett;
   - ein Tötungsstapel, den ein Gegenstand gewährt;
@@ -145,13 +112,10 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
   Gegenstände hält; dann je Abweichung Loop. Konzept 21, K8 („Über das Brett", „Zauberbücher"), Weg.
 
 - **Beastmaster: Brettregeln, die noch kein Lauf brauchte** (Crucible-Strategien K1 bis K14,
-  zuletzt A643, A644). Brett 2 lief am 08.11.2026 (A683): Die Tablitauren fielen gemeinsam, die Aetheric Charges zählten
-  nach ihrer gemessenen Gefahr. Brett 3 lief am 21., 22. und 23.11.2026 (A973), ohne eine der Regeln unten zu
-  brauchen; auf Brett 2 fielen die Taurus-Ebenbilder am 21.11. gemeinsam („kill rule … held/released“). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
+  zuletzt A643, A644). Gebaut, aber an keinem seiner Läufe gesehen, sind diese Regeln (Quellen: Blätter,
   BossMod-Module, Daedalus' Feldnotizen, GluttonyCombos Aufzeichnungen):
-  - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze und die Sanduhr des Todes beim
-    Königs-Ahriman-Ebenbild (A675);
-  - die Eier des Zu.
+  - Tötungsregeln für Lamien, Morpho und Abaddon, Myconid in der Pfütze (deutsch: Fliegerpilz-Ebenbild) und die Sanduhr des
+    Todes beim Königs-Ahriman-Ebenbild (A675).
 
   Auflösung: `DefenseTrace.log` und ACT-Mitschnitt seines ersten Laufs auf einem dieser Bretter, mit den Zeilen
   „kill rule: … held/released" (auch „a break now could fire Death", „roulette needle"), „left alone", „crucible route"
@@ -170,8 +134,6 @@ Konzept 25, „PvP: Anforderungen und tragende Annahmen“.
 - **Treffer aus einer Quelle, die die Objekttabelle nicht hält** (Verdacht). Offen ist der Treffer ohne Objekt; der
   Fall „in der Tabelle, aber keine Figur der Gegnerseite" wird gelesen.
   Auflösung: Protokollzeilen „hit you from a source the object table does not hold". Konzept 08.
-- **BossModReborn: FATE-Modul in Occult Crescent läuft nach dem Weggang weiter** (am Quelltext `be8ff77` gefolgert).
-  Adressat BossModReborn. Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft".
 - **Ein gegnerisches Wirken stoppen: was die gespeicherten Tabellen lernen** (experimentell, seine Vorgaben 18.10.,
   23.10. und 27.10.2026). Offen: welche Anzahl bis zur Immunität die Regel
   lernt; ob ein als schädlich gelerntes Wirken („learned: … worth stopping", A995) danach

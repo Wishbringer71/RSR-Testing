@@ -1,4 +1,3 @@
-using Dalamud.Game;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
@@ -52,6 +51,8 @@ internal static class DeepDungeonPomanders
 	// Witching acts at once, and the transformed enemies still aim at you while you stay in the critical class; the next one
 	// waits until you have left it.
 	private static bool _witchingArmed = true;
+	// As it stood before the use in flight: a pomander the game did not take leaves the moment open for another one (A1867).
+	private static bool _armedBeforeUse = true;
 	private static (int Slot, byte Count, DateTime At, string Name) _pending = (-1, 0, DateTime.MinValue, string.Empty);
 
 	/// <summary>
@@ -77,13 +78,14 @@ internal static class DeepDungeonPomanders
 		if ((_fought && !DataCenter.InCombat) || dungeon->Floor != _floor)
 		{
 			_refused.Clear();
+			_pending = (-1, 0, DateTime.MinValue, string.Empty);
 		}
 
 		_fought = DataCenter.InCombat;
 		_floor = dungeon->Floor;
 
-		// A use is pending until its count falls or it shows active, at most one GCD; a slot the game did not take is not
-		// tried again in this fight.
+		// A use is pending until its count falls or it shows active, at most one GCD and the lock it set (A1875); a slot the
+		// game did not take is not tried again in this fight.
 		if (_pending.Slot >= 0)
 		{
 			var held = dungeon->Items[_pending.Slot];
@@ -91,13 +93,14 @@ internal static class DeepDungeonPomanders
 			{
 				_pending = (-1, 0, DateTime.MinValue, string.Empty);
 			}
-			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal || !Free(player))
 			{
 				return true;
 			}
 			else
 			{
 				_ = _refused.Add(_pending.Slot);
+				_witchingArmed = _armedBeforeUse;
 				DefenseTrace.Line($"deep dungeon: {_pending.Name} (slot {_pending.Slot}) not taken by the game "
 					+ $"(usable bit {held.IsUsable}) - not tried again in this fight");
 				_pending = (-1, 0, DateTime.MinValue, string.Empty);
@@ -146,10 +149,11 @@ internal static class DeepDungeonPomanders
 					continue;
 				}
 
+				_armedBeforeUse = _witchingArmed;
 				_witchingArmed &= when != Moment.AgainstAttacker;
 
-				var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?
-					.GetRowOrDefault(slots[slot].RowId)?.Name.ToString() ?? slots[slot].RowId.ToString();
+				_ = EnglishSheet.TryRow<Lumina.Excel.Sheets.DeepDungeonItem>(slots[slot].RowId, out var named);
+				var name = named?.Name.ToString() ?? slots[slot].RowId.ToString();
 				dungeon->UsePomander((uint)slot);
 				NoteUse();
 				_pending = (slot, held.Count, DateTime.UtcNow, name);
@@ -204,7 +208,7 @@ internal static class DeepDungeonPomanders
 	/// <summary>A pomander or a stone went out.</summary>
 	internal static void NoteUse() => _usedAt = DateTime.UtcNow;
 
-	// Which of the effects an item has, and the radius of its action; -1 for none of them. Read once per item.
+	// Which of the effects an item has, and the radius of its action; -1 for none of them. Kept per item once its row is read.
 	private static (int Effect, float Radius) Describe(uint itemId)
 	{
 		if (_byItem.TryGetValue(itemId, out var known))
@@ -213,8 +217,12 @@ internal static class DeepDungeonPomanders
 		}
 
 		var described = (Effect: -1, Radius: 0f);
-		if (Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonItem>(ClientLanguage.English)?.GetRowOrDefault(itemId)
-			is { } row)
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.DeepDungeonItem>(itemId, out var read))
+		{
+			return described;
+		}
+
+		if (read is { } row)
 		{
 			var tooltip = row.Tooltip.ToString();
 			for (var effect = 0; effect < Effects.Length; effect++)
@@ -268,7 +276,7 @@ internal static class DeepDungeonPomanders
 	// An enemy that is no boss, fighting, aimed at you and within the radius.
 	private static bool AttackedWithin(IBattleChara player, float radius)
 	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat() && !hostile.IsBossFromIcon()
 				&& hostile.TargetObjectId == player.GameObjectId && hostile.DistanceToPlayer() <= radius)

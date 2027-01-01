@@ -20,6 +20,11 @@ public sealed partial class BST_Reborn
 	// fight and kind of reason, with the values at that moment. On 04.11.2026 it stood so for 23 s in a pull in the South
 	// Shroud, and the files could not say why; the line then came 1,051 times in one afternoon, because the distance it
 	// names changed every frame.
+	/// <summary>
+	/// Traces why Shield Charge stands ready with more than one enemy within reach and does not go, with the values at
+	/// that moment: a line each time the kind of reason changes, so a kind that comes back is written again. The memory
+	/// starts anew with each fight.
+	/// </summary>
 	private void WatchChargeHeld()
 	{
 		if (!InCombat || !ShieldChargePvE.EnoughLevel || !ShieldChargePvE.Cooldown.HasOneCharge || NumberOfHostilesInRange <= 1)

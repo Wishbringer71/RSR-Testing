@@ -26,12 +26,13 @@ SPELLS = {
 }
 BREATH = (60, 0, 3600, 2)  # 120 every 3 s for 60 s, under Bristle
 DOTS = {"Breath of Magic"}
+# Lists, not sets: of two spells worth the same per GCD the first goes, and a set's order changes with every run of Python.
 SETS = {
-    "whole set": set(SPELLS),
-    "no 120 s spells": {"Quasar", "Shock Strike", "Feather Rain", "Glass Dance", "The Rose of Destruction", "Triple Trident",
-                        "Winged Reprobation"},
-    "small set": {"Quasar", "Feather Rain", "The Rose of Destruction"},
-    "abilities only": {"Quasar", "Shock Strike", "Feather Rain", "Nightbloom", "Sea Shanty", "Being Mortal", "Surpanakha"},
+    "whole set": list(SPELLS),
+    "no 120 s spells": ["Quasar", "Shock Strike", "Feather Rain", "Glass Dance", "The Rose of Destruction", "Triple Trident",
+                        "Winged Reprobation"],
+    "small set": ["Quasar", "Feather Rain", "The Rose of Destruction"],
+    "abilities only": ["Quasar", "Shock Strike", "Feather Rain", "Nightbloom", "Sea Shanty", "Being Mortal", "Surpanakha"],
 }
 
 
@@ -161,6 +162,7 @@ def self_test():
     assert not go and "Quasar" in waits, "the 60 s spells wait for the 120 s spells ready in 14 s"
     assert decide("first", soon, spells, 0.0, 600.0)[0], "the first-window rule goes at once there"
     assert fight(600, "none", names)[1] == 0
+    assert all(isinstance(spells_of, list) for spells_of in SETS.values()), "a set without an order gives each run other figures"
     for row in table():
         assert row[2] > -0.001, f"the plan loses to the first window: {row}"
         assert row[5] > 0, f"the plan loses to no flute at all: {row}"

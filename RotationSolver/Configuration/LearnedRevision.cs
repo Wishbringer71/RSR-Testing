@@ -34,6 +34,16 @@ internal sealed class RevisionEntry<TValue>
 	/// </summary>
 	public RevisionLayer<TValue>? Refuted { get; set; }
 
+	/// <summary>
+	/// The evidence earlier versions began against the taken-over value (concept 13, rule 2): their clean readings, all
+	/// more than a damage roll below it and too few to refute it. Counted with the running version's own; its readings are
+	/// part of <see cref="Inherited"/>'s count already.
+	/// </summary>
+	public RevisionLayer<TValue>? Begun { get; set; }
+
+	/// <summary>
+	/// Returns a copy of the entry with its own layers and quarantine record; the values inside the layers are shared.
+	/// </summary>
 	public RevisionEntry<TValue> Copy()
 	{
 		return new RevisionEntry<TValue>
@@ -42,6 +52,7 @@ internal sealed class RevisionEntry<TValue>
 			Inherited = Inherited?.Copy(),
 			Quarantined = Quarantined == null ? null : new RevisionQuarantine { Value = Quarantined.Value, Count = Quarantined.Count },
 			Refuted = Refuted?.Copy(),
+			Begun = Begun?.Copy(),
 		};
 	}
 }
@@ -61,7 +72,10 @@ internal sealed class RevisionLayer<TValue>
 
 	public int Count { get; set; }
 
-	/// <summary>Readings without a damage up on the enemy and without a vulnerability on the one measured.</summary>
+	/// <summary>
+	/// Clean readings (concept 13, rule 2); in the taken-over layer those of the version that is the value's evidence, not
+	/// of all versions together.
+	/// </summary>
 	public int Clean { get; set; }
 
 	/// <summary>The lowest clean reading; meaningful only with <see cref="Clean"/> above zero.</summary>
@@ -76,6 +90,9 @@ internal sealed class RevisionLayer<TValue>
 	/// </summary>
 	public bool OldFile { get; set; }
 
+	/// <summary>
+	/// Returns a copy of the layer; its value is shared, as a reading replaces the value rather than changing it.
+	/// </summary>
 	public RevisionLayer<TValue> Copy()
 	{
 		return new RevisionLayer<TValue>

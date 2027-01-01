@@ -2,6 +2,10 @@ namespace RotationSolver.Rotations;
 
 public partial class CustomRotation
 {
+	/// <summary>
+	/// Stands for one step of the ability choice that answers with an action or false; lets the late-buff rule ask the
+	/// same step a second time without the held buff.
+	/// </summary>
 	private delegate bool AbilityStep(IAction nextGCD, out IAction? act);
 
 	/// <summary>

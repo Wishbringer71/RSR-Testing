@@ -60,4 +60,7 @@ public partial struct ActionTargetInfo
 
 		return false;
 	}
+
+	/// <summary>Whether the effect text lets this line reach "before and behind you" (Eventide, concept 25, A1497).</summary>
+	private readonly bool LineReachesBehind => ActionTooltip.Text(action.ID).Contains("before and behind you", StringComparison.Ordinal);
 }

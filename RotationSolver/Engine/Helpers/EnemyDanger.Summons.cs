@@ -20,7 +20,11 @@ internal static partial class EnemyDanger
 	private static readonly HashSet<uint> _outlived = [];
 	private static uint _outlivedIn;
 
-	/// <summary>Every update: who stood there from the start, and whether summoned enemies outlive the last of them.</summary>
+	/// <summary>
+	/// Follows, in a fight in the Crucible only, which enemies stood there from the start and which of them is the last
+	/// alive; notes the kinds that summoned enemies outlived, whose fall then no longer counts as ending the summons.
+	/// Elsewhere it only resets this.
+	/// </summary>
 	private static void FollowSummons(List<IBattleChara> hostiles)
 	{
 		_lastStarter = 0;
@@ -125,6 +129,10 @@ internal static partial class EnemyDanger
 		uncertainty = rate > 0f ? MathF.Sqrt(squares) / rate : 0f;
 	}
 
+	/// <summary>
+	/// Returns the trace text on how many summoned enemies end with this enemy's fall; empty when it is not the one
+	/// whose fall ends them or no other enemy is there.
+	/// </summary>
 	private static string SummonsNote(IBattleChara lead)
 	{
 		var summoned = DataCenter.AllHostileTargets.Count - 1;

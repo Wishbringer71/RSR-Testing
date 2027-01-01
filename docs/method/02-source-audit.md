@@ -75,6 +75,34 @@ eines LLM; jeden Befund belegt der Code, „ohne Befund“ belegt nur, dass kein
 unabhängigen Prüfer (LLM); jeder Befund danach am Code geprüft, die zutreffenden behoben (A1554 bis A1564). Die umgebende Funktion las nicht jeder Prüfer überall;
 Sprachdateien und zwei Dateien mit reinen Einstellungsattributen prüfte nur ein Skript. Die Korrekturen selbst sah kein zweiter Prüfer.
 
+**Code-Review vom 01.01.2027 (b249b1cc4 gegen 894d8b17f):** 188 von 188 geänderten C#-Dateien, jeder Hunk gelesen, von der Sitzung, die den Code
+geschrieben hat; ein Befund: Eine schadlose Landung, deren Folgetreffer den Kampf beendet, wurde mit 0 % gelernt, behoben (A1772). Ein unabhängiger
+Prüfer sah diesen Umfang nicht.
+
+### Prüfung vom 31.12.2026 und 01.01.2027 (A1825 bis A1876)
+
+Code gegen die Konzepte, von unabhängigen Lesern (LLM) in Runden; jeder Befund danach am Code geprüft, die zutreffenden behoben.
+
+| Durchgang | Umfang | Ergebnis |
+|---|---|---|
+| Runde 1: Zustand, Aktionen, `Watcher`, Updater, Schnittstellen | 125 von 125 Dateien mit Fork-Zeilen | Befunde behoben (A1825 bis A1844) |
+| Runde 1: Hilfsregeln | 147 von 147 Dateien mit Fork-Zeilen; zwei Dateien bis auf ein Stück, das Runde 2 las | ebenso |
+| Runde 1: Rotationsbasis, Tanks, Heiler | 112 von 113 Dateien | ebenso |
+| Runde 1: Schadensjobs, Inhalte, Blaumagier | 130 von 130 Dateien; 26 PvP-Dateien und fünf weitere nur an den Fork-Zeilen | ebenso |
+| Runde 1: Beastmaster und Crucible | 43 von 43 Dateien ganz | ebenso |
+| Gegenlesen der Behebungen aus Runde 1 | 39 von 39 Dateien | ein Befund, Zeilenenden (A1845) |
+| Runde 2: Zustand und Hilfsregeln | 101 von 259 Dateien mit Fork-Zeilen ganz, 14 zum Teil, die übrigen nur an Mustertreffern | Befunde behoben (A1846 bis A1862) |
+| Runde 2: Rotationsbasis, Tanks, Heiler | 113 von 113 Dateien ganz | ebenso |
+| Runde 2: Schadensjobs, Inhalte | jede gepflegte Rotation samt Teildateien ganz; sieben Basisklassen ganz, sechs zum Teil | ebenso |
+| Runde 2: Beastmaster, Blaumagier, Crucible | 46 von 50 und 13 von 14 Dateien ganz, der Rest zum Teil | ebenso |
+| Runde 3: Zustand, Aktionen, Updater, Hilfsregeln | 274 von 274 Dateien; Fork-Dateien ganz, Upstreams Dateien an den Fork-Zeilen | kein Befund hoher oder mittlerer Schwere; geringe behoben (A1867 bis A1870) |
+| Runde 3: Behebungen aus Runde 2 | 76 von 76 Dateien, jeder Hunk | ein Befund hoher Schwere (A1863), vier geringe (A1864 bis A1866) |
+| Mechanisch: alle Zugriffe auf englische Blätter; alle Leser der Zielliste | jeder Treffer der Textsuche außerhalb fremder Rotationen | behoben (A1869, A1871) |
+| Runde 4: Behebungen aus Runde 3 | 26 von 26 Dateien, 67 von 67 Hunks | ein Befund mittlerer Schwere (A1872), zwei geringe und ein Verdacht behoben oder begründet (A1873 bis A1875) |
+| Runde 5: Behebungen aus Runde 4 | 6 von 6 Dateien, 7 von 7 Hunks | kein Befund hoher oder mittlerer Schwere; ein geringer behoben (A1876) |
+
+Nicht gelesen: fremde Rotationen und Dateien ohne Fork-Zeilen; die Behebung A1876 sah kein zweiter Leser.
+
 ### Mechanische Durchgänge vom 12.11.2026 (alle Dateien)
 
 | Durchgang | Werkzeug | Stand | Ergebnis |
@@ -119,7 +147,7 @@ Rotationsbasis unter `Rotations/Core/` und den Jobordnern; die Rotationen aus `R
 | `UI/ExtraWindows` | 18 | 5.894 | 663 | gelesen wie `UI/MainWindow` (12.11.2026, ohne Befund) |
 | `Helpers` | 4 | 544 | 447 | gelesen (12.11.2026, ohne Befund): `NoCastingStatusHelper`, `CrucibleWindowTrace`, `BestiaryTrace` (meldet alle Hörer und den Hook beim Entladen ab) |
 | `RebornRotations/Melee` | 6 | 4.560 | 447 | gelesen (12.11.2026, ohne Befund; dazu die Fork-Zeilen von `Ranged/MCH`, `BRD`, `DNC`) |
-| übrige (je unter 300 Fork-Zeilen) | 138 | 37.391 | 1.477 | gelesen (12.11.2026, ohne Befund): `Commands/RSCommands_Actions` (Reraise-Schutz, Abschalten beim Tod), `IPC/BMRZones_Reflection`, die IPC-Abonnenten, `RSCommands_BasicInfo`, die Generator-Änderungen; in `ExtraRotations` nur die zentral bedingten Zeilen (die übrigen Rotationen bearbeitet der Fork nur, wo sie mit seinen Änderungen verträglich sind; CLAUDE.md, „Nutzungsprofil“) |
+| übrige (je unter 300 Fork-Zeilen) | 138 | 37.391 | 1.477 | gelesen (12.11.2026, ohne Befund): `Commands/RSCommands_Actions` (Reraise-Schutz, Abschalten beim Tod), die IPC-Abonnenten, `RSCommands_BasicInfo`, die Generator-Änderungen; in `ExtraRotations` nur die zentral bedingten Zeilen (die übrigen Rotationen bearbeitet der Fork nur, wo sie mit seinen Änderungen verträglich sind; CLAUDE.md, „Nutzungsprofil“) |
 
 ### Befunde
 

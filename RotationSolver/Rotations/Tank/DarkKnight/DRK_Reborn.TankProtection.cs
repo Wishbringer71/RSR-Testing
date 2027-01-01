@@ -65,6 +65,11 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			: HoldSingleDefense(BarrierWaitsToBeSpent(onPlayerOnly), "Dark Knight: a barrier waits to be spent");
 	}
 
+	/// <summary>
+	/// Returns whether damage mitigation should wait so that a barrier of The Blackest Night breaks: a pack strikes its
+	/// bearer, a healer lives, no boss or tankbuster is there and he is above HealthForDyingTanks. onPlayerOnly asks
+	/// for the player's barrier alone.
+	/// </summary>
 	private bool BarrierWaitsToBeSpent(bool onPlayerOnly)
 	{
 		if (NumberOfHostilesInRange < BlackestNightMinHostiles)
@@ -87,31 +92,16 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 			if (member.HasStatus(false, StatusHelper.FullAbsorbRewardStatus)
 				&& !member.WillStatusEndGCD(1, 0, false, StatusHelper.FullAbsorbRewardStatus)
-				&& PackStrikes(member))
+				&& EnemiesAttacking(member) >= BlackestNightMinHostiles)
 			{
 				// The critical class counts barriers: under this one a bearer at 5 % reads as safe, and its break leaves him
 				// there without any mitigation. So his health without them ends the hold at the same line.
 				return DataCenter.AnyLivingHealer(false) && !DataCenter.BossInFight && !TankbusterOnMe
-					&& member.GetHealthRatio() > Service.Config.HealthForDyingTanks;
+					&& member.GetActualHealthRatio() > Service.Config.HealthForDyingTanks;
 			}
 		}
 
 		return false;
-	}
-
-	// Whether as many enemies in the player's reach as make a pull attack the member.
-	private bool PackStrikes(IBattleChara member)
-	{
-		var striking = 0;
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && hostile.TargetObjectId == member.GameObjectId && hostile.DistanceToPlayer() <= DataCenter.JobRange)
-			{
-				striking++;
-			}
-		}
-
-		return striking >= BlackestNightMinHostiles;
 	}
 
 	/// <summary>

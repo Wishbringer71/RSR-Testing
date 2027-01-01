@@ -28,7 +28,8 @@ Lock handling ("variant"), each as its source states it:
              comes off; framerate tweak on.
 - adaptive:  A753, the controller built: the measured cut plus an extra learned per answer. Each answer adds r frames,
              each request without an answer takes (1 - r) frames off, r = frame time / client lock on a press: the share
-             of refused requests settles at r. A late answer is no loss - the server held the request and processed it -
+             of refused requests settles at r. Until the first refusal of the zone the step is not a frame but the spread
+             between the longest delay and the envelope, which that refusal takes back (A1753). A late answer is no loss - the server held the request and processed it -
              and does not count. Framerate tweak.
 
 Weave decision ("policy"): 'fixed' - RSR before A753, an oGCD while more than max(0.5 s, 25 % of the GCD) is left;
@@ -133,12 +134,14 @@ class Run:
             # request costs (a new lock of 0.5 s) weighs what a frame of cut gains. A late answer is no loss (the server
             # held the request and still processed it) and does not count.
             r = self.frame / CLIENT_LOCK
+            # no more than the longest delay seen can come off
+            most = max(0.0, s.get('max', 0.0) - max(0.0, s['min'] - s['dev']))
+            step = self.frame if s.get('refused') else max(self.frame, most)
             if s.pop('missing', False):
-                s['extra'] = max(0.0, s.get('extra', 0.0) - self.frame * (1 - r))
+                s['refused'] = True
+                s['extra'] = max(0.0, s.get('extra', 0.0) - step * (1 - r))
             else:
-                # no more than the longest delay seen can come off
-                envelope = max(0.0, s['min'] - s['dev'])
-                s['extra'] = min(s.get('extra', 0.0) + self.frame * r, max(0.0, s.get('max', 0.0) - envelope))
+                s['extra'] = min(s.get('extra', 0.0) + step * r, most)
         cut = max(0.0, s['min'] - s['dev']) + s.get('extra', 0.0) if n >= 2 else 0.0
         s['cut'] = cut
         mean = s.get('mean', delay)
@@ -239,6 +242,9 @@ def self_test():
     adaptive_reject = simulate(2.5, 0.1, 0.02, 'adaptive', 'dynamic', server='reject', **burst)
     assert adaptive_reject['early'] <= 2 * (1 / 60) / CLIENT_LOCK and adaptive_reject['weaves'] > fixed_reject['weaves'], \
         (adaptive_reject, fixed_reject)
+    # It gets there within one visit to a zone: 200 GCDs at 144 FPS, where a step of one frame reaches 2.1 weaves.
+    visit = simulate(2.5, 0.1, 0.02, 'adaptive', 'dynamic', fps=144, server='queue', cycles=200, ready_now=1.0)
+    assert visit['weaves'] > 2.7, visit
     print('self-test ok: three weaves fit in 2.5 s without delay; the fixed rule makes the GCD late on a long round '
           'trip and the dynamic one does not; the game never sends early; a 20 ms cut sends early, the measured cut not; '
           'the controller nears the 20 ms cut where the server takes early requests and keeps refusals near r where not')

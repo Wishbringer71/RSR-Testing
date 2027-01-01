@@ -1,4 +1,3 @@
-using Dalamud.Game;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using ECommons.Logging;
@@ -21,6 +20,11 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class PvPDamageTaken
 {
+	/// <summary>
+	/// How a status changes the damage its bearer takes in PvP: share per stack (positive for more damage), most
+	/// stacks, whether only its caster's hits count, the granting action, whether it halves Guard, and its duration in
+	/// seconds.
+	/// </summary>
 	private readonly record struct Change(float PerStack, int MaxStacks, bool OwnOnly, uint ActionId, bool HalvesGuard, float Seconds);
 
 	// Where an action states what a status does; the first named place wins.
@@ -28,6 +32,10 @@ internal static partial class PvPDamageTaken
 
 	private const string EffectHeading = " Effect: ";
 
+	/// <summary>
+	/// What one action text says about a status: how reliable the place is where it stands, the stated percent, the
+	/// most stacks, the action and its whole text.
+	/// </summary>
 	private readonly record struct Grant(Place Place, float Percent, int MaxStacks, uint ActionId, string Text);
 
 	private static readonly Regex Increased = new(@"[Dd]amage taken (?:is|are) (?:also )?increased|damage taken are increased", RegexOptions.Compiled);
@@ -39,7 +47,8 @@ internal static partial class PvPDamageTaken
 	private static readonly Regex Whitespace = new(@"\s+", RegexOptions.Compiled);
 
 	private static Dictionary<uint, Change>? _changes;
-	private static int _requested;
+	// The zone of the last attempt: a failed read is tried again in the next one (A1869).
+	private static int _requestedIn = -1;
 
 	private static readonly Dictionary<ulong, float> _ofFrame = [];
 	private static long _frame = long.MinValue;
@@ -99,16 +108,25 @@ internal static partial class PvPDamageTaken
 		return factor > 0f ? target.GetEffectiveHp() / factor : float.MaxValue;
 	}
 
+	/// <summary>
+	/// Returns the PvP damage-taken table by status id, or null until it is read. The first call starts the reading in
+	/// the background; if that fails, the next zone tries again.
+	/// </summary>
 	private static Dictionary<uint, Change>? Changes()
 	{
-		if (_changes == null && Interlocked.Exchange(ref _requested, 1) == 0)
+		var zone = (int)DataCenter.TerritoryID;
+		if (_changes == null && Interlocked.Exchange(ref _requestedIn, zone) != zone)
 		{
 			// Off the game thread: the pass over both sheets is longer than a frame.
 			_ = System.Threading.Tasks.Task.Run(static () =>
 			{
 				try
 				{
-					var read = Read();
+					if (Read() is not { } read)
+					{
+						return;
+					}
+
 					Volatile.Write(ref _changes, read);
 					DefenseTrace.Line($"PvP damage taken: {read.Count} states with their figure from the action texts");
 				}
@@ -122,15 +140,18 @@ internal static partial class PvPDamageTaken
 		return Volatile.Read(ref _changes);
 	}
 
-	private static Dictionary<uint, Change> Read()
+	/// <summary>
+	/// Builds the PvP damage-taken table from the client's English action and status texts, joined by the status name;
+	/// statuses without a stated figure are left out. Also stores Guard's share and duration and the counter figures.
+	/// Null when a sheet could not be read.
+	/// </summary>
+	private static Dictionary<uint, Change>? Read()
 	{
 		Dictionary<uint, Change> changes = [];
-		var actions = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English);
-		var texts = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-		var statuses = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English);
-		if (actions == null || texts == null || statuses == null)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.Action>(out var actions) || !EnglishSheet.TrySheet<ActionTransient>(out var texts)
+			|| !EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var statuses))
 		{
-			return changes;
+			return null;
 		}
 
 		List<(uint Id, string Name, string Text)> pvp = [];
@@ -238,6 +259,9 @@ internal static partial class PvPDamageTaken
 		return actionName == status || actionName.EndsWith(": " + status, StringComparison.Ordinal);
 	}
 
+	/// <summary>
+	/// Returns the position of a part in the text from the given index on, or the text's length when it does not occur.
+	/// </summary>
 	private static int IndexOrEnd(string text, string part, int from)
 	{
 		var index = text.IndexOf(part, from, StringComparison.Ordinal);

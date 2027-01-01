@@ -35,7 +35,14 @@ internal sealed class TankbusterReading
 	/// </summary>
 	public float Span { get; init; }
 
-	/// <summary>Every figure at its higher value, aimed only while both are - the merge a save applies with the file.</summary>
+	/// <summary>
+	/// A landing of this action hit tanks alone although it is on the area list and another member stood in its reach: the
+	/// tank's readers take it for a tankbuster again (concept 13, "Kein Raidwide"). False in files written before, whose
+	/// readings of listed actions are raidwides taken in by a marker.
+	/// </summary>
+	public bool TankOnly { get; init; }
+
+	/// <summary>Every figure at its higher value, aimed only while both are, tanks alone once either is - the merge a save applies with the file.</summary>
 	public static TankbusterReading Higher(TankbusterReading first, TankbusterReading second)
 	{
 		return new TankbusterReading
@@ -44,6 +51,7 @@ internal sealed class TankbusterReading
 			UnderVulnerability = Math.Max(first.UnderVulnerability, second.UnderVulnerability),
 			AimedOnly = first.AimedOnly && second.AimedOnly,
 			Span = Math.Max(first.Span, second.Span),
+			TankOnly = first.TankOnly || second.TankOnly,
 		};
 	}
 

@@ -74,7 +74,9 @@ jede, die ein Konzept nennt. Die Bestandsaufnahme umfasst Fork, Upstream und all
    - Regeln, die PvE-Aktionen, PvE-Zustände oder PvE-Gegner lesen und in PvP nichts finden: Wiederbelebung (`CanRaise`;
      in PvP gibt es keine), Heilung gegen Schaden über Zeit (`HotAgainstDot`, PvE-Heilungen), Schlaf gegen Flächen
      (`SleepToStopAreaCasts`), Limit Break allein (PvE-Limit Break, PvP kennt eine Gruppe immer), Figuren zum Heilen
-     (`HealToDefeat`), Tötungsregeln (`KillOrder`) und Sperrzustände (`PlayerHasLockActions`).
+     (`HealToDefeat`) und Tötungsregeln (`KillOrder`).
+   - Die Sperre unter Zuständen ohne eigene Aktionen (`PlayerHasLockActions`) entfällt: In PvP träfe sie Betäubung, Stille und Deep Freeze, unter denen das Spiel nur
+     Purify annimmt und jede andere Aktion selbst abweist; mit ihr ginge auch Purify nicht (Konzept 03, „Status, die die eigenen Aktionen sperren“).
    - Regeln über Gegner, die noch nicht kämpfen, und über den Pull: In PvP sind die Gegner Spieler, und keiner wartet
      auf einen Pull. Jeder Gegner gilt deshalb als angreifbar (`ObjectHelper.IsAttackable`), eine Fläche schont keinen
      unbeteiligten (`DataCenter.EngageSparesUnengaged`), und Vorbereitung des Pulls (`CustomRotation.Invoke`),
@@ -157,7 +159,9 @@ Astrologe, Gelehrter und Tänzer drücken ihre Heilfähigkeit vor dem GCD, wenn 
 ## PvP: Gemeinsame Aktionen
 
 *Was gilt (A756):* Die gemeinsamen Aktionen gehen für jeden Job über einen Pfad (`CustomRotation.TryPvPEmergency`):
-Purify, dann Guard, dann Recuperate oder Elixir. Guard, Recuperate und Elixir gehen erst, wenn du seit mehr als 5 s lebst (`TimeAlive`, von Upstream); einen Grund nennt der Code nicht (unbelegt). Preis: Wer in den ersten 5 s nach dem Erscheinen fällig wäre, bekommt keinen von ihnen. Weißmagier und Barde lösen Bannzustände mit eigener Aktion (Aquaveil,
+Purify, dann Guard, dann Recuperate oder Elixir. Guard, Recuperate und Elixir gehen erst, wenn du seit mehr als 5 s
+lebst (`TimeAlive`, von Upstream); einen Grund nennt der Code nicht (unbelegt). Preis: Wer in den ersten 5 s nach dem
+Erscheinen fällig wäre, bekommt keinen von ihnen. Weißmagier und Barde lösen Bannzustände mit eigener Aktion (Aquaveil,
 The Warden's Paean) und eigener Purify-Zeile.
 - *Guard* geht, wenn deine vorhergesagte Gesundheit bis zur Landung einer Aktion, die du jetzt beginnst, unter
   „Use Guard below this HP" fällt (`GetForecastPlayerHealthRatio`, dieselbe selbst nachgesteuerte Vorhersage wie für die
@@ -339,7 +343,9 @@ Jump (29494, „Executes a jump to a location 15 yalms behind you“) trägt es 
 - *Rückwärtsschritt mit Angriff* (`HostileAttackBackstep`): Displacement 15 y, Repelling Shot 10 y. Als
   `HostileMovingAttack` prüfte RSR bei Repelling Shot den Punkt am Ziel statt 10 y hinter dir (A756).
 - *Ort am Boden* (`GroundTargetMove`): Shukuchi.
-- *Zu einem gelegten Objekt* (`ObjectBasedMovement`): Regress und Retrograde, die Rückkehr zum Hellsgate oder Pole Star, die Hell's Ingress und Epicycle am Ausgangspunkt hinterlassen; RSR misst den Weg zum Objekt dieser Art (`ObjectBasedMovementObjectOID`).
+- *Zu einem gelegten Objekt* (`ObjectBasedMovement`): Regress und Retrograde, die Rückkehr zum Hellsgate oder Pole Star,
+  die Hell's Ingress und Epicycle am Ausgangspunkt hinterlassen; RSR misst den Weg zum Objekt dieser Art
+  (`ObjectBasedMovementObjectOID`).
 
 *Wie die Grenze greift:* Der Typ allein begrenzt nicht; die Zielwahl für `HostileMovingAttack` filtert nur Lebende
 (A358). Die Grenze sitzt deshalb wie bei Intervene in PvE in der Basis jeder dieser Aktionen
@@ -554,7 +560,8 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   Abwehr verlangt, sobald (A1495) ein Gegner dich zum Ziel hat – seine Treffer verbrauchen die Barriere, 8.000 LP alle 16 s –
   oder einer im Radius des Ausbruchs steht. Der Radius, 6 y, steht in der zweiten Zeile „Holy Sheltron“ des Aktionsblatts
   (29068); die Nahkampfreichweite von 5 y ließ einen Gegner zwischen 5 und 6 y aus und jeden Fernkämpfer, der dich beschießt.
-  Preis: Der Ausbruch folgt 4 s später; wer bis dahin wegläuft, wird nicht getroffen. Smite, eine Rollenaktion der Nahkämpfer, setzt die Paladin-Rotation nicht ein; ihr Shield Smite ist eine eigene Aktion.
+  Preis: Der Ausbruch folgt 4 s später; wer bis dahin wegläuft, wird nicht getroffen. Smite, eine Rollenaktion der
+  Nahkämpfer, setzt die Paladin-Rotation nicht ein; ihr Shield Smite ist eine eigene Aktion.
 - *Viper, Snake Scales und Backlash (A1499):* Snake Scales (30 s Abklingzeit) halbiert 4 s lang den Schaden, gibt eine Barriere
   von 4.000 und hält Bannzustände ab; danach oder auf Knopfdruck trifft Backlash alle in 6 y mit 12.000 und heilt die
   Hälfte des Schadens. Ist die Barriere verbraucht, sind es 18.000 in 6 y und 12.000 bis 15 y. Der Preis: 4 s kannst du dich nicht bewegen.
@@ -596,163 +603,209 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
     am Treffer. (2) *Option falsch:* wenn dich fast nie jemand angreift, während die Leiste voll ist; dann verliert Chiten einen
     Einsatz je 24 s. (3) *Ausgeliefert, und nichts ändert sich?* Wenn du die Option für jedes Ziel eingeschaltet hast und immer angegriffen wirst.
 - *Schnitter (A1501):* fünf Stellen, je mit eigener Regel.
-  - *Perfectio* (12.000 auf alle in 5 y um das Ziel, tötet unter 25 % LP, 15 s lang verfügbar) ging nur auf ein Ziel unter der eingestellten
-    Schwelle; fand sich in den 15 s keines, verfielen 12.000. Es geht jetzt auch, bevor Perfectio Parata endet, und wenn sein Schaden tötet.
-  - *Letzter Stapel Enshrouded:* Communio (16.000, 1,5 s Wirkzeit) schaltet Perfectio frei, zusammen 28.000. Läufst du beim letzten
-    Stapel, verbrauchte Void Reaping oder Cross Reaping ihn für 12.000. Jetzt geht zuerst Harvest Moon, solange es Ladungen hat und Enshrouded
-    noch einen GCD hält: Du verlierst nichts und hast ein bis zwei GCDs Zeit, stehen zu bleiben. Danach geht der Reaping-Schlag wie bisher; länger leer zu
-    warten (WrathCombo hält bis 2 s vor Ablauf an) kostet nach zwei leeren GCDs mehr, als Communio bringt.
-  - *Harvest Moon* (8.000, ab 50 % LP des Ziels 12.000; heilt die Hälfte; zwei Ladungen zu 16 s) verbrauchte beide Ladungen sofort. Die letzte
-    wartet jetzt auf ein Ziel, an dem es seinen Höchstwert erreicht oder das daran stirbt, oder auf den Moment, in dem niemand in Nahkampfreichweite steht. Die
-    Ladungen kommen gleich schnell nach, solange nicht beide voll sind; verloren geht nichts.
-  - *Plentiful Harvest* (8.000 bis 24.000 mit acht Stapeln Immortal Sacrifice, alle 60 s) ging erst ab vier Stapeln. Jeder Stapel bringt seine
-    2.000 [Schätzung: gleichmäßig; der Wirktext nennt nur die Enden], wann immer er verbraucht wird; Warten kostet nur Einsätze zu 8.000. Die Schwelle entfällt. Dafür trifft es, wo
-    möglich, das Ziel mit deinem Death Warrant, das 50 % des Schadens aus 8 s noch einmal austeilt. Auf Death Warrant (24 s) wartet es, solange die Wartezeit
-    unter der Hälfte seiner eigenen Abklingzeit bleibt, geteilt durch die Zahl der Getroffenen: Ein Einsatz mehr je 60 s wiegt bei zwei Getroffenen doppelt.
-  - *Tenebrae Lemurum* (Limit Break) gibt rund 11 s lang den höchsten Schaden des Jobs: vier Schläge zu 12.000, Communio, Perfectio, zusammen 76.000. Es wartet auf Death Warrant,
-    wenn dieser innerhalb seiner Dauer von 8 s zurück ist: Jede Sekunde Warten kostet 1.300 (76.000 in 60 s Ladezeit), jede Sekunde mehr Überdeckung bringt
-    rund 3.500. Drückst du es selbst, geht es sofort.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: Stapelschwelle als Option, Plentiful Harvest nur mit Death Warrant am Ziel, Communio mit Stillstand
-    bis 2 s vor Ablauf. (B) gebaut: dieselbe Kopplung, aber die Grenze aus Abklingzeit und Zahl der Getroffenen, keine leeren GCDs.
+  - *Perfectio* (12.000 auf alle in 5 y um das Ziel, tötet unter 25 % LP, 15 s lang verfügbar) geht auf ein Ziel unter der eingestellten Schwelle,
+    wenn sein Schaden tötet, und spätestens, bevor Perfectio Parata endet: Fände sich in den 15 s kein Ziel unter der Schwelle, verfielen sonst
+    12.000.
+  - *Letzter Stapel Enshrouded:* Communio (16.000, 1,5 s Wirkzeit) schaltet Perfectio frei, zusammen 28.000. Läufst du beim letzten Stapel, geht
+    zuerst Harvest Moon statt Void Reaping oder Cross Reaping, die ihn für 12.000 verbrauchen, solange es Ladungen hat und Enshrouded noch einen GCD
+    hält: Du verlierst nichts und hast ein bis zwei GCDs Zeit, stehen zu bleiben. Danach geht der Reaping-Schlag; länger leer zu warten (WrathCombo
+    hält bis 2 s vor Ablauf an) kostet nach zwei leeren GCDs mehr, als Communio bringt.
+  - *Harvest Moon* (8.000, ab 50 % LP des Ziels 12.000; heilt die Hälfte; zwei Ladungen zu 16 s): Die letzte Ladung wartet auf ein Ziel, an dem es
+    seinen Höchstwert erreicht oder das daran stirbt, oder auf den Moment, in dem niemand in Nahkampfreichweite steht. Die Ladungen kommen gleich
+    schnell nach, solange nicht beide voll sind; verloren geht nichts.
+  - *Plentiful Harvest* (8.000 bis 24.000 mit acht Stapeln Immortal Sacrifice, alle 60 s) hat keine Mindestzahl an Stapeln. Jeder Stapel bringt seine
+    2.000 [Schätzung: gleichmäßig; der Wirktext nennt nur die Enden], wann immer er verbraucht wird; Warten kostet nur Einsätze zu 8.000. Es trifft,
+    wo möglich, das Ziel mit deinem Death Warrant, das 50 % des Schadens aus 8 s noch einmal austeilt. Auf Death Warrant (24 s) wartet es, solange die
+    Wartezeit unter der Hälfte seiner eigenen Abklingzeit bleibt, geteilt durch die Zahl der Getroffenen: Ein Einsatz mehr je 60 s wiegt bei zwei
+    Getroffenen doppelt.
+  - *Tenebrae Lemurum* (Limit Break) gibt rund 11 s lang den höchsten Schaden des Jobs: vier Schläge zu 12.000, Communio, Perfectio, zusammen 76.000.
+    Es wartet auf Death Warrant, wenn dieser innerhalb seiner Dauer von 8 s zurück ist: Jede Sekunde Warten kostet 1.300 (76.000 in 60 s Ladezeit),
+    jede Sekunde mehr Überdeckung bringt rund 3.500. Drückst du es selbst, geht es sofort.
+  - *Optionen:* (0) jede Aktion bei Bereitschaft, Plentiful Harvest ab vier Stapeln. (A) WrathCombo: Stapelschwelle als Option, Plentiful Harvest nur
+    mit Death Warrant am Ziel, Communio mit Stillstand bis 2 s vor Ablauf. (B) gebaut: dieselbe Kopplung, aber die Grenze aus Abklingzeit und Zahl der
+    Getroffenen, keine leeren GCDs.
   - *Preis:* Plentiful Harvest kommt im Einzelkampf bis zu 24 s später; stirbst du vorher, fehlt es. Tenebrae Lemurum kommt bis zu 8 s später.
-  - *Falsifikation:* (1) *Kein Defekt:* für Perfectio und den letzten Stapel am Code widerlegt; die übrigen sind Reihenfolge. (2) *Option falsch:* wenn das Ziel mit
-    Death Warrant meist entkommt, bevor Plentiful Harvest trifft; dessen Reichweite von 15 y und der eine GCD Abstand sprechen dagegen. (3) *Ausgeliefert, und
-    nichts ändert sich?* Bei ausgeschaltetem Death Warrant entfällt jedes Warten.
+  - *Falsifikation:* (1) *Kein Defekt:* für Perfectio und den letzten Stapel am Code widerlegt; die übrigen sind Reihenfolge. (2) *Option falsch:*
+    wenn das Ziel mit Death Warrant meist entkommt, bevor Plentiful Harvest trifft; dessen Reichweite von 15 y und der eine GCD Abstand sprechen
+    dagegen. (3) *Ausgeliefert, und nichts ändert sich?* Bei ausgeschaltetem Death Warrant entfällt jedes Warten.
 - *Dragoon (A1502):*
-  - *Nastrond* (5.000, ab 50 % LP des Ziels 10.000) beendet Life of the Dragon, das 10 s lang deinen Schaden um 25 % und den
-    erlittenen um 15 % erhöht. RSR löste es gleich nach Geirskogul aus und warf damit alle 20 s ein Viertel auf Starcross, Heavens' Thrust, Chaotic
-    Spring, High Jump und einen Schlag der Kombo weg, zusammen rund 11.000. Es geht jetzt im letzten GCD von Life of the Dragon, früher, wenn es das Ziel tötet
-    oder du in der kritischen Klasse stehst und die 15 % loswerden musst.
-  - *Horrid Roar* (3.000 auf alle in 10 y; sie treffen dich 10 s lang halb so hart; 20 s Abklingzeit) ging bei Bereitschaft. Sein Wert ist die Minderung: Es
-    geht, wenn ein Gegner in 10 y dich zum Ziel hat, auf deinen Abwehrbefehl sofort.
-  - *Chaotic Spring* (9.000, übergeht Guard, heilt das Doppelte; eigene Abklingzeit 16 s) heilt mit 18.000 mehr als Recuperate und kostet keine MP. Bei
-    vollen LP verfällt das; der Schlag, den es ersetzt, trifft mit 5.000 bis 8.000. Es geht, wenn dir seine Heilung fehlt, wenn es tötet oder das Ziel unter Guard steht.
+  - *Nastrond* (5.000, ab 50 % LP des Ziels 10.000) beendet Life of the Dragon, das 10 s lang deinen Schaden um 25 % und den erlittenen um 15 %
+    erhöht. Es geht im letzten GCD von Life of the Dragon: Gleich nach Geirskogul gewirkt, nähme es alle 20 s das Viertel auf Starcross, Heavens'
+    Thrust, Chaotic Spring, High Jump und einen Schlag der Kombo, zusammen rund 11.000. Früher geht es, wenn es das Ziel tötet oder du in der
+    kritischen Klasse stehst und die 15 % loswerden musst.
+  - *Horrid Roar* (3.000 auf alle in 10 y; sie treffen dich 10 s lang halb so hart; 20 s Abklingzeit) ist vor allem Minderung: Es geht, wenn ein
+    Gegner in 10 y dich zum Ziel hat, auf deinen Abwehrbefehl sofort.
+  - *Chaotic Spring* (9.000, übergeht Guard, heilt das Doppelte; eigene Abklingzeit 16 s) heilt mit 18.000 mehr als Recuperate und kostet keine MP.
+    Bei vollen LP verfällt das; der Schlag, den es ersetzt, trifft mit 5.000 bis 8.000. Es geht, wenn dir seine Heilung fehlt, wenn es tötet oder das
+    Ziel unter Guard steht.
   - *Preis:* Verlässt das Ziel in den 10 s die Linie von 15 y, fehlt Nastrond. Stehst du bei vollen LP und niemand greift dich an, bleiben Horrid Roar
     und Chaotic Spring liegen, zusammen rund 300 LP Schaden je Sekunde.
   - *Optionen:* (0) alles bei Bereitschaft. (A) wie WrathCombo: Schwellen je Aktion als Einstellung. (B) gebaut: Dauer, Heilmenge und Radius aus
-    Status und Wirktext. High Jump wartet nicht auf Life of the Dragon: Seine 10 s Abklingzeit gegen 20 s von Geirskogul legt jeden zweiten Sprung von selbst hinein.
-  - *Falsifikation:* (1) *Kein Defekt:* widerlegt am Wirktext („Life of the Dragon effect fades upon execution“). (2) *Option falsch:* wenn das Ziel in über
-    der Hälfte der Fälle vor dem Ende aus der Linie ist; dann wiegt Nastronds Verlust den Gewinn auf. (3) *Ausgeliefert, und nichts ändert
+    Status und Wirktext. High Jump wartet nicht auf Life of the Dragon: Seine 10 s Abklingzeit gegen 20 s von Geirskogul legt jeden zweiten Sprung von
+    selbst hinein.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt am Wirktext („Life of the Dragon effect fades upon execution“). (2) *Option falsch:* wenn das Ziel
+    in über der Hälfte der Fälle vor dem Ende aus der Linie ist; dann wiegt Nastronds Verlust den Gewinn auf. (3) *Ausgeliefert, und nichts ändert
     sich?* Wenn Life of the Dragon früher endet, als seine Restzeit sagt.
 - *Mönch (A1504):*
-  - *Riddle of Earth und Earth's Reply:* Riddle of Earth (24 s Abklingzeit) sammelt 8 s lang den Schaden, den du nimmst; Earth's Reply trifft danach alle in
-    6 y mit 4.000 und einem Viertel davon und heilt dich um 8.000 und die Hälfte. RSR zündete es erst unter 80 % LP, also nach dem Schaden,
-    und löste es im nächsten freien Moment wieder aus, sobald ein Gegner in Nahkampfreichweite stand: gesammelt war nichts. Jetzt
-    beginnt es, wenn dich ein Gegner zum Ziel hat, und endet, wenn dich keiner mehr angreift, kurz vor Ablauf oder unter deiner LP-Schwelle. Bei 30.000 LP Schaden in
-    den 8 s sind das 23.000 Heilung statt 8.000 und 11.500 Schaden statt 4.000.
-  - *Rising Phoenix* (4.000 auf alle in 6 y, die nächste Waffenfertigkeit +50 %; zwei Ladungen zu 12 s) verbrauchte beide Ladungen sofort. Die letzte wartet
-    jetzt auf Phantom Rush (12.000, der stärkste Schlag der Kombo); solange beide voll sind, geht eine auf den nächsten Schlag.
+  - *Riddle of Earth und Earth's Reply:* Riddle of Earth (24 s Abklingzeit) sammelt 8 s lang den Schaden, den du nimmst; Earth's Reply trifft danach
+    alle in 6 y mit 4.000 und einem Viertel davon und heilt dich um 8.000 und die Hälfte. Es beginnt, wenn dich ein Gegner zum Ziel hat, nicht erst
+    bei niedrigen LP, also nach dem Schaden, und endet, wenn dich keiner mehr angreift, kurz vor Ablauf oder unter deiner LP-Schwelle. Bei 30.000 LP
+    Schaden in den 8 s sind das 23.000 Heilung statt 8.000 und 11.500 Schaden statt 4.000.
+  - *Rising Phoenix* (4.000 auf alle in 6 y, die nächste Waffenfertigkeit +50 %; zwei Ladungen zu 12 s): Die letzte Ladung wartet auf Phantom Rush
+    (12.000, der stärkste Schlag der Kombo); solange beide voll sind, geht eine auf den nächsten Schlag.
   - *Wind's Reply und Fire's Reply:* Wind's Reply (8.000) stößt das erste Ziel 15 y weg und legt Pressure Point darauf: Deine nächste Waffenfertigkeit
-    an ihm trifft in 4 s mit 12.000 mehr. Das gestoßene Ziel erreicht nur noch Fire's Reply (8.000, 20 y, zwei Ladungen). RSR verbrauchte beide
-    Ladungen vorher, und Pressure Point verfiel. Jetzt bleibt eine Ladung für Wind's Reply, Wind's Reply geht nur mit ihr oder wenn es tötet, und Fire's Reply
-    geht sofort auf das Ziel mit Pressure Point. Auf ein Ziel, das kein Rückstoß bewegt, geht Wind's Reply nicht: Pressure Point entsteht dort nicht.
-  - *Thunderclap* (20 y, zwei Ladungen zu 8 s) gibt dir eine Barriere von 8.000, wenn du zu einem Gegner springst, sonst dem Mitglied. RSR nutzte es nur auf Befehl.
-    Es geht jetzt, wenn dich jemand angreift und ein Gegner innerhalb deiner Grenze für Sprünge steht („PvP: Bewegung“); ebenso zu einem angegriffenen Mitglied in dieser Grenze. Die letzte
-    Ladung bleibt für deinen Sprungbefehl, außer du stehst in der kritischen Klasse.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: letzte Ladung für Phantom Rush, Thunderclap nach Abstand als Sprung. (B) gebaut; der Sprung über deine
-    Grenze hinaus bleibt dein Befehl.
-  - *Preis:* Greift dich niemand an, geht Riddle of Earth nicht (12.000 aus Schaden und Heilung je 24 s). Wind's Reply trägt das Ziel wie bisher aus deiner Reichweite.
-  - *Falsifikation:* (1) *Kein Defekt:* widerlegt: Die Bedingung für Earth's Reply war im Nahkampf immer erfüllt. (2) *Option falsch:* wenn die 8 s
-    selten Schaden bringen; dann verliert Earth's Reply bis zu 8 s, nicht seinen Grundwert. (3) *Ausgeliefert, und nichts ändert sich?* Bei
-    Thunderclap, wenn du die Grenze für Sprünge auf 0 stellst und der Gegner nicht an dir steht.
+    an ihm trifft in 4 s mit 12.000 mehr. Das gestoßene Ziel erreicht nur noch Fire's Reply (8.000, 20 y, zwei Ladungen). Deshalb bleibt eine Ladung
+    für Wind's Reply, sonst verfiele Pressure Point; Wind's Reply geht nur mit ihr oder wenn es tötet, und Fire's Reply geht sofort auf das Ziel mit
+    Pressure Point. Auf ein Ziel, das kein Rückstoß bewegt, geht Wind's Reply nicht: Pressure Point entsteht dort nicht.
+  - *Thunderclap* (20 y, zwei Ladungen zu 8 s) gibt dir eine Barriere von 8.000, wenn du zu einem Gegner springst, sonst dem Mitglied. Es geht, wenn
+    dich jemand angreift und ein Gegner innerhalb deiner Grenze für Sprünge steht („PvP: Bewegung“); ebenso zu einem angegriffenen Mitglied in dieser
+    Grenze. Die letzte Ladung bleibt für deinen Sprungbefehl, außer du stehst in der kritischen Klasse.
+  - *Optionen:* (0) Riddle of Earth unter 80 % LP, jede Ladung sofort, Thunderclap auf Befehl. (A) WrathCombo: letzte Ladung für Phantom Rush,
+    Thunderclap nach Abstand als Sprung. (B) gebaut; der Sprung über deine Grenze hinaus bleibt dein Befehl.
+  - *Preis:* Greift dich niemand an, geht Riddle of Earth nicht (12.000 aus Schaden und Heilung je 24 s). Wind's Reply trägt das Ziel aus deiner
+    Reichweite.
+  - *Falsifikation:* (1) *Kein Defekt:* widerlegt: Ein Gegner in Nahkampfreichweite als Auslöser für Earth's Reply ist im Nahkampf immer erfüllt. (2)
+    *Option falsch:* wenn die 8 s selten Schaden bringen; dann verliert Earth's Reply bis zu 8 s, nicht seinen Grundwert. (3) *Ausgeliefert, und
+    nichts ändert sich?* Bei Thunderclap, wenn du die Grenze für Sprünge auf 0 stellst und der Gegner nicht an dir steht.
 - *Ninja (A1505):*
-  - *Ein Ninjutsu je Three Mudra* (zwei Ladungen zu 15 s), dasselbe nie zweimal nacheinander. Goka Mekkyaku trifft das Ziel und alle in 8 y mit 5.000 und
-    12 s lang mit 5.000 je Tick, zusammen 25.000 [Schätzung: der Wirktext nennt die Potenz wie in PvE je Tick von 3 s]; Hyosho Ranryu mit 18.000 sofort; Forked Raiju
-    mit 6.000, betäubt 2 s und schaltet Fleeting Raiju (6.000, 2 s) frei. RSR nahm Forked Raiju zuerst, sobald ein Gegner innerhalb der Grenze für Sprünge stand, und
-    verlor damit rund 12.000 bis 19.000 je Ladung. Jetzt: Hyosho Ranryu, wenn es tötet, dann Goka Mekkyaku, Hyosho Ranryu, Forked Raiju.
-  - *Huton* (Barriere 16.000 für 10 s, Waffenfertigkeiten 20 % schneller) ging nur in der letzten Sekunde von Three Mudra, wenn nichts anderes ging. Es geht jetzt vor allem anderen,
-    wenn deine LP nach ihrem Verlauf innerhalb seiner Dauer in die kritische Klasse fallen.
-  - *Meisui* (8.000 und 12 s lang 5.000 je Tick) wurde von deinen LP ausgelöst, ging aber an das Mitglied, das die Zielreihenfolge nennt, ab Werk das mit den
-    meisten LP. Es geht jetzt an dich.
-  - *Fuma Shuriken* (8.000 aus 20 y, drei Ladungen zu 10 s) verbrauchte jede Ladung sofort, auch im Nahkampf, wo die Kombo 5.000 bis 7.000 trifft. Im Nahkampf geht es jetzt nur, wenn sonst
-    eine Ladung verfiele oder es tötet; die übrigen bleiben für die Momente ohne Gegner in Nahkampfreichweite, in denen sonst nichts trifft.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: Huton immer zuerst, Three Mudra für Bunshin gesammelt, Rangfolge der Ninjutsu als Einstellung. (B) gebaut. Für Bunshin zu sammeln bringt nichts: Es
-    zählt Waffenfertigkeiten, und die Ninjutsu mit dem höchsten Schaden sind Zauber.
+  - *Ein Ninjutsu je Three Mudra* (zwei Ladungen zu 15 s), dasselbe nie zweimal nacheinander. Goka Mekkyaku trifft das Ziel und alle in 8 y mit 5.000
+    und 12 s lang mit 5.000 je Tick, zusammen 25.000 [Schätzung: der Wirktext nennt die Potenz wie in PvE je Tick von 3 s]; Hyosho Ranryu mit 18.000
+    sofort; Forked Raiju mit 6.000, betäubt 2 s und schaltet Fleeting Raiju (6.000, 2 s) frei. Reihenfolge: Hyosho Ranryu, wenn es tötet, dann Goka
+    Mekkyaku, Hyosho Ranryu, Forked Raiju. Forked Raiju zuerst kostete rund 12.000 bis 19.000 je Ladung.
+  - *Huton* (Barriere 16.000 für 10 s, Waffenfertigkeiten 20 % schneller) geht vor allem anderen, wenn deine LP nach ihrem Verlauf innerhalb seiner
+    Dauer in die kritische Klasse fallen.
+  - *Meisui* (8.000 und 12 s lang 5.000 je Tick) wird von deinen LP ausgelöst und geht an dich, nicht an das Mitglied, das die Zielreihenfolge nennt
+    (ab Werk das mit den meisten LP).
+  - *Fuma Shuriken* (8.000 aus 20 y, drei Ladungen zu 10 s) geht im Nahkampf, wo die Kombo 5.000 bis 7.000 trifft, nur, wenn sonst eine Ladung
+    verfiele oder es tötet; die übrigen bleiben für die Momente ohne Gegner in Nahkampfreichweite, in denen sonst nichts trifft.
+  - *Optionen:* (0) Forked Raiju zuerst, Huton zuletzt, Fuma Shuriken sofort. (A) WrathCombo: Huton immer zuerst, Three Mudra für Bunshin gesammelt,
+    Rangfolge der Ninjutsu als Einstellung. (B) gebaut. Für Bunshin zu sammeln bringt nichts: Es zählt Waffenfertigkeiten, und die Ninjutsu mit dem
+    höchsten Schaden sind Zauber.
   - *Preis:* Forked Raiju betäubt kaum noch von selbst. Huton kostet rund 25.000 Schaden, wenn der Treffer ausbleibt, den der LP-Verlauf ankündigt.
-  - *Falsifikation:* (1) *Kein Defekt:* für Meisui am Code widerlegt. (2) *Option falsch:* wäre die Potenz von Goka Mekkyaku die Summe, läge es an einem Ziel mit 10.000 hinter Hyosho
-    Ranryu; da dasselbe Ninjutsu nie zweimal nacheinander geht, wechseln sich beide trotzdem ab. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Gegner innerhalb der Sprunggrenze war die Rangfolge schon so.
+  - *Falsifikation:* (1) *Kein Defekt:* für Meisui widerlegt: Ohne eigenes Ziel folgt es der Zielreihenfolge. (2) *Option falsch:* wäre die Potenz von
+    Goka Mekkyaku die Summe, läge es an einem Ziel mit 10.000 hinter Hyosho Ranryu; da dasselbe Ninjutsu nie zweimal nacheinander geht, wechseln sich
+    beide trotzdem ab. (3) *Ausgeliefert, und nichts ändert sich?* Ohne Gegner innerhalb der Sprunggrenze gibt es kein Forked Raiju, und die Rangfolge
+    ändert nichts.
 - *Tanks (A1506):*
-  - *Paladin.* Shield Smite (8.000 im Kegel, das Ziel nimmt 10 s lang 10 % mehr Schaden, unter Guard halbiert es dessen Schutz) geht vor Confiteor und den drei Klingen
-    des Limit Breaks; vorher kamen sie zuerst und trafen ohne den Zuschlag. Ihre 15 s reichen für den einen GCD. Intervene (2.000, 2 s Betäubung, 15 s, keine Ladungen) setzte die Rotation
-    nie ein; es geht jetzt innerhalb deiner Grenze für Sprünge. Die letzte Ladung Holy Spirit (8.000, heilt 6.000) geht in der kritischen Klasse auch im Nahkampf, sonst bleibt sie für die Ferne.
-  - *Krieger.* Onslaught und Orogeny kosten 10 % deiner aktuellen LP und treffen umso schwächer, je weniger LP du hast (500 bis 5.000, 1.000 bis 10.000). In der kritischen Klasse
-    warten sie; auf Befehl springt Onslaught weiter.
-  - *Dunkelritter.* Salted Earth zieht Gegner aus 10 y heran, wartete aber auf einen in Nahkampfreichweite, also darauf, dass das Heranziehen nichts mehr bringt; jetzt genügt einer im Radius aus dem Aktionsblatt.
-    Shadowbringer kostet 12.000 LP: Es bleibt auch über seiner LP-Schwelle liegen, solange dich der gemessene Verlauf binnen 10 s (Dauer von Blackblood) in die kritische Klasse führt, außer unter Dark Arts, das die Mindest-LP aufhebt (A1513).
-    Impalement (6.000 bis 12.000, heilt den ganzen Schaden) ging erst unter festen 60 % LP; jetzt, wenn seine Heilung fehlt, es tötet oder das Ziel unter Guard steht. Unter Blackblood
-    (10 s, Scarlet Delirium, Comeuppance, Torcleaver mit bis zu 42.000 zusammen) geht es nur in der kritischen Klasse, weil jeder GCD dazwischen Torcleaver an den Ablauf rückt.
-  - *Revolverklinge.* Rough Divide (drei Ladungen zu 14 s) gibt No Mercy: 10 % mehr Schaden für 7 s, also drei GCDs. RSR gab jede Ladung sofort aus, die letzte eingeschlossen; dem Bewegungsbefehl fehlte sie. Jetzt geht es
-    vor Gnashing Fang und Fated Circle, deren Folge mit 36.000 und 12.000 am meisten vom Zuschlag hat, oder wenn eine Ladung verfiele; die letzte bleibt für den Befehl. Blasting Zone liest die Schwelle seines Höchstwerts
-    aus dem Wirktext und geht auch, wenn es tötet. Heart of Corundum (10 % weniger Schaden, 12.000 Heilung unter 50 % LP oder nach 10 s) geht außerhalb der Abwehr nach deinem LP-Verlauf statt unter festen 30 %.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: Holy Spirit nach fehlenden LP, Blota nur vor oder nach Primal Rend und nicht auf Betäubte, Fated Circle nur unter No Mercy. (B) gebaut. Aus (A) verworfen: Holy Spirit
-    nach fehlenden LP lässt volle Ladungen verfallen; Blota zurückzuhalten kostet Inner Chaos (12.000 je 16 s); Fated Circle zurückzuhalten kostet Nebula (4.000 je Angriff auf dich).
-  - *Preis:* Shield Smite schiebt eine bereite Folge um einen GCD auf; verlässt das Ziel in dem Moment die Reichweite, fehlt nichts, die Folge reicht 25 y. Salted Earth holt Gegner zu dir, die sonst fern geblieben wären.
-  - *Falsifikation:* (1) *Kein Defekt:* am Code widerlegt; Intervene stand in keiner Rotation. (2) *Option falsch:* für die letzte Ladung Rough Divide wäre sie es, wenn sie Schaden kostete; Ladungen kommen gleich schnell nach,
-    solange nicht alle voll sind. (3) *Ausgeliefert, und nichts ändert sich?* Beim Paladin ohne Gegner innerhalb der 8 y von Shield Smite.
+  - *Paladin.* Shield Smite (8.000 im Kegel, das Ziel nimmt 10 s lang 10 % mehr Schaden, unter Guard halbiert es dessen Schutz) geht vor Confiteor und
+    den drei Klingen des Limit Breaks, damit sie mit dem Zuschlag treffen. Ihre 15 s reichen für den einen GCD. Intervene (2.000, 2 s Betäubung, 15 s,
+    keine Ladungen) geht innerhalb deiner Grenze für Sprünge. Die letzte Ladung Holy Spirit (8.000, heilt 6.000) geht in der kritischen Klasse auch im
+    Nahkampf, sonst bleibt sie für die Ferne.
+  - *Krieger.* Onslaught und Orogeny kosten 10 % deiner aktuellen LP und treffen umso schwächer, je weniger LP du hast (500 bis 5.000, 1.000 bis
+    10.000). In der kritischen Klasse warten sie; auf Befehl springt Onslaught weiter.
+  - *Dunkelritter.* Salted Earth zieht Gegner aus 10 y heran; es genügt deshalb einer im Radius aus dem Aktionsblatt. Stünde er schon in
+    Nahkampfreichweite, brächte das Heranziehen nichts mehr. Shadowbringer kostet 12.000 LP: Es bleibt auch über seiner LP-Schwelle liegen, solange
+    dich der gemessene Verlauf binnen 10 s (Dauer von Blackblood) in die kritische Klasse führt, außer unter Dark Arts, das die Mindest-LP aufhebt
+    (A1513). Impalement (6.000 bis 12.000, heilt den ganzen Schaden) geht, wenn seine Heilung fehlt, es tötet oder das Ziel unter Guard steht. Unter
+    Blackblood (10 s, Scarlet Delirium, Comeuppance, Torcleaver mit bis zu 42.000 zusammen) geht es nur in der kritischen Klasse, weil jeder GCD
+    dazwischen Torcleaver an den Ablauf rückt.
+  - *Revolverklinge.* Rough Divide (drei Ladungen zu 14 s) gibt No Mercy: 10 % mehr Schaden für 7 s, also drei GCDs. Es geht vor Gnashing Fang und
+    Fated Circle, deren Folge mit 36.000 und 12.000 am meisten vom Zuschlag hat, oder wenn eine Ladung verfiele; die letzte bleibt für den Befehl.
+    Blasting Zone liest die Schwelle seines Höchstwerts aus dem Wirktext und geht außerdem, wenn es tötet. Heart of Corundum (10 % weniger Schaden,
+    12.000 Heilung unter 50 % LP oder nach 10 s) geht außerhalb der Abwehr nach deinem LP-Verlauf statt unter festen 30 %.
+  - *Optionen:* (0) jede Aktion bei Bereitschaft, mit festen LP-Schwellen. (A) WrathCombo: Holy Spirit nach fehlenden LP, Blota nur vor oder nach
+    Primal Rend und nicht auf Betäubte, Fated Circle nur unter No Mercy. (B) gebaut. Aus (A) verworfen: Holy Spirit nach fehlenden LP lässt volle
+    Ladungen verfallen; Blota zurückzuhalten kostet Inner Chaos (12.000 je 16 s); Fated Circle zurückzuhalten kostet Nebula (4.000 je Angriff auf
+    dich).
+  - *Preis:* Shield Smite schiebt eine bereite Folge um einen GCD auf; verlässt das Ziel in dem Moment die Reichweite, fehlt nichts, die Folge reicht
+    25 y. Salted Earth holt Gegner zu dir, die sonst fern geblieben wären.
+  - *Falsifikation:* (1) *Kein Defekt:* an Wirktexten und Reihenfolge widerlegt; ohne eigene Regel geht Intervene nie. (2) *Option falsch:* für die
+    letzte Ladung Rough Divide wäre sie es, wenn sie Schaden kostete; Ladungen kommen gleich schnell nach, solange nicht alle voll sind. (3)
+    *Ausgeliefert, und nichts ändert sich?* Beim Paladin ohne Gegner innerhalb der 8 y von Shield Smite.
 - *Barde, Maschinist, Tänzer (A1507):*
-  - *Barde, Harmonic Arrow* verbraucht alle Ladungen (vier, je 12 s; jeder Powerful Shot und Pitch Perfect kürzt um 4 s) und trifft mit 9.000, 12.000, 15.000 oder 18.000. RSR schoss ab
-    zwei Ladungen. Abzüglich des Powerful Shot, den der GCD verdrängt, bringt eine Ladung bei zwei 2.500, bei vier 2.750 Potenz; dazu kommt der Treffer auf einmal, bevor Guard
-    oder eine Heilung antwortet. Jetzt geht es, wenn die Ladungen voll sind oder es im nächsten GCD wären, und vorher, sobald es mit den vorhandenen tötet.
-  - *Barde, The Warden's Paean* entfernt einen Bannzustand oder fängt 10 s lang den nächsten ab und gibt dann 5 s lang 25 % weniger Schaden und mehr Heilung. RSR wirkte es nur, wenn der Zustand schon saß. Greift
-    dich ein Gegner an, geht es jetzt vorher. Preis: Es lädt 24 s; trifft in den 10 s kein Bannzustand, bleibt für den nächsten nur Purify.
-  - *Maschinist, Analysis* (zwei Ladungen zu 20 s) stärkt das nächste Werkzeug. Bei Drill sind es 10.000 mehr, bei Air Anchor 4.000 und Betäubung statt Bind, bei Bioblaster 50 % und bei Chain Saw 20 % mehr
-    Schaden am Ziel für 6 s. Die vier Werkzeuge wechseln sich ab, eines je 10 s; RSR gab Analysis dem jeweils nächsten, und wer im falschen Takt begann, stärkte Drill nie. Die letzte Ladung wartet jetzt auf Drill.
-  - *Maschinist, Scattergun* trifft einen einzelnen Gegner zweimal, zusammen 20.000 in 12 y, und stößt ihn weg. Es kam nach allen Werkzeugen; jetzt vor Air Anchor und Chain Saw, die den Weggestoßenen aus 25 y noch
-    erreichen, aber nach Bioblaster, das es nicht könnte.
-  - *Tänzer, En Avant* (vier Ladungen zu 10 s) macht 10 s lang aus Cascade 7.000 statt 5.000 und aus Fountain 9.000 statt 7.000, und nur diese beiden öffnen Saber Dance (12.000, 10 % mehr Schaden für dich und
-    deinen Partner). Ohne En Avant kommt Saber Dance nie. RSR stürmt nicht von selbst 10 y vor; die Option „Dash with En Avant for damage“ erlaubt es, ab Werk aus, weil der Sprung aus der sicheren Entfernung unter die Gegner führt. Eine
-    Ladung bleibt für den Bewegungsbefehl. Honing Dance ging unter En Avant nicht; es geht jetzt auch dann: 4.500 und bis zu 12.000 in 3 s, dazu eine Barriere, sind mehr als die verdrängte Kombo.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: Harmonic Arrow ab einstellbarer Ladungszahl oder zum Töten, Full Metal Field nur mit Wildfire, Analysis für Drill und ein zweites Werkzeug, En Avant als Einstellung. (B) gebaut. Full Metal Field
-    für Wildfire (24 s gegen 30 s) zurückzuhalten kostet Schüsse; es öffnet Overheated selbst, und Wildfire folgt im nächsten freien Moment.
-  - *Falsifikation:* (1) *Kein Defekt:* für Analysis hängt es am Takt, für The Warden's Paean und En Avant am Wirktext widerlegt. (2) *Option falsch:* stirbt der Barde vor der vierten Ladung, fehlen bis zu 15.000; der Vorteil beim
-    Töten gleicht das nur teils aus. (3) *Ausgeliefert, und nichts ändert sich?* Beim Tänzer ab Werk nur Honing Dance.
+  - *Barde, Harmonic Arrow* verbraucht alle Ladungen (vier, je 12 s; jeder Powerful Shot und Pitch Perfect kürzt um 4 s) und trifft mit 9.000, 12.000,
+    15.000 oder 18.000. Abzüglich des Powerful Shot, den der GCD verdrängt, bringt eine Ladung bei zwei 2.500, bei vier 2.750 Potenz; dazu kommt der
+    Treffer auf einmal, bevor Guard oder eine Heilung antwortet. Es geht deshalb, wenn die Ladungen voll sind oder es im nächsten GCD wären, und
+    vorher, sobald es mit den vorhandenen tötet.
+  - *Barde, The Warden's Paean* entfernt einen Bannzustand oder fängt 10 s lang den nächsten ab und gibt dann 5 s lang 25 % weniger Schaden und mehr
+    Heilung. Greift dich ein Gegner an, geht es vorher, sonst, wenn der Zustand sitzt. Preis: Es lädt 24 s; trifft in den 10 s kein Bannzustand,
+    bleibt für den nächsten nur Purify.
+  - *Maschinist, Analysis* (zwei Ladungen zu 20 s) stärkt das nächste Werkzeug. Bei Drill sind es 10.000 mehr, bei Air Anchor 4.000 und Betäubung
+    statt Bind, bei Bioblaster 50 % und bei Chain Saw 20 % mehr Schaden am Ziel für 6 s. Die vier Werkzeuge wechseln sich ab, eines je 10 s; ginge
+    Analysis an das jeweils nächste, stärkte, wer im falschen Takt beginnt, Drill nie. Die letzte Ladung wartet deshalb auf Drill.
+  - *Maschinist, Scattergun* trifft einen einzelnen Gegner zweimal, zusammen 20.000 in 12 y, und stößt ihn weg. Es kommt vor Air Anchor und Chain Saw,
+    die den Weggestoßenen aus 25 y noch erreichen, aber nach Bioblaster, das es nicht könnte.
+  - *Tänzer, En Avant* (vier Ladungen zu 10 s) macht 10 s lang aus Cascade 7.000 statt 5.000 und aus Fountain 9.000 statt 7.000, und nur diese beiden
+    öffnen Saber Dance (12.000, 10 % mehr Schaden für dich und deinen Partner). Ohne En Avant kommt Saber Dance nie. RSR stürmt nicht von selbst 10 y
+    vor; die Option „Dash with En Avant for damage“ erlaubt es, ab Werk aus, weil der Sprung aus der sicheren Entfernung unter die Gegner führt. Eine
+    Ladung bleibt für den Bewegungsbefehl. Honing Dance geht auch unter En Avant: 4.500 und bis zu 12.000 in 3 s, dazu eine Barriere, sind mehr als
+    die verdrängte Kombo.
+  - *Optionen:* (0) Harmonic Arrow ab zwei Ladungen, The Warden's Paean nur gegen einen sitzenden Zustand, Analysis für jedes Werkzeug. (A)
+    WrathCombo: Harmonic Arrow ab einstellbarer Ladungszahl oder zum Töten, Full Metal Field nur mit Wildfire, Analysis für Drill und ein zweites
+    Werkzeug, En Avant als Einstellung. (B) gebaut. Full Metal Field für Wildfire (24 s gegen 30 s) zurückzuhalten kostet Schüsse; es öffnet
+    Overheated selbst, und Wildfire folgt im nächsten freien Moment.
+  - *Falsifikation:* (1) *Kein Defekt:* für Analysis hängt es am Takt, für The Warden's Paean und En Avant am Wirktext widerlegt. (2) *Option falsch:*
+    stirbt der Barde vor der vierten Ladung, fehlen bis zu 15.000; der Vorteil beim Töten gleicht das nur teils aus. (3) *Ausgeliefert, und nichts
+    ändert sich?* Beim Tänzer ab Werk nur Honing Dance.
 - *Schwarzmagier, Beschwörer, Rotmagier, Pictomancer (A1508):*
-  - *Schwarzmagier, im Stand:* RSR wirkte Fire (6.750), Paradox (9.000), High Fire II (13.500) und sprang dann zurück zu Blizzard (4.500), Paradox (9.000), High Blizzard II (9.000): im Mittel 8.625 je GCD.
-    Fire III und Fire IV standen in keiner Regel. Wer im Feuer bleibt, wechselt zwischen Fire III (9.000), Fire IV (11.250) und High Fire II (13.500), im Mittel 11.250, rund 30 % mehr. So geht es jetzt; Eis geht in Bewegung,
-    weil Feuerzauber 1,5 s Wirkzeit haben und Eiszauber keine. Preis: drei Wirkzeiten statt dreier Sofortzauber; das lohnt, solange weniger als ein Drittel davon unterbrochen wird.
-  - *Schwarzmagier, Wreath of Ice und Wreath of Fire* teilen eine Abklingzeit (20 s); welches geht, bestimmt das Element. Im Feuer gäbe es Wreath of Ice (20 % weniger Schaden, 3.000 zurück je Treffer) nicht. Führt der gemessene
-    Verlauf dich innerhalb seiner 10 s in die kritische Klasse, hält RSR Wreath of Fire zurück und wechselt mit Blizzard ins Eis; die Abwehr setzt danach Wreath of Ice.
-  - *Schwarzmagier, Burst* gibt neben dem Schaden eine Barriere von 15.000. RSR verlangte dafür einen Gegner in 6 y; im selben Verlauf in die kritische Klasse geht es jetzt auch ohne ihn und vor allen Angriffen.
-    Xenoglossy geht zusätzlich in jeder Lage deiner LP, wenn es tötet, und zwischen den beiden Schwellen, sobald beide Ladungen voll sind: Dort verfielen sonst
-    alle 15 s 12.000 Schaden und 6.000 Heilung (A1513). Eine Ladung bleibt für den Fall unter 50 % (16.000 Heilung).
-  - *Beschwörer, Necrotize* (zwei Ladungen zu 10 s, 5.000 und danach ein sofortiges Ruin IV) war während Bahamut und Phoenix gesperrt; in den 20 s verfielen bis zu zwei Ladungen. Jetzt geht es auch dort, sobald beide voll sind, und die
-    letzte Ladung, wenn sie tötet. Unbelegt, ob Ruin IV unter Dreadwyrm Trance wirkbar ist; ist es das nicht, bleiben die 5.000.
-  - *Rotmagier, Corps-a-corps* (zwei Ladungen zu 16 s, 3.000; 8 s lang 15 % mehr Schaden an diesem Gegner und 15 % weniger von ihm) setzte RSR nie ein. Es geht jetzt vor der Nahkampfkombo, innerhalb der Sprunggrenze der Einstellungen
-    (ab Werk 3 y), also nur, wo du schon stehst; die letzte Ladung bleibt für den Bewegungsbefehl. Bei der Kombo (26.000 ohne den Schaden über Zeit) sind das bis zu 3.900 mehr und die 3.000.
-  - *Pictomancer, Holy in White* (9.000 und 12.000 Heilung für dich) teilt seine Ladungen mit Comet in Black (12.000) und stand in keiner Regel. Fehlt dir die volle Heilung, gehen die Ladungen jetzt dorthin: 12.000 LP gegen 3.000 Schaden.
-  - *Pictomancer, Subtractive Palette:* In Bewegung legte RSR die Palette sofort ab und verlor damit Comet in Black, das keine Wirkzeit hat. Jetzt bleibt sie, solange eine Ladung bereit ist, und kommt in Bewegung dafür auch zurück.
-  - *Pictomancer, Tempera Grassa* verlangte den Zustand des gleichnamigen PvE-Schilds und stand in keiner Regel. Es löst Tempera Coat (12.000 für dich) ab und gibt dir und jedem Mitglied in 30 y 8.000 für neue 10 s. Es geht, sobald ein Gegner
-    ein anderes Mitglied dort zum Ziel hat (zwei Barrieren sind 16.000), sonst im letzten GCD von Tempera Coat, das sonst verfiele. Preis: Bricht Tempera Coat ganz, lädt es 5 s schneller; Tempera Grassa nimmt ihm das.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: Flare Star und Frost Star nach Restzeit, Lethargy und Resolution ab einer LP-Schwelle des Ziels, Crimson Cyclone ohne Entfernungsgrenze, Displacement nach der Kombo, Portraits und Musen erst unter
-    einer LP-Schwelle, Tempera Grassa kurz vor Ablauf. (B) gebaut; übernommen ist daraus nur der letzte Punkt. Schwellen halten Aktionen mit 10 bis 20 s Abklingzeit zurück und verlieren Einsätze. Crimson Cyclone stürmt aus 25 y unter die Gegner. Displacement brächte je
-    16 s rund 5.400, springt aber 15 y rückwärts, wo RSR den Boden nicht prüft; es bleibt beim Bewegungsbefehl.
-  - *Falsifikation:* (1) *Kein Defekt:* Fire III, Fire IV, Holy in White, Tempera Grassa und Corps-a-corps standen in keiner Regel der Rotationen. (2) *Option falsch:* Das Feuer verliert, wenn mindestens jeder dritte Zauber unterbrochen
-    wird; dann bewegst du dich meist, und dort gilt weiter Eis. (3) *Ausgeliefert, und nichts ändert sich?* Beim Schwarzmagier nur, wenn er nie länger als drei GCDs steht.
+  - *Schwarzmagier, im Stand* bleibt RSR im Feuer und wechselt zwischen Fire III (9.000), Fire IV (11.250) und High Fire II (13.500), im Mittel 11.250
+    je GCD. Der Wechsel über das Eis – Fire (6.750), Paradox (9.000), High Fire II, Blizzard (4.500), Paradox, High Blizzard II (9.000) – bringt im
+    Mittel 8.625, rund ein Viertel weniger. Eis geht in Bewegung, weil Feuerzauber 1,5 s Wirkzeit haben und Eiszauber keine. Preis: drei Wirkzeiten
+    statt dreier Sofortzauber; das lohnt, solange weniger als ein Drittel davon unterbrochen wird.
+  - *Schwarzmagier, Wreath of Ice und Wreath of Fire* teilen eine Abklingzeit (20 s); welches geht, bestimmt das Element. Im Feuer gäbe es Wreath of
+    Ice (20 % weniger Schaden, 3.000 zurück je Treffer) nicht. Führt der gemessene Verlauf dich innerhalb seiner 10 s in die kritische Klasse, hält
+    RSR Wreath of Fire zurück und wechselt mit Blizzard ins Eis; die Abwehr setzt danach Wreath of Ice.
+  - *Schwarzmagier, Burst* gibt neben dem Schaden eine Barriere von 15.000. Es geht mit einem Gegner in 6 y; im selben Verlauf in die kritische Klasse
+    auch ohne ihn und vor allen Angriffen. Xenoglossy geht zusätzlich in jeder Lage deiner LP, wenn es tötet, und zwischen den beiden Schwellen,
+    sobald beide Ladungen voll sind: Dort verfielen sonst alle 15 s 12.000 Schaden und 6.000 Heilung (A1513). Eine Ladung bleibt für den Fall unter 50
+    % (16.000 Heilung).
+  - *Beschwörer, Necrotize* (zwei Ladungen zu 10 s, 5.000 und danach ein sofortiges Ruin IV) geht auch während Bahamut und Phoenix, sobald beide
+    Ladungen voll sind, und die letzte, wenn sie tötet; gesperrt verfielen in den 20 s bis zu zwei Ladungen. Unbelegt, ob Ruin IV unter Dreadwyrm
+    Trance wirkbar ist; ist es das nicht, bleiben die 5.000.
+  - *Rotmagier, Corps-a-corps* (zwei Ladungen zu 16 s, 3.000; 8 s lang 15 % mehr Schaden an diesem Gegner und 15 % weniger von ihm) geht vor der
+    Nahkampfkombo, innerhalb der Sprunggrenze der Einstellungen (ab Werk 3 y), also nur, wo du schon stehst; die letzte Ladung bleibt für den
+    Bewegungsbefehl. Bei der Kombo (26.000 ohne den Schaden über Zeit) sind das bis zu 3.900 mehr und die 3.000.
+  - *Pictomancer, Holy in White* (9.000 und 12.000 Heilung für dich) teilt seine Ladungen mit Comet in Black (12.000). Fehlt dir die volle Heilung,
+    gehen die Ladungen dorthin: 12.000 LP gegen 3.000 Schaden.
+  - *Pictomancer, Subtractive Palette:* In Bewegung bleibt die Palette, solange eine Ladung Comet in Black bereit ist, und kommt dafür auch zurück,
+    weil Comet in Black keine Wirkzeit hat.
+  - *Pictomancer, Tempera Grassa* löst Tempera Coat (12.000 für dich) ab und gibt dir und jedem Mitglied in 30 y 8.000 für neue 10 s. Es geht, sobald
+    ein Gegner ein anderes Mitglied dort zum Ziel hat (zwei Barrieren sind 16.000), sonst im letzten GCD von Tempera Coat, das sonst verfiele. Preis:
+    Bricht Tempera Coat ganz, lädt es 5 s schneller; Tempera Grassa nimmt ihm das.
+  - *Optionen:* (0) Wechsel über das Eis im Stand, Necrotize außerhalb von Bahamut und Phoenix, ohne die übrigen Regeln. (A) WrathCombo: Flare Star
+    und Frost Star nach Restzeit, Lethargy und Resolution ab einer LP-Schwelle des Ziels, Crimson Cyclone ohne Entfernungsgrenze, Displacement nach
+    der Kombo, Portraits und Musen erst unter einer LP-Schwelle, Tempera Grassa kurz vor Ablauf. (B) gebaut; übernommen ist daraus nur der letzte
+    Punkt. Schwellen halten Aktionen mit 10 bis 20 s Abklingzeit zurück und verlieren Einsätze. Crimson Cyclone stürmt aus 25 y unter die Gegner.
+    Displacement brächte je 16 s rund 5.400, springt aber 15 y rückwärts, wo RSR den Boden nicht prüft; es bleibt beim Bewegungsbefehl.
+  - *Falsifikation:* (1) *Kein Defekt:* Fire III, Fire IV, Holy in White, Tempera Grassa und Corps-a-corps gehen ohne diese Regeln nie. (2) *Option
+    falsch:* Das Feuer verliert, wenn mindestens jeder dritte Zauber unterbrochen wird; dann bewegst du dich meist, und dort gilt weiter Eis. (3)
+    *Ausgeliefert, und nichts ändert sich?* Beim Schwarzmagier nur, wenn er nie länger als drei GCDs steht.
 - *Weißmagier, Gelehrter, Astrologe, Weiser (A1509):*
-  - *Weißmagier, Cure II* (12.000, zwei Ladungen zu 12 s) ging nur bei vollen Ladungen; die letzte blieb für immer liegen, und nach einer Heilung war 12 s lang keine zweite möglich. Jetzt gehen beide, wie beim
-    Gelehrten und Astrologen.
-  - *Weißmagier, Aquaveil* nimmt einen Bannzustand und gibt eine Barriere von 10.000, mit genommenem Zustand 20.000. RSR wirkte es nur bei einem Bannzustand, und ab Werk nur auf dich. Die Option „Use Aquaveil on other players“ steht jetzt
-    ab Werk an: Du hast für dich Purify, die anderen nur ihres, und in einer Gruppe trägt fast immer jemand einen Bannzustand. Führt der gemessene Verlauf dich (mit der Option auch ein Mitglied) innerhalb der 10 s in die kritische Klasse, geht es auch ohne
-    Bannzustand. Preis: Es lädt 18 s; dein eigener Bannzustand braucht in dieser Zeit Purify.
-  - *Weißmagier, Miracle of Nature und Seraph Strike* sind Fähigkeiten, standen aber unter den Zaubern und verschoben den nächsten um ihre Ausführungssperre. Sie gehen jetzt zwischen den GCDs. Miracle of Nature lässt Gegner aus,
-    bei denen es laut Wirktext nichts bewirkt: gefeite und solche, die keine Spieler sind.
-  - *Gelehrter, Biolysis* (vier Ticks zu 3.000, mit Recitation 4.500; 16 s Abklingzeit) wartete immer auf Recitation, das Expedient alle 30 s gibt; jeder zweite Einsatz fiel aus. Jetzt wartet es nur, wenn Expedient innerhalb der Lücke zurück ist, die sein
-    eigener Schaden ohnehin lässt (16 s Abklingzeit weniger 12 s Dauer). Rechnung: Der verlorene Einsatz bringt 12.000; jede Sekunde, die der nächste später kommt, kostet im Mittel 1.000. Früher zu wirken lohnt also, wenn Expedient mehr als 4 s fehlt.
-  - *Gelehrter, Deployment Tactics* (zwei Ladungen zu 12 s) ging auf ein Ziel mit Biolysis, auch wenn kein zweiter Gegner in 15 y stand oder alle es schon trugen. Jetzt geht es nur, wenn dort einer ohne dein Biolysis steht.
-    Eine volle Ladung verteilt außerdem Galvanize und Catalyze (4.000 Barriere, 10 % weniger Schaden) von einem Mitglied auf die anderen in 15 y.
-  - *Gelehrter, Adloquium* geht auch als Schutz auf das Mitglied mit den meisten Angreifern, solange beide Ladungen bereit sind; eine bleibt für die Heilung. Preis: ein Broil IV (6.000) gegen 4.000 Barriere, 10 % weniger Schaden und bis zu
-    4.000 Heilung.
-  - *Gelehrter, Summon Seraph* (20 s lang heilt der Seraph mit je 6.000 und 6.000 Barriere) ging nur, wenn mehrere zugleich Heilung brauchten, also in kleinen Gefechten nicht. Jetzt auch, wenn einer sie braucht. Preis: Es lädt 60 s.
-  - *Astrologe, Double Cast* (zwei Ladungen zu 12 s) gab beide Ladungen an Fall Malefic und Gravity II. Auf Aspected Benefic bringt es bis zu 9.000 Heilung, 6.000 Barriere und 3.000 über Zeit statt 6.000 Schaden. Die letzte Ladung bleibt jetzt dafür, außer der
-    Schlag tötet. Das kostet einmal eine Ladung, danach laden beide weiter wie zuvor.
-  - *Weiser, Kardia* ist kostenlos und nach 1 s wieder bereit; Dosis III heilt seinen Träger um 4.000, Eukrasian Dosis III gibt ihm 8.000 Barriere. RSR setzte Kardion einmal und nie um. Jetzt wechselt es auf das Mitglied, das
-    mehr Gegner zum Ziel haben als den Träger, und auf eines in der kritischen Klasse, das angegriffen wird; bei Gleichstand bleibt es.
-  - *Weiser, Psyche* (12.000) ist die Folge auf Phlegma III und stand hinter Pneuma. Es geht jetzt zuerst: Phlegma III zieht die Gegner zusammen und hält sie 2 s, und außerhalb von 3 y trifft Psyche nur mit 8.000.
-  - *Weiser, Toxikon* erhöht den erlittenen Schaden 7 s lang um 10 %. Beide Ladungen gingen nacheinander, die zweite Erhöhung verfiel; die zweite wartet jetzt, bis die erste endet. Toxikon II (8.000) hat eine eigene Regel und geht sofort.
-  - *Optionen:* (0) wie bisher. (A) WrathCombo: LP-Schwellen für Aquaveil, Cure II, Adloquium und Diabrosis, Macrocosmos nur nach dem doppelten Gravity II, eine Ladung Double Cast für Gravity II, Kardia unter einer LP-Schwelle umsetzen. (B) gebaut. Die Ladung des Astrologen
-    dient der Heilung statt Gravity II, weil Sicherheit vor Schaden geht; Macrocosmos (30 s) wartet auf nichts, weil es die Gruppe auch heilt.
-  - *Falsifikation:* (1) *Kein Defekt:* An Wirktext, Abklingzeiten und Reihenfolge widerlegt. (2) *Option falsch:* Ohne Angriff auf ein Mitglied ändern Adloquium, Aquaveil und Kardia nichts. Bekommt der Gegner sein Ziel oft neu, folgt Kardion ihm höchstens
-    einmal je Fähigkeitsplatz. (3) *Ausgeliefert, und nichts ändert sich?* Beim Astrologen nur, wenn niemand Heilung braucht.
+  - *Weißmagier, Cure II* (12.000, zwei Ladungen zu 12 s) gibt beide Ladungen aus, wie beim Gelehrten und Astrologen. Ginge es nur bei vollen
+    Ladungen, bliebe die letzte für immer liegen, und nach einer Heilung wäre 12 s lang keine zweite möglich.
+  - *Weißmagier, Aquaveil* nimmt einen Bannzustand und gibt eine Barriere von 10.000, mit genommenem Zustand 20.000. Die Option „Use Aquaveil on other
+    players“ steht ab Werk an: Du hast für dich Purify, die anderen nur ihres, und in einer Gruppe trägt fast immer jemand einen Bannzustand. Führt
+    der gemessene Verlauf dich (mit der Option auch ein Mitglied) innerhalb der 10 s in die kritische Klasse, geht es auch ohne Bannzustand. Preis: Es
+    lädt 18 s; dein eigener Bannzustand braucht in dieser Zeit Purify.
+  - *Weißmagier, Miracle of Nature und Seraph Strike* sind Fähigkeiten und gehen zwischen den GCDs; unter den Zaubern verschöben sie den nächsten um
+    ihre Ausführungssperre. Miracle of Nature lässt Gegner aus, bei denen es laut Wirktext nichts bewirkt: gefeite und solche, die keine Spieler sind.
+  - *Gelehrter, Biolysis* (vier Ticks zu 3.000, mit Recitation 4.500; 16 s Abklingzeit) wartet auf Recitation, das Expedient alle 30 s gibt, nur, wenn
+    Expedient innerhalb der Lücke zurück ist, die sein eigener Schaden ohnehin lässt (16 s Abklingzeit weniger 12 s Dauer). Rechnung: Der verlorene
+    Einsatz bringt 12.000; jede Sekunde, die der nächste später kommt, kostet im Mittel 1.000. Früher zu wirken lohnt also, wenn Expedient mehr als 4
+    s fehlt.
+  - *Gelehrter, Deployment Tactics* (zwei Ladungen zu 12 s) geht auf ein Ziel mit Biolysis nur, wenn in 15 y ein Gegner ohne dein Biolysis steht. Eine
+    volle Ladung verteilt außerdem Galvanize und Catalyze (4.000 Barriere, 10 % weniger Schaden) von einem Mitglied auf die anderen in 15 y.
+  - *Gelehrter, Adloquium* geht auch als Schutz auf das Mitglied mit den meisten Angreifern, solange beide Ladungen bereit sind; eine bleibt für die
+    Heilung. Preis: ein Broil IV (6.000) gegen 4.000 Barriere, 10 % weniger Schaden und bis zu 4.000 Heilung.
+  - *Gelehrter, Summon Seraph* (20 s lang heilt der Seraph mit je 6.000 und 6.000 Barriere) geht schon, wenn einer Heilung braucht; auf mehrere
+    zugleich zu warten hieße, es in kleinen Gefechten nie zu wirken. Preis: Es lädt 60 s.
+  - *Astrologe, Double Cast* (zwei Ladungen zu 12 s) bringt auf Aspected Benefic bis zu 9.000 Heilung, 6.000 Barriere und 3.000 über Zeit statt 6.000
+    Schaden mit Fall Malefic oder Gravity II. Die letzte Ladung bleibt dafür, außer der Schlag tötet. Das kostet einmal eine Ladung, danach laden
+    beide weiter wie zuvor.
+  - *Weiser, Kardia* ist kostenlos und nach 1 s wieder bereit; Dosis III heilt seinen Träger um 4.000, Eukrasian Dosis III gibt ihm 8.000 Barriere.
+    Kardion wechselt auf das Mitglied, das mehr Gegner zum Ziel haben als den Träger, und auf eines in der kritischen Klasse, das angegriffen wird;
+    bei Gleichstand bleibt es.
+  - *Weiser, Psyche* (12.000) ist die Folge auf Phlegma III und geht vor Pneuma: Phlegma III zieht die Gegner zusammen und hält sie 2 s, und außerhalb
+    von 3 y trifft Psyche nur mit 8.000.
+  - *Weiser, Toxikon* erhöht den erlittenen Schaden 7 s lang um 10 %. Die zweite Ladung wartet, bis die erste Erhöhung endet, weil sie sonst verfiele.
+    Toxikon II (8.000) hat eine eigene Regel und geht sofort.
+  - *Optionen:* (0) ohne diese Regeln: Cure II nur bei vollen Ladungen, Aquaveil nur gegen Bannzustände auf dir, Kardia einmal gesetzt. (A)
+    WrathCombo: LP-Schwellen für Aquaveil, Cure II, Adloquium und Diabrosis, Macrocosmos nur nach dem doppelten Gravity II, eine Ladung Double Cast
+    für Gravity II, Kardia unter einer LP-Schwelle umsetzen. (B) gebaut. Die Ladung des Astrologen dient der Heilung statt Gravity II, weil Sicherheit
+    vor Schaden geht; Macrocosmos (30 s) wartet auf nichts, weil es die Gruppe auch heilt.
+  - *Falsifikation:* (1) *Kein Defekt:* An Wirktext, Abklingzeiten und Reihenfolge widerlegt. (2) *Option falsch:* Ohne Angriff auf ein Mitglied
+    ändern Adloquium, Aquaveil und Kardia nichts. Bekommt der Gegner sein Ziel oft neu, folgt Kardion ihm höchstens einmal je Fähigkeitsplatz. (3)
+    *Ausgeliefert, und nichts ändert sich?* Beim Astrologen nur, wenn niemand Heilung braucht.
 - *Alle Nahkämpfer, Smite (A1495):* bei höchstens dem Anteil der Einstellung „Enemy health threshold needed for Smite use“ an
   den LP des Ziels, je Rotation, ab Werk 50 %. Smite (6.000 bis 18.000, 10 y, 15 s Abklingzeit, neu bei Kill oder Assist)
   erreicht seinen Höchstwert bei 25 % LP. Bei 50 % trifft es mit 14.000 [Schätzung: gleichmäßiger Anstieg; der Wirktext nennt nur
@@ -770,7 +823,7 @@ sind Prioritätslisten von Upstream; was hier nicht steht, ist geprüft und ohne
   jeder kommt sofort, ohne Wirkzeit; anzukündigen ist nichts. (B) in der kritischen Klasse: hilft der Flucht, nicht gegen den
   Stun, der dich dorthin bringt. (C) Gebaut: wenn dich jemand angreift. Preis: Ein Bannzustand nach den 4 s trifft dich; dagegen
   bleibt Purify. Drückst du es selbst, geht es sofort.
-  *Falsifikation, alle vier:* (1) *Kein Defekt:* gilt für das Elixir, seine Regel stand schon so; für die übrigen widerlegt. (2)
+  *Falsifikation (Smite, Swift, Holy Sheltron, Elixir):* (1) *Kein Defekt:* gilt für das Elixir, seine Regel stand schon so; für die übrigen widerlegt. (2)
   *Option falsch:* wenn Ziele zwischen 50 % und 25 % kaum entkommen oder Gegner dich anwählen, ohne zu schlagen; der Verlust ist
   dann ein Teil eines Einsatzes. (3) *Ausgeliefert, und nichts ändert sich?* Bei Smite, wenn du den alten Wert von 25 % gespeichert
   hast; bei Smite und Swift, wenn du eine andere Rollenaktion gewählt hast.
@@ -788,7 +841,7 @@ Ziel. Erhoben an den Wirktexten aller 21 Jobs (Job-Guide) und den PvP-Rotationen
 | Guard endet mit jeder Aktion | Jede Aktion, auch Recuperate, ein Limit Break oder ein abgefangener Tastendruck, beendet ihn | „Don't use actions while Guard is up" hält alles („PvP: Einschränkungen“); Guard steht vor Recuperate |
 | Guard und Schutz-Limit-Break | Phalanx (10 s unverwundbar, Gruppe −33 %), Mesotes (Mitglieder in der Zone nehmen keinen Schaden von Gegnern ohne Lype, also von außerhalb), Sky High (4 s unerreichbar, dann 24.000 Barriere) und Eventide (10 s Undead Redemption: „Most attacks cannot reduce your HP to less than 1", jede Waffenfertigkeit heilt ihren Schaden; meine Ableitung, keine Quelle nutzt es so, A761) schützen länger oder mehr als Guard (4 s, nur du) | An der Schwelle von Guard geht zuerst Guard; ein bereiter Schutz-Limit-Break geht vor ihm in der kritischen Klasse und an seiner Stelle, wo Guard nicht geht und die Vorhersage dich in seiner Dauer dorthin bringt (*Schutz-Limit-Break und Guard*); Phalanx und Mesotes gehen außerdem in der kritischen Klasse; danach lässt Guard die Zustände aus, unter denen er nichts bringt oder nicht geht („PvP: Gemeinsame Aktionen“, *Guard*) |
 | Guard am Ziel und Aktionen, die ihn übergehen, entfernen oder halbieren | Seiton Tenchu, Zantetsuken, Smite, Eagle Eye Shot, Drill übergehen ihn; Full Swing und Meteodrive entfernen ihn; Shield Smite und Chain Stratagem halbieren ihn | Ob eine Aktion ein Ziel unter Guard wählen darf, liest RSR aus ihrem Wirktext („Ignores the effects of Guard", „Removes … Guard", „defensive bonus of Guard"), daneben über das Flag je Aktion („PvP: Ziele unter Guard und Unverwundbarkeit") |
-| Primal Scream nimmt Gegnern im Kegel 15 s den Guard (Unguarded, 3021: „Unable to execute Guard.“) | Ein Ziel unter Unguarded kann den Nachschlag einer Hinrichtung (Meteodrive) nicht mit Guard abfangen | Keine eigene Regel |
+| Primal Scream nimmt Gegnern im Kegel 15 s den Guard (Unguarded, 3021: „Unable to execute Guard.“) | Wer unter Unguarded steht, nimmt 15 s lang den vollen Schaden statt des einen Prozents, das Guard durchlässt | Keine eigene Regel |
 | Resilience, Guard und andere Immunität am Ziel gegen Bannzustände | Ein Stun verpufft, der Schaden der Aktion nicht | Eine Aktion, deren Wirktext einen Bannzustand setzt („Additional Effect: Stun/Bind/Heavy/Silence/Deep Freeze", Miracle of Nature), wählt unter ihren Kandidaten zuerst einen ohne Immunität; nur ohne ihn trifft sie ein immunes Ziel für ihren Schaden (A757). Immun ist ein Ziel unter einem Zustand, dessen Text die Bannzustände aufhebt („nullified", „immunity" zu Stun oder zu den Zuständen von Purify): Resilience, Guard, Inner Release, Hardened Scales, Swift und weitere, ohne Liste |
 | Unverwundbarkeit am Ziel (Hallowed Ground: „Impervious to most attacks.“) | Schaden geht ins Leere | RSR lässt solche Ziele aus („PvP: Ziele unter Guard und Unverwundbarkeit“, *Unverwundbare Ziele*) |
 | Undead Redemption am Ziel (3039: „Most attacks cannot reduce your HP to less than 1. HP is restored with each weaponskill successfully delivered.“) | Keine Unverwundbarkeit: Schaden senkt die LP bis 1 und nimmt die Heilung seiner Waffenfertigkeiten wieder weg; nach 10 s tötet ihn ein Treffer, wenn er niedrig gehalten wurde | Ziel hinter allen anderen, nie einer Hinrichtung („PvP: Ziele unter Guard und Unverwundbarkeit“, *Keine Unverwundbarkeit*) |
@@ -965,7 +1018,8 @@ mit einer Heilschwelle oder einer festen Zahl schlägt an, außer an den genannt
 Job-Guide (`na.finalfantasyxiv.com/jobguide/<job>/`, PvP-Abschnitte, abgerufen 13.11.2026, Stand 7.55); xivapi v2
 (Aktionen mit `IsPvP`, Status); consolegameswiki „PvP" (1 Potenz = 1 LP). Werkzeugquellen, je Commit: WrathCombo e34e8b8
 (02.12.2026; seine PvP-Regeln aller 21 Kampfjobs mit PvP-Aktionen gegen die Rotationen hier gehalten, Ergebnis je Job unter
-„PvP: Jobs“, gemeinsame Aktionen unter „PvP: Gemeinsame Aktionen“; rechnet noch mit Recuperate 15.000 und 2500 MP), BossModReborn 8ad17f97f (`RolePvPUtility`: Guard nach Zahl der Angreifer, Guard früh beenden;
+„PvP: Jobs“, gemeinsame Aktionen unter „PvP: Gemeinsame Aktionen“; rechnet noch mit Recuperate 15.000 und 2500 MP),
+BossModReborn 8ad17f97f (`RolePvPUtility`: Guard nach Zahl der Angreifer, Guard früh beenden;
 vier PvP-Rotationen). Gefunden, ohne Regel für RSR: priestkos/FrontlineAdvisor 301a95e (12.11.2026; seit Dezember 2026
 als App in priestkos/KosHome, 36070ad, gleiche Anzeige, A1005; „Fokus" ist dort die Staatliche Gesellschaft (Addon 337),
 die in Frontline zuerst aufzuhalten ist, eine Strategieanzeige, keine Zielwahl je Aktion); nur nach ihrer Beschreibung

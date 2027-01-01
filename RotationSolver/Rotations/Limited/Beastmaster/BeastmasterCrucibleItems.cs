@@ -1,7 +1,6 @@
 using System.Globalization;
 using System.Numerics;
 using System.Text.RegularExpressions;
-using Dalamud.Game;
 using ECommons.DalamudServices;
 using FFXIVClientStructs.FFXIV.Client.Game.Control;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
@@ -19,6 +18,10 @@ namespace RotationSolver.Rotations.Limited.Beastmaster;
 /// </summary>
 public partial class BeastmasterRotation
 {
+	/// <summary>
+	/// The kinds of Crucible items by what their text does, from healing and mitigation to damage, escape and token or
+	/// loot boosts; decides when RSR uses, buys or keeps one.
+	/// </summary>
 	private enum CrucibleItemKind : byte
 	{
 		Heal,
@@ -168,15 +171,19 @@ public partial class BeastmasterRotation
 		@"deals (?:ranged )?(?<type>[a-z]+)(?: physical)? damage with a potency of (?<potency>[\d,]+) to target and all enemies within (?<radius>\d+) yalms",
 		RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
-	private static Dictionary<ushort, CrucibleItem> CrucibleItems => _crucibleItems ??= ReadCrucibleItems();
+	private static Dictionary<ushort, CrucibleItem> CrucibleItems => (_crucibleItems ??= ReadCrucibleItems()) ?? [];
 
-	private static Dictionary<ushort, CrucibleItem> ReadCrucibleItems()
+	/// <summary>
+	/// Reads every Crucible item from the English XBMItem sheet and sorts it by its effect text into a kind with
+	/// shares, element, duration and stacks. Leaves out items whose text fits no pattern; null when the sheet could not
+	/// be read.
+	/// </summary>
+	private static Dictionary<ushort, CrucibleItem>? ReadCrucibleItems()
 	{
 		var items = new Dictionary<ushort, CrucibleItem>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
-		if (sheet == null)
+		if (!EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet))
 		{
-			return items;
+			return null;
 		}
 
 		var texts = new Dictionary<ushort, string>();
@@ -418,6 +425,7 @@ public partial class BeastmasterRotation
 	// the protections and Auto-remedy.
 	private static readonly Dictionary<uint, string> _statusNames = [];
 
+	/// <summary>True when the English name of any status on the player contains the given text, case ignored.</summary>
 	private static bool PlayerHasStatusNamed(IBattleChara player, string fragment)
 	{
 		foreach (ref readonly var status in player.GetStatuses())
@@ -431,18 +439,26 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the English name of the status from the game sheet, cached per id; an empty string for an unknown id.
+	/// </summary>
 	internal static string StatusName(uint statusId)
 	{
 		if (!_statusNames.TryGetValue(statusId, out var name))
 		{
-			name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English)?.GetRowOrDefault(statusId)?.Name.ToString()
-				?? string.Empty;
+			if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Status>(statusId, out var row))
+			{
+				return string.Empty;
+			}
+
+			name = row?.Name.ToString() ?? string.Empty;
 			_statusNames[statusId] = name;
 		}
 
 		return name;
 	}
 
+	/// <summary>True when the character carries the status with this id, whoever applied it.</summary>
 	private static bool HasStatusId(IBattleChara chara, uint statusId)
 	{
 		foreach (ref readonly var status in chara.GetStatuses())
@@ -464,21 +480,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K8 (A551 to A553): on a board, one item at a time, used through the soft target. With <paramref name="safety"/>: in
-	/// combat below <paramref name="line"/> of his HP the healing item that lifts him back to it with the least, else the
-	/// largest, and healing no fight ahead needs without overhealing (A664), against a boss the Beast Tonic before either;
-	/// in combat a cure for the poison or blindness he carries; Reraise while none stands (once Reraise was seen to go
-	/// without a fall, only against a boss); out of combat Sandstill while none stands; against a boss the Beast Potion Kit
-	/// while no Auto-potion stands; protection against an announced hit on him, and on his familiar when it holds no more HP
-	/// than <paramref name="familiarLossAhead"/>, what it can lose before the next weave window (in the final fight against
-	/// any), and before that a Beast Potion for it below <paramref name="familiarPotionMark"/>, the same loss where a potion
-	/// can cover it (A1218); a serum, else the Beast Remedy Kit, against
-	/// the fight's dangerous statuses; the absorber of the element of a hit on him; the cure of his familiar's ailment; against
-	/// a boss more maximum HP. With <paramref name="damage"/>: in the final fight every buff - one that raises magic damage
-	/// right before a damage item - then a damage item on his target once no other enemy can still come into its reach - in the
-	/// final fight any, at the latest before it could end, else on a pack where it brings at least as much as in the best fight
-	/// ahead (A664, A665). Traces the items held at the start and the end of each fight.
-	/// Called every frame from the update.
+	/// Uses at most one board item at a time through the soft target. safety: healing, cures, Reraise, protection,
+	/// serums, the familiar's care, token and loot boosts. damage: damage items, and in the final fight tomes and
+	/// buffs. While a score bonus for unused items is kept, only what meets a present danger goes. Called every frame.
 	/// </summary>
 	internal static unsafe void UseCrucibleItems(float line, uint familiarLossAhead, uint familiarPotionMark, bool safety, bool damage)
 	{
@@ -501,15 +505,12 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		var director = EventFramework.Instance() is var framework && framework != null
-			? framework->GetInstanceContentDirector()
-			: null;
-		if (director == null || director->InstanceContentType != InstanceContentType.CrucibleOfTheUnbroken)
+		var crucible = CrucibleInventory();
+		if (crucible == null)
 		{
 			return;
 		}
 
-		var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
 		TraceHeldItems(crucible);
 		FollowScore(crucible);
 		if (!InCombat)
@@ -561,8 +562,8 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		// Read as "Use HP potions below this HP" reads it (concept 03, A641): on a board no healer lives, so the forecast
-		// for the next weave window counts too.
+		// Read as "Use HP potions below this HP" reads it (concept 03, A641): on a board no healer lives, so a fall before
+		// the next weave window counts as no health left.
 		var hp = HpPotionItem.ThresholdHealthRatio();
 		var bossFighting = DataCenter.BossInCombat;
 		var finalFight = InCombat && CrucibleBoard.IsFinalFight;
@@ -593,7 +594,8 @@ public partial class BeastmasterRotation
 				slot = BestHeal(crucible, hp, line, withTonic: true);
 			}
 
-			why = $"at {hp:P0} HP (line {line:P0}){cures}";
+			why = (hp > 0f ? $"at {hp:P0} HP (line {line:P0})"
+				: $"at {player.GetHealthRatio():P0} HP, with no healer alive a fall before the next weave") + cures;
 		}
 
 		// A695 (K15): just before the final fight ends, the familiar out to full while every other one of the team is -
@@ -628,12 +630,14 @@ public partial class BeastmasterRotation
 		// A664 (synergy): against a boss, the Beast Tonic before the healing item - it raises the maximum HP the item heals a
 		// share of, and heals itself. A717: before healing for him only, and not once the final fight ends within a GCD - it
 		// pays over the rest of the fight, and at its end it raises the maximum the heal is to fill (on the familiar, in
-		// place of the heal for "Unversehrte Bestien", it cost that bonus and the item bonus both).
+		// place of the heal for "Unversehrte Bestien", it cost that bonus and the item bonus both). A1848: below the line only where its
+		// own heal lifts him over it - one item goes per weave window, and a fall before the next needs the larger heal now.
 		if (slot >= 0 && bossFighting && ReferenceEquals(on, player) && !FinalFightEndsNow)
 		{
 			for (var i = 0; i < crucible->Inventory.Length; i++)
 			{
-				if (TryItem(crucible, i, CrucibleItemKind.MaxHp, out var raise) && !PlayerHasStatusNamed(player, raise.Status))
+				if (TryItem(crucible, i, CrucibleItemKind.MaxHp, out var raise) && !PlayerHasStatusNamed(player, raise.Status)
+					&& (hp >= line || hp + raise.HealShare >= line))
 				{
 					slot = i;
 					why = $"against a boss, before healing: {raise.Status} raises the HP it heals";
@@ -679,7 +683,7 @@ public partial class BeastmasterRotation
 		// size, and no insurance in the final fight (A704).
 		if (slot < 0 && InCombat && (keepNoItem
 			? HitAnnouncedOn(player) && AnnouncedHitThreatens(player, line)
-			: HitAnnouncedOn(player) || (EnemyAttacks(player) && (finalFight || ProtectionPlanned(crucible)))))
+			: HitAnnouncedOn(player) || (DataCenter.AnyEnemyAttacks(player.GameObjectId) && (finalFight || ProtectionPlanned(crucible)))))
 		{
 			slot = Protection(crucible, player, out why, finalFight);
 		}
@@ -908,7 +912,7 @@ public partial class BeastmasterRotation
 			return true;
 		}
 
-		if (buff.Evades ? HitAnnouncedOn(player) || EnemyAttacks(player) : CanStrikeNow)
+		if (buff.Evades ? HitAnnouncedOn(player) || DataCenter.AnyEnemyAttacks(player.GameObjectId) : CanStrikeNow)
 		{
 			why = buff.Evades ? ", an enemy attacks you" : ", an enemy within reach";
 			return true;
@@ -956,19 +960,6 @@ public partial class BeastmasterRotation
 		return false;
 	}
 
-	private protected static bool EnemyAttacks(IBattleChara chara)
-	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
-		{
-			if (hostile != null && !hostile.IsDead && hostile.InCombat() && hostile.TargetObjectId == chara.GameObjectId)
-			{
-				return true;
-			}
-		}
-
-		return false;
-	}
-
 	// The attack type (Action.AttackType row) of a cast aimed at the character, 0 when none is seen.
 	private static uint AttackTypeAt(IBattleChara chara)
 	{
@@ -989,6 +980,11 @@ public partial class BeastmasterRotation
 	// 6 and 7: none while one of the protections stands on the character; against a physical hit the item that nullifies
 	// physical attacks, against a magical one the one that reflects magic, else - or when that one is missing - the one that
 	// mitigates every kind.
+	/// <summary>
+	/// Returns the slot of the protective item to use, -1 while a protection stands or none is held: against a physical
+	/// hit, or an unannounced attack in the final fight, the one that nullifies physical attacks; against magic the one
+	/// that reflects it, where its measured rate reaches the best mitigation held; else the mitigating one.
+	/// </summary>
 	private static unsafe int Protection(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara chara, out string why,
 		bool finalFight)
 	{
@@ -1190,6 +1186,12 @@ public partial class BeastmasterRotation
 	// goes first (Fang of Ice before Fang of Fire).
 	// `savingOnly` (A1219): while an item bonus holds every other damage item back, only one that saves the familiar
 	// (A1012) when its HP are within this loss before the next weave window - the danger its potion goes for (7).
+	/// <summary>
+	/// Chooses the damage item for the player's target: the one that spares the most load, else the most potency. It
+	/// waits while more enemies can come; outside the final fight it needs two hits and at least the worth of the best
+	/// fight ahead. One that saves the familiar goes at once; with savingOnly only that. One laying what it gains from
+	/// goes first.
+	/// </summary>
 	private static unsafe bool DamageItem(InstanceContentCrucibleOfTheUnbroken* crucible, bool finalFight, uint? savingOnly,
 		out int slot, out IBattleChara? target, out string why)
 	{
@@ -1432,6 +1434,11 @@ public partial class BeastmasterRotation
 			}
 		}
 
+		if (FinalFightGoesOn)
+		{
+			return false;
+		}
+
 		var window = (held + 1) * DataCenter.DefaultGCDTotal;
 		if (DataCenter.IsPackTimeToKillKnown)
 		{
@@ -1547,7 +1554,7 @@ public partial class BeastmasterRotation
 		}
 
 		var names = new List<string>();
-		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMItem>(ClientLanguage.English);
+		_ = EnglishSheet.TrySheet<Lumina.Excel.Sheets.XBMItem>(out var sheet);
 		for (var i = 0; i < crucible->Inventory.Length; i++)
 		{
 			var id = crucible->Inventory[i].ItemId;
@@ -1601,7 +1608,7 @@ public partial class BeastmasterRotation
 	private static double? EnemyHpNow()
 	{
 		var pool = 0d;
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat())
 			{
@@ -1722,7 +1729,12 @@ public partial class BeastmasterRotation
 		}
 
 		var potency = 0f;
-		var name = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Name.ToString();
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Action>(actionId, out var action) || CrucibleItems.Count == 0)
+		{
+			return potency;
+		}
+
+		var name = action?.Name.ToString();
 		if (!string.IsNullOrEmpty(name))
 		{
 			foreach (var item in CrucibleItems.Values)
@@ -1743,6 +1755,11 @@ public partial class BeastmasterRotation
 	// to the final one (each with its learned load, else the heaviest measured) and what the player misses now; in the final
 	// fight all of it, once it ends within a GCD for each healing item held (A1011). Of that, the largest item that does
 	// not overheal him; just before the final fight ends, the smallest that brings him to full (A695).
+	/// <summary>
+	/// Returns the slot of a healing item to spare, -1 for none: the largest that does not overheal from what the
+	/// fights ahead do not need, or the smallest to make room for spoils. In the final fight it waits for the end, then
+	/// the smallest that fills him; earlier only where a heavy load or an announced hit threatens, and by the bonus.
+	/// </summary>
 	private static unsafe int SpareHeal(InstanceContentCrucibleOfTheUnbroken* crucible, IBattleChara player, bool finalFight,
 		bool roomOnly, bool keepNoItem, float line, out string why)
 	{
@@ -1845,8 +1862,8 @@ public partial class BeastmasterRotation
 		if (best >= 0)
 		{
 			why = finalFight
-				? $"the final fight ends in {DataCenter.PackTimeToKill:F1} s, it heals {value:P0} of the {missing:P0} you miss - "
-					+ "nothing is worth anything after it"
+				? $"in the final fight, {DataCenter.PackTimeToKill:F1} s before its end by the forecast, it heals {value:P0} of the {missing:P0} you miss - "
+					+ "the fight is about to end, or a hit it has dealt you before would take you below your potion line"
 				: $"it heals {value:P0} of the {missing:P0} you miss, from {spare:P0} healing no fight ahead needs";
 			return best;
 		}
@@ -2056,6 +2073,10 @@ public partial class BeastmasterRotation
 		|| (weight.Dangerous != _protectionPlanWeight.Dangerous ? weight.Dangerous : weight.Weight > _protectionPlanWeight.Weight);
 	private static bool _protectionPlanned;
 
+	/// <summary>
+	/// Returns the first Crucible inventory slot whose item can be used as the given kind, -1 when none can. Skips
+	/// slots the game refused and items that would inflict a status the worn gear does not resist.
+	/// </summary>
 	private static unsafe int FirstOf(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
 	{
 		for (var slot = 0; slot < crucible->Inventory.Length; slot++)
@@ -2069,6 +2090,10 @@ public partial class BeastmasterRotation
 		return -1;
 	}
 
+	/// <summary>
+	/// Returns the Crucible inventory slot with the usable item of the given kind that has the highest value, the first
+	/// of equals; -1 when none can be used.
+	/// </summary>
 	private static unsafe int MostOf(InstanceContentCrucibleOfTheUnbroken* crucible, CrucibleItemKind kind)
 	{
 		var best = -1;
@@ -2087,6 +2112,11 @@ public partial class BeastmasterRotation
 
 	// The share of HP an item restores: a healing item's, or one that heals while a piece of beast gear is carried (A666) - the
 	// gear the run wears, or (A668, the shop's scale) the gear <paramref name="gear"/> it weighs; 0 for any other.
+	/// <summary>
+	/// Returns the share of HP an item restores: a healing item's, the Beast Tonic's own share where the gear wards off
+	/// the status it lays, or that of an item that heals while a piece of beast gear is carried, by the gear worn or
+	/// the gear passed in; 0 for any other.
+	/// </summary>
 	private static float HealShareOf(CrucibleItem item, List<CrucibleGear>? gear = null)
 	{
 		// A973: the Beast Tonic's own share - K8 takes it below the line (rule 1). A673: an untamed one lays a status on you
@@ -2124,6 +2154,11 @@ public partial class BeastmasterRotation
 
 	// An item of kind in slot; asked for a heal, also an item that heals while a piece of beast gear the run wears is carried
 	// (A666: a soul serum with a crimson ribbon restores 50 %), seen as the heal it then is.
+	/// <summary>
+	/// Returns whether slot holds an item of kind, and that item; asked for a heal, also one that heals while a piece
+	/// of beast gear worn is carried, seen as a heal. False for a slot the game refused in this fight and for an item
+	/// whose own status the gear worn does not ward off.
+	/// </summary>
 	private static unsafe bool TryItem(InstanceContentCrucibleOfTheUnbroken* crucible, int slot, CrucibleItemKind kind, out CrucibleItem item)
 	{
 		item = default;

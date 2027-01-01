@@ -47,7 +47,8 @@ Zwei Achsen, und jede Regel steht an genau einer Stelle:
 - **Übrige Konzepte** nach ihrer Frage, ohne Ebene: `04` (Umbau), `05` und `14` (Aktionsabdeckung, Abhängigkeiten,
   Abgleich mit The Balance), `06` (Archiv), `10` (Barriere des Dunkelritters), `12` (Searing Light), `15` und `16`
   (fremde Werkzeuge), `17` (Maschinist), `18` (Einstellungen), `19` (Audit), `20` (diese Ordnung), `24` (Struktur,
-  Kosten und Fehlertoleranz des Codes, Kommentare, Prüfmittel), `26` (Charakterwerte und Materia). `10`, `12` und `17`
+  Kosten und Fehlertoleranz des Codes, Kommentare, Prüfmittel), `26` (Charakterwerte und Materia), `27`
+  (Dokumentation der Funktionen). `10`, `12` und `17`
   sind Einzelfragen je eines Jobs; nach der Regel „steht beim Job“ gehörten sie in `01`. Sie bleiben für sich, weil `01`
   beim Job auf sie verweist und der Gegenstand so an einer Stelle steht; ein Umzug in `01` verschöbe nur die Verweise in
   Code, Konzepten und TODO, ohne dass ein Leser sie leichter fände. Ein neues Konzept dieser Art entsteht nicht
@@ -120,16 +121,23 @@ hat dafür zwei Achsen, Ebenen und Inhalte, und einen Index, der beide zeigt (`R
 - `check_concept_refs.py` hält jeden Code-Kommentar „concept NN, "Titel"" (C#, Prüfskripte) und jeden Verweis
   „Konzept NN, „Titel““ in den Dokumenten unter `docs/` und `.claude/`, in `TODO.md` und `CLAUDE.md` an einem Titel der
   Datei NN: einer Überschrift, einem fetten oder kursiven Absatztitel; ein umbenannter oder umgezogener Abschnitt bricht
-  den Lauf. Ein Verweis mit der Kennung eines Abschnitts („concept 21, K12“, „Konzept 09, D3“, auch in den JSON-Listen der Prüfskripte) gilt, wenn Datei NN die Kennung definiert: am Anfang einer Überschrift, eines Absatztitels, einer Tabellenzeile oder eines Listenpunkts oder in einer Zeile, die die Kennungen eines Abschnitts aufzählt; eine bloße Nennung („*K10: …*“ in einer Annahme) definiert nichts, eine Archivnummer ist kein Abschnitt. Ein Verweis mit dem Dateinamen („`NN-name.md`, „Titel““ oder „`NN-name.md` („Titel“)“) gilt der Datei
+  den Lauf. Ein Verweis mit der Kennung eines Abschnitts („concept 21, K12“, „Konzept 09, D3“, auch in den JSON-Listen
+  der Prüfskripte) gilt, wenn Datei NN die Kennung definiert: am Anfang einer Überschrift, eines Absatztitels, einer
+  Tabellenzeile oder eines Listenpunkts oder in einer Zeile, die die Kennungen eines Abschnitts aufzählt; eine bloße
+  Nennung („*K10: …*“ in einer Annahme) definiert nichts, eine Archivnummer ist kein Abschnitt. Ein Verweis mit dem
+  Dateinamen („`NN-name.md`, „Titel““ oder „`NN-name.md` („Titel“)“) gilt der Datei
   dieses Namens unter `docs/`, auch einem Methodendokument mit derselben Nummer wie ein Konzept. Grund: Beim Umzug der
   Regeln aus Konzept 14 an ihre Ebene (A1149) zeigten Verweise in Konzepten, TODO, Code und Skripten auf Abschnitte,
   die dort nicht mehr standen; die Prüfung fand davon nur die zwei kleingeschriebenen im C#-Code. In Konzept 03 zeigten
-  zwei Verweise mit Dateinamen auf einen Abschnitt von Konzept 25, den es nie gab (A1169). Drei Code-Kommentare und neun Begründungen in `fixed_values.json` nannten K12 als Abschnitt von Konzept 01, nachdem er mit dem Crucible in Konzept 21 gezogen war (A1161).
+  zwei Verweise mit Dateinamen auf einen Abschnitt von Konzept 25, den es nie gab (A1169). Drei Code-Kommentare und neun
+  Begründungen in `fixed_values.json` nannten K12 als Abschnitt von Konzept 01, nachdem er mit dem Crucible in Konzept
+  21 gezogen war (A1161).
 - `check_concept_refs.py` hält ebenso jeden Verweis auf einen TODO-Eintrag („TODO, „<Titel>““, „`TODO.md`: „<Titel>“; „<Titel>““,
   in Code-Kommentaren mit geraden Anführungszeichen) an den Titeln in `TODO.md`. Ein Kommentar im C#-Code, der
   `TODO.md` ohne Titel nennt, bricht den Lauf ebenso: Ihn findet niemand wieder, wenn der Eintrag schließt. Grund: Schließt
   ein Loop einen Eintrag, nennt sonst eine Konzeptstelle offen, was gebaut ist; am 24.12.2026 standen so acht
-  Verweise in fünf Konzepten, zwei davon neben Regeln, die dem gebauten Stand widersprachen (A1532).
+  Verweise in fünf Konzepten, zwei davon neben Regeln, die dem gebauten Stand widersprachen (A1532). Die Übersicht der Prüfskripte (`.github/scripts/audit/README.md`) hält die Prüfung mit, samt Verweisen in geraden Anführungszeichen (A1884):
+  Dort galt ein längst geschlossener Punkt noch als offen.
 - Wohin eine neue Regel gehört, sagt `.claude/rules/konzepte.md` nach dieser Ordnung; ein neues Konzept steht im selben
   Zug im Index.
 

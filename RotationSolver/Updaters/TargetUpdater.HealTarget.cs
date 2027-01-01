@@ -47,7 +47,7 @@ internal static partial class TargetUpdater
 		{
 			bool kills = false, turnsWorse = false, holds = false, isListed = false, any = false;
 			var killsIn = float.MaxValue;
-			var attackedTank = person.IsJobCategory(JobRole.Tank) && TankSwapWatch.AnyAttacking(person);
+			var attackedTank = person.IsJobCategory(JobRole.Tank) && DataCenter.AnyEnemyAttacks(person.GameObjectId);
 			foreach (ref readonly var status in person.GetStatuses())
 			{
 				if (!StatusHelper.CanDispel(status, minRemaining))
@@ -131,6 +131,10 @@ internal static partial class TargetUpdater
 		return nothingAsked ? listed ?? worse ?? held ?? other : null;
 	}
 
+	/// <summary>
+	/// Writes one trace line when an enemy is left out of the targets for its spikes, once per enemy until no spiked
+	/// enemy is left in reach.
+	/// </summary>
 	private static void TraceSpiked(IBattleChara enemy)
 	{
 		if (!_spikedTraced.Add(enemy.GameObjectId))
@@ -147,6 +151,10 @@ internal static partial class TargetUpdater
 	}
 
 	// A1335: Provoke and an interrupt deal no damage, so they also take the enemies spikes keep out of the hostile list.
+	/// <summary>
+	/// Adds every enemy of the first list that satisfies the predicate to the second list, without clearing it; an
+	/// enemy whose check throws is logged and skipped, and a missing first list adds nothing.
+	/// </summary>
 	private static void CollectTargets(List<IBattleChara>? from, List<IBattleChara> into, Func<IBattleChara, bool> predicate)
 	{
 		if (from == null)

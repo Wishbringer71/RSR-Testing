@@ -15,11 +15,9 @@ internal static partial class BossModMove
 	private static bool _ownGoalLingers;
 
 	/// <summary>
-	/// BossMod's AI has walked the player in this fight. BossMod only says whether its AI has a target right now
-	/// (<c>AI.IsNavigating</c>), and only an enabled AI has one; between two targets it says no. Read alone, the positional
-	/// move opened in every such gap and closed 20 to 50 ms later. Once seen, it counts until
-	/// the fight ends. A goal the AI has while one of RSR's presets is BossMod's active one is RSR's: from BossModReborn
-	/// 7.5.8.16 the AI runs presets and switches itself on for one (concept 03, A1054).
+	/// Tells whether BossMod's AI walks the player. With BossMod's presets: once its AI had a target of its own in this
+	/// fight, not one of RSR's preset, true until the fight ends; out of combat only while it has one. Without presets:
+	/// true while its AI is on and RSR did not switch it on, whether it has walked or not.
 	/// </summary>
 	internal static bool AiWalks()
 	{
@@ -44,6 +42,11 @@ internal static partial class BossModMove
 	}
 
 	// Asked of BossMod, not of RSR's flags: up to 7.5.8.15 an enabled AI puts its own preset in place once it has a goal.
+	/// <summary>
+	/// Tells whether the active BossMod preset is one of RSR's. Only asks BossMod while PositionalMove or
+	/// DeathCounterMove is active, since an enabled AI may put its own preset in place; false otherwise and without
+	/// BossMod's presets.
+	/// </summary>
 	private static bool OwnPresetRuns()
 	{
 		return BossModIpc.HasPresets && (PositionalMove.Active || DeathCounterMove.Active)
@@ -51,10 +54,9 @@ internal static partial class BossModMove
 	}
 
 	/// <summary>
-	/// Switches RSR's <paramref name="preset"/> off while it is BossMod's active one. From BossModReborn 7.5.8.16 clearing
-	/// also lifts BossMod's plan suspension, which it sets at the player's death in combat so its plan does not kill him
-	/// right after a raise; one set while RSR's preset ran is set again (concept 03, A1054). Up to 7.5.8.15 the force
-	/// disable replaces RSR's preset, and nothing is cleared.
+	/// Ends RSR's hold on BossMod: gives the AI back where RSR had switched it on for preset, else switches preset off
+	/// while it is BossMod's active one. A plan suspension BossMod set while the preset ran is set again if clearing
+	/// lifted it; a force disable that replaced the preset is left alone.
 	/// </summary>
 	internal static void Clear(string preset, string move)
 	{
@@ -79,7 +81,10 @@ internal static partial class BossModMove
 		}
 	}
 
-	/// <summary>Movement is paused in BossMod's settings, by the player or another plugin: its AI would not walk.</summary>
+	/// <summary>
+	/// Tells whether movement is paused in BossMod's settings, by the player or another plugin, so its AI would not
+	/// walk. Asked only of a BossMod without presets; always false for one with presets, paused or not.
+	/// </summary>
 	internal static bool MovementPaused => !BossModIpc.HasPresets && BMRInfo_IPCSubscriber.AiIsMovementPaused?.Invoke() == true;
 
 	/// <summary>

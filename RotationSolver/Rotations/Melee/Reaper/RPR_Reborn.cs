@@ -136,8 +136,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		// so it gives way when the party is in danger (A409).
 		if (EnoughWeaveTime
 			&& !HoldAreaDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}
@@ -163,8 +162,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		// gives way when the reaper or a tank is in the critical class (A409).
 		if (EnoughWeaveTime
 			&& !HoldSingleDefenseForDamage(GluttonyPvE.CanUse(out _, skipAoeCheck: true) || EnshroudPvE.CanUse(out _), ResourceSlotHoldRule)
-			&& ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& SustainMitigationDebuff(FeintPvE, out act))
 		{
 			return true;
 		}
@@ -225,7 +223,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		var YesEnshroudPooling = PoolingOn && Shroud >= 50 && (BurstEnshroud || OffBurstEnshroud);
 		var HasIdealHostBool = HasIdealHost;
 		var ArcaneGate = !PoolingOn || HasEnshrouded || Shroud < 50
-		|| HasExecutioner || HasSoulReaver;
+		|| HasExecutioner || HasSoulReaver || !Presses(EnshroudPvE);
 
 
 
@@ -265,7 +263,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && Shroud < 90)
+		if ((!Presses(PlentifulHarvestPvE) || !HasImmortalSacrifice || HasBloodsownCircleSelf) && !(PoolingOn && HasArcaneCircle && IsLastGCD(true, CommunioPvE)) && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasIdealHost && !ShroudKeptForEnshroud(90))
 		{
 			if (GluttonyPvE.CanUse(out act, skipAoeCheck: true))
 			{
@@ -273,9 +271,9 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && Shroud < 100 && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
+		if (!HasBloodsownCircleSelf && (!HasPerfectioParata || !ShouldUsePerfectio()) && !HasExecutioner && !HasImmortalSacrifice && !HasIdealHost && !ShroudKeptForEnshroud(100) && (!GluttonyPvE.Cooldown.WillHaveOneChargeGCD(4) || !Presses(GluttonyPvE) || Soul == 100 || (Shroud == 40 && ArcaneCircleSoon)))
 		{
-			if (GrimSwathePvE.CanUse(out act))
+			if (GrimSwathePvE.CanUse(out act) && (AreaWorthOver(GrimSwathePvE, BloodStalkPvE) || !BloodStalkPvE.CanUse(out _)))
 			{
 				return true;
 			}
@@ -315,7 +313,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 		{
 			if (HasExecutioner)
 			{
-				if (ExecutionersGuillotinePvE.CanUse(out act))
+				if (ExecutionersGuillotinePvE.CanUse(out act) && AreaReapPays(ExecutionersGuillotinePvE, ExecutionersGallowsPvE, ExecutionersGibbetPvE))
 				{
 					return true;
 				}
@@ -408,7 +406,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
-		if (RefreshDDBeforeArcaneCircle
+		if (RefreshDDBeforeArcaneCircle && Presses(ArcaneCirclePvE, inBurst: true)
 		&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(4)
 		&& (AttackTarget?.WillStatusEnd(27, true, StatusID.DeathsDesign) ?? false)
 		&& ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
@@ -486,18 +484,17 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 			if (LemureShroud == 1)
 			{
-				if (CommunioPvE.EnoughLevel)
+				if (!IsMoving && CommunioPvE.CanUse(out act, skipAoeCheck: true))
 				{
-					if (!IsMoving && CommunioPvE.CanUse(out act, skipAoeCheck: true))
+					return true;
+				}
+
+				if (CommunioStillComes)
+				{
+					// The last shroud stays for Communio (concept 01, "Communio beim letzten Lemuren-Stapel", A1756).
+					if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: true))
 					{
 						return true;
-					}
-					else
-					{
-						if (ShadowOfDeathPvE.CanUse(out act, skipStatusProvideCheck: IsMoving))
-						{
-							return true;
-						}
 					}
 				}
 				else
@@ -542,7 +539,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 
 		if (HasSoulReaver)
 		{
-			if (GuillotinePvE.CanUse(out act))
+			if (GuillotinePvE.CanUse(out act) && AreaReapPays(GuillotinePvE, GallowsPvE, GibbetPvE))
 			{
 				return true;
 			}
@@ -625,12 +622,18 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			return true;
 		}
 
+		// On more than one enemy it beats every step of the combo, which it does not break (concept 01, "Soulsow in der Pause").
+		if (!HasExecutioner && HarvestMoonGoes(onSeveral: true, out act))
+		{
+			return true;
+		}
+
 		if (NightmareScythePvE.CanUse(out act))
 		{
 			return true;
 		}
 
-		if (SpinningScythePvE.CanUse(out act))
+		if ((HasExecutioner || !FinishesComboFirst(SpinningScythePvE, InfernalSlicePvE)) && SpinningScythePvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -653,11 +656,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 			}
 		}
 
-		// A743 (concept 14, "Schnitter"): Death's Design is asked for only in melee reach. Out of it Harvest Moon is the
-		// ranged GCD of a Reaper who has to keep away, and holding it for a debuff he cannot apply from there loses it.
-		if (InCombat && !HasSoulReaver && HarvestMoonPvE.CanUse(out act, skipAoeCheck: true)
-			&& (!HarvestMoonNeedsDD || (HarvestMoonPvE.Target.Target?.HasStatus(true, StatusID.DeathsDesign) ?? false)
-				|| (HarvestMoonPvE.Target.Target is { } moonTarget && moonTarget.DistanceToPlayer() > ShadowOfDeathPvE.Info.Range)))
+		if (HarvestMoonGoes(onSeveral: false, out act))
 		{
 			return true;
 		}
@@ -704,7 +703,7 @@ public sealed partial class RPR_Reborn : ReaperRotation
 	private static bool IsPartyMedicated => StatusHelper.AnyPartyMemberHasStatus(false, StatusID.Medicated);
 
 	private bool ArcaneCircleSoon =>
-	!HasArcaneCircle
+	!HasArcaneCircle && Presses(ArcaneCirclePvE, inBurst: true)
 	&& ArcaneCirclePvE.Cooldown.WillHaveOneCharge(EnshroudArcaneCircleWindow + 9f);
 
 	private bool ShouldUsePerfectio()

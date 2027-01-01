@@ -3,7 +3,7 @@ namespace RotationSolver.Engine.Helpers;
 /// <summary>
 /// The own damage buffs that open a window (<c>ActionBasicInfo.IsOwnDamageWindow</c>) of the running rotation, for the
 /// questions about the time beyond the next GCD: does one run, does one still come before the target falls (concept 03,
-/// "K1, erster Schritt – Grundlagen" and "K2 – Kampfende: Grundlagen", A1466, A1467). Game thread.
+/// "K1 – Pausen: Grundlagen" and "K2 – Kampfende: Grundlagen", A1466, A1467). Game thread.
 /// </summary>
 internal static class OwnWindows
 {

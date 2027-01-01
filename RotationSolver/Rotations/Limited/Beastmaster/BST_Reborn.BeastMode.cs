@@ -16,18 +16,55 @@ public sealed partial class BST_Reborn
 				return false;
 			}
 
-			if (HitAnnouncedOn(player) || EnemyAttacks(player) || DataCenter.AreaHitReachesPlayer)
+			if (HitAnnouncedOn(player) || DataCenter.AnyEnemyAttacks(player.GameObjectId) || DataCenter.AreaHitReachesPlayer)
 			{
 				return true;
 			}
 
-			var borrowDue = HasOneWithNature && ActiveBattlehorn != 0
-				&& EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Borrow;
-			return (borrowDue || StatusHelper.PlayerStatusTime(true, StatusID.BeastKinship, StatusID.BeastKinship_4644)
-					<= DefensiveValues.DurationOf((uint)ActionID.BeastskinPvE))
+			return KinshipGoesWithin(DefensiveValues.DurationOf((uint)ActionID.BeastskinPvE), StatusID.BeastKinship, StatusID.BeastKinship_4644)
 				&& CanStrikeNow;
 		}
 	}
+
+	// A1766: Seedsower reaches only who stands around you and lies 60 s of its 90 s recast, so while an enemy in the fight is
+	// still outside it waits until one has stayed inside for a GCD - a pack running at you is there by then, a ranged
+	// enemy that never comes holds nothing up - or until its kinship is about to go.
+	private bool SeedsowerReaches
+	{
+		get
+		{
+			if (KinshipGoesWithin(DataCenter.DefaultGCDTotal, StatusID.SeedKinship, StatusID.SeedKinship_4647))
+			{
+				return true;
+			}
+
+			var reach = SeedsowerPvE.Info.EffectRange;
+			foreach (var enemy in DataCenter.AllHostileTargets)
+			{
+				if (enemy is { IsDead: false } && enemy.IsEngaged() && enemy.DistanceToPlayer() > reach)
+				{
+					return DamageAreaSettled(SeedsowerPvE);
+				}
+			}
+
+			return true;
+		}
+	}
+
+	// Whether the kinship whose Beast Mode action waits is lost within `seconds`: it ends, or the next Borrow is due, which
+	// replaces it.
+	private bool KinshipGoesWithin(float seconds, params StatusID[] kinship)
+	{
+		return (HasOneWithNature && ActiveBattlehorn != 0
+				&& EffectiveNature((HornOrder)ActiveBattlehorn) == OneWithNatureOrder.Borrow)
+			|| StatusHelper.PlayerStatusTime(true, kinship) <= seconds;
+	}
+
+	// W4 (A1747): Soul Crush stays for the cast to interrupt while an enemy fights whose kind casts interruptibly - used as
+	// damage shortly before, the board's only interrupt is on its 30 s recast. Not once the kinship goes anyway, nor with
+	// interrupts switched off.
+	private bool SoulCrushKept => Service.Config.InterruptibleMoreCheck && CrucibleBoard.InterruptibleCasterFights
+		&& !KinshipGoesWithin(DataCenter.DefaultGCDTotal, StatusID.SoulKinship, StatusID.SoulKinship_4650);
 
 	// A1238: Scaleskin's barrier takes magic only and stands 15 s on a 90 s recast, so it goes once magic reaches you: a
 	// magic cast aimed at you or whose area reaches you, or an enemy attacking you whose kind has hit you with magic in this
@@ -58,7 +95,7 @@ public sealed partial class BST_Reborn
 				}
 			}
 
-			foreach (var hostile in DataCenter.AllHostileTargets)
+			foreach (var hostile in DataCenter.LivingEnemies)
 			{
 				if (hostile != null && !hostile.IsDead && hostile.TargetObjectId == player.GameObjectId
 					&& HitBurst.HitsPlayerWithMagic(hostile))

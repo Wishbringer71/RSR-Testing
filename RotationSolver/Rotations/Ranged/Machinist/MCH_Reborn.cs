@@ -179,8 +179,7 @@ public sealed partial class MCH_Reborn : MachinistRotation
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
 			&& !HoldAreaDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
-			&& BMRShouldRefreshBefore(BMRRaidwideIn, TacticianPvE)
-			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(TacticianPvE, BMRRaidwideIn, out act))
 		{
 			return true;
 		}
@@ -220,8 +219,7 @@ public sealed partial class MCH_Reborn : MachinistRotation
 	{
 		if ((!MultiTact || (MultiTact && NumberOfAllHostilesInMaxRange > 1))
 			&& !HoldSingleDefenseForDamage(IsOverheated || BurstWeaveSlotContested, "Machinist: Overheat or burst weave slot")
-			&& BMRShouldRefreshBefore(BMRTankbusterIn, TacticianPvE)
-			&& TacticianPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(TacticianPvE, DataCenter.BMRTankbusterTakenOnPlayerIn, out act))
 		{
 			return true;
 		}
@@ -251,6 +249,11 @@ public sealed partial class MCH_Reborn : MachinistRotation
 	// Logic for using attack abilities outside of GCD, focusing on burst windows and cooldown management.
 	protected override bool AttackAbility(IAction nextGCD, out IAction? act)
 	{
+		if (DetonatorDue && DetonatorPvE.CanUse(out act))
+		{
+			return true;
+		}
+
 		if (FullMetalFieldPvE.EnoughLevel && HasFullMetalMachinist && IsLastAction(false, WildfirePvE))
 		{
 			return base.AttackAbility(nextGCD, out act);
@@ -491,10 +494,10 @@ public sealed partial class MCH_Reborn : MachinistRotation
 			return base.GeneralGCD(out act);
 		}
 
-		// Drill AOE
-		if ((BioMove || (!IsMoving && !BioMove)) && BioblasterPvE.CanUse(out act, usedUp: true))
+		// Drill AOE, behind the tools that bring more on a pack
+		if ((BioMove || (!IsMoving && !BioMove)) && BioblasterPvE.CanUse(out _, usedUp: true))
 		{
-			return true;
+			return ToolOnPack(out act);
 		}
 
 		// ST Big GCDs
@@ -564,7 +567,8 @@ public sealed partial class MCH_Reborn : MachinistRotation
 		}
 
 		// 1 AOE
-		if (!IsOverheated)
+		if (!IsOverheated && !FinishesComboFirst(ScattergunPvE.EnoughLevel ? ScattergunPvE : SpreadShotPvE,
+			HeatedCleanShotPvE.EnoughLevel ? HeatedCleanShotPvE : CleanShotPvE))
 		{
 			if (ScattergunPvE.EnoughLevel)
 			{
@@ -720,7 +724,7 @@ public sealed partial class MCH_Reborn : MachinistRotation
 			return false;
 		}
 
-		// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): once the Battery is seen to stay between fights,
+		// Concept 01, "Die Automaton Queen auf einer fallenden Gruppe" (A591): once the Battery is seen to stay between fights,
 		// the queen keeps her action's time-to-kill lock against the time until the pack falls, and waits out a
 		// predicted pause within it - her Battery then pays in full in the next fight. While that is unknown, she comes
 		// as before: a part beats none.

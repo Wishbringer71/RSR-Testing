@@ -1,6 +1,6 @@
 # BRD — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BardRotation`
 - Rotation: `RotationSolver/Rotations/Ranged/Bard/BRD_Reborn.cs`
@@ -94,7 +94,7 @@ direkt: 39 · ungenutzt: 2
 | Battle Voice | Regel prüft | Mage's Ballad |
 | Battle Voice | Regel prüft | Radiant Finale |
 | Battle Voice | Regel prüft | Raging Strikes |
-| Bloodletter | Regel sperrt vorher | Battle Voice |
+| Blast Arrow | Regel sperrt vorher | Iron Jaws |
 | Bloodletter | Regel sperrt vorher | Empyreal Arrow |
 | Bloodletter | Regel sperrt vorher | Radiant Finale |
 | Burst Shot | Regel sperrt vorher | Barrage |
@@ -104,10 +104,8 @@ direkt: 39 · ungenutzt: 2
 | Burst Shot | Regel sperrt vorher | Venomous Bite |
 | Burst Shot | Regel sperrt vorher | Windbite |
 | Caustic Bite | Regel sperrt vorher | Barrage |
+| Caustic Bite | Regel sperrt vorher | Iron Jaws |
 | Caustic Bite | Regel sperrt vorher | Stormbite |
-| Empyreal Arrow | Regel sperrt vorher | Battle Voice |
-| Empyreal Arrow | Regel sperrt vorher | Radiant Finale |
-| Heartbreak Shot | Regel sperrt vorher | Battle Voice |
 | Heartbreak Shot | Regel prüft | Bloodletter |
 | Heartbreak Shot | Regel sperrt vorher | Empyreal Arrow |
 | Heartbreak Shot | Regel sperrt vorher | Radiant Finale |
@@ -117,37 +115,12 @@ direkt: 39 · ungenutzt: 2
 | Heavy Shot | Regel sperrt vorher | Stormbite |
 | Heavy Shot | Regel sperrt vorher | Venomous Bite |
 | Heavy Shot | Regel sperrt vorher | Windbite |
-| Ladonsbite | Regel sperrt vorher | Army's Paeon |
 | Ladonsbite | Regel sperrt vorher | Barrage |
-| Ladonsbite | Regel sperrt vorher | Battle Voice |
-| Ladonsbite | Regel sperrt vorher | Caustic Bite |
-| Ladonsbite | Regel sperrt vorher | Empyreal Arrow |
 | Ladonsbite | Regel sperrt vorher | Iron Jaws |
-| Ladonsbite | Regel sperrt vorher | Mage's Ballad |
 | Ladonsbite | Regel sperrt vorher | Quick Nock |
-| Ladonsbite | Regel sperrt vorher | Radiant Finale |
-| Ladonsbite | Regel sperrt vorher | Stormbite |
-| Ladonsbite | Regel sperrt vorher | Straight Shot |
-| Ladonsbite | Regel sperrt vorher | the Wanderer's Minuet |
-| Ladonsbite | Regel sperrt vorher | the Warden's Paean |
-| Ladonsbite | Regel sperrt vorher | Venomous Bite |
-| Ladonsbite | Regel sperrt vorher | Windbite |
-| Pitch Perfect | Regel sperrt vorher | Battle Voice |
-| Pitch Perfect | Regel sperrt vorher | Radiant Finale |
-| Quick Nock | Regel sperrt vorher | Army's Paeon |
 | Quick Nock | Regel sperrt vorher | Barrage |
-| Quick Nock | Regel sperrt vorher | Battle Voice |
-| Quick Nock | Regel sperrt vorher | Caustic Bite |
-| Quick Nock | Regel sperrt vorher | Empyreal Arrow |
 | Quick Nock | Regel sperrt vorher | Iron Jaws |
-| Quick Nock | Regel sperrt vorher | Mage's Ballad |
-| Quick Nock | Regel sperrt vorher | Radiant Finale |
-| Quick Nock | Regel sperrt vorher | Stormbite |
-| Quick Nock | Regel sperrt vorher | Straight Shot |
-| Quick Nock | Regel sperrt vorher | the Wanderer's Minuet |
-| Quick Nock | Regel sperrt vorher | the Warden's Paean |
-| Quick Nock | Regel sperrt vorher | Venomous Bite |
-| Quick Nock | Regel sperrt vorher | Windbite |
+| Radiant Encore | Regel sperrt vorher | Iron Jaws |
 | Radiant Encore | StatusNeed RadiantEncoreReady | Radiant Finale |
 | Radiant Finale | Regel prüft | Battle Voice |
 | Radiant Finale | Regel prüft | Mage's Ballad |
@@ -158,7 +131,6 @@ direkt: 39 · ungenutzt: 2
 | Raging Strikes | Regel prüft | Radiant Finale |
 | Raging Strikes | Regel prüft | Straight Shot |
 | Raging Strikes | Regel prüft | Wide Volley |
-| Rain of Death | Regel sperrt vorher | Battle Voice |
 | Rain of Death | Regel prüft | Bloodletter |
 | Rain of Death | Regel sperrt vorher | Empyreal Arrow |
 | Rain of Death | Regel sperrt vorher | Radiant Finale |
@@ -177,22 +149,24 @@ direkt: 39 · ungenutzt: 2
 | Refulgent Arrow | Regel sperrt vorher | Venomous Bite |
 | Refulgent Arrow | Regel sperrt vorher | Windbite |
 | Resonant Arrow | StatusNeed ResonantArrowReady | Barrage |
+| Resonant Arrow | Regel sperrt vorher | Iron Jaws |
 | Shadowbite | Regel sperrt vorher | Barrage |
 | Shadowbite | StatusNeed Barrage | Barrage |
 | Shadowbite | StatusNeed HawksEye_3861 | Burst Shot |
 | Shadowbite | StatusNeed HawksEye_3861 | Caustic Bite |
 | Shadowbite | StatusNeed HawksEye_3861 | Heavy Shot |
+| Shadowbite | Regel sperrt vorher | Iron Jaws |
 | Shadowbite | StatusNeed HawksEye_3861 | Iron Jaws |
 | Shadowbite | StatusNeed HawksEye_3861 | Ladonsbite |
 | Shadowbite | StatusNeed HawksEye_3861 | Quick Nock |
 | Shadowbite | StatusNeed HawksEye_3861 | Stormbite |
 | Sidewinder | Regel prüft | Battle Voice |
-| Sidewinder | Regel sperrt vorher | Battle Voice |
 | Sidewinder | Regel sperrt vorher | Empyreal Arrow |
 | Sidewinder | Regel prüft | Radiant Finale |
 | Sidewinder | Regel sperrt vorher | Radiant Finale |
 | Sidewinder | Regel prüft | Raging Strikes |
 | Stormbite | Regel sperrt vorher | Barrage |
+| Stormbite | Regel sperrt vorher | Iron Jaws |
 | Straight Shot | Regel sperrt vorher | Barrage |
 | Straight Shot | StatusNeed Barrage | Barrage |
 | Straight Shot | StatusNeed HawksEye_3861 | Burst Shot |
@@ -219,12 +193,14 @@ direkt: 39 · ungenutzt: 2
 | Wide Volley | StatusNeed HawksEye_3861 | Burst Shot |
 | Wide Volley | StatusNeed HawksEye_3861 | Caustic Bite |
 | Wide Volley | StatusNeed HawksEye_3861 | Heavy Shot |
+| Wide Volley | Regel sperrt vorher | Iron Jaws |
 | Wide Volley | StatusNeed HawksEye_3861 | Iron Jaws |
 | Wide Volley | StatusNeed HawksEye_3861 | Ladonsbite |
 | Wide Volley | StatusNeed HawksEye_3861 | Quick Nock |
 | Wide Volley | StatusNeed HawksEye_3861 | Stormbite |
 | Windbite | Regel sperrt vorher | Barrage |
 | Windbite | Regel sperrt vorher | Caustic Bite |
+| Windbite | Regel sperrt vorher | Iron Jaws |
 | Windbite | Regel prüft | Stormbite |
 | Windbite | Regel sperrt vorher | Stormbite |
 

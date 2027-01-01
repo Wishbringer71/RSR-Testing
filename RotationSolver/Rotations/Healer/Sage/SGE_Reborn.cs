@@ -283,15 +283,9 @@ public sealed partial class SGE_Reborn : SageRotation
 			}
 		}
 
-		if (Addersgall <= 1)
+		if (Addersgall <= 1 && PanhaimaForParty(out act))
 		{
-			if (!MultiHitRestrict || MultiHitAhead(PanhaimaOnSeries, PanhaimaBeforeDanger))
-			{
-				if (PanhaimaPvE.CanUse(out act))
-				{
-					return true;
-				}
-			}
+			return true;
 		}
 
 		if (KeracholePvE.CanUse(out act))
@@ -304,18 +298,22 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
+		// Whatever the Addersgall: Panhaima costs none, and with the two above on their recast it is what is left (A1851).
+		if (PanhaimaForParty(out act))
+		{
+			return true;
+		}
+
 		return base.DefenseAreaAbility(nextGCD, out act);
 	}
 
 	[RotationDesc(ActionID.HaimaPvE, ActionID.TaurocholePvE, ActionID.PanhaimaPvE, ActionID.KeracholePvE, ActionID.HolosPvE)]
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (Addersgall <= 1)
+		// Whatever the Addersgall: Haima costs none (concept 08, "Die Einzelabwehr des Weisen", A1828).
+		if (HaimaPvE.CanUse(out act))
 		{
-			if (HaimaPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (TaurocholePvE.CanUse(out act) && TaurocholePvE.Target.Target.GetForecastHealthRatio(true) < TaurocholeHeal)
@@ -323,20 +321,23 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (Addersgall <= 1)
+		if (Addersgall <= 1 && !TriggerInEffect(HaimaPvE) && PanhaimaPvE.CanUse(out act))
 		{
-			if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
-		if ((!Presses(TaurocholePvE) || TaurocholePvE.Cooldown.ElapsedAfter(20)) && KeracholePvE.CanUse(out act))
+		// The two do not stack. A Taurochole that is ready and did not go above is not coming for this hit.
+		if (!TriggerInEffect(TaurocholePvE) && KeracholePvE.CanUse(out act))
 		{
 			return true;
 		}
 
 		if (HolosPvE.CanUse(out act))
+		{
+			return true;
+		}
+
+		if (!TriggerInEffect(HaimaPvE) && PanhaimaPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -481,7 +482,7 @@ public sealed partial class SGE_Reborn : SageRotation
 					return true;
 				}
 
-				if ((!Presses(HaimaPvE) || HaimaPvE.Cooldown.ElapsedAfter(20)) && PanhaimaPvE.CanUse(out act))
+				if (!TriggerInEffect(HaimaPvE) && PanhaimaPvE.CanUse(out act))
 				{
 					return true;
 				}
@@ -499,7 +500,7 @@ public sealed partial class SGE_Reborn : SageRotation
 		// them liberally even if not necessarily needed". Kept while nobody is hurt and the MP is full, and until an
 		// announced area hit has landed (concept 01, "Druochole bei drei Stapeln Addersgall").
 		if (InCombat && Addersgall >= 3 && !HealForResourceWaitsForAreaHit(false)
-			&& (DruocholePvE.CanUse(out act)
+			&& (KeracholeForFullGauge(out act) || DruocholePvE.CanUse(out act)
 				|| (Player is { } sage && sage.CurrentMp < sage.MaxMp && DruocholePvE.CanUse(out act, targetOverride: TargetType.Self))))
 		{
 			return true;
@@ -876,7 +877,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (_EukrasiaActionAim == null && PrognosisPvE.CanUse(out act))
+		if (!HealWaitsForEukrasia && PrognosisPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -892,7 +893,8 @@ public sealed partial class SGE_Reborn : SageRotation
 			return base.HealSingleGCD(out act);
 		}
 
-		if (HasEukrasia && EukrasiaActionHeal && EukrasianDiagnosisPvE.CanUse(out act))
+		// With Eukrasia up it is the instant heal for a member about to die; the damage over time follows (A1781).
+		if (HasEukrasia && (EukrasiaActionHeal || IBaseAction.CriticalHealTargets != null) && EukrasianDiagnosisPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -902,7 +904,7 @@ public sealed partial class SGE_Reborn : SageRotation
 			return true;
 		}
 
-		if (_EukrasiaActionAim == null && DiagnosisPvE.CanUse(out act))
+		if (!HealWaitsForEukrasia && DiagnosisPvE.CanUse(out act))
 		{
 			return true;
 		}

@@ -131,7 +131,7 @@ internal static partial class DataCenter
 	public static float BMRNextRaidwideIn { get; set; } = float.MaxValue;
 
 	/// <summary>
-	/// Which BossModReborn endpoint gave <see cref="BMRNextRaidwideIn"/>: "timeline", "hints" or "generic".
+	/// Which BossModReborn endpoint gave <see cref="BMRNextRaidwideIn"/>: "timeline" or "hints".
 	/// For the trace: only "hints" carries a list of whom the raidwide hits.
 	/// </summary>
 	public static string BMRNextRaidwideSource { get; set; } = string.Empty;
@@ -228,7 +228,7 @@ internal static partial class DataCenter
 		for (var i = 0; i < actions.Count; i++)
 		{
 			var action = actions[i];
-			if (action.ActionId == actionId && action.ActivationIn <= 0f && action.WindowEndIn > 0f)
+			if (action.ActionType == 1 && action.ActionId == actionId && action.ActivationIn <= 0f && action.WindowEndIn > 0f)
 			{
 				if (Service.Config.InDebug)
 				{
@@ -305,8 +305,12 @@ internal static partial class DataCenter
 		BMRNextVulnerableEndIn = float.MaxValue;
 		BMRNextDamageIn = float.MaxValue;
 		BMRNextDamageType = PredictedDamageType.None;
-		BMRNextDamagePlayers = 0;
-		BMRNextDamageHitsPlayer = false;
+		BMRHits.Clear();
+		BMRTargets.Clear();
+		BMRDirections.Clear();
+		BMRSpotActivation = null;
+		BMROutsideArena = false;
+		BMRNaviLeeway = null;
 		BMRSpecialModeIn = float.MaxValue;
 		BMRSpecialModeType = SpecialMode.Normal;
 		BMRForceCancelCast = false;

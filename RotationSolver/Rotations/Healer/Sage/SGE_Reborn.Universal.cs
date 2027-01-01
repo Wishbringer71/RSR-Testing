@@ -20,6 +20,23 @@ public sealed partial class SGE_Reborn : SageRotation
 
 	protected override bool BurstMedicineWindow => GroupBurstWindow;
 
+	/// <summary>Panhaima in the area defence, where its limit to several hits allows it.</summary>
+	private bool PanhaimaForParty(out IAction? act)
+	{
+		act = null;
+		return (!MultiHitRestrict || MultiHitAhead(PanhaimaOnSeries, PanhaimaBeforeDanger)) && PanhaimaPvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Whether Diagnosis and Prognosis wait for the action Eukrasia is meant for: only for a barrier, which takes as long
+	/// together with Eukrasia as one of them and keeps more, and not while a member of the critical class is healed - the
+	/// barrier goes to somebody else. A damage over time that is due waits for the heal, as with every healer (concept 01,
+	/// "Eine Heilung wartet nicht auf einen fälligen DoT", A1781).
+	/// </summary>
+	private bool HealWaitsForEukrasia => IBaseAction.CriticalHealTargets == null
+		&& (_EukrasiaActionAim == EukrasianDiagnosisPvE || _EukrasiaActionAim == EukrasianPrognosisPvE
+			|| _EukrasiaActionAim == EukrasianPrognosisIiPvE);
+
 	/// <summary>No GCD method spends the Swiftcast kept for a raise, while the option for it is on.</summary>
 	private bool SwiftRaisePending => SwiftLogic && RunningSwiftKeptForRaise;
 
@@ -32,9 +49,17 @@ public sealed partial class SGE_Reborn : SageRotation
 	private bool _eukrasiaDotWhileCastBlocked;
 
 	// The Eukrasian Dosis and Dosis of the current level, and whether putting the dosis on again now pays (A603).
+	/// <summary>
+	/// Returns the Eukrasian Dosis of the current level: Eukrasian Dosis III, II or the first one, whichever is the
+	/// highest learned.
+	/// </summary>
 	private IBaseAction EukrasianDosisAtLevel => EukrasianDosisIiiPvE.EnoughLevel ? EukrasianDosisIiiPvE
 		: EukrasianDosisIiPvE.EnoughLevel ? EukrasianDosisIiPvE : EukrasianDosisPvE;
 
+	/// <summary>
+	/// Returns whether renewing the level's Eukrasian Dosis before it is due pays now, because no spell with a cast
+	/// time can start.
+	/// </summary>
 	private bool DosisWhileCastBlocked()
 	{
 		var dosis = EukrasianDosisAtLevel;

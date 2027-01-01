@@ -23,12 +23,12 @@ namespace RotationSolver.Engine.State;
 
 internal static partial class DataCenter
 {
+	// Concept 03, "Gegner, die keine Fläche treffen darf" (A833). A training dummy pulls nothing: an area that grazes the next
+	// one in a row stays an attack on the chosen target (A923).
 	/// <summary>
-	/// Concept 03 (A833): whether <paramref name="enemy"/> is not fighting yet - it holds no target and its figure is not in
-	/// combat (a fighting enemy can hold no target for a moment, casting at the ground or between phases).
+	/// True while the enemy is not fighting yet: it holds no target and its figure is not in combat (a fighting enemy
+	/// can hold no target for a moment, casting at the ground or between phases). Never true for a training dummy.
 	/// </summary>
-	// A923: a training dummy never fights and pulls nothing - an area that grazes the next one in a row stays an attack on
-	// the chosen target.
 	internal static bool NotFightingYet(IBattleChara enemy) => enemy.TargetObject == null && !enemy.InCombat() && !enemy.IsDummy();
 
 	/// <summary>
@@ -82,10 +82,27 @@ internal static partial class DataCenter
 	public static List<IBattleChara> CastingEnemies { get; } = [];
 
 	/// <summary>
+	/// Whether any enemy casting now, an untargetable helper included, meets the condition: a boss often only shows the cast
+	/// while a helper's, up to a second longer, brings the gaze or the hit (concept 13, the stop list, A1833).
+	/// </summary>
+	private static bool AnyCasting(Func<IBattleChara, bool> predicate)
+	{
+		foreach (var caster in CastingEnemies)
+		{
+			if (caster.IsValid() && predicate(caster))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
 	/// Whether the player stands above the level the current content syncs to - an unrestricted party in older content.
 	/// A hit taken there is a smaller share than in sync, and every learned size - area, tankbuster, damage over time -
-	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, A452). Content without a level sync - the open world - counts as in sync; an item level above
-	/// the content's limit at the same level is not seen here.
+	/// would rate the action too small for the next synced run, where a saving decision reads it (concept 13, A452). Content without a level sync counts as in sync; an item level above
+	/// the content's limit at the same level is not seen here. The open world is judged by the attacker (<see cref="OutOfSyncReason"/>).
 	/// </summary>
 	internal static bool AboveContentLevel
 	{
@@ -120,14 +137,16 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether a reading taken now lies outside the content's sync - above its level, or in an unrestricted party - and is
-	/// therefore stored by no learned size (A452, A466).
+	/// Why what <paramref name="attacker"/>'s hit takes now is stored by no learned size, in the words of the trace: the
+	/// player stands above the level the content syncs to, in the open world - which names none - above the attacker's own,
+	/// or in an unrestricted party, and the hit is smaller than in sync (A452, A466). Null where the size counts.
 	/// </summary>
-	internal static bool OutOfContentSync => AboveContentLevel || InUnrestrictedParty;
-
-	/// <summary>Why <see cref="OutOfContentSync"/> holds, in the words of the trace.</summary>
-	internal static string OutOfContentSyncReason
-		=> AboveContentLevel ? "above the level the content syncs to" : "in an unrestricted party";
+	internal static string? OutOfSyncReason(IBattleChara? attacker)
+		=> AboveContentLevel ? "above the level the content syncs to"
+			: InUnrestrictedParty ? "in an unrestricted party"
+			: (Territory?.ContentFinderConditionId ?? 0) == 0 && attacker != null && PlayerSyncedLevel() > attacker.Level
+				? "above the attacker's level in the open world"
+			: null;
 
 	/// <summary>
 	/// How many one-second samples of the party's health are kept: four minutes.
@@ -156,6 +175,11 @@ internal static partial class DataCenter
 	// confirmed only when its health actually rises by what the heal can have added after the
 	// effect was seen. A target whose health had already risen, or that took damage in between, is
 	// never confirmed and never measured - the safe direction.
+	/// <summary>
+	/// Holds one target of a heal cast that waits for confirmation: its id, the reported amount and its health and
+	/// maximum when the effect was seen. It counts as confirmed only once its health rises by what the heal can have
+	/// added; one already healed or damaged in between never is.
+	/// </summary>
 	private sealed record PendingHealTarget(ulong Id, uint Amount, uint HpAtEffect, uint MaxHp)
 	{
 		public bool Confirmed { get; set; }
@@ -215,6 +239,11 @@ internal static partial class DataCenter
 		ResolvePendingHeal(force: false);
 	}
 
+	/// <summary>
+	/// Closes the measurement of the own heal waiting for confirmation once every target that could rise has, the
+	/// effect window is over, or force is set. Keeps the smallest full amount seen per action, in HP, and records how
+	/// that cast landed.
+	/// </summary>
 	private static void ResolvePendingHeal(bool force)
 	{
 		if (_pendingHeal is not { } pending)
@@ -314,22 +343,10 @@ internal static partial class DataCenter
 	private static float _closingSpeed;
 
 	/// <summary>
-	/// Whether the single hit that opens the single-target defence reaches the player himself - the
-	/// question for the actions that protect only him, as <see cref="AreaHitReachesPlayer"/> is for the
-	/// area defence (concept 13, A233).
+	/// True in combat when the hit that opens the single-target defence reaches the player: a tankbuster marker or
+	/// listed tankbuster on him, for a tank any cast at him or a pull, for others a measured cast calling for defence,
+	/// an attack without a living healer, or a BossModReborn tankbuster on him; in PvP any enemy targeting him.
 	/// </summary>
-	/// <remarks>
-	/// The flag is measured by the paths it opens, and a tank's single-target path also carries help for
-	/// the other tank - Intervention, Heart of Corundum on the tankbuster's target, Reprisal on the enemy -
-	/// so the flag itself stays as it is. A tank's own cooldowns, though, were spent on every announced
-	/// tankbuster and every cast an enemy aimed at its own target, whoever that was: Damnation and Rampart
-	/// for a buster BossModReborn had marked as not hitting him.
-	///
-	/// Sources: a tankbuster marker on the player or a listed tankbuster cast at him; for a tank also any
-	/// cast an enemy aims at him as its target, and the pull rule; and an announced BossModReborn tankbuster
-	/// when its mask names him. An unknown mask counts for a tank unless the scene points to the other tank
-	/// (A1373), and for anyone else only with no living tank in the party (A220).
-	/// </remarks>
 	public static bool SingleHitReachesPlayer
 	{
 		get
@@ -377,15 +394,11 @@ internal static partial class DataCenter
 	// casts whose target is the player.
 	private static bool IsAnyHostileCastingAtPlayer(ulong playerId)
 	{
-		var hostiles = AllHostileTargets;
-		if (hostiles == null)
+		// The source of the flag that opens the defence for such a cast (IsHostileCastingToTank).
+		var casters = AreaCasters;
+		for (var i = 0; i < casters.Count; i++)
 		{
-			return false;
-		}
-
-		for (var i = 0; i < hostiles.Count; i++)
-		{
-			var h = hostiles[i];
+			var h = casters[i];
 			if (h != null && h.CastTargetObjectId == playerId && IsHostileCastingTank(h))
 			{
 				return true;
@@ -396,15 +409,13 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether the hostile is casting an action from the curated tankbuster list, without the
-	/// target-identity fallback that <see cref="IsHostileCastingTank"/> adds on top of it.
+	/// True while the hostile casts an action from the curated tankbuster list in the answer window
+	/// (<see cref="IsCastInAnswerWindow"/>); false earlier, later and for interruptible casts. Leaves out the target-identity
+	/// fallback that IsHostileCastingTank adds.
 	/// </summary>
 	public static bool IsHostileCastingListedTank(IBattleChara h)
 	{
-		return h != null && IsHostileCastingBase(h, (act) =>
-		{
-			return OtherConfiguration.HostileCastingTank.Contains(act.RowId);
-		});
+		return IsCastInAnswerWindow(h, static act => OtherConfiguration.HostileCastingTank.Contains(act.RowId));
 	}
 
 	/// <summary>
@@ -429,9 +440,9 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the flag's landing
-	/// window (<see cref="IsHostileCastingBase"/>), and what it takes and leaves him: the share of his maximum HP the table
-	/// of aimed hits forecasts under the mitigation standing now, and his forecast effective health less that share. The
+	/// Whether an enemy casts a measured hit at <paramref name="member"/>, a member who is no tank, within the answer
+	/// window of a known cast (<see cref="IsCastInAnswerWindow"/>), and what it takes and leaves him: the share of his maximum HP the table
+	/// of aimed hits forecasts under the mitigation that still stands when it lands, and his forecast effective health less that share. The
 	/// largest such cast counts (concept 13, "Auf einen Nicht-Tank gezielt", A540). Detection only: whether it calls for
 	/// a defence is <see cref="TankbusterHelp.AimedHitCallsForDefence"/>'s question.
 	/// </summary>
@@ -457,12 +468,12 @@ internal static partial class DataCenter
 		for (var i = 0; i < casters.Count; i++)
 		{
 			var h = casters[i];
-			if (h == null || !h.IsValid() || h.CastTargetObjectId != id || !IsHostileCastingBase(h, _ => true))
+			if (h == null || !h.IsValid() || h.CastTargetObjectId != id || !IsCastInAnswerWindow(h, static _ => true))
 			{
 				continue;
 			}
 
-			var predicted = TankbusterTable.PredictedAimedShare(h.CastActionId, member, h);
+			var predicted = TankbusterTable.PredictedAimedShare(h.CastActionId, member, h, h.TotalCastTime - h.CurrentCastTime);
 			if (predicted > share)
 			{
 				share = predicted;
@@ -495,6 +506,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// True while a queued stack, shared or spread marker sits on the player or a member of the own party, NPC members
+	/// included. Markers on other groups do not count.
+	/// </summary>
 	public static bool IsCastingAreaVfx()
 	{
 		return IsCastingVfx(VfxDataQueue, s =>
@@ -523,29 +538,46 @@ internal static partial class DataCenter
 		});
 	}
 
+	/// <summary>
+	/// True while the enemy casts a known tankbuster in its answer window, or anything at its own current target within the
+	/// window of IsHostileCastingBase. The second case also matches ordinary uninterruptible casts, so a short one gets no
+	/// longer window.
+	/// </summary>
 	public static bool IsHostileCastingTank(IBattleChara h)
 	{
-		return h != null && IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
+		return h != null && (IsKnownTankbusterCast(h)
 			// Upstream c79f584a5: a cast at no one (0, or E0000000) by an enemy without a target is no cast at its target.
-			|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId));
+			|| (h.CastTargetObjectId is not 0 and not 0xE0000000 && h.CastTargetObjectId == h.TargetObjectId
+				&& IsHostileCastingBase(h, static _ => true)));
 	}
 
 	/// <summary>
-	/// The window in which a listed area cast is answered (concept 13, "Ein kurzer Cast bekommt ein Fenster von einem GCD"):
-	/// the one of <see cref="IsHostileCastingBase"/>, and for a cast under two GCDs, whose window there is shorter than a GCD
-	/// or none, the first GCD of the cast while a press still arrives before it lands.
+	/// The window in which a known cast, a listed area action or a tankbuster, is answered (concept 13, "Ein kurzer Cast
+	/// bekommt ein Fenster von einem GCD"): the one of <see cref="IsHostileCastingBase"/>, and for a cast under two GCDs, whose
+	/// window there is shorter than a GCD or none, the first GCD of the cast while a press still arrives before it lands.
+	/// </summary>
+	private static bool IsCastInAnswerWindow(IBattleChara? h, Func<Action, bool> check)
+	{
+		return h != null && (IsHostileCastingBase(h, check)
+			|| (IsSteadyCast(h) && IsShortCast(h) && ShortCastWindowLeft(h) > 0f
+				&& PressReachesBeforeSnapshot(h.TotalCastTime - h.CurrentCastTime)
+				&& TryGetCastAction(h, out var action) && check(action)));
+	}
+
+	/// <summary>
+	/// The answer window of an area cast: <see cref="IsCastInAnswerWindow"/>, and earlier where a forced march would keep the
+	/// protection on the enemy back in it (<see cref="FacingHold.ShieldBefore"/>).
 	/// </summary>
 	private static bool IsAreaCastInWindow(IBattleChara h, Func<Action, bool> check)
 	{
-		if (IsHostileCastingBase(h, check))
-		{
-			return true;
-		}
-
-		return IsShortCast(h) && !h.IsCastInterruptible && IsAreaCastEnemy(h) && ShortCastWindowLeft(h) > 0f
-			&& PressReachesBeforeSnapshot(h.TotalCastTime - h.CurrentCastTime)
-			&& TryGetCastAction(h, out var action) && check(action);
+		return IsCastInAnswerWindow(h, check)
+			|| (h != null && IsSteadyCast(h) && FacingHold.ShieldBefore(h.TotalCastTime - h.CurrentCastTime)
+				&& TryGetCastAction(h, out var action) && check(action));
 	}
+
+	// A cast nobody can interrupt, by an enemy whose casts count.
+	private static bool IsSteadyCast(IBattleChara h) =>
+		h.GameObjectId != 0 && h.HasNativeState() && h.IsCasting && !h.IsCastInterruptible && IsAreaCastEnemy(h);
 
 	// Under two GCDs in all: the cast window, one to two GCDs before the end, is shorter than a GCD.
 	private static bool IsShortCast(IBattleChara? h) =>
@@ -554,6 +586,11 @@ internal static partial class DataCenter
 	private static float ShortCastWindowLeft(IBattleChara h) =>
 		Math.Max(0f, Math.Min(DefaultGCDTotal, h.TotalCastTime) - h.CurrentCastTime);
 
+	/// <summary>
+	/// True while the enemy casts an action from the area list that reaches the player or two party members and is
+	/// large enough to mitigate, within the cast window for area casts. Asking also records the announced damage and
+	/// traces a skipped cast.
+	/// </summary>
 	public static bool IsHostileCastingArea(IBattleChara h)
 	{
 		return h != null && IsAreaCastInWindow(h, (act) =>
@@ -563,9 +600,9 @@ internal static partial class DataCenter
 			// is O(1). The area list ships with 850 entries and grows in play, so the cost of the
 			// question grew with the list while it could have been constant.
 			//
-			// Not a hot-path emergency: IsHostileCastingBase only reaches this predicate while an
-			// enemy is casting something uninterruptible that is longer than a GCD and sits in a
-			// one-GCD window before it lands, so a trash pull barely gets here. It is simply wrong
+			// Not a hot-path emergency: this predicate is only reached while an enemy casts something
+			// uninterruptible, one to two GCDs before it lands or, for a cast under two GCDs in all,
+			// in its first GCD, so a trash pull barely gets here. It is simply wrong
 			// as built, and it is the reason the list cannot be allowed to grow freely - see
 			// docs/rotation-flow/13-aoe-damage-classification.md.
 			return OtherConfiguration.HostileCastingArea.Contains(act.RowId)
@@ -615,9 +652,9 @@ internal static partial class DataCenter
 	private static TimeSpan AnnouncedAreaShareLifetime => TimeSpan.FromSeconds(DefaultGCDTotal);
 
 	/// <summary>
-	/// The share of the weakest party member's maximum health carried by the area cast that is
-	/// currently announced, under the mitigation standing when it lands (<see cref="AreaShareNow"/>), or 0
-	/// when none is announced or its size has not been measured yet. 0 means "unknown", never "harmless".
+	/// Returns the share of maximum health the announced area cast takes from the member the standing mitigation
+	/// protects least, with what lands beside it; of several casts the largest. 0 when none was announced within the
+	/// last GCD, when its size is not measured, or when it was measured without damage.
 	/// </summary>
 	public static float AnnouncedAreaShare =>
 		DateTime.UtcNow - _announcedAreaShareTime <= AnnouncedAreaShareLifetime ? _announcedAreaShare : 0f;
@@ -644,12 +681,10 @@ internal static partial class DataCenter
 	public static int EffectHandlerErrors { get; internal set; }
 
 	/// <summary>
-	/// How often each reason decided an enemy cast that hit the player, since the plugin was loaded.
+	/// Counts how often each reason decided whether an enemy cast was measured for the area table, since the plugin was
+	/// loaded: casts that hurt the player and landings of listed area casts on the party. Shows whether casts arrive at
+	/// all and which gate stops them, which the last outcome alone cannot.
 	/// </summary>
-	/// <remarks>
-	/// The last outcome alone cannot say why a table stays empty over a whole evening: one line shows
-	/// one hit. The tally shows whether casts arrive at all and which gate stops them.
-	/// </remarks>
 	public static IReadOnlyDictionary<string, int> AreaMeasurementTally => _areaMeasurementTally;
 
 	/// <summary>
@@ -737,56 +772,29 @@ internal static partial class DataCenter
 	/// as a big one regardless of how healthy the party is.
 	/// </summary>
 	/// <remarks>
-	/// Not an invented number, and no longer a written-down one either: it is read from the effect
-	/// texts. The largest barrier in the tree that states its size as a share and can be put on
+	/// Not a written-down number: it is read from the effect texts. The largest barrier in the tree that states its size as a share and can be put on
 	/// another party member is The Blackest Night - "absorbs damage totaling 25% of target's maximum
 	/// HP" - and DefensiveValues.g.cs carries that figure along with every other, generated from the
 	/// same sheets and checked against them in CI. Manaward states 30%, but only its caster carries
 	/// it: it says nothing about what a shield on the member being hit would absorb.
 	///
-	/// It used to be a literal 0.25f with the source named in prose. That is the ageing form this
-	/// file has been caught by twice already: an earlier version of this remark said "five barriers"
-	/// and listed their row ids, and the generated table finds more than five. A patch that restates
-	/// a barrier, or a new job action with a larger one, now moves this threshold with it instead of
-	/// leaving a number behind that nothing reads as wrong.
+	/// A patch that restates a barrier, or a new job action with a larger one, moves this threshold
+	/// with it; a literal would stay behind, and nothing would read it as wrong.
 	///
 	/// The smaller barriers name 10%, 15% and 20%, which is the other end of the size rule:
 	/// below a small shield the hit only matters to someone already low. That end needs no constant,
 	/// because the buffer comparison below is exactly that question.
 	///
-	/// Concept 13 once dismissed the two-threshold form as "not implementable without invented
-	/// numbers, and not needed, because the buffer comparison answers the same question". Both halves
-	/// were wrong: the barriers state their share, and the buffer comparison answers a different
-	/// question - whether healing would be needed, not whether the hit is large.
+	/// The buffer comparison does not replace this threshold: it answers whether healing would be
+	/// needed, not whether the hit is large.
 	/// </remarks>
 	private static float LargeShieldShare => DefensiveValues.LargestStatedBarrierShare;
 
 	/// <summary>
-	/// Whether an incoming area cast is big enough that the party mitigation is worth its cooldown.
+	/// True when the area cast is worth the party mitigation: a large hit, or one that would call for healing; also
+	/// when unmeasured, not confirmed in this game version, or with the small-cast rule off. False for a small hit or,
+	/// under that rule, a gaze. Records the announced share either way.
 	/// </summary>
-	/// <remarks>
-	/// The size rule: an area action whose damage stays below what a small shield absorbs
-	/// does not need to be treated as a big hit; one at or above the size of a large shield does.
-	/// What is actually spent on a trivial hit is not the shield but the **cooldown** - a Reprisal
-	/// laid on a two-percent tick is missing at the next real one.
-	///
-	/// The measure is not a threshold anybody had to invent. It is the same question the healing
-	/// side already answers: **does this hit create a need to heal?** Buffer minus expected hit
-	/// against the level at which the tree would heal by itself. Two percent on a full player does
-	/// not; thirty does. The same action is therefore minor for a healthy tank and major for a
-	/// wounded caster, which no stored category could express - and it fits the standing order that
-	/// healing comes before mitigation, because mitigation goes where healing would otherwise be
-	/// needed.
-	///
-	/// An earlier draft compared against HealthForDyingTanks (0.15). Working it through showed it
-	/// would practically never mitigate: a thirty-percent hit leaves a full player at seventy. A rule
-	/// that cannot fire in its own domain is no rule - the same shape C59 found on the Holy hold.
-	///
-	/// Unrated actions return true, which is the behaviour the tree has always had. That is what
-	/// keeps the 850 shipped entries from losing their mitigation the moment this ships: an entry
-	/// only enters the arithmetic once an actual hit has been measured, and in content that is
-	/// repeated - an extreme trial, a savage fight in progression - that is one clear.
-	/// </remarks>
 	private static bool AreaCastIsWorthMitigating(uint actionId, IBattleChara caster)
 	{
 		RecordAnnouncedAreaShare(actionId, caster);
@@ -826,6 +834,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// Notes that no area mitigation goes out for this cast, with the time, and writes one trace line per cast: a
+	/// repeat within a GCD of the last note counts as the same cast. A given share is written as the expected damage.
+	/// </summary>
 	private static void NoteMitigationSkipped(uint actionId, string why, float share = float.NaN)
 	{
 		// One trace line per cast, as the BossModReborn path writes one per prediction (NoteBmrRaidwideHeld): the
@@ -884,23 +896,60 @@ internal static partial class DataCenter
 	/// <summary>
 	/// Whether <paramref name="mitigation"/> decides over <paramref name="member"/>'s life at the area hit
 	/// <paramref name="caster"/> announces, landing in <paramref name="landsIn"/> seconds when what stands of it now has run
-	/// out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). True for a hit not
-	/// measured unmitigated, or not in this game version.
+	/// out: he dies without it and lives with it, his barrier counted (concept 03, "Kanäle", A1392). False for a hit not
+	/// measured unmitigated, or not in this game version: that it falls just where a few percent decide is unlikely.
 	/// </summary>
 	internal static bool MitigationDecidesLife(IBattleChara caster, IBattleChara member, StatusID mitigation, float landsIn)
 	{
+		return TryMeasuredHitOn(caster, member, landsIn, out var hit, out var holds, out var attackType)
+			&& DefensiveValues.TryStatus((uint)mitigation, out var value)
+			&& hit >= holds && hit * (1f - value.SelfAgainst(attackType)) < holds;
+	}
+
+	/// <summary>
+	/// Whether <paramref name="member"/> lives through the measured area hit of <paramref name="caster"/> once the party tool
+	/// <paramref name="actionId"/> of a player with <paramref name="sourceMaxHp"/> is on: its mitigation, its barrier, and its
+	/// debuff unless the caster bears it already. False for a hit not measured.
+	/// </summary>
+	internal static bool SurvivesAreaHitWith(uint actionId, float sourceMaxHp, IBattleChara caster, IBattleChara member, float landsIn)
+	{
+		if (!TryMeasuredHitOn(caster, member, landsIn, out var hit, out var holds, out var attackType))
+		{
+			return false;
+		}
+
+		var value = DefensiveValues.For(actionId);
+		var enemy = value.EnemyAgainst(attackType);
+		if (enemy > 0f && DefensiveValues.MitigatingStatusesByActionId.TryGetValue(actionId, out var statuses))
+		{
+			foreach (var status in statuses)
+			{
+				enemy = caster.HasStatus(false, (StatusID)status) ? 0f : enemy;
+			}
+		}
+
+		return hit * (1f - value.SelfAgainst(attackType)) * (1f - enemy) < holds + (value.Barrier * sourceMaxHp / member.MaxHp);
+	}
+
+	// What the caster's area hit takes of the member's maximum HP under what stands on him then, and what he holds against it,
+	// his barrier counted. False for a hit not measured unmitigated, or not in this game version.
+	private static bool TryMeasuredHitOn(IBattleChara caster, IBattleChara member, float landsIn, out float hit, out float holds,
+		out uint attackType)
+	{
+		hit = holds = 0f;
+		attackType = 0u;
 		var actionId = caster.CastActionId;
 		if (!OtherConfiguration.HostileCastingAreaPotential.TryGetValue(actionId, out var unmitigated)
 			|| !OtherConfiguration.AreaPotentialUnmitigated.ContainsKey(actionId) || !OtherConfiguration.AreaShareConfirmed(actionId)
-			|| member.MaxHp == 0 || !DefensiveValues.TryStatus((uint)mitigation, out var value))
+			|| member.MaxHp == 0)
 		{
-			return true;
+			return false;
 		}
 
-		var attackType = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.AttackType.RowId ?? 0u;
-		var hit = unmitigated * TankbusterTable.MitigationFactor(actionId, member, caster, landsIn);
-		var holds = (member.CurrentHp / (float)member.MaxHp) + TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp);
-		return hit >= holds && hit * (1f - value.SelfAgainst(attackType)) < holds;
+		attackType = Service.GetSheet<Action>().GetRowOrDefault(actionId)?.AttackType.RowId ?? 0u;
+		hit = unmitigated * TankbusterTable.MitigationFactor(actionId, member, caster, landsIn);
+		holds = (member.CurrentHp / (float)member.MaxHp) + TankbusterForecast.BarrierAt(member, landsIn, member.MaxHp);
+		return true;
 	}
 
 	// Seconds until the last hit of the cast: a series hits for its learned span after the cast lands, and only what stands
@@ -994,17 +1043,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether the area hit that opens the area defence reaches the player himself - the question for
-	/// the actions that protect only him (concept 13, A218). The flag asks for the party; Radiant Aegis
-	/// spent on a tankbuster circle around the tank protected nobody it was hitting.
+	/// True when an announced area hit reaches the player: a stack marker, a spread marker on him, a listed area cast
+	/// in its window that reaches him and is worth mitigating or, by setting, large though interruptible, or a due
+	/// BossModReborn raidwide not leaving him out. Asking records the announced share and can trace a skipped cast.
 	/// </summary>
-	/// <remarks>
-	/// Sources, read without side effects: a stack marker (a stack involves everyone who stacks), a
-	/// spread marker on the player, a listed area cast within its landing window that reaches him -
-	/// rated worth mitigating, or unrated - interruptible ones included under "mitigate big area casts
-	/// even if interruptible", and a BossModReborn raidwide inside the mitigation window, unless its own list of
-	/// whom it hits leaves him out (A273).
-	/// </remarks>
 	public static bool AreaHitReachesPlayer => FindAreaHitOnPlayer(false);
 
 	/// <summary>
@@ -1013,6 +1055,11 @@ internal static partial class DataCenter
 	/// </summary>
 	internal static bool AreaHitReachesPlayerForDefense => FindAreaHitOnPlayer(Service.Config.SkipAreaCastsThatMissedMe);
 
+	/// <summary>
+	/// True when an area hit is about to reach the player: a marker, a predicted raidwide in the mitigation window
+	/// unless it leaves him out, or a listed area cast that reaches him, large interruptible ones included by setting.
+	/// skipMissed drops casts that missed him last time.
+	/// </summary>
 	private static bool FindAreaHitOnPlayer(bool skipMissed)
 	{
 		if (!InCombat || Player.Object == null)
@@ -1086,6 +1133,10 @@ internal static partial class DataCenter
 	}
 
 	// A cast aimed at the player reaches him by definition, whatever happened last time.
+	/// <summary>
+	/// True when the last landing of the action this enemy casts did not reach the player. False when none was seen yet
+	/// and for a cast aimed at him, which reaches him by definition.
+	/// </summary>
 	private static bool LastLandingMissedPlayer(IBattleChara h)
 	{
 		return h.CastTargetObjectId != (Player.Object?.GameObjectId ?? 0)
@@ -1099,6 +1150,29 @@ internal static partial class DataCenter
 	internal static bool CastReachesPlayer(IBattleChara h)
 	{
 		return h != null && h.IsValid() && h.IsCasting && TryGetCastAction(h, out var act) && AreaCastCanReachPlayer(h, act);
+	}
+
+	/// <summary>
+	/// True while Lakshmi has Chanchala and one of the two large areas of Blissful Spear (8532, 8534) that reaches the player
+	/// resolves within 3 seconds. An untargetable helper casts them, so the casters of every kind are asked, and whoever
+	/// stands outside keeps his charge of Vril (concept 03, "Götterdämmerung und Zenit der Götter, Lakshmi: Vril").
+	/// </summary>
+	private static bool IsBlissfulSpearUnderChanchala()
+	{
+		if (!AnyHostile(static h => h != null && h.HasStatus(false, StatusID.Chanchala_1410)))
+		{
+			return false;
+		}
+
+		for (var i = 0; i < AreaCasters.Count; i++)
+		{
+			if (IsCastResolving(AreaCasters[i], 3f, "Blissful Spear", 8532, 8534) && CastReachesPlayer(AreaCasters[i]))
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>
@@ -1155,52 +1229,22 @@ internal static partial class DataCenter
 			&& BMRNextRaidwideIn <= Service.Config.BMRRaidwideMitWindow);
 
 	/// <summary>
-	/// Who the next predicted damage event hits, as BossModReborn's party bitmask. 0 when nothing is
-	/// predicted.
-	/// </summary>
-	/// <remarks>
-	/// Reads the same entry as <see cref="BMRNextDamageIn"/> and <see cref="BMRNextDamageType"/> -
-	/// BossMod sorts its prediction list by activation time and all three endpoints take the first
-	/// element, so the three describe one event. The type-specific endpoints behind
-	/// <see cref="BMRNextRaidwideIn"/> and <see cref="BMRNextTankbusterIn"/> search for the first
-	/// entry of THEIR type instead, which can be a different one - this mask does not belong to
-	/// those and must not be read alongside them.
-	/// </remarks>
-	public static ulong BMRNextDamagePlayers { get; set; }
-
-	/// <summary>
-	/// Whether the next predicted damage event includes the player.
-	/// </summary>
-	/// <remarks>
-	/// Bit 0, and that position is fixed rather than a guess: BossModReborn's <c>PartyState</c>
-	/// declares <c>PlayerSlot = 0</c>, so the player is always the first slot of its party list and
-	/// does not move with party order. The remaining bits - 1..7 party, 8..23 alliance, 24..63 other
-	/// allies - say how many are hit, not who: a slot is kept until its member leaves and then filled anew.
-	/// </remarks>
-	public static bool BMRNextDamageHitsPlayer { get; set; }
-
-	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster hits the player: its answer when the next predicted
-	/// damage entry is that tankbuster - the entry's mask names who is hit, and bit 0 is always the
-	/// player (BossModReborn <c>PartyState.PlayerSlot = 0</c>) - and null when the mask belongs to
-	/// another event or nothing is predicted (A220).
+	/// Whether BossModReborn's imminent tankbuster hits the player, as its list of hits names him inside the mitigation window;
+	/// null when the next tankbuster names nobody - only the timeline announces it, or an earlier hit hides its names in a
+	/// BossModReborn before 7.5.8.40 - or none is imminent (A220, A1701).
 	/// </summary>
 	public static bool? BMRTankbusterHitsPlayer
-		=> BMRTankbusterImminent && BMRNextDamageType == PredictedDamageType.Tankbuster
-			&& BMRNextDamageIn > 0f && BMRNextDamageIn <= Service.Config.BMRTankbusterMitWindow
-			? BMRNextDamageHitsPlayer
+		=> BMRTankbusterImminent && BMRTankbusterTargetsKnown
+			? BMRTankbusterOnPlayerIn <= Service.Config.BMRTankbusterMitWindow
 			: null;
 
 	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster reaches the player: its mask when the prediction is the next hit
-	/// (<see cref="BMRTankbusterHitsPlayer"/>), otherwise for a tank unless the scene points to the other tank
-	/// (<see cref="UnnamedTankbusterIsForAnotherTank"/>, A1373), and for anyone else only when no tank is in the
-	/// party (A220). <see cref="BMRTankbusterImminent"/> alone says that a tankbuster comes, not whom it hits: the
+	/// Whether BossModReborn's imminent tankbuster reaches the player (<see cref="BMRTankbusterTakenOnPlayerIn"/>).
+	/// <see cref="BMRTankbusterImminent"/> alone says that a tankbuster comes, not whom it hits: the
 	/// emergency HP potion read it so and a White Mage at 60 % drank for a tankbuster on the tank (A284).
 	/// </summary>
 	internal static bool BMRTankbusterReachesPlayer
-		=> BMRTankbusterImminent && (BMRTankbusterHitsPlayer
-			?? (Role == JobRole.Tank ? !UnnamedTankbusterIsForAnotherTank : PartyTank == null));
+		=> BMRTankbusterImminent && BMRTankbusterTakenOnPlayerIn <= Service.Config.BMRTankbusterMitWindow;
 
 	/// <summary>
 	/// BMR predicts a tankbuster inside the user's single-target mitigation window, early enough for a press made now
@@ -1215,6 +1259,11 @@ internal static partial class DataCenter
 	// flag, needs it whether or not small casts are to be mitigated. Recorded inside the
 	// verdict it sat behind SkipMitigationForSmallAreaCasts, which would have left that reader blind
 	// to every cast whenever the switch was off.
+	/// <summary>
+	/// Records the share the listed area cast announces, with its time and action, for the readers of the announced
+	/// share; does nothing while the action is unmeasured. Called before the verdict on small casts, so the healing
+	/// flag sees the figure also with that rule off.
+	/// </summary>
 	private static void RecordAnnouncedAreaShare(uint actionId, IBattleChara caster)
 	{
 		// A rating of 0 is a landing measured without damage (A366), and announces exactly that.
@@ -1226,6 +1275,10 @@ internal static partial class DataCenter
 
 	// Of several casts read in one frame the largest figure stays: they reach different members, and the readers ask who
 	// falls.
+	/// <summary>
+	/// Stores the share and action of an announced area cast with the current time. Of several casts read in one frame
+	/// the largest figure stays: they reach different members, and the readers ask who falls.
+	/// </summary>
 	private static void AnnounceAreaShare(uint actionId, float share)
 	{
 		if (_announcedAreaShareFrame == Frame && share < _announcedAreaShare)
@@ -1246,6 +1299,10 @@ internal static partial class DataCenter
 
 	private static long _announcedAreaShareFrame = long.MinValue;
 
+	/// <summary>
+	/// Collects once per frame the running casts from the area list with a known damage share above zero, with caster,
+	/// action, share and seconds until they land. Gazes are left out; interruptible casts count only in their last GCD.
+	/// </summary>
 	private static void ReadCastsBeside()
 	{
 		if (_castsBesideFrame == Frame)
@@ -1345,6 +1402,9 @@ internal static partial class DataCenter
 		_besideNoted[actionId] = now;
 	}
 
+	/// <summary>
+	/// True when the other cast is a different action and lands within one GCD of the given time, so both hits add up.
+	/// </summary>
 	private static bool CountsBeside((IBattleChara Caster, Action Action, float Share, float LandsIn) other, uint actionId, float landsIn)
 		=> other.Action.RowId != actionId && Math.Abs(other.LandsIn - landsIn) <= DefaultGCDTotal;
 
@@ -1364,6 +1424,11 @@ internal static partial class DataCenter
 
 		return false;
 	}
+
+	/// <summary>
+	/// Whether a cast type of the Action sheet is a line from the caster: type 4, or 12, which the enum does not name.
+	/// </summary>
+	internal static bool IsLineCastType(byte castType) => castType is (byte)CastType.StraightLine or LineFromCasterCastType;
 
 	/// <summary>
 	/// A731 (concept 13, "Wen die Form erreicht"): the angle of a cone and the inner radius of a ring as the action's omen
@@ -1420,32 +1485,12 @@ internal static partial class DataCenter
 		return numbersTheDrawing || isLength ? 0 : angle;
 	}
 
+	/// <summary>Returns the distance between two points in yalms, ignoring height.</summary>
 	private static float HorizontalDistance(Vector3 a, Vector3 b)
 	{
 		var dx = a.X - b.X;
 		var dz = a.Z - b.Z;
 		return MathF.Sqrt((dx * dx) + (dz * dz));
-	}
-
-	private static bool IsAnyHostileCastingKnockback()
-	{
-		// Over the helpers too (A303): a listed knockback resolved by an untargetable helper is the knockback
-		// "Automatically use Anti-Knockback role actions" promises to answer from the list. Only one that reaches the
-		// player (A701, concept 13): the knockback is an effect on whom the action hits; Ground and Pound in a line he
-		// did not stand in took Surecast for 120 s.
-		KnockbackReachingPlayer = null;
-		var targets = AreaCasters;
-		for (var i = 0; i < targets.Count; i++)
-		{
-			var h = targets[i];
-			if (IsHostileCastingKnockback(h) && TryGetCastAction(h, out var act) && AreaCastCanReachPlayer(h, act))
-			{
-				KnockbackReachingPlayer = (h, act);
-				return true;
-			}
-		}
-
-		return false;
 	}
 
 	// Fields only this part reads; they read no other static at start, so no order binds them to another file (concept 24).

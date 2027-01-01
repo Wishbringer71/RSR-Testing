@@ -3,10 +3,9 @@ using ECommons.Hooks.ActionEffectTypes;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist" (A1581): the statuses actions of others
-/// have just laid and the status lists do not show yet. An action reaches the client 0.8 to 2.0 s before its status does (3,105
-/// receivers in ten logs, median 1.3 s); in between a second copy goes over the first. Read only by the refusal of an action
-/// that counts the copies of others - whoever asks whether a status works now must not see it early. Game thread.
+/// Holds the statuses actions of others have just laid and the status lists do not show yet: an action arrives 0.8 to
+/// 2.0 s before its status, and a second copy in between goes over the first. Read by refusals that count others'
+/// copies, the Dancer's dance hold and a trace line; whether a status works now must not be asked here. Game thread.
 /// </summary>
 internal static class ArrivingStatuses
 {
@@ -17,6 +16,10 @@ internal static class ArrivingStatuses
 	private static ulong _receiver;
 	private static ulong _source;
 	private static long _expires;
+	/// <summary>
+	/// Handles one effect entry of an action: if it lays a status, notes it as arriving until the time set by the
+	/// caller, for the target or, where the entry says so, for the source. Entries with status 0 are ignored.
+	/// </summary>
 	private static readonly Action<EffectEntry> Note = static entry =>
 	{
 		if (entry.value != 0 && entry.type is ActionEffectType.ApplyStatusEffectTarget or ActionEffectType.ApplyStatusEffectSource)

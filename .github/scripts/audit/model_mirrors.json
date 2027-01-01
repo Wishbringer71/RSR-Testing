@@ -1,0 +1,371 @@
+{
+ "action_timing_model": {
+  "functions": {
+   "AnimationLockTweak.KeptEstimate": "9ac2b3934ea2",
+   "ActionHelper.AbilityWindowFor(uint)": "76c75a07e9d3",
+   "ActionHelper.AbilityClipWindow": "78b53f1b868a",
+   "ActionHelper.AbilityStillFits": "ec0f6ab2f612",
+   "ActionHelper.WeaveLimit": "f808b4c98eff"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: the kept lock estimate, the measured window per ability and the fixed half second before the first measurement."
+ },
+ "approach_model": {
+  "functions": {
+   "Approach.Eta(Track, float)": "b5366713bfd5",
+   "Approach.Follow(Track, IBattleChara, float, DateTime)": "6634381a9205",
+   "Approach.Goal(List<IBattleChara>)": "bd950588705f",
+   "Approach.Running(Track)": "f720de60217d",
+   "Approach.TryNextArrival(out float, out bool)": "0f6118c1005d"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code (NEW, A724). Not in the model: a figure of the player's side that can be targeted and is no enemy counts as looked at since then; the replayed scenes hold none."
+ },
+ "area_series_model": {
+  "functions": {
+   "Watcher.SeriesShare(AreaLanding, out float, out float)": "f216fc85b649"
+  },
+  "compared": "2027-01-01",
+  "found": "As in the code: ROUND, a targetable caster landing again after its own cast time opens a new series. The members that give no clean reading and the tanks are carried beside it and do not enter the comparison."
+ },
+ "bst_assign_model": {
+  "functions": {
+   "BST_Reborn.AssignBetweenFights()": "71d8f0b77bf4",
+   "BST_Reborn.BestPlan(List<HornOption>[], BeastmasterPet[], int)": "c7cb280706c1",
+   "BST_Reborn.Option(BeastmasterPet, HornOrder, bool, int, CrucibleBoard.Enemy[]?, uint)": "9338752c2a0d",
+   "BST_Reborn.Score(HornOption, HornOption, HornOption, BeastmasterPet[], int)": "7da90d290f97",
+   "BST_Reborn.HornPlanScore.CompareTo(HornPlanScore)": "a84ab23ff745"
+  },
+  "compared": "2027-01-01",
+  "found": "compared 01.01.2027 (A1860): a horn or Trick switched off is left out of the value; the model plays with every horn and Trick in use, where each answer is the same"
+ },
+ "bst_capture_model": {
+  "functions": {
+   "BeastmasterRotation.CaptureNow(IBattleChara, out string)": "5c037a297b34",
+   "BeastmasterRotation.CaptureDue(IBattleChara)": "77e4719adee9",
+   "BeastmasterRotation.CaptureLanding": "feb6317cd838",
+   "BeastmasterRotation.SecondCaptureDue(IBattleChara)": "71caecc05eb7"
+  },
+  "compared": "2027-01-01",
+  "found": "As in the code for the first capture. The second capture of a marked enemy, once per enemy - when it dies within the landing, or has lost as much health since before the first as it has left - is weighed in concept 01 on this model's curves and is not part of its rule."
+ },
+ "bst_compass_model": {
+  "functions": {
+   "BST_Reborn.CompassAxe(out IAction?)": "17eaff0f6c0c"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: with a heart up any axe closes, otherwise the axe the familiar's Trick heart asks for."
+ },
+ "bst_control_model": {
+  "functions": {
+   "BeastmasterRotation.Protects(string, string)": "099c4d299da6",
+   "BeastmasterRotation.StopsPack(FamiliarProfile, IBattleChara?, bool, bool, bool, bool)": "cd4f9db50207"
+  },
+  "compared": "2027-01-01",
+  "found": "the pack counts every living enemy and one that is invulnerable cannot be stopped; the model holds no invulnerable enemy, so its answers stay"
+ },
+ "bst_horn_model": {
+  "functions": {
+   "BST_Reborn.CallNextHorn(out IAction?)": "f27e37c97e06",
+   "BST_Reborn.SituationalHorn(out IAction?, out bool)": "eaeaa3729a91",
+   "BST_Reborn.SafeBy(FamiliarProfile, OneWithNatureOrder, bool, bool, bool, bool)": "13b20222eddf"
+  },
+  "compared": "2027-01-01",
+  "found": "compared 01.01.2027 (A1860): only the question whether Trick is used now reads the switch too; the model plays with Trick in use, where the choice is the same"
+ },
+ "burst_downtime_model": {
+  "functions": {
+   "DowntimeHold.HoldWins(IBaseAction, float, float, float, float, float, bool, out string)": "81f3c2b12ac6",
+   "DowntimeHold.Worth(float, float, float, float, float, float, float, int, bool)": "a13be656d64d",
+   "DowntimeHold.UsesWorth(float, float, float, float, float, HeldBuff)": "ff917ca84c34",
+   "DowntimeHold.WaitsWithBuff(IBaseAction, float, float)": "61e9957643e3",
+   "DowntimeHold.FallSpan(out float, out float)": "c6db3ee999f0",
+   "DowntimeHold.FallAt(float, float, int)": "10eb98a27064",
+   "DowntimeHold.OnTarget(float, float, float, float, float)": "3d3be4c27bb7",
+   "DowntimeHold.After(float, float, float)": "d70d3b79a196",
+   "DowntimeHold.Fall(float, float, float)": "3ddd297527bb"
+  },
+  "compared": "2027-01-01",
+  "found": "As in the code: forecast is Worth, both choices played to each of 17 falls; attack_worth is UsesWorth without the dance's steps. with_error takes the measured error of the forecast."
+ },
+ "cast_start_model": {
+  "functions": {
+   "MoveForecast.StartCostsMore(List<float>, float, float, float, int)": "e52d4190ef71"
+  },
+  "compared": "2027-01-01",
+  "found": "A1844: StartCostsMore counts the hits stood through (stays) as the model's NEVER leads; self-test on both sides"
+ },
+ "crucible_route_model": {
+  "functions": {
+   "CrucibleRoute.NoteBattle(uint)": "6e6e1de4dc51",
+   "CrucibleRoute.NoteSpace(Space, bool)": "aef869a6d9c6",
+   "CrucibleRoute.FirstAhead(Board, int, Func<Node, bool>)": "00b87c3ef0f7",
+   "CrucibleRoute.CanBe(Node, Space)": "241d441376fd",
+   "CrucibleRoute.HoldsBattle(Node, uint)": "c5d9e7fa585f",
+   "CrucibleRoute.CheckGround(Board, int, Space)": "0dd102658f1b",
+   "CrucibleRoute.Walk(Board, int, Func<int, Node, Visit>)": "9fd49c0d1cdc"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: NEW, first space on the ways on that holds the battle or can become the window."
+ },
+ "damage_area_model": {
+  "functions": {
+   "HostileMovement.AreaHolds(Vector3, float, List<IBattleChara>)": "cb8b89810b23",
+   "CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)": "dbc04528495d",
+   "CustomRotation.DamageAreaSettled(Vector3?, float)": "12c2853bf581"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: GATHT, enemies inside throughout the last GCD, no fewer than at its start, and nobody idle or just pulled there or at a tank."
+ },
+ "dot_hot_model": {
+  "none": "Weighs when a heal over time beats a direct heal for concept 07; it plays its own rules against each other, and the plugin's decision is held by heal_policy_model."
+ },
+ "emergency_weave_model": {
+  "functions": {
+   "ActionHelper.AbilityWindowFor(uint)": "76c75a07e9d3",
+   "ActionHelper.AbilityClipWindow": "78b53f1b868a"
+  },
+  "compared": "2026-12-31",
+  "found": "The model plays the fixed half second, which the code uses until a delay is measured in the area; afterwards its window is the measured lock and rest, which concept 07 states beside the figures."
+ },
+ "filler_heal_model": {
+  "functions": {
+   "CustomRotation.FillerHealDue": "252e1a781084",
+   "CustomRotation.GCD()": "29de60853226"
+  },
+  "compared": "2027-01-01",
+  "found": "GCD() changed only in the leap on a move-forward command; the order of the filler heal the model mirrors is unchanged"
+ },
+ "heal_policy_model": {
+  "functions": {
+   "StateUpdater.ShouldHealSingle(IBattleChara, float, float, bool, bool, bool, float)": "305a3fbff71f",
+   "StateUpdater.ShouldHealSingle(float, float, bool, bool)": "f12d1b017e8c",
+   "StateUpdater.ShouldHealArea(int, float, float, float, bool)": "1f695a24dcd9",
+   "StateUpdater.NeedsSingleHealSpell(IBattleChara, float)": "cf85ec57d40e",
+   "StateUpdater.AreaAbilityThreshold()": "cfd7555f1ebe",
+   "CustomRotation.SingleOrAreaHealGcd(out IAction?)": "8e1cb38e0b31",
+   "CustomRotation.AreaHealBeatsSingle(IBaseAction?, IBaseAction?, out float, out float)": "4b8975421b72",
+   "DataCenter.AnnouncedHitCallsForHealFirst(out string)": "be6519990e36",
+   "DataCenter.ComputeForecastAreaStats(bool, out float, out float, out float, out float)": "e0e0ff09afe8",
+   "ObjectHelper.GetForecastSurvivingShare(IBattleChara)": "270e758b1be8",
+   "ObjectHelper.GetForecastSurvivingShare(IBattleChara, bool)": "999e613d9826",
+   "ObjectHelper.GetMeasuredSurvivingShare(IBattleChara, bool)": "8aff010a6997",
+   "ObjectHelper.ScoreTtkForecast(IBattleChara)": "30dda670394c",
+   "FallGrounds.Count(IBattleChara, bool)": "c9b891513e84"
+  },
+  "compared": "2027-01-01",
+  "found": "A1773: only the source of today's health changed, from the figure with the 1 % stand-in under Doom to the real share; the arithmetic the model mirrors is the same"
+ },
+ "late_buff_model": {
+  "functions": {
+   "LateBuff.TryRest(uint, out float)": "3e4e2c93fe7b",
+   "LateBuff.Waits(IAction?)": "bc784f2e664d",
+   "LateBuff.InOrdinaryGcd()": "4c24c7f35c41"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: the press rests at the middle between the first that covers one GCD more and the last that delays none."
+ },
+ "learned_oldfile_model": {
+  "functions": {
+   "OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)": "7f8fd48044b8",
+   "OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>)": "6db936c63564",
+   "OtherConfiguration.RevisedStore`1.Spread(RevisionLayer<TValue>, RevisionLayer<TValue>)": "6099ed704a2f"
+  },
+  "compared": "2027-01-01",
+  "found": "As in the code: STEADY for a value of the old file, three clean readings within one roll and all below it, in this version alone or with what earlier versions began."
+ },
+ "learned_revision_model": {
+  "functions": {
+   "OtherConfiguration.RevisedStore`1.Refute(uint, RevisionEntry<TValue>)": "7f8fd48044b8",
+   "OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)": "7db81717c194",
+   "OtherConfiguration.RevisedStore`1.TryKnown(RevisionEntry<TValue>, out TValue)": "9158b49c3292",
+   "OtherConfiguration.RevisedStore`1.Readings(RevisionEntry<TValue>)": "66edf021d2c8"
+  },
+  "compared": "2027-01-01",
+  "found": "As in the code: rule 5 and 5b for a value of an older game version; the evidence across several versions as in KeepEvidence and Refute, the begun evidence moving up after a refutation as in Transition."
+ },
+ "learned_store_model": {
+  "functions": {
+   "OtherConfiguration.RevisedStore`1.Add(RevisionLayer<TValue>, TValue, bool)": "62b0bcc4fe57",
+   "OtherConfiguration.RevisedStore`1.Merge(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)": "c6daf73ecb39",
+   "OtherConfiguration.RevisedStore`1.MergeSame(RevisionLayer<TValue>, RevisionLayer<TValue>)": "ed987a0061e7",
+   "OtherConfiguration.RevisedStore`1.Combine(RevisionLayer<TValue>?, RevisionLayer<TValue>, bool)": "beb4ad0c43b5",
+   "OtherConfiguration.RevisedStore`1.TakeOver(Dictionary<uint, RevisionEntry<TValue>>, uint, TValue)": "ce0ebbe001b6",
+   "OtherConfiguration.RevisedStore`1.Transition(RevisionEntry<TValue>, string?)": "7db81717c194",
+   "OtherConfiguration.RevisedStore`1.Broken(Dictionary<uint, RevisionEntry<TValue>>, Dictionary<uint, RevisionEntry<TValue>>)": "d389a1ffac29"
+  },
+  "compared": "2027-01-01",
+  "found": "As in the code: merge, take-over and the check before writing, all over the number of readings; the evidence of clean readings is in learned_revision_model."
+ },
+ "machinist_balance_model": {
+  "functions": {
+   "MCH_Reborn.GeneralGCD(out IAction?)": "5d8ffc33f363",
+   "MCH_Reborn.EmergencyAbility(IAction, out IAction?)": "b3186c465177",
+   "MCH_Reborn.AttackAbility(IAction, out IAction?)": "430732c19b97",
+   "MCH_Reborn.UseQueen(out IAction?, IAction)": "6557d0a9bd52",
+   "MCH_Reborn.ToolChargeSoon(out IAction?)": "3c3bb4e3e69a",
+   "MachinistRotation.AutoCrossbowOutdamagesBlazingShot(int)": "aa6436ca3300"
+  },
+  "compared": "2027-01-01",
+  "found": "Single target fight of ten minutes: Detonator, Bioblaster order and the combo finisher act only on a dying target or on a pack, so the modelled order is unchanged"
+ },
+ "melee_gapcloser_model": {
+  "none": "Weighs a dash against walking for concept 03; it plays distances and run speeds, no function of the plugin."
+ },
+ "monk_balance_model": {
+  "functions": {
+   "MNK_Reborn.EmergencyAbility(IAction, out IAction?)": "35e62e13cfcc",
+   "MNK_Reborn.AttackAbility(IAction, out IAction?)": "69a85923a63d",
+   "MNK_Reborn.GeneralGCD(out IAction?)": "832117710c9e",
+   "MNK_Reborn.WeakestSolarStep(out IAction?)": "c4f6051884d0",
+   "MNK_Reborn.TakeIfWeaker(IAction?, bool, ref IAction?, ref float)": "de61a8298643",
+   "MNK_Reborn.OpoOpoForm(out IAction?)": "2711b45190fd",
+   "MNK_Reborn.RaptorForm(out IAction?)": "3ce3006578f9",
+   "MNK_Reborn.CoerlForm(out IAction?)": "1c0dc87dcdfd",
+   "MNK_Reborn.IsLastGCDOpo": "02c8c9b22900",
+   "MNK_Reborn.BlitzGetsRiddleOfFire": "e3b27f7f261f"
+  },
+  "compared": "2027-01-01",
+  "found": "Perfect Balance on a pack asks BossInCombat, the same answer as the list of attackable enemies before; the model fights one boss"
+ },
+ "moon_flute_model": {
+  "functions": {
+   "BlueMageRotation.TryPlanMoonFlute(out MoonFlutePlan)": "404852a583b9"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: plan. The code reads a time to kill of zero as the target falling now, which the model's fights never reach."
+ },
+ "party_ttk_model": {
+  "functions": {
+   "ObjectHelper.ComputeTTK(IBattleChara, out float)": "9d83a3e63647",
+   "ObjectHelper.ScoreTtkForecast(IBattleChara)": "30dda670394c",
+   "ObjectHelper.GetCorrectedTTK(IBattleChara)": "b804c0cf5d36",
+   "ObjectHelper.GetMeasuredSurvivingShare(IBattleChara, bool)": "8aff010a6997",
+   "ObjectHelper.GetHealLeadTime()": "4f79157546df",
+   "TimeToKillTracker.FitRate(Queue<(long Tick, float Ratio)>)": "b9ba6d75edc8"
+  },
+  "compared": "2027-01-01",
+  "found": "A1773: only the source of today's health changed, from the figure with the 1 % stand-in under Doom to the real share; the arithmetic the model mirrors is the same"
+ },
+ "pictomancer_muse_model": {
+  "functions": {
+   "PCT_Reborn.CreaturesWaitForStarry": "5ee0040a1796"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: the portrait and the last muse wait for Starry Muse."
+ },
+ "reassemble_buff_model": {
+  "none": "Weighs which party buff raises a Reassembled hit the most for concept 01 (MCH); potencies and rates only, no function of the plugin."
+ },
+ "redmage_balance_model": {
+  "functions": {
+   "RedMageRotation.ManaNeededNoPooling()": "6af1f2cae568"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: derived."
+ },
+ "roulette_needle_model": {
+  "functions": {
+   "KillOrder.PressAims(double, float, Vector3, Vector3, float)": "bbcea2888cd9",
+   "KillOrder.WaitForSafePress(float, Vector3, Vector3, float)": "49ac5b275b83",
+   "KillOrder.BeatBeforeTurn": "42fbb8025bcc",
+   "KillOrder.Faces(int, Vector3, Vector3, float)": "d7ae2e24fc17",
+   "KillOrder.QuarterOf(float)": "4ef92d1e8dfd"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: RULE."
+ },
+ "samurai_balance_model": {
+  "functions": {
+   "SAM_Reborn.GeneralGCD(out IAction?)": "614bb75e0b30",
+   "SAM_Reborn.AttackAbility(IAction, out IAction?)": "0c328b170507",
+   "SAM_Reborn.HiganbanaComes": "412e15fff2a1",
+   "SAM_Reborn.UseOgiAndHiganbana(out IAction?)": "f12251e166a9",
+   "SAM_Reborn.UseSetsugekka(out IAction?)": "7652fc921bde",
+   "SAM_Reborn.UseSingleTargetBuffs(out IAction?)": "27f48bf3f0a9",
+   "SAM_Reborn.UseSingleTargetFinishers(out IAction?)": "d912e72b570e",
+   "SAM_Reborn.UseComboStarters(out IAction?)": "8ca6fce68897"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code at level 100 on one target: the GCD order and the Meikyo Shisui branch. Outside the model: the condition of Shoha, Meditate in a pause and potions."
+ },
+ "searing_light_coverage": {
+  "functions": {
+   "SummonerRotation.UpdateSearingPhaseBook()": "2600ce82efa3",
+   "SummonerRotation.AllSearingPhasesHeld": "7f8b44223fb2",
+   "SummonerRotation.BurstPhaseHeldByAnother": "aff0724da4f1",
+   "SummonerRotation.SearingPhaseHeld(SearingPhase)": "6700c3a36054",
+   "SummonerRotation.BookSlot(SearingPhase)": "3f5598638419"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: plugin_narrow books the phases as UpdateSearingPhaseBook does."
+ },
+ "smn_phase_potency": {
+  "functions": {
+   "SMN_Reborn.GeneralGCD(out IAction?)": "c7264a3cc11d",
+   "SMN_Reborn.AttackAbility(IAction, out IAction?)": "b71cc46142a7",
+   "SMN_Reborn.UseSummonsAndTrances(out IAction?)": "3fa732047dd2",
+   "SMN_Reborn.UsePrimalFollowUps(out IAction?)": "c33b4c6a6b83",
+   "SMN_Reborn.SummonPrimals(out IAction?)": "f63cff461240",
+   "SMN_Reborn.UseFillers(out IAction?)": "58edd865713c"
+  },
+  "compared": "2027-01-01",
+  "found": "A1792: only the burst switch left the branch of Summon Solar Bahamut; the model computes the order within a phase and knows no burst switch."
+ },
+ "stun_coverage": {
+  "functions": {
+   "WHM_Reborn.ShouldStretchHolyStun()": "9a81e4ab5166",
+   "WHM_Reborn.HolyStunLandsIn(IBaseAction)": "2b02794fbef4"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: only the GCD right after a Holy is held, while its stun outlasts the landing of a Holy cast now. --slow weighs a rule concept 08 rejected."
+ },
+ "tank_mitigation_stagger_model": {
+  "functions": {
+   "CustomRotation.StaggeredBigMitigation(IBaseAction, IBaseAction, out IAction?)": "00b3219477f1"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: P1, the second big mitigation only while the other's status is gone."
+ },
+ "tank_pull_defense_model": {
+  "functions": {
+   "CustomRotation.BigMitigationHeldInPull(IBaseAction, float)": "754e186ac3d6",
+   "CustomRotation.EnemyDebuffHeldInPull(IBaseAction)": "095998d957d0",
+   "CustomRotation.DefenceSpentWithoutHealer": "07b9004ec866",
+   "CustomRotation.StaggeredBigMitigation(IBaseAction, IBaseAction, out IAction?)": "00b3219477f1",
+   "StateUpdater.ShouldAddDefenseSingle()": "19758f40bc30",
+   "ObjectHelper.GetHealthRatioIn(IBattleChara, float)": "a8858e30fca3"
+  },
+  "compared": "2027-01-01",
+  "found": "the pull count reads every living enemy; the model's enemies can all be attacked, so the count is the same"
+ },
+ "tankbuster_model": {
+  "functions": {
+   "CustomRotation.UpdateTankbusterPlan()": "bd13aa102a86",
+   "CustomRotation.TankbusterPlanAbility(out IAction?)": "c1bf2ceeb285",
+   "CustomRotation.PressForTankbuster(IBaseAction, TankbusterPlan, float, string, out IAction?, bool, bool)": "57bf57472907",
+   "CustomRotation.PlanCoversEveryHit(TankbusterPlan)": "1991a20d0b18",
+   "CustomRotation.InvulnerabilityCoversEveryCast(TankbusterPlan)": "53acce79a59f",
+   "CustomRotation.TankbusterPlanNeeds(IBaseAction?)": "434d2d91feda"
+  },
+  "compared": "2027-01-01",
+  "found": "A1754: PressForTankbuster only remembers the pressed action as a defence; what it presses and when is unchanged, so the model stands"
+ },
+ "window_layout_model": {
+  "functions": {
+   "RecommendationWindow.PreDraw()": "1c8885e4da0e",
+   "RecommendationWindow.PostDraw()": "47f99b946029",
+   "RecommendationWindow.Columns()": "a8044abb033b",
+   "RecommendationWindow.Fit()": "61f48930a3c0",
+   "RecommendationWindow.Extent()": "dbd9a8b7e3a9",
+   "RecommendationWindow.ProjectedWidth(int)": "af1aadd38275",
+   "RecommendationWindow.ListWidth(int, float)": "11492567442c",
+   "ReadableText.Column(string)": "257d2cd59f35",
+   "ReadableText.Widest(string, int, int)": "1098c06a115f",
+   "ReadableText.Shortest(string)": "11899ff30405",
+   "ReadableText.Draw(string)": "9e7c813d2752"
+  },
+  "compared": "2026-12-31",
+  "found": "As in the code: sizing, columns and the measuring helpers of the text."
+ }
+}

@@ -6,16 +6,11 @@ namespace RotationSolver.Rotations;
 public partial class CustomRotation
 {
 	/// <summary>
-	/// Concept 09, "Tankwechsel nach einem Tankbuster": after a
-	/// tankbuster that leaves the player in danger of dying to the next one, and with his
-	/// invulnerability not available, Shirk goes to the tank <see cref="TankSwapWatch"/> names - the
-	/// one that will then hold the enemy.
+	/// Sends Shirk to the tank TankSwapWatch names after a tankbuster that leaves the player in danger of dying to the
+	/// next one. Holds it while his invulnerability is off cooldown and RSR would use it for any next hit, but only
+	/// with the option to use it before a lethal tankbuster on; without that option a ready invulnerability holds
+	/// nothing.
 	/// </summary>
-	/// <remarks>
-	/// The invulnerability counts as available only when RSR would use it for any next hit
-	/// (<see cref="InvulnerabilityUsable"/>: at its threshold) and it is off cooldown. The tankbuster plan
-	/// draws it ahead of a measured cast as well, but not for every next hit, so it does not count here.
-	/// </remarks>
 	private bool TankSwapAbility(out IAction? act)
 	{
 		act = null;

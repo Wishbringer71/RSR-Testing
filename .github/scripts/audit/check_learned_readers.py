@@ -43,6 +43,15 @@ SAVERS = [  # (file, method name, token its body must hold)
     ('RotationSolver/Rotations/Core/CustomRotation_Tankbuster.cs', 'HoldDefenceForTankbuster', 'Cast.Confirmed'),
     ('RotationSolver/Engine/Helpers/TankbusterHelp.cs', 'MeasuredHitCallsForNoHelp', 'TankbusterConfirmed'),
     ('RotationSolver/Engine/Helpers/TankbusterHelp.cs', 'AimedHitCallsForDefence', 'AimedHitConfirmed'),
+    ('RotationSolver/Engine/Helpers/TankbusterHelp.cs', 'TakesTankbusterCovered', 'TankbusterConfirmed'),
+    ('RotationSolver/Engine/Helpers/TankbusterHelp.cs', 'AimedHitsOnSeveral', 'AimedHitConfirmed'),
+    ('RotationSolver/Engine/Helpers/HitSeries.cs', 'DamageLeft', 'HitSeriesShareConfirmed'),
+    ('RotationSolver/Engine/State/DataCenter.cs', 'TryMeasuredHitOn', 'AreaShareConfirmed'),
+    ('RotationSolver/Engine/State/DataCenter.cs', 'TankbusterReserve', 'TankbusterConfirmed'),
+    # The last resort asks for each kind of hit: all three stand in its body (A1778).
+    ('RotationSolver/Engine/State/DataCenter.cs', 'LastResortDeficitNow', 'AreaShareConfirmed'),
+    ('RotationSolver/Engine/State/DataCenter.cs', 'LastResortDeficitNow', 'TankbusterConfirmed'),
+    ('RotationSolver/Engine/State/DataCenter.cs', 'LastResortDeficitNow', 'AimedHitConfirmed'),
 ]
 COMMENT = re.compile(r'^\s*//')
 
@@ -120,12 +129,20 @@ def tree(**overrides):
         'RotationSolver/Engine/State/DataCenter.cs': (
             'private static bool AreaCastIsWorthMitigating(uint id, IBattleChara c)\n{\n if (!OtherConfiguration.AreaShareConfirmed(id)) { return true; }\n}\n'
             'internal static bool BmrRaidwideIsSmallListedCast(out float l, out uint a)\n{\n if (!OtherConfiguration.AreaShareConfirmed(a)) { return false; }\n}\n'
+            'private static bool TryMeasuredHitOn(IBattleChara c)\n{\n return OtherConfiguration.AreaShareConfirmed(a);\n}\n'
+            'internal static float TankbusterReserve(IBattleChara m)\n{\n if (!OtherConfiguration.TankbusterConfirmed(a)) { share = 1f; }\n}\n'
+            'private static bool LastResortDeficitNow(IBattleChara m, float w)\n{\n var c = listed ? OtherConfiguration.AreaShareConfirmed(id)'
+            ' : tank ? OtherConfiguration.TankbusterConfirmed(id) : OtherConfiguration.AimedHitConfirmed(id);\n}\n'
             'var x = OtherConfiguration.HostileCastingAreaPotential;\n'),
+        'RotationSolver/Engine/Helpers/HitSeries.cs':
+            'private static float DamageLeft(DateTime now)\n{\n if (!OtherConfiguration.HitSeriesShareConfirmed(id)) { unknown = true; }\n}\n',
         'RotationSolver/Rotations/Core/CustomRotation_Tankbuster.cs':
             'private bool HoldDefenceForTankbuster()\n{\n if (!plan.Cast.Confirmed) { return false; }\n}\n',
         'RotationSolver/Engine/Helpers/TankbusterHelp.cs':
             'private static bool MeasuredHitCallsForNoHelp(IBattleChara t)\n{\n if (!OtherConfiguration.TankbusterConfirmed(a)) { return false; }\n}\n'
-            'internal static bool AimedHitCallsForDefence(IBattleChara m, out string w)\n{\n var c = OtherConfiguration.AimedHitConfirmed(a);\n}\n',
+            'internal static bool AimedHitCallsForDefence(IBattleChara m, out string w)\n{\n var c = OtherConfiguration.AimedHitConfirmed(a);\n}\n'
+            'private static bool TakesTankbusterCovered(IBattleChara m, bool p)\n{\n return OtherConfiguration.TankbusterConfirmed(a);\n}\n'
+            'internal static bool AimedHitsOnSeveral()\n{\n return OtherConfiguration.AimedHitConfirmed(a);\n}\n',
     }
     savers.update(overrides)
     return savers
@@ -141,6 +158,10 @@ def self_test():
     bad = tree(**{'RotationSolver/Engine/Helpers/TankbusterHelp.cs':
                   'private static bool MeasuredHitCallsForNoHelp(IBattleChara t)\n{\n return share < line;\n}\n'})
     assert any('MeasuredHitCallsForNoHelp saves' in f for f in check(bad)), check(bad)
+    # The last resort without the question for one kind of hit is found, the other two standing (A1778).
+    partly = tree(**{'RotationSolver/Engine/State/DataCenter.cs': tree()['RotationSolver/Engine/State/DataCenter.cs'].replace(
+        ' : tank ? OtherConfiguration.TankbusterConfirmed(id)', '')})
+    assert check(partly) == [f for f in check(partly) if 'LastResortDeficitNow saves' in f] and len(check(partly)) == 1, check(partly)
     # The question only in a comment does not count.
     commented = tree(**{'RotationSolver/Rotations/Core/CustomRotation_Tankbuster.cs':
                         'private bool HoldDefenceForTankbuster()\n{\n // plan.Cast.Confirmed\n return true;\n}\n'})

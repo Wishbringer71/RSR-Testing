@@ -1,0 +1,222 @@
+{"k":"ChurinDNC","c":"dba6aec03b6b","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.AboutToDance","c":"728a2a858e63","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ActiveStandard","c":"184fc26b91c6","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ActiveStandardNextGCD","c":"7cf3abe17a49","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ActiveStandardRecastRemain","c":"13038e2b8c7d","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ActiveStandardWillHaveCharge","c":"4d083bce9cec","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.AreDanceTargetsInRange","c":"a9b61fb6ff61","t":"353d1943e46b","x":"True while a hostile target stands within 15 yalms, the reach of the dance finishers; always false out of combat unless the player is dancing.","why":"Gap: returns false out of combat while not dancing whatever stands there, ChurinDNC.cs:253-256","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.AttackAbility(IAction, out IAction?)","c":"5dece76c4d20","s":"2026-12-31T20:24Z"}
+{"k":"ChurinDNC.BoolRow(string, bool)","c":"a0178ba7bf34","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.CalculatedAnimationLock","c":"79bc2942a5c9","t":"1615c9171dd5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.CanFinishingMove","c":"4c2fc5dd8b09","t":"5062b8cac542","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.CanHoldFinishOnly(HoldStrategy)","c":"e90d6d459318","x":"Returns whether a finish may go under the hold-finish strategy: true when no finish, Tillana or Finishing Move is concerned, otherwise only with an enemy within 15 yalms. True means use, not hold.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.CanHoldStepOnly(HoldStrategy)","c":"cbe958f8799c","x":"Returns whether a step may go under the hold-step strategy: true when no new Technical or Standard Step is concerned, otherwise only with an enemy within 15 yalms. True means use, not hold.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.CanSaberDance","c":"51966dfabd12","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.CanSpendEspritNow","c":"366c3d414ffe","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.CanStandardFinish","c":"13eb006a7cf8","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.CanTechnicalFinish","c":"ad05325d7f74","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.CanUseActiveStandard","c":"9da7ac487ce6","x":"True when Standard Step or Finishing Move should go now, whichever applies. Not with Last Dance up, Technical Step due or, in the burst, Esprit to spend; with BossModReborn's timeline it may click off the Finishing Move proc.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.CanUseStandardStepInBurst","c":"00a832f23a17","x":"True when Standard Step or Finishing Move may be used in the burst: the option to disable it is off, Finishing Move is not learnt yet, or its proc is up.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.CanUseStepHoldCheck(HoldStrategy)","c":"44b1c9f16cd8","t":"156324b2f63c","x":"True while the step or finish may go under the given strategy: always when it does not hold what is due, else only with a target in range. False means hold.","why":"Inverted: true lets the action go, false holds it, ChurinDNC.cs:868-875","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.CanUseTechStep","c":"92370739da15","x":"True when Technical Step should start now: burst on, not dancing, no Technical Finish or Tillana pending, Devilment ready in time, Standard Finish not due for a refresh, recast fitting this GCD and the hold strategy satisfied.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.ChurinDNCPotions","c":"255cf8af27dc","t":"3ae949687701","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.ChurinDNCPotions.IsConditionMet()","c":"ea9f33dcc5be","x":"Lets the potion go only during a dance: by the setting from the moment a Standard or Technical Step runs, or only once all its steps are done. False outside combat without a dance and with an empty timing list.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.ChurinDNCPotions.IsOddMinuteWindow(float)","c":"e133ae4929cf","x":"True when the time in seconds falls into an odd minute of the fight (60 to 119 s, 180 to 239 s and so on).","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.ChurinDNCPotions.IsTimingValid(float)","c":"42a68cedd363","x":"Tells whether a planned potion time (seconds of combat) is open. With the Standard opener even minutes open from the time on for 59 s and odd ones 15 s to either side; with the Tech opener always 15 s to either side. Time 0 counts only in the countdown within the set opener seconds, and a setting of 0 switches it off.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.ColoredTextRow(string, bool)","c":"77a406923331","x":"Draws a label with Yes in green or No in red.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.CountDownAction(float)","c":"84963a359797","t":"8aaf9a750ba8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.CountDownStandardOpener(float)","c":"5b3bc084bb35","x":"Picks the countdown action of the Standard opener: Standard Step at its configured time, then the two steps, then the finish at its own time. Null while waiting.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.CountDownTechOpener(float)","c":"d98433698b4a","x":"Picks the countdown action of the Tech opener: Standard Step and its finish first if there is time (finished only with no enemy within 15 yalms), then Technical Step, four steps and the finish at their configured times. Null while waiting.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.DancerOpener","c":"4d66c047cb17","t":"26660261122d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.DevilmentReady","c":"a05a0bf23801","x":"True when Devilment will be ready by the time Technical Step is danced out, about 7 seconds. False if both are on cooldown too far apart, burst is off, or Technical Step is disabled or not learnt.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.DisplayRotationStatus()","c":"6dd15b7f34ac","x":"Draws collapsible status sections on dance steps, Saber Dance, burst procs, potions and dance partner. Evaluating CanUseActiveStandard here can click off the Finishing Move proc when BossModReborn's timeline is used.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.EmergencyAbility(IAction, out IAction?)","c":"62972a19c78c","s":"2026-12-31T20:24Z"}
+{"k":"ChurinDNC.EspritThreshold","c":"26b3a02e89ba","x":"Returns the Esprit needed before Saber Dance: 50 in the burst or under a potion, more while Standard Step, Last Dance or an expiring Starfall comes first; outside it 70, or 100 when Standard Step is about to return.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.FirstPotionTiming","c":"b81e12d43fac","x":"First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.GeneralGCD(out IAction?)","c":"1d914ccfe76c","s":"2026-12-31T20:24Z"}
+{"k":"ChurinDNC.HasActiveStatus(StatusID)","c":"1382a7b524b1","t":"ce1129152ebd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.HasActiveStatus(StatusID[])","c":"00edae9aa608","t":"87bccd4bbdbd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.HasAnyProc","c":"7cf6f8bc418a","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasAvailableDancePartner(bool)","c":"7d3ef963e95c","t":"c05aebee47d7","x":"Checks whether the one partner Closed Position's own targeting picks is alive and without Weakness, Brink of Death or Damage Down, and a DPS if so restricted; other members are not tried. False while Closed Position cannot be used, such as when it is already on.","why":"\"at least one valid partner within range\" is wrong: only ClosedPositionPvE.Target.Target is tested, and only when CanUse passes, ChurinDNC.cs:296-312","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.HasDanceOfTheDawn","c":"e81174daeff7","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasEnoughFeathers","c":"f01fad79bc43","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasEnoughLevelForBurst","c":"24478644a926","t":"8451ab53f403","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.HasFeatherProcs","c":"f53d1337df61","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasFinishingMove","c":"7c19eb51f19f","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasFlourishingProcs","c":"d3e5b5f224c0","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasSilkenProcs","c":"7b755e81f66c","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasStarfall","c":"fa63466d04a9","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasTechFromOtherDancer","c":"40d36445bc52","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasTillana","c":"96bd8747b022","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.HasToRefreshStandardFinish","c":"60e1915fc2ea","t":"7b5f7e5c8968","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.HoldStrategy","c":"fee5c5a08449","t":"fb6facbd5676","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.IsBurstMedicine","c":"4fc68ead75c1","t":"8f4229471735","x":"Returns false in every case: it means to tell whether the medicine now active is the right potion just used, but asks for an empty array of actions and for every medicine in the list to match.","why":"new IAction[medicine.ID] creates an array of nulls, IsActionMatch skips nulls, so line 165 always returns false, ChurinDNC.cs:158-169","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.IsBurstPhase","c":"5cea1c9c96f5","t":"3148e17b7a4d","x":"True while Devilment is up or was the last ability, together with Technical Finish up or just cast; below the level of Technical Step, Standard Finish takes its place.","why":"\"ensuring they have Devilment ready\" is wrong: it asks for the running effect or the cast just made, ChurinDNC.cs:127-128","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.IsDPSinParty(IBattleChara?)","c":"e9d3349d17aa","t":"6f433cbe100e","x":"True while the given character is in the party and has the DPS role; whether it is alive is not checked.","why":"\"ensuring they are alive\" is not in the code, ChurinDNC.cs:326-339","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.IsLowLevelBurst","c":"890fbb065f2c","t":"3678964c23f3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.IsMedicated","c":"bf015e596f83","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.IsSaberDancePrimed","c":"f376fbca09ad","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.IsTimingOk(float, IBaseAction)","c":"8b82474c2328","t":"684c99441339","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.IsValidDancePartner(IBattleChara?)","c":"b787f843b6ff","t":"4f9c9d4f0b9f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.JustMedicated","c":"42d67819f894","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.OpenerPotionTime","c":"51ce66af53a8","x":"Seconds before the pull for the opener potion, kept in the shared potion manager; 0 switches the opener potion off.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.PotionUsageEnabled","c":"f106a1c66571","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.PotionUsagePresets","c":"9c6d391910f0","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.PotsDuringStepStrategy","c":"5d6a40755287","t":"9c4588dfc65c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.RemoveFinishingMove()","c":"f38fd180bf8b","x":"Clicks off the Finishing Move proc when BossModReborn's timeline shows a downtime too soon to use it or ending within 15 seconds, so Standard Step becomes available again. Nothing calls it.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.SecondPotionTiming","c":"0ab14e63576e","x":"Second custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.ShouldSwapDancePartner","c":"232a94480752","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ShouldUseLastDance","c":"c8435fd04257","x":"True when Last Dance should go before other fillers: normally when Saber Dance is not due, in the burst also when Standard Step returns within 5 seconds. False when Technical Step is due within 15 seconds.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.ShouldUseTechStep","c":"fadebed2b81a","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.Showtime","c":"3153ca6ba96f","t":"6988164b066e","x":"True while the player is dancing, a Technical or Standard Step can be used now, or the last GCD was a dance step. The exclusion after a finish has no effect.","why":"Text covers only AboutToDance; dancing and the last dance step count too, ChurinDNC.cs:729-730","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.StarfallEndingSoon","c":"78589859efc4","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.SwapDancePartner(out IAction?)","c":"f405a8b2a4a6","x":"Meant to release a dead or weakened dance partner with Ending so another can be taken. It asks for a replacement through Closed Position, whose target choice names nobody while a partner exists, so it always gives false.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TechnicalRecastRemain","c":"829025cf4a57","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ThirdPotionTiming","c":"c3fe41ed2d8f","x":"Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.TryFinishDance(out IAction?, bool)","c":"bcf689128fd9","t":"afcaeb714005","x":"Picks the next action of the dance under way: its remaining steps, then a potion if one is due, then the full finish when the hold strategy allows it or the step status is about to end. False without the matching step status.","why":"True does not mean a finisher: act may be a dance step or a potion, ChurinDNC.cs:1142-1150 and 1166-1174","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"ChurinDNC.TryUseBasicGCD(out IAction?)","c":"4cd99bd3b751","x":"Picks procs before combo and each area version before its single-target one: Bloodshower, Fountainfall, Rising Windmill, Reverse Cascade, then Bladeshower, Fountain, Windmill, Cascade. While a dance is due it asks for the step instead.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseBurstGCD(out IAction?)","c":"ecacccfc647f","t":"3793e5358937","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.TryUseClosedPosition(out IAction?)","c":"e668d333687e","x":"Partners a member through Closed Position when the player has no partner and is not dancing. Only the member the target choice names is considered: if they are weakened or, with the DPS restriction on, no DPS, nobody is partnered.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseDanceOfTheDawn(out IAction?)","c":"242ce0e9c415","x":"Presses Dance of the Dawn when it is ready and Esprit is both 50 or more and at the threshold of the moment, as Saber Dance would be.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseDevilment(out IAction?)","c":"0dd14b7ddb7e","x":"Picks Devilment right after Technical Finish, or after Standard Finish below Technical Step's level. While Devilment is ready but neither finish is up it returns true with a null action, so EmergencyAbility ends without an ability.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.TryUseFeatherGCD(out IAction?)","c":"f9304b7ee02c","x":"With all four feathers held it keeps the next GCD from granting another: Saber Dance from 50 Esprit on when only Silken procs wait, below the usual threshold too, otherwise Fountain or Cascade. Gives false with fewer feathers or while a dance is due.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseFeatherProcs(out IAction?)","c":"ed787e454a22","x":"Presses the fan dance procs whenever a weave fits before the next GCD, Fan Dance III before Fan Dance IV; burst is not asked.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseFeathers(out IAction?)","c":"2899de1a2064","x":"Spends a feather, area version first, in burst, when all four are held and a proc or Flourish could add one, or under a potion with Technical Step more than 30 s away. The overcap case waits while Technical Step can go now.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseFillerGCD(out IAction?)","c":"97301a7db727","x":"Orders the GCDs outside a dance: spending ahead of Technical Step, Saber Dance, Tillana, the GCD that avoids a fifth feather, Last Dance, then combo and procs. Gives nothing while a dance runs or is due.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseFlourish(out IAction?)","c":"a6d38ec60aab","x":"Presses Flourish in burst, whenever ready if Technical Step is not used (burst off, disabled or not learned), else only while Technical Step stays on cooldown for more than 35 s. Closed while dancing and while a Threefold Fan Dance would be overwritten.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseLastDance(out IAction?)","c":"dffa9dce7604","x":"Presses Last Dance when ShouldUseLastDance opens it: held for a Technical Step within 15 s, behind a due Saber Dance, and in burst behind Starfall Dance and Tillana unless Standard Step comes back soon.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseProcs(out IAction?)","c":"b75046b607e9","x":"Empties procs and Esprit in the last five GCDs before Technical Step, outside burst. Five to three GCDs ahead: Saber Dance if due, else procs and combo; the last two: any proc, then Saber Dance from 50 Esprit on, then Last Dance. Closed with burst off and once Technical Step can go now.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseSaberDance(out IAction?)","c":"ce6b4f18d30a","x":"Presses Saber Dance at 50 Esprit or more once Esprit also reaches the threshold of the moment, 50 to 100 by burst, potion and the next Standard Step. Closed while a dance runs or is due.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseStarfallDance(out IAction?)","c":"115fb3978828","x":"Presses Starfall Dance unless Saber Dance is due, a dance is running or about to start, or Last Dance has to go first because Standard Step or Finishing Move comes back within about 7 s and a GCD.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.TryUseStep(out IAction?)","c":"7a0c9f2f1a72","t":"b471e8a3c04d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinDNC.TryUseTillana(out IAction?)","c":"33ad7e420b23","x":"Presses Tillana only where its Esprit does not overflow: held at 40 Esprit or more, from 30 on when Standard Step or Finishing Move comes back within about 7 s and a GCD, and while Saber Dance is due. The hold strategy of Technical Step can also keep it until a target is in range.","w":"writer-02-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"ChurinDNC.UpdateCustomTimings()","c":"be3c3fed7e4a","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.UseActiveStandard","c":"3ab66d823753","s":"2026-12-31T18:00Z"}
+{"k":"ChurinDNC.ValueRow`1(string, T)","c":"0d0933253e7f","x":"Draws a label with its value, or N/A when the value is null.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinDNC.WeaponLock","c":"9725d4d37ac7","t":"376247396d21","x":"Returns the length of a GCD less the calculated animation lock; not the time remaining on the running one.","why":"\"remaining time\" is wrong: it uses WeaponTotal, not WeaponRemain, ChurinDNC.cs:190","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DNC_DefaultPvP","c":"b410a255d044","s":"2026-12-31T18:00Z"}
+{"k":"DNC_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"65a40e4a5a40","s":"2026-12-31T20:24Z"}
+{"k":"DNC_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"1dfd2eaed08f","s":"2026-12-31T20:24Z"}
+{"k":"DNC_DefaultPvP.GeneralGCD(out IAction?)","c":"07f34a39a828","s":"2026-12-31T20:24Z"}
+{"k":"DNC_DefaultPvP.HealAreaAbility(IAction, out IAction?)","c":"e1e6652117d1","s":"2026-12-31T20:24Z"}
+{"k":"DNC_Reborn","c":"234e085a16d2","s":"2026-12-31T18:00Z"}
+{"k":"DNC_Reborn.AttackAbility(IAction, out IAction?)","c":"db83d979956f","t":"4d4f08b6f5fe","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.AttackGCD(out IAction?, bool)","c":"f1edeee95254","t":"4eb7ec389870","x":"Picks the next attack GCD, burst dances and finishers before the basic combo, and returns whether one was found. Returns false while dancing. Also updates the field shouldUseLastDance, which decides whether Last Dance is spent or kept for the burst.","why":"The text hides that it writes shouldUseLastDance (DNC_Reborn.cs:322-338) and does nothing while dancing (DNC_Reborn.cs:307).","w":"session-1832","s":"2027-01-01T10:59Z","v":[]}
+{"k":"DNC_Reborn.BurstMedicineWindow","c":"22ea1c381181","t":"be2b1fb1e354","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.CountDownAction(float)","c":"73c0ed1fef0f","t":"790e63356339","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.DanceFitsThePause","c":"911fdccfb101","t":"91d7044484c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.DanceSeconds","c":"83c1942e6464","t":"e8e458e42771","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DNC_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"dfe0a552a068","s":"2027-01-01T09:19Z"}
+{"k":"DNC_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"3b12fd363e9a","s":"2027-01-01T09:19Z"}
+{"k":"DNC_Reborn.DisplayRotationStatus()","c":"b96be10fd0ff","x":"Draws the results of the rotation's own decisions: burst status, Last Dance use, and whether Standard Step, Closed Position, the dance finish and Tillana would go now.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DNC_Reborn.EmergencyAbility(IAction, out IAction?)","c":"a29f2768a553","t":"e59ddf74d329","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.FinishTheDance(out IAction?)","c":"7d58ece2cf8b","t":"7e3d1ecb6c3c","x":"Offers the dance finish once all steps are done: with an enemy nearer than 14 yalms, or without one in the last second of the step status. Returns false before the last step and while it holds the finish.","why":"'Hold until target is in range' is incomplete: it finishes without a target in the last second of the status and only once 2 or 4 steps are done (DNC_Reborn.cs:527-538).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DNC_Reborn.GeneralGCD(out IAction?)","c":"723ffbabad50","t":"3bd8f95f84b7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.HandleTillana(out IAction?)","c":"8d5a01f3b49d","t":"1596cf7f0b79","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DNC_Reborn.HasThreefoldFanDance","c":"23c3e9daa8ef","t":"edc8d04ca104","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"DNC_Reborn.HealAreaAbility(IAction, out IAction?)","c":"93a516cad268","s":"2026-12-31T20:24Z"}
+{"k":"DNC_Reborn.HealSingleAbility(IAction, out IAction?)","c":"37db72542013","s":"2026-12-31T20:24Z"}
+{"k":"DNC_Reborn.InBurstStatus","c":"08cf2ff265eb","s":"2026-12-31T18:00Z"}
+{"k":"DNC_Reborn.LastDanceNeedNotWait","c":"6d04c6a84c5c","t":"eb0601ac5f93","w":"session-1832","s":"2027-01-01T10:59Z","v":[]}
+{"k":"DNC_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"3981047bd8e2","s":"2026-12-31T20:24Z"}
+{"k":"DNC_Reborn.ReturnKnownWithinDance","c":"368e147257a9","s":"2026-12-31T18:00Z"}
+{"k":"DNC_Reborn.UseClosedPosition(out IAction)","c":"c32ea16f797f","t":"742cee642d3f","x":"Returns whether Closed Position is to be pressed: it can be used and the player has no partner yet. The target is the member named in the partner option while he can be the partner, in combat too; otherwise the one the priority list chose.","why":"the comment does not say who is chosen","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"DNC_Reborn.UseStandardStep(out IAction)","c":"2dabc04bc5c0","t":"917e7c28700e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation","c":"875020500cca","x":"Base class of all Dancer rotations: dance steps, Esprit and Feathers gauge, dance partner, status and ready checks, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DancerRotation.AnotherTechnicalFinishOutlastsTheDance","c":"bd24cb054112","t":"aeec52beefc3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.CompletedSteps","c":"a35f48b3abfb","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.CurrentDancePartner","c":"ebef8c50009a","x":"Returns the party member who carries the player's own Dance Partner status; null without Closed Position or when nobody in the party has it.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DancerRotation.DanceFinishGCD(out IAction?, bool)","c":"1cc59e6bf40f","t":"b62cf35461d5","x":"Offers the finish of Standard or Technical Step once all its steps are done, else returns false. If the finish itself cannot be used, it returns the step action with finishNow or in the last second of the step status.","why":"The text hides that it does nothing before 2 or 4 completed steps and that act can be the step action instead of the finish (DancerRotation.cs:572-597).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DancerRotation.DanceMayBegin","c":"451227934a85","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.DanceOfTheDawnPvEReady","c":"347a9500cbb6","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.DancePartnerNeedsChange(string)","c":"f1ce9006bab6","t":"4de5943970d7","w":"w1700","s":"2026-12-31T19:26Z","v":[]}
+{"k":"DancerRotation.DancePartnerRank(IBattleChara, string)","c":"dfa058751280","t":"515619e5af70","w":"session-2026-12-31","s":"2026-12-31T19:26Z","v":[]}
+{"k":"DancerRotation.DisplayBaseStatus()","c":"7143cfe430a2","x":"Draws the Dancer's debug lines: gauge, ready finishers and every proc and dance status.","w":"session-1701","s":"2026-12-31T19:39Z","v":[]}
+{"k":"DancerRotation.Esprit","c":"b54d63040be1","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ExecuteStepGCD(out IAction?)","c":"a56575009e36","t":"a2621d8606d2","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.Feathers","c":"ac537b5c5701","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.FinishHitsOrRunsOut(StatusID)","c":"be8308a695d2","t":"52884bd92651","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.FinishMayLand","c":"a8e66179222d","t":"f6ea8db3bb23","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.FinishingMovePvEReady","c":"95fa5582179b","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.HasClosedPosition","c":"9c06203985ef","t":"2ef0a7826542","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasDevilment","c":"f40cc91b9b8f","t":"f36bdf5f69f4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasFlourishingFlow","c":"abac065e71ee","t":"5f7d84d7e0e8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasFlourishingStarfall","c":"180508a76d93","t":"a7aa9e474777","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasFlourishingSymmetry","c":"21a774b4e0cf","t":"6271f70107df","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasFourfoldFanDance","c":"96db86ff1fb5","t":"dbd29be5a37e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasHoningDance","c":"aa06d83270fb","t":"2ef0a7826542","x":"True while the player has Honing Dance.","why":"The text names Closed Position, the property reads Honing Dance (DancerRotation.cs:138).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DancerRotation.HasLastDance","c":"e2d26d453425","t":"e9f446e7da85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasSilkenFlow","c":"3a290cae1890","t":"621b905eb0a8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasSilkenSymmetry","c":"33d2425c7727","t":"b747db5224a1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"DancerRotation.HasStandardFinish","c":"5f93bfdc8e18","t":"75682e4ccbe0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasStandardStep","c":"5dc3c9ccacf4","t":"4fd9fd6cefa8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasTechnicalFinish","c":"d854e84017fb","t":"238890c9fc7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasTechnicalStep","c":"d26cc7531ae0","t":"a66a509b265e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.HasThreefoldFanDance","c":"f63f506fd966","t":"4d673fc4bf38","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.ImprovisedFinishPvEReady","c":"5f2d114ab07d","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.IsAvailablePartner(IBattleChara, float)","c":"b89d9b61420e","t":"5d4b31d57fa6","w":"session-1743","s":"2027-01-01T03:42Z","v":[]}
+{"k":"DancerRotation.IsBursting()","c":"7f3e77a4e9fe","x":"Returns true while the player has Standard Finish, a buff that is up for most of a fight; neither Technical Finish nor Devilment is asked. Read by the phantom actions as the burst window.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"DancerRotation.IsDancing","c":"9c710cfce962","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.IsHamperedPartner(IBattleChara)","c":"d348c5d2c108","t":"bae8154c3d0c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.MedicineType","c":"927bfaf96f84","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyBladeshowerPvE(ref ActionSetting)","c":"d57e47d989ac","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyBloodshowerPvE(ref ActionSetting)","c":"91e034e426ef","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyCascadePvE(ref ActionSetting)","c":"126b46ef6821","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyCascadePvP(ref ActionSetting)","c":"7beacc6a5316","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyClosedPositionPvE(ref ActionSetting)","c":"85b2ad9fe6b4","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyClosedPositionPvP(ref ActionSetting)","c":"e3ebabb84a97","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyContradancePvP(ref ActionSetting)","c":"48a81b122176","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyCuringWaltzPvE(ref ActionSetting)","c":"d2c34ec17d14","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyCuringWaltzPvP(ref ActionSetting)","c":"ca14191bf4a9","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyDanceOfTheDawnPvE(ref ActionSetting)","c":"8a53dc85d886","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyDanceOfTheDawnPvP(ref ActionSetting)","c":"6b9d33eb80ba","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyDevilmentPvE(ref ActionSetting)","c":"cfb7d540bac4","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyDoubleStandardFinishPvE(ref ActionSetting)","c":"84a8c30fc603","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyDoubleTechnicalFinishPvE(ref ActionSetting)","c":"cae3ed0c5427","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyEmboitePvE(ref ActionSetting)","c":"3573a7a643fd","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyEnAvantPvE(ref ActionSetting)","c":"5e3c561df228","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyEnAvantPvP(ref ActionSetting)","c":"ae78356e2af8","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyEndingPvE(ref ActionSetting)","c":"3052bac2ec0e","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyEntrechatPvE(ref ActionSetting)","c":"a130fe9dca64","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFanDanceIiPvE(ref ActionSetting)","c":"4c22a513344b","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFanDanceIiiPvE(ref ActionSetting)","c":"2f1ce4e858fe","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFanDanceIvPvE(ref ActionSetting)","c":"3a22bdbbcf15","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFanDancePvE(ref ActionSetting)","c":"efd62d3508f0","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFanDancePvP(ref ActionSetting)","c":"62af3753b74d","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFinishingMovePvE(ref ActionSetting)","c":"9c38b88621d4","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFlourishPvE(ref ActionSetting)","c":"48db0d1f9ac2","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFountainPvE(ref ActionSetting)","c":"77bd53d9e8b7","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFountainPvP(ref ActionSetting)","c":"2d8761a7ef5d","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFountainfallPvE(ref ActionSetting)","c":"ef0c1a65f7c9","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyFountainfallPvP(ref ActionSetting)","c":"890d84b23f5b","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyHoningDancePvP(ref ActionSetting)","c":"cc81e1e6bcc5","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyHoningOvationPvP(ref ActionSetting)","c":"0c655b2c14e6","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyImprovisationPvE(ref ActionSetting)","c":"f18e9eac17d4","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyImprovisedFinishPvE(ref ActionSetting)","c":"e7f49543de34","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyJetePvE(ref ActionSetting)","c":"023dfbbf36bc","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyLastDancePvE(ref ActionSetting)","c":"c08152950d94","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyPirouettePvE(ref ActionSetting)","c":"e3cd4a2649a0","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyQuadrupleTechnicalFinishPvE(ref ActionSetting)","c":"00210239e0f2","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyReverseCascadePvE(ref ActionSetting)","c":"1257f0226060","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyReverseCascadePvP(ref ActionSetting)","c":"e34a74bc11df","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyRisingWindmillPvE(ref ActionSetting)","c":"13301a742c43","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifySaberDancePvE(ref ActionSetting)","c":"c830cdc7a45c","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifySaberDancePvP(ref ActionSetting)","c":"bfdde523b702","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyShieldSambaPvE(ref ActionSetting)","c":"cfcb9d2d6cd8","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifySingleTechnicalFinishPvE(ref ActionSetting)","c":"7f5ad6597395","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyStandardStepPvE(ref ActionSetting)","c":"5b3f9e5c21a1","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyStarfallDancePvE(ref ActionSetting)","c":"40f679d4b7aa","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyStarfallDancePvP(ref ActionSetting)","c":"cbb836defbb5","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyTechnicalFinishPvE(ref ActionSetting)","c":"ed2dcbc6eb70","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyTechnicalStepPvE(ref ActionSetting)","c":"cb763a4f45e7","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyTillanaPvE(ref ActionSetting)","c":"5075bb01391f","s":"2027-01-01T14:59Z"}
+{"k":"DancerRotation.ModifyTripleTechnicalFinishPvE(ref ActionSetting)","c":"05df44e50a5b","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.ModifyWindmillPvE(ref ActionSetting)","c":"57a4f9860618","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.NamedDancePartner(string)","c":"bba6befa9fde","t":"44fa498f2321","w":"session-2026-12-31","s":"2026-12-31T19:26Z","v":[]}
+{"k":"DancerRotation.OwnDancePartner()","c":"fb4965b7c76e","t":"4b1bc5414d4e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.PartnerKeepsBuffs(IBattleChara)","c":"8ae2fd231cba","t":"d562a6ffb851","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DancerRotation.StandardFinishPvEReady","c":"c80ffa22f169","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.TechnicalDanceMayBegin","c":"12c211fd2b0c","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.TechnicalFinishPvEReady","c":"1e80f890a4ad","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.TillanaPvEReady","c":"75197e967725","s":"2026-12-31T18:00Z"}
+{"k":"DancerRotation.TillanaRunsOver","c":"539f82a8060b","t":"2960c5218330","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}

@@ -89,7 +89,13 @@ internal partial class RotationConfigCombo : RotationConfigBase
 			return false;
 		}
 
-		Value = EnumNames[ResolveIndex(DisplayValues, EnumNames, ShownValue, str[Name.Length..].Trim())];
+		var index = ResolveIndex(DisplayValues, EnumNames, ShownValue, str[Name.Length..].Trim());
+		if (index < 0)
+		{
+			return false;
+		}
+
+		Value = EnumNames[index];
 		return true;
 	}
 
@@ -113,6 +119,12 @@ internal partial class RotationConfigCombo : RotationConfigBase
 			{
 				return i;
 			}
+		}
+
+		// A choice nobody knows changes nothing; only a command without one goes to the next.
+		if (arg.Length > 0)
+		{
+			return -1;
 		}
 
 		var currentIdx = Array.IndexOf(displayValues, current);

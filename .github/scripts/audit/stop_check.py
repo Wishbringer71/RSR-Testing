@@ -89,6 +89,8 @@ def open_todo(path=TODO_FILE):
             section = line.strip()
         elif section in WORKED_SECTIONS and line.startswith("- **"):
             titles.append(line[4:].split("**")[0])
+        elif section in WORKED_SECTIONS and line.startswith("### "):
+            titles.append(line[4:].strip())
     return titles
 
 
@@ -298,10 +300,10 @@ def self_test():
                if len(findings(msg, asked=asked, todo=items)) != n]
     with tempfile.TemporaryDirectory() as tmp:
         sample = Path(tmp) / "TODO.md"
-        sample.write_text("## Defekte\n\n- **A** x\n\n## Offene Arbeit\n\n- **B** y\n\n## Technische Schuld\n\n"
+        sample.write_text("## Defekte\n\n- **A** x\n\n## Offene Arbeit\n\n- **B** y\n\n### E\ntext\n\n## Technische Schuld\n\n"
                           "### C\n\n## Warten auf Daten oder Fremde\n\n- **D** z\n", encoding="utf-8")
-        if open_todo(sample) != ["A", "B"]:
-            failed.append(f"open_todo reads Defekte and Offene Arbeit only: {open_todo(sample)}")
+        if open_todo(sample) != ["A", "B", "E"]:
+            failed.append(f"open_todo reads both forms of an entry, a bold point and a heading, under Defekte and Offene Arbeit only: {open_todo(sample)}")
         if open_todo(Path(tmp) / "missing.md") != []:
             failed.append("a missing TODO.md holds nothing open")
     with tempfile.TemporaryDirectory() as tmp:

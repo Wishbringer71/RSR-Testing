@@ -50,7 +50,7 @@ public static partial class StatusHelper
 
 		var now = DateTime.UtcNow;
 		var remaining = battleChara.StatusTime(false, StatusID.WalkingDead);
-		var ratio = battleChara.GetHealthRatio();
+		var ratio = battleChara.GetActualHealthRatio();
 
 		// A later window reads more time left than the one on record: start over.
 		if (!WalkingDeadSeen.TryGetValue(id, out var seen) || remaining > seen.Remaining)
@@ -180,6 +180,10 @@ public static partial class StatusHelper
 			: DefensiveValues.DurationOf((uint)ActionID.LivingDeadPvE);
 	}
 
+	/// <summary>
+	/// True when a living healer of the party, the player included, stands within Cure range of the member and can act;
+	/// the player does not count while his healing is punished.
+	/// </summary>
 	private static bool HasHealerReadyFor(IBattleChara member)
 	{
 		var reach = FFXIVClientStructs.FFXIV.Client.Game.ActionManager.GetActionRange((uint)ActionID.CurePvE);
@@ -197,6 +201,7 @@ public static partial class StatusHelper
 		return false;
 	}
 
+	/// <summary>True when the character carries a status that locks its actions, however long it lasts.</summary>
 	private static bool IsKeptFromActing(IBattleChara member)
 	{
 		foreach (ref readonly var status in member.GetStatuses())
@@ -241,14 +246,13 @@ public static partial class StatusHelper
 	private static bool DeathStillLikely(IBattleChara bearer, float healthRatio)
 	{
 		return Service.Config != null && healthRatio <= Service.Config.HealthForDyingTanks
-			&& (TankSwapWatch.AnyAttacking(bearer) || DataCenter.IsHostileCastingAOE
+			&& (DataCenter.AnyEnemyAttacks(bearer.GameObjectId) || DataCenter.IsHostileCastingAOE
 				|| DataCenter.BMRNextRaidwideIn <= bearer.StatusTime(false, DeathTriggeredStatus));
 	}
 
 	private static HashSet<uint>? _amnesiaIds;
 
-	private static readonly Dictionary<uint, bool> _unableToExecuteActions = [];
-	private static readonly object _unableGate = new();
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _unableToExecuteActions = new();
 	private static readonly Regex UnableWording = new("unable to execute actions", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
 	/// <summary>
@@ -259,28 +263,7 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool UnableToExecuteActions(uint statusId)
 	{
-		lock (_unableGate)
-		{
-			if (_unableToExecuteActions.TryGetValue(statusId, out var known))
-			{
-				return known;
-			}
-
-			var result = false;
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(ClientLanguage.English);
-				result = sheet != null && sheet.TryGetRow(statusId, out var row) && UnableWording.IsMatch(row.Description.ToString());
-			}
-			catch (Exception)
-			{
-				// A sheet that cannot be read answers nothing; the LockActions flag still holds.
-				result = false;
-			}
-
-			_unableToExecuteActions[statusId] = result;
-			return result;
-		}
+		return TextAnswer(_unableToExecuteActions, statusId, static text => UnableWording.IsMatch(text));
 	}
 
 	/// <summary>
@@ -371,6 +354,10 @@ public static partial class StatusHelper
 		return IdsByName(name => Array.Exists(prefixes, prefix => name.StartsWith(prefix, StringComparison.Ordinal)));
 	}
 
+	/// <summary>
+	/// Returns the ids of all statuses whose English identifier in the code meets the condition; it looks at the names,
+	/// not at the game's sheet.
+	/// </summary>
 	private static HashSet<uint> IdsByName(Func<string, bool> wanted)
 	{
 		HashSet<uint> ids = [];
@@ -443,11 +430,10 @@ public static partial class StatusHelper
 	/// <para>
 	/// <c>Reprisal_2101</c> is scoped to PLD WAR DRK GNB rather than to the shared role, which is the
 	/// signature of the form a trait upgrades into - Enhanced Reprisal at level 98 extends the
-	/// duration to 15s. It leaves the reduction at 10%: an earlier version of this note claimed 15%
-	/// without naming a source, and the Lodestone entry says otherwise. Its absence made every reader of this list blind to
+	/// duration to 15s. It leaves the reduction at 10% (Lodestone entry). Without it every reader of this list would be blind to
 	/// the version an end-game tank actually applies: <c>ReprisalPvE</c> carries this list as
-	/// <c>TargetStatusProvide</c>, so the guard against re-applying it never saw the debuff, and the
-	/// mitigation surveys that read it counted a reprised pull as unmitigated.
+	/// <c>TargetStatusProvide</c>, so the guard against re-applying it would not see the debuff, and the
+	/// mitigation surveys that read it would count a reprised pull as unmitigated.
 	/// </para>
 	/// <para>
 	/// Kept out: no id under this name carries a different effect text, so the list is complete as

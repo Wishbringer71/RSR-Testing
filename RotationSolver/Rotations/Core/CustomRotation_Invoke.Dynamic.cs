@@ -17,6 +17,10 @@ public partial class CustomRotation
 	// rotation's conditions refused every GCD (A1541).
 	private bool _gcdHeldOnPurpose;
 
+	/// <summary>
+	/// Returns the rotation's own GCD and notes it as one the rotation uses; without one it returns the fallback GCD,
+	/// which may be null. An action the player queued is passed on without being noted.
+	/// </summary>
 	private IAction? OwnGcdOrFallback(IAction? own)
 	{
 		if (own == null)
@@ -40,8 +44,10 @@ public partial class CustomRotation
 	/// <summary>
 	/// Concept 03, "Dynamische Rotation: geht eine Aktion nicht, kommt eine Alternative" (A930), D2: the GCD has stood free in
 	/// a fight for longer than a GCD and the rotation chose none - its own conditions hold every GCD, as the samurai's Kenki
-	/// guards did for 28 s (A923, A925). Then the rotation's damage GCD with the highest potency its text states goes that the
-	/// game takes now, asked without the rotation's own conditions but with every central check. Not during a sequence a
+	/// guards did for 28 s (A923, A925). Then the rotation's damage GCD goes that brings the highest potency its text states for
+	/// the time it takes of the GCD and that the game takes now, asked without the rotation's own conditions but with every
+	/// central check; under Perfect Balance only a weaponskill
+	/// with a form (A1756). Not during a sequence a
 	/// foreign GCD breaks (mudras, Ten Chi Jin, dance steps), nor while GCD() pauses on purpose (a sent step still to show, a
 	/// mechanic that forbids acting, a channel kept until its hit, Guard and Recuperate in PvP; A1052, A1541), not an action that costs the life (Final Sting and
 	/// Self-destruct state the highest potency), and not while a raise is due. A GCD the rotation has chosen before goes ahead
@@ -66,17 +72,24 @@ public partial class CustomRotation
 		}
 
 		IBaseAction? best = null;
-		var bestPotency = 0f;
+		var bestRate = 0f;
 		var bestIsOwn = false;
+		var opensChakra = StatusHelper.PlayerHasStatus(true, StatusID.PerfectBalance);
 		IBaseAction.IgnoreRotationChecks = true;
 		try
 		{
 			foreach (var action in AllBaseActions)
 			{
 				var isOwn = _ownGcds.Contains(action.ID);
-				if (!action.Info.IsGeneralGCD || !ActionTooltip.TryStatedPotency(action.AdjustedID, out var potency)
-					|| (bestIsOwn && !isOwn) || (bestIsOwn == isOwn && potency <= bestPotency)
-					|| ActionTooltip.IncapacitatesSelf(action.AdjustedID)
+				if (!action.Info.IsGeneralGCD || (bestIsOwn && !isOwn)
+					|| !ActionTooltip.TryStatedPotency(action.AdjustedID, out var potency))
+				{
+					continue;
+				}
+
+				var rate = PotencyPerSecond(action, potency);
+				if ((bestIsOwn == isOwn && rate <= bestRate)
+					|| ActionTooltip.IncapacitatesSelf(action.AdjustedID) || (opensChakra && !ActionTooltip.ChangesForm(action.AdjustedID))
 					|| ShowsAnotherOwnAction(action) || !action.CanUse(out _) || Leaps(action)
 					|| !GameTakes(action, player))
 				{
@@ -84,7 +97,7 @@ public partial class CustomRotation
 				}
 
 				best = action;
-				bestPotency = potency;
+				bestRate = rate;
 				bestIsOwn = isOwn;
 			}
 		}
@@ -101,6 +114,15 @@ public partial class CustomRotation
 		}
 
 		return best;
+	}
+
+	/// <summary>
+	/// The potency for each second the action keeps the GCD: its recast at the player's speed, at least its cast time.
+	/// </summary>
+	private static float PotencyPerSecond(IBaseAction action, float potency)
+	{
+		var recast = ActionManagerHelper.GetAdjustedRecastTime(action.AdjustedID);
+		return potency / Math.Max(recast > 0f ? recast : DataCenter.DefaultGCDTotal, action.Info.CastTime);
 	}
 
 	/// <summary>
@@ -139,6 +161,10 @@ public partial class CustomRotation
 			_ => true,
 		};
 
+	/// <summary>
+	/// Returns whether the game itself would accept this action now on its chosen target, or on the player when it has
+	/// none.
+	/// </summary>
 	private static unsafe bool GameTakes(IBaseAction action, IPlayerCharacter player)
 	{
 		var manager = ActionManager.Instance();

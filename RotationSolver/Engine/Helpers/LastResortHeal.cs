@@ -26,6 +26,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class LastResortHeal
 {
+	/// <summary>
+	/// One occasion on which a last-resort heal was held back: the enemy action expected (0 when a cheaper heal was
+	/// trusted to cover the gap), when it lands, and the heal kept back. Scored after the landing.
+	/// </summary>
 	private readonly record struct Hold(uint ActionId, DateTime LandsAt, uint HealId);
 
 	private static readonly Dictionary<ulong, DateTime> _raiseWindowEnds = [];
@@ -107,7 +111,10 @@ internal static class LastResortHeal
 		_freed.Clear();
 	}
 
-	/// <summary>Whether a member under the raise protection attacked: his own action, landing while its window is kept.</summary>
+	/// <summary>
+	/// Notes that a member attacked under the raise protection: an own action with a stated damage potency, landing
+	/// while his window is kept, so RaiseWindowLeft keeps the window until its natural end. Returns nothing.
+	/// </summary>
 	internal static void ObserveAction(ActionEffectSet set)
 	{
 		if (_raiseWindowEnds.Count > 0 && set.Source is { } source && set.Action is { } action
@@ -132,7 +139,7 @@ internal static class LastResortHeal
 			return;
 		}
 
-		DefenseTrace.Line($"last-resort heal freed: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+		DefenseTrace.Line($"last-resort heal freed: {NameOf(healId)} for {member.Name.TextValue} at {member.GetActualHealthRatio():P0},"
 			+ $" {NameOf(actionId)} #{actionId} unlisted, reaches {member.Name.TextValue} in {landsIn:F1} s, size unmeasured");
 	}
 
@@ -175,7 +182,7 @@ internal static class LastResortHeal
 		}
 
 		_holds[key] = new Hold(0, DateTime.UtcNow.AddSeconds(DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal), healId);
-		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+		DefenseTrace.Line($"last-resort heal covered: {NameOf(healId)} for {member.Name.TextValue} at {member.GetActualHealthRatio():P0},"
 			+ $" the cheaper heal covers {cover:P0} of {shortfall:P0} missing");
 	}
 
@@ -193,10 +200,15 @@ internal static class LastResortHeal
 		}
 
 		_holds[key] = new Hold(actionId, DateTime.UtcNow.AddSeconds(landsIn), healId);
-		DefenseTrace.Line($"last-resort heal held: {NameOf(healId)} for {member.Name.TextValue} at {member.GetHealthRatio():P0},"
+		DefenseTrace.Line($"last-resort heal held: {NameOf(healId)} for {member.Name.TextValue} at {member.GetActualHealthRatio():P0},"
 			+ $" {NameOf(actionId)} #{actionId} in {landsIn:F1} s measured survivable");
 	}
 
+	/// <summary>
+	/// Judges each held-back last-resort heal from its hit's landing until a GCD later: if the member is dead or near
+	/// death (after combat only dead counts), its action counts as underestimated, or the cheaper heal as failed cover,
+	/// for this area. Drops every judged hold.
+	/// </summary>
 	private static void ScoreHolds(DateTime now, IReadOnlyList<IBattleChara> party, bool ended)
 	{
 		if (_holds.Count == 0)

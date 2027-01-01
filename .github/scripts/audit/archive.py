@@ -104,8 +104,8 @@ def _by(named, wanted, kind):
 
 def concept_texts():
     docs = ROOT / "docs"
-    return {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in sorted(docs.rglob("*.md"))} \
-        if docs.exists() else {}
+    return {str(p.relative_to(ROOT)): p.read_text(encoding="utf-8") for p in sorted(docs.rglob("*.md"))
+            if p.parent != docs / "functions"} if docs.exists() else {}
 
 
 def recent(entries, rows, count):

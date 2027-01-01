@@ -10,6 +10,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static class StaleFigures
 {
+	/// <summary>
+	/// Removes from every kept target list, and from the single targets such as interrupt, Provoke, raise and dispel,
+	/// the characters that no longer exist in the game's object table, so that no rule reads a freed object.
+	/// </summary>
 	internal static void Prune()
 	{
 		Prune(DataCenter.PartyMembers);
@@ -21,6 +25,7 @@ internal static class StaleFigures
 		Prune(DataCenter.UntouchableHostiles);
 		Prune(DataCenter.CounteringHostiles);
 		Prune(DataCenter.AllHostileTargets);
+		Prune(DataCenter.LivingEnemies);
 		Prune(DataCenter.AreaCasters);
 		Prune(DataCenter.InterruptCandidates);
 		Prune(DataCenter.ProvokeCandidates);

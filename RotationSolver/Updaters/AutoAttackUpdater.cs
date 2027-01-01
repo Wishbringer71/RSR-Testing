@@ -7,7 +7,7 @@ using FFXIVClientStructs.FFXIV.Client.Game.UI;
 
 namespace RotationSolver.Updaters
 {
-	internal static class AutoAttackUpdater
+	internal static partial class AutoAttackUpdater
 	{
 		private static Hook<SetAutoAttackStateDelegate>? _setAutoAttackStateHook;
 
@@ -67,11 +67,11 @@ namespace RotationSolver.Updaters
 				var now = Environment.TickCount64;
 				if (uiState->WeaponState.AutoAttackState.IsAutoAttacking
 					&& (_lastToggleTick == long.MinValue || now - _lastToggleTick >= ToggleCooldownMs)
-					&& PlayerHasNoCastingStatus())
+					&& MustNotAutoAttack())
 				{
 					actionManager->UseAction(ActionType.GeneralAction, 1);
 					_lastToggleTick = now;
-					PluginLog.Information("[AutoAttackUpdater] Disabled active auto attacks due to NoCastingStatus.");
+					PluginLog.Information("[AutoAttackUpdater] Disabled active auto attacks: a status or the target forbids them.");
 				}
 			}
 			catch (Exception ex)
@@ -111,10 +111,10 @@ namespace RotationSolver.Updaters
 			var prevent = false;
 			try
 			{
-				prevent = value && Player.Available && DataCenter.State && PlayerHasNoCastingStatus();
+				prevent = value && Player.Available && DataCenter.State && MustNotAutoAttack();
 				if (prevent)
 				{
-					PluginLog.Debug("[AutoAttackUpdater] Prevented auto attack activation due to NoCastingStatus.");
+					PluginLog.Debug("[AutoAttackUpdater] Prevented auto attack activation: a status or the target forbids it.");
 				}
 			}
 			catch (Exception ex)

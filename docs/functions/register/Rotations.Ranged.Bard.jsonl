@@ -1,0 +1,195 @@
+{"k":"BRD_DefaultPvP","c":"7616dab3d904","t":"14ce651f6798","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BRD_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"5e0d67826481","s":"2026-12-31T20:24Z"}
+{"k":"BRD_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"a559b364188e","s":"2026-12-31T18:00Z"}
+{"k":"BRD_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"6dd52fd999b2","s":"2026-12-31T20:24Z"}
+{"k":"BRD_DefaultPvP.EmergencyGCD(IAction?, out IAction?)","c":"1a9a6567ee09","s":"2026-12-31T20:24Z"}
+{"k":"BRD_DefaultPvP.GeneralGCD(out IAction?)","c":"865a290658a1","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn","c":"c9766e58351f","s":"2026-12-31T18:00Z"}
+{"k":"BRD_Reborn.ARMYRemainTime","c":"9d40c8ea5091","s":"2026-12-31T18:00Z"}
+{"k":"BRD_Reborn.AttackAbility(IAction, out IAction?)","c":"459579320eb1","s":"2027-01-01T03:42Z"}
+{"k":"BRD_Reborn.BetterBloodletterLogic(out IAction?)","c":"5bf17abac6f2","x":"Spends Bloodletter charges, the last included, only while the own burst buffs run. Asked in the order Rain of Death, Heartbreak Shot, Bloodletter, so a pack that meets Rain of Death's target count takes the area hit.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BRD_Reborn.BiteBeatsArea(IBaseAction, out IAction?)","c":"94ea20f25257","t":"63f3032a45fe","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
+{"k":"BRD_Reborn.BiteLiesOrNeverComes(IBaseAction, IBaseAction, StatusID[])","c":"e1f8500b7882","t":"6c48e371c7c8","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"BRD_Reborn.BurstMedicineWindow","c":"b4a98cf765e3","s":"2026-12-31T18:00Z"}
+{"k":"BRD_Reborn.CanUseApexArrow(out IAction)","c":"009d927cc574","x":"Decides when Apex Arrow goes. At the set Soul Voice at once in a pack; else it yields to bites that end within a GCD and to a burst that is near. From 80 it goes when the fight ends before the burst, in the last 10 s of Raging Strikes and with 18 to 22 s of Mage's Ballad left; at the set value under Raging Strikes with Battle Voice, or without Raging Strikes.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BRD_Reborn.ComesByNextGcd(IBaseAction)","c":"a918dab75d5b","s":"2027-01-01T03:42Z"}
+{"k":"BRD_Reborn.CountDownAction(float)","c":"c51abd8b4cf9","t":"6de7a6ef02d3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
+{"k":"BRD_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"fea7aa54cc35","s":"2027-01-01T09:19Z"}
+{"k":"BRD_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"056c664c117d","s":"2027-01-01T09:19Z"}
+{"k":"BRD_Reborn.DispelAbility(IAction, out IAction?)","c":"2b59ba2d1366","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.DotGoesBeforeArea(out IAction?)","c":"86e6cdbd7af9","t":"0e357c3a393e","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BRD_Reborn.DotsReadyForBurst","c":"7495c26f3422","t":"e9a8f774ac03","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"BRD_Reborn.EmergencyAbility(IAction, out IAction?)","c":"138d88a3283a","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.FillerArea","c":"ac1c0f05d29b","t":"5d0dc598ff7c","w":"session-1739","s":"2027-01-01T03:13Z","v":[]}
+{"k":"BRD_Reborn.GeneralAbility(IAction, out IAction?)","c":"60018a25195b","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.GeneralGCD(out IAction?)","c":"76f46af05c34","s":"2027-01-01T03:13Z"}
+{"k":"BRD_Reborn.GetNextSongTrack(SongTrack)","c":"231deb92eb90","x":"Returns the song that follows in the configured order of FirstSong, SecondSong and ThirdSong; any song that is neither first nor second leads back to FirstSong.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"BRD_Reborn.HasHawksEye","c":"cbc279543a0a","t":"ab76380b628d","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"BRD_Reborn.HealSingleAbility(IAction, out IAction?)","c":"0927b730c99b","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.InBurstStatus","c":"9ca4981f2865","t":"01130f9fae7b","w":"session-1858","s":"2027-01-01T14:59Z","v":[]}
+{"k":"BRD_Reborn.MAGERemainTime","c":"3d61e86ed450","s":"2026-12-31T18:00Z"}
+{"k":"BRD_Reborn.MoveBackAbility(IAction, out IAction?)","c":"b38280426441","s":"2026-12-31T20:24Z"}
+{"k":"BRD_Reborn.OpenerDots","c":"7d3c55ff67de","s":"2026-12-31T18:00Z"}
+{"k":"BRD_Reborn.SongIsNear","c":"09feaf0bbf87","t":"693f5aee653c","w":"session-1743","s":"2027-01-01T03:42Z","v":[]}
+{"k":"BRD_Reborn.SongTrackToSong(SongTrack)","c":"8b3291a8043a","x":"Converts the configured song choice to the gauge's Song value; Song.None for an unknown choice.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"BRD_Reborn.TryOpeningSong(out IAction?)","c":"f9bc81a942ba","x":"Starts a song in combat while none plays: the first available of the player's first, second and third song.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BRD_Reborn.TrySongTrackAction(SongTrack, out IAction?)","c":"c52bcb7cbecb","x":"Turns an entry of the song order into its action: The Wanderer's Minuet, Mage's Ballad or Army's Paeon. False when that song cannot be sung now.","w":"writer-01-1703","s":"2026-12-31T20:23Z","v":[]}
+{"k":"BRD_Reborn.WANDRemainTime","c":"10dc8b601e5b","t":"0523f982ef8c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation","c":"18219b2c85dd","t":"ab53d4e57996","x":"Provides the Bard base for rotations: gauge values, song durations, statuses and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, BardRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BardRotation.BiteDot(ActionID)","c":"731966b00de9","t":"6acf00db9798","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.BlastArrowPvEReady","c":"98ed7ab4f7e4","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.BloodletterMax","c":"ab9e05fb3506","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.DisplayBaseStatus()","c":"2019c62a335a","x":"Draws the Bard's debug lines: Repertoire, current and last song with its time, Soul Voice, Bloodletter charges and whether Blast Arrow is ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"BardRotation.Dot(ActionID, float, Func<float>)","c":"abe9a438370c","t":"4ae9ee72dd49","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"BardRotation.HarmonicArrowPays(out IAction?)","c":"d39956ce88d9","t":"75dfc5a7f476","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.HasBarrage","c":"338636b691c4","t":"382d5f02401c","x":"True while the player's own Barrage effect is active on the player; says nothing about whether the action can go.","why":"\"Able to execute\" is wrong: it reads the running status, not the action, BardRotation.cs:130","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BardRotation.HasBattleVoice","c":"c9d0ababee9f","t":"423d67a6facf","x":"True while the player's own Battle Voice effect is active on the player; says nothing about whether the action can go.","why":"\"Able to execute\" is wrong: it reads the running status, not the action, BardRotation.cs:140","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BardRotation.HasHawksEye","c":"4f57ec871d2c","t":"926e8daa7bee","x":"True while the player has Hawk's Eye, the proc that frees the stronger shot.","why":"Hawk's Eye is a status, not an action to execute; the code reads HawksEye_3861, BardRotation.cs:135","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BardRotation.HasRadiantFinale","c":"52c2a5d27992","t":"93605df8dab3","x":"True while the player's own Radiant Finale effect is active on the player; says nothing about whether the action can go.","why":"\"Able to execute\" is wrong: it reads the running status, not the action, BardRotation.cs:145","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BardRotation.HasRagingStrikes","c":"29701a9df564","t":"a69c919fa585","x":"True while the player's own Raging Strikes effect is active on the player; says nothing about whether the action can go.","why":"\"Able to execute\" is wrong: it reads the running status, not the action, BardRotation.cs:125","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"BardRotation.HasResonantArrow","c":"f92a662e1089","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.InArmys","c":"34fad6d10793","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.InMages","c":"d7a0c25e45fb","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.InWanderers","c":"94a86191f318","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.IronJawsDot()","c":"a050d0f07736","t":"92b29454f603","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.LastSong","c":"e21c67682da6","t":"21e9ac794eaa","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.MedicineType","c":"927bfaf96f84","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyApexArrowPvE(ref ActionSetting)","c":"26a470e55628","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyApexArrowPvP(ref ActionSetting)","c":"ecec8b724d8b","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyArmysPaeonPvE(ref ActionSetting)","c":"662995ff4b8c","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyBarragePvE(ref ActionSetting)","c":"f42a4e2c913e","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyBattleVoicePvE(ref ActionSetting)","c":"5131da306a31","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyBlastArrowPvE(ref ActionSetting)","c":"af22246f1056","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyBlastArrowPvP(ref ActionSetting)","c":"b764896b324d","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyBloodletterPvE(ref ActionSetting)","c":"a759e9e45cd3","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyBurstShotPvE(ref ActionSetting)","c":"a7ec3efedf77","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyCausticBitePvE(ref ActionSetting)","c":"3500cb4ba578","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyEmpyrealArrowPvE(ref ActionSetting)","c":"2bfd48c3a84a","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyEncoreOfLightPvP(ref ActionSetting)","c":"3f03a6c0450d","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyHeartbreakShotPvE(ref ActionSetting)","c":"efb171360996","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyHeavyShotPvE(ref ActionSetting)","c":"e9f0ee37c6d5","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyIronJawsPvE(ref ActionSetting)","c":"7de2a32f461a","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyLadonsbitePvE(ref ActionSetting)","c":"bf49a651b81e","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyMagesBalladPvE(ref ActionSetting)","c":"5211c312d314","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyNaturesMinnePvE(ref ActionSetting)","c":"5b1b747886ae","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyPitchPerfectPvE(ref ActionSetting)","c":"dee86bb438c2","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyPitchPerfectPvP(ref ActionSetting)","c":"0ddb982e9a55","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyPowerfulShotPvP(ref ActionSetting)","c":"aef38b276960","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyQuickNockPvE(ref ActionSetting)","c":"9ca79cb70f60","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRadiantEncorePvE(ref ActionSetting)","c":"94a40fd22475","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRadiantFinalePvE(ref ActionSetting)","c":"8527f54df301","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRagingStrikesPvE(ref ActionSetting)","c":"d89ef6833f7a","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRainOfDeathPvE(ref ActionSetting)","c":"a55dd304626d","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRefulgentArrowPvE(ref ActionSetting)","c":"f78852b618ec","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRepellingShotPvE(ref ActionSetting)","c":"716b70b05335","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyRepellingShotPvP(ref ActionSetting)","c":"1295a15e1c85","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyResonantArrowPvE(ref ActionSetting)","c":"9a1b1abaf71c","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyShadowbitePvE(ref ActionSetting)","c":"74be20cd1b32","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifySidewinderPvE(ref ActionSetting)","c":"f7572b7d86c1","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifySilentNocturnePvP(ref ActionSetting)","c":"2bbdf523eebd","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyStormbitePvE(ref ActionSetting)","c":"92bf03cafa2b","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyStraightShotPvE(ref ActionSetting)","c":"5240ed0b47ca","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyTheWanderersMinuetPvE(ref ActionSetting)","c":"418d4982bc11","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyTheWardensPaeanPvE(ref ActionSetting)","c":"8d7c15119e33","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyTheWardensPaeanPvP(ref ActionSetting)","c":"4632da001d08","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyTroubadourPvE(ref ActionSetting)","c":"cde063153c3e","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyVenomousBitePvE(ref ActionSetting)","c":"4a6a4e526cac","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyWideVolleyPvE(ref ActionSetting)","c":"128b1bde4388","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.ModifyWindbitePvE(ref ActionSetting)","c":"e614b2c194bd","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.NoSong","c":"25cc9dafef28","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.PaeanAhead(out IAction?)","c":"8fed92d67904","t":"1267d292c81c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.Repertoire","c":"d42adf247754","t":"0e9d6d95c8c8","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.Song","c":"b6c7144e6810","t":"29f554501cf7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.SongDuration(IBaseAction)","c":"62c27c943408","t":"6cc51687158c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.SongEndAfter(float)","c":"fcab6ad9feae","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.SongEndAfterGCD(uint, float)","c":"ab97db1c998a","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.SongTime","c":"6d6161489f44","t":"68bd01a440c8","x":"Gets the time left on the current song in seconds, less the rest of the running GCD, so what remains when the next GCD can go; negative when the song ends before that.","why":"Not milliseconds and not the raw timer: SongTimeRaw divides by 1000 and the GCD's rest is taken off; BardRotation.cs:76, 81.","w":"reader-A-2026-12-31","s":"2026-12-31T18:43Z","v":[]}
+{"k":"BardRotation.SongTimeRaw","c":"6e02603c7430","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.SongTrack","c":"5c6c48c6ea26","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.SoulVoice","c":"2884d7efe27f","t":"ee5558630bc5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"BardRotation.Stated(ActionID)","c":"aba85dc1e2d6","s":"2026-12-31T18:00Z"}
+{"k":"BardRotation.StrikesPotency(int)","c":"8433f3d6ea0d","t":"ffcbf061fb72","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"ChurinBRD","c":"1638b2595df7","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.ArmyRemainTime","c":"6abed43f6a0a","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.ArmyTime","c":"8a4135fa14e4","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.AttackAbility(IAction, out IAction?)","c":"ec39022035d5","s":"2026-12-31T20:24Z"}
+{"k":"ChurinBRD.BurstActions","c":"f9fe083995ea","x":"Returns the burst buffs known at the player's level: Raging Strikes, Battle Voice, Radiant Finale. Built on first read and never refreshed on this instance, even if the level changes.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.BurstEndGCD(uint)","c":"d7dfde2d83f2","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.BurstStatus","c":"6316a78d6131","x":"Returns the statuses of the burst buffs known at the player's level (Raging Strikes, Battle Voice, Radiant Finale). Built from BurstActions on first read and never refreshed on this instance.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanBurst","c":"58c96353fee8","x":"True when burst is switched on, at least one burst buff is learnt and every learnt one is enabled in the action settings.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanBurstChanged","c":"a69fe0102d34","x":"True once after CanBurst has flipped in either direction since the last read. Reading it stores the new state, so the next read returns false.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanDoTMobs","c":"508ba8d425d8","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.CanSpendSoulVoice","c":"05a0c6a620f5","x":"True when Apex Arrow should go, always with at least 80 Soul Voice: in Wanderer's Minuet during the burst at 100 or near its end, in Mage's Ballad at 100 unless Iron Jaws is due or with 18 s or less of song left. Never in Army's Paeon or without a song.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanUseArmysPaeon","c":"e4765ba8d6a4","x":"True when Army's Paeon may start under the chosen song cycle, normally after Mage's Ballad has run its time. With custom song timings it is always false unless Sandbag Mode is on.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanUseBattleVoice","c":"582cd4566917","x":"True when the order of burst buffs lets Battle Voice go: before Radiant Finale in the first standard cycle, otherwise after it, in Wanderer's Minuet or once just after burst became possible. Always false with custom song timings.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanUseEmpyrealArrow","c":"89dc4d3aa45e","x":"True when Empyreal Arrow is off cooldown and enough of the GCD is left to weave it. The later checks on its remaining recast can never give true.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanUseEnhancedFiller","c":"e127f3040890","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.CanUseMagesBallad","c":"894da36a82df","x":"True when Mage's Ballad may start: late in the weave after Wanderer's Minuet with its Repertoire spent, after Army's Paeon while Wanderer's Minuet is on cooldown, or without a song once another song has been used.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanUseRadiantFinale","c":"194904f79ed1","x":"True when the order of burst buffs lets Radiant Finale go: in Wanderer's Minuet, or outside it once just after burst became possible. After the first cycle it leads Battle Voice; with custom song timings it is always false.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CanUseWanderersMinuet","c":"1b5aef158a6c","x":"True when The Wanderer's Minuet may start: as the first song in the weave slot of the chosen cycle, after Army's Paeon has run its time, or without a song while both others are on cooldown.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.CausticBite","c":"938f322c7f19","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.ChurinBRDPotions","c":"6bb20f61fd72","t":"9bcb725c6bb9","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"ChurinBRD.ChurinBRDPotions.IsConditionMet()","c":"b3fafe4024c4","x":"Tells whether the fight stands where a tincture is wanted. In the first cycle: with an opener time above 0 always, at 0 only in The Wanderer's Minuet. Later: in the Minuet with Battle Voice and Radiant Finale up, or in Mage's Ballad with more than 15 s left. The time itself is checked by IsTimingValid.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.ChurinBRDPotions.IsTimingValid(float)","c":"c45f2ebec216","x":"Tells whether a tincture set for this combat time (seconds) may go now: from that time on for 59 s. A time of 0 means the opener: with an opener setting of 0 in the first cycle's Wanderer's Minuet, otherwise during the countdown from that many seconds before the pull.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.CountDownAction(float)","c":"a26474cd83f4","x":"Chooses the countdown action: opener potion, Heartbreak Shot shortly before the pull in the 3-6-9 cycle if enabled, and a damage-over-time shot at the pull. Marks the fight as being in its first song cycle.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.DisplayRotationStatus()","c":"e1956c5cd923","x":"Draws the status tab: GCD and weave timing, Empyreal Arrow's recast against the GCD, both damage-over-time effects on the target and whether the burst is running.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.DoTActions","c":"c668030af9c5","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.DoTsEnding(IBaseAction)","c":"d1baa007e91b","x":"True when the player's effect from this action is on the current target and runs out within one GCD plus a short buffer; false when it is not there at all.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.ElapsedIsMoreThanGCD(IBaseAction)","c":"bfe07ae5763f","x":"True when the action is on cooldown and was used more than one GCD length ago; false when it is ready.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.EmergencyAbility(IAction, out IAction?)","c":"09d8aa2de7d0","s":"2026-12-31T20:24Z"}
+{"k":"ChurinBRD.EmpyrealArrowTimingCheck","c":"f9f4004fc0e3","x":"Decides whether the song phase allows Empyreal Arrow: always with the standard cycles, by phase in the 3-6-9 cycle, and never with custom song timings.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.FirstPotionTiming","c":"b81e12d43fac","x":"First custom potion time in seconds of combat; 0 means the opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.GeneralAbility(IAction, out IAction?)","c":"c8f375440646","s":"2026-12-31T20:24Z"}
+{"k":"ChurinBRD.GeneralGCD(out IAction?)","c":"c164e3cc0496","s":"2026-12-31T20:24Z"}
+{"k":"ChurinBRD.GetSongUptime(float, float, float)","c":"9c1d021089c8","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.InBurst","c":"aafe6c8d82e0","x":"True while every burst buff known at the player's level is active on him from himself, so only the overlap of all of them counts; false when none is learnt.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.InOddMinuteWindow","c":"258881e62be2","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.Is369","c":"8e084e703238","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.IsCustom","c":"7dfe70902d89","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.IsInSandbagMode","c":"fc561d6a2246","x":"True with Sandbag Mode on while the burst buffs are on cooldown and it is not a burst inside Wanderer's Minuet; the damage actions then hold back.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.IsMedicated","c":"a29846296268","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.IsStandardTiming","c":"f01d0b26f8d3","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.MageRemainTime","c":"9f0680262260","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.MageTime","c":"ec80e7d0b918","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.OpenerPotionTime","c":"703c4bda21e5","x":"Seconds before the pull for the opener potion, kept in the shared potion manager. At 0 the potion goes in the first Wanderer's Minuet of the fight instead.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.PotionUsageEnabled","c":"f106a1c66571","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.PotionUsagePresets","c":"9c6d391910f0","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.RecastIsLessThanGCD(IBaseAction)","c":"222278c72feb","x":"True when the action is ready or returns within one GCD length.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.SecondPotionTiming","c":"0ab14e63576e","x":"Second custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.ShouldBlockSongSwap(ActionID, ActionID)","c":"bcaca43d5ae1","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.ShouldSwapSong","c":"8c17d854da2e","x":"True when no song plays or the running one has reached its configured uptime; leaving Army's Paeon also needs the late weave window.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.SongList","c":"a4c5a4fd841d","x":"Returns the songs known at the player's level in priority order: The Wanderer's Minuet, Mage's Ballad, Army's Paeon. Built on first read and never refreshed on this instance.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.SongTiming","c":"e6173f9ac3f2","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.Stormbite","c":"dccf0d027de3","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.TargetHasDoT(IBaseAction)","c":"023ed29b8b9b","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.TargetIsBoss","c":"0f00130980e4","x":"True when the current target is a boss by its rank or by its estimated time to kill; false without a target.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.ThirdPotionTiming","c":"c3fe41ed2d8f","x":"Third custom potion time in seconds of combat; 0 is treated as an opener potion. Setting it rebuilds the timing list of the shared potion manager, which only the Custom strategy reads.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.TryUseAoE(out IAction?)","c":"91f96c8955b6","x":"Gives the area GCD: with Barrage or Hawk's Eye up and no damage-over-time effect due, only Shadowbite (Wide Volley below its level), without falling back to the plain attack; otherwise Ladonsbite or Quick Nock. False in sandbag mode; the target count is left to each action.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseApexArrow(out IAction?)","c":"a49e36888388","x":"Gives Apex Arrow when Soul Voice should be spent: from 80, in The Wanderer's Minuet only in the burst at 100 or in its last 3 GCDs, in Mage's Ballad at 100 without a due Iron Jaws or once 18 s or less of the song remain. False in Army's Paeon, without a song and in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseArmys(out IAction?)","c":"a2661770c682","x":"Gives Army's Paeon when the running song has reached its uptime: after Mage's Ballad, in the standard cycles also after the Minuet or without a song while the others are on recast. With the custom cycle it never goes unless sandbag mode is on. Blocked right after another song was used, except in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseBarrage(out IAction?)","c":"16d79f7b253d","x":"Gives Barrage in the burst when it can be woven. While Hawk's Eye is up it waits, until the burst has 3 GCDs or less left. False in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseBattleVoice(out IAction?)","c":"094831de0d82","x":"Gives Battle Voice with the burst on and all burst buffs enabled, in The Wanderer's Minuet or in the frame the burst switch changed. In the standard opener it goes late in the weave before Radiant Finale; otherwise only after Radiant Finale. The custom cycle never gives it.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseBlastArrow(out IAction?)","c":"d6f02b14aaac","x":"Gives Blast Arrow while Apex Arrow has turned into it, but lets Iron Jaws or a missing damage-over-time effect go first.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseBloodletterVariant(out IAction?, bool)","c":"6e636522eb7e","x":"Gives the first usable of Rain of Death, Heartbreak Shot and Bloodletter; usedUp allows the last charge.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseBurst(out IAction?)","c":"1319dc3aaa02","x":"Gives the GCD while all burst buffs of the level are up (Raging Strikes, Battle Voice, Radiant Finale), in the order Radiant Encore, Apex Arrow, Blast Arrow, Resonant Arrow, Iron Jaws, then the filler and the base rotation. False outside the burst.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseDoTs(out IAction?)","c":"6fe72582cd5e","x":"Applies Stormbite, then Caustic Bite (Windbite and Venomous Bite below their level), where the target lacks them. Renews one about to end only below the level of Iron Jaws. False without a target or on one the boss-only option excludes.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseEmpyrealArrow(out IAction?)","c":"bb442889465f","x":"Gives Empyreal Arrow while a song plays, when it is off recast, fits before the next GCD and the song cycle allows it: always in the standard cycles; in 3-6-9 depending on song and burst; never with the custom cycle. False in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseFiller(out IAction?)","c":"b07017541710","x":"Gives the filler GCD: the area attack first, then with Barrage or Hawk's Eye and no damage-over-time effect due Refulgent Arrow (Straight Shot below its level), else Burst Shot. Burst Shot is refused while such a proc or Resonant Arrow is ready. False in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseHeartBreakShot(out IAction?)","c":"13182aada725","x":"Decides when Bloodletter charges go. Holds them in the Minuet outside the burst below 3 charges, in the last 30 s of Army's Paeon, at the end of Mage's Ballad, and when Empyreal Arrow is due; a cap within 5 s lifts the first two. In the burst, under a tincture or in Mage's Ballad with a charge near it spends all charges, else only at the cap. False in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseIronJaws(out IAction?)","c":"375ff36c4199","x":"Gives Iron Jaws when one of the two damage-over-time effects on the target ends within a GCD plus 0.5 s outside the burst, or in the last GCD of the burst if Iron Jaws was not the last GCD. False when either effect is missing on the target, below its level, or on a target the boss-only option excludes.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[["session-1703","2026-12-31T20:25Z"]]}
+{"k":"ChurinBRD.TryUseMagesBallad(out IAction?)","c":"88133762c86d","x":"Gives Mage's Ballad when it is its turn: late in the weave after The Wanderer's Minuet once its Repertoire is spent or no enemy is in range, after Army's Paeon while the Minuet is on recast, or without a song while one of the others is. Blocked right after another song was used, except in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUsePitchPerfect(out IAction?)","c":"16ef4cbfb2dd","x":"Gives Pitch Perfect in The Wanderer's Minuet: at 3 Repertoire, at 2 when Empyreal Arrow is ready within a GCD, or with any amount as the song reaches its uptime early in the weave. False before the first Raging Strikes unless the burst runs, and in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseRadiantEncore(out IAction?)","c":"87edaa883482","x":"Gives Radiant Encore while Radiant Finale is up and all burst buffs of the level run.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseRadiantFinale(out IAction?)","c":"4d9f99017c9b","x":"Gives Radiant Finale with the burst on and all burst buffs enabled, in The Wanderer's Minuet or in the frame the burst switch changed. In the standard opener it follows Battle Voice; later it needs the Minuet over a GCD old and Battle Voice back within a GCD. The 3-6-9 cycle opens with it late in the weave; custom never gives it.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseRagingStrikes(out IAction?)","c":"7f3a90daec5c","x":"Gives Raging Strikes late in the weave once every other burst buff in the list for the level (Battle Voice, Radiant Finale) is up, or at once in that slot when the level has none. False with the burst off or one of the burst actions disabled.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseResonantArrow(out IAction?)","c":"f6d663f90dd1","x":"Gives Resonant Arrow when it is ready or the burst runs; its only caller asks it inside the burst, so a Resonant Arrow left over after the burst is not asked here.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseSideWinder(out IAction?)","c":"a1ca7e4863dd","x":"Gives Sidewinder when ready before the next GCD and it can be woven: in the burst, below the level of Radiant Finale, or while Raging Strikes is on recast. The check whether Radiant Finale or Battle Voice return within 10 s changes nothing outside Raging Strikes, because the last condition covers it. False in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseSong(out IAction?)","c":"2960bdfa1586","x":"Gives the next song when none plays or the running one has reached its configured uptime, asking The Wanderer's Minuet, Mage's Ballad and Army's Paeon in that order; each decides itself whether it is its turn. False below the level of the first song.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.TryUseWanderersMinuet(out IAction?)","c":"337d54e7f19f","x":"Gives The Wanderer's Minuet when it is its turn: as the first song of the opener in the weave slot the cycle asks for, after Army's Paeon has reached its uptime, or without a song while both others are on recast. Blocked right after another song was used, except in sandbag mode.","w":"writer-04-1703","s":"2026-12-31T20:24Z","v":[]}
+{"k":"ChurinBRD.UpdateCustomTimings()","c":"be3c3fed7e4a","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.WandRemainTime","c":"08b988e8daef","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.WandTime","c":"4eacfcabc5a4","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.WandererWeave","c":"9fd89be23764","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.WeaponAhead","c":"ef91ba194159","s":"2026-12-31T18:00Z"}
+{"k":"ChurinBRD.WouldUseDoTs","c":"19933016e6bc","x":"True when Stormbite or Caustic Bite is missing on the current target, or running out while Iron Jaws is not learnt; respects the boss-only option.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}
+{"k":"ChurinBRD.WouldUseIronJaws","c":"b0dc4b3cdac9","x":"True when Iron Jaws is due: both damage-over-time effects are on the target and one runs out by about the next GCD outside the burst, or the burst buffs are about to end. False if not learnt or the target is excluded by the boss-only option.","w":"writer-15-2026-12-31","s":"2026-12-31T18:35Z","v":[]}

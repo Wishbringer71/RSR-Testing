@@ -1,6 +1,6 @@
 # WHM — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `WhiteMageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs`
@@ -87,6 +87,7 @@ direkt: 43 · ungenutzt: 1
 | Afflatus Rapture | Regel prüft | Afflatus Solace |
 | Afflatus Solace | Regel prüft | Afflatus Misery |
 | Aquaveil | Regel prüft | Divine Benison |
+| Asylum | Regel sperrt vorher | Benediction |
 | Cure II | Regel prüft | Cure |
 | Cure II | Regel prüft | Regen |
 | Cure | Regel prüft | Cure II |

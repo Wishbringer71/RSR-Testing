@@ -3,27 +3,10 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// What a tankbuster now being cast at the player is expected to do to him, against what he has to
-/// take it - the measurement behind the tankbuster plan (concept 09, "Gemessener Tankbuster: das
-/// geringste Mittel").
+/// Measures what a tankbuster now being cast at the player, a tank in combat, is expected to do to him against his HP
+/// and barriers that stand at impact; detection only, no option is applied. The figure needs an action the table has
+/// measured: a cast names it, or a marker on him with a hit learned after it; a BossModReborn prediction gives none.
 /// </summary>
-/// <remarks>
-/// <para>Detection only: what is the case, under which figures. No option is read here, and no
-/// action of the rotation is chosen. Which mitigation, whether the invulnerability, and whether the rest
-/// is held, is decided in <c>CustomRotation</c> (<c>UpdateTankbusterPlan</c>,
-/// <c>TankbusterPlanAbility</c>, <c>HoldDefenceForTankbuster</c>) and, for healers, in
-/// <c>StateUpdater.ShouldAddDefenseSingle</c>.</para>
-///
-/// <para>The figure needs the action: only a cast names it. A marker or a BossModReborn prediction says
-/// that a tankbuster comes, not which, so there is no figure. An action the learned table
-/// (<see cref="TankbusterTable"/>) has not measured has none either.</para>
-///
-/// <para>Without risk, as every means short of the invulnerability has to be: the prediction is
-/// the highest figure ever measured for the action, under only the mitigation that still stands when the
-/// hit arrives - the player's own, a co-tank's Reprisal, a healer's - and the budget is the HP the player
-/// has now plus the barriers that still stand then. A heal that might come before the hit is not
-/// counted, being an assumption about what someone will do.</para>
-/// </remarks>
 internal static class TankbusterForecast
 {
 	/// <summary>Drops the casts whose source is no longer the figure of its slot (A827), at the start of each pass.</summary>
@@ -63,7 +46,7 @@ internal static class TankbusterForecast
 	/// a cast the table knows only from an enemy casting it at its own target, a tank (A452): in a pull that is any trash
 	/// cast at the tank, and the rest of the defence is for the blows of the others.</param>
 	/// <param name="Span">Seconds from the first to the last hit of the tankbuster's series, as the table measured it (A454);
-	/// zero for one hit.</param>
+	/// zero for one hit. For a hit learned after a marker whose delay scatters, the seconds it can still come later are in it.</param>
 	internal sealed record Cast(int Serial, IBattleChara Source, uint ActionId, uint AttackType, float Remaining,
 		float Total, float Predicted, float Budget, float Horizon, bool ByMarker = false, ulong SourceId = 0,
 		bool Learned = false, bool Announced = true, float Span = 0f, bool Confirmed = false)
@@ -154,7 +137,10 @@ internal static class TankbusterForecast
 	private static readonly Dictionary<uint, long> _lastComing = [];
 	private static int _nextSerial;
 
-	/// <summary>Every known tankbuster now being cast at the player, the soonest first.</summary>
+	/// <summary>
+	/// Returns every known tankbuster now being cast at the player, the soonest first, including a learned hit
+	/// announced only by a marker on him. Always empty when he is no tank, is dead or is out of combat.
+	/// </summary>
 	public static IReadOnlyList<Cast> Casts => _casts;
 
 	/// <summary>The soonest cast with a figure, or null.</summary>
@@ -269,6 +255,11 @@ internal static class TankbusterForecast
 	// invulnerability, with how long an own copy of its statuses ran at that moment; null for what is not
 	// followed - damage buffs and damage over time among them, which no plan asks about. Party tools (a barrier
 	// or mitigation spread over the party) never enter a tankbuster plan and are not followed.
+	/// <summary>
+	/// Starts the record of one of the tank player's own mitigations, barriers or invulnerabilities of known duration
+	/// in combat, with how long an own copy of its statuses ran then, and drops expired records. Null for any other
+	/// role, out of combat, and for damage buffs, damage over time and party tools, which no tankbuster plan uses.
+	/// </summary>
 	private static Execution? Follow(uint actionId, ulong targetId, bool confirmed)
 	{
 		var now = Now;
@@ -354,6 +345,7 @@ internal static class TankbusterForecast
 		return new Pending(Math.Max(0f, lasts - since), latest.Tick, prior < 0f ? -1f : prior - since, latest.CoveredSerial);
 	}
 
+	/// <summary>True when one of the statuses is an invulnerability.</summary>
 	private static bool GivesInvulnerability(StatusID[] statuses)
 	{
 		foreach (var status in statuses)
@@ -389,6 +381,11 @@ internal static class TankbusterForecast
 	// The longest an own copy of the statuses still runs where the action lands: on the player when he
 	// is the target, on the target when it is someone else, on any enemy for an effect around the player;
 	// -1 when there is none. Stops at the first copy above <paramref name="enough"/>.
+	/// <summary>
+	/// Returns the seconds left on the player's longest own copy of the statuses where the action lands: on himself, on
+	/// the target, or with outward on any battle NPC. -1 when there is none; the search stops at the first above
+	/// enough.
+	/// </summary>
 	private static float LongestOwnCopy(IBattleChara player, ulong targetId, StatusID[] statuses, bool outward, float enough)
 	{
 		if (!outward)
@@ -628,8 +625,8 @@ internal static class TankbusterForecast
 	}
 
 	/// <summary>
-	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - for a tank,
-	/// or for anyone else while its mask names him or no tank is in the party, as everywhere its tankbuster is read
+	/// Seconds until the next tankbuster on the player is due. BossModReborn's prediction while it has one - one that names
+	/// him, or, where it names nobody, for a tank or while no tank is in the party, as everywhere its tankbuster is read
 	/// (A220); otherwise the spacing measured in this fight: the last hit plus the shortest gap seen, the one from the
 	/// start of the fight to the first hit included. A hit that Rampart pressed for the one before would still cover is a
 	/// further part of the same tankbuster and no gap (concept 09, "Ein Tankbuster in mehreren Schlägen", A1545). Positive infinity when none is due - none in this fight yet, or
@@ -646,9 +643,8 @@ internal static class TankbusterForecast
 	{
 		get
 		{
-			var predicted = DataCenter.BMRNextTankbusterIn;
-			if (Service.Config.UseBmrTimeline && predicted is > 0f and < float.MaxValue
-				&& (DataCenter.BMRTankbusterHitsPlayer ?? (DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null)))
+			var predicted = DataCenter.BMRTankbusterTakenOnPlayerIn;
+			if (Service.Config.UseBmrTimeline && predicted is > 0f and < float.MaxValue)
 			{
 				return predicted;
 			}
@@ -684,7 +680,11 @@ internal static class TankbusterForecast
 		}
 	}
 
-	/// <summary>Recomputes the figures. Called once per framework cycle, on the game thread.</summary>
+	/// <summary>
+	/// Rebuilds every frame the tankbusters coming at the player, the soonest measured one and whether he is impervious
+	/// to all; measures the press spacing and marks own statuses that have shown. Only for a living tank in combat:
+	/// otherwise the lists are emptied and nothing is forecast.
+	/// </summary>
 	public static void Update()
 	{
 		_casts.Clear();
@@ -838,13 +838,15 @@ internal static class TankbusterForecast
 	// Without a target there is no plan, as before.
 	private static void AddLearnedCast(IBattleChara player, float gcd, float maxHp)
 	{
-		if (!TankbusterMarkerWatch.LearnedHitOn(player.GameObjectId, out var id, out var remaining, out var delay)
+		if (!TankbusterMarkerWatch.LearnedHitOn(player.GameObjectId, out var id, out var remaining, out var delay, out var wait)
 			|| Svc.Targets.Target is not IBattleChara aim || !aim.IsEnemy())
 		{
 			return;
 		}
 
-		var span = TankbusterTable.SeriesSpan(id);
+		// Where the delay scatters, whatever counts has to stand until the latest time the hit came, as until the last hit of a
+		// series (concept 13, "Stufe 6", Markertreffer).
+		var span = TankbusterTable.SeriesSpan(id) + wait;
 		var horizon = remaining + gcd + span;
 		var predicted = TankbusterTable.PredictedShare(id, player, null, horizon);
 		if (predicted <= 0f)
@@ -897,7 +899,7 @@ internal static class TankbusterForecast
 			+ (!cast.Measured
 				? "not in the tankbuster table"
 				: cast.Span > 0f
-					? $"its hits over {cast.Span:F1} s take {cast.Predicted:P0} of max HP under what stands until the last, you have {cast.Budget:P0}"
+					? $"its hits within {cast.Span:F1} s take {cast.Predicted:P0} of max HP under what stands until the last, you have {cast.Budget:P0}"
 					: $"takes {cast.Predicted:P0} of max HP under what stands at impact, you have {cast.Budget:P0}"));
 	}
 
@@ -930,6 +932,10 @@ internal static class TankbusterForecast
 		return false;
 	}
 
+	/// <summary>
+	/// True when the learned table knows this action as a tankbuster; false for actions known as party-wide and for
+	/// figures learned only from casts at the enemy's own target.
+	/// </summary>
 	internal static bool IsLearned(uint actionId)
 	{
 		// A raidwide the table took in before A337 stays in the file - a save merges with it and never removes -

@@ -40,13 +40,13 @@ internal static class TankbusterHelp
 
 	/// <summary>
 	/// Whether the single defence is open for tankbusters that only reach members who need nothing from you: at least one
-	/// tankbuster is aimed at a party member, every one of them at a member <see cref="NeedsNothingFromYou"/>, and no
-	/// BossModReborn tankbuster is imminent - it names no target here and may be a hit on someone else. Then an outward
-	/// mitigation such as Reprisal has no hit to cover (A374).
+	/// tankbuster is aimed at a party member, every one of them at a member <see cref="NeedsNothingFromYou"/> - those
+	/// BossModReborn names among them -, and no BossModReborn tankbuster leaves its target open: that one may be a hit on
+	/// someone else. Then an outward mitigation such as Reprisal has no hit to cover (A374, A1796).
 	/// </summary>
 	internal static bool OnlyForMembersNeedingNothing()
 	{
-		if (DataCenter.BMRTankbusterImminent)
+		if (DataCenter.BMRTankbusterLeavesTargetOpen)
 		{
 			return false;
 		}
@@ -109,6 +109,10 @@ internal static class TankbusterHelp
 		return any;
 	}
 
+	/// <summary>
+	/// True when a tankbuster on this member needs no help: the learned figure is confirmed and leaves him above the
+	/// dying line or, for a tank, Rampart lasts until every hit has landed. False when he would fall below that line.
+	/// </summary>
 	private static bool TakesTankbusterCovered(IBattleChara member, bool predictedOnPlayer)
 	{
 		var isTank = member.IsJobCategory(JobRole.Tank);
@@ -136,7 +140,7 @@ internal static class TankbusterHelp
 		var hitWithin = DataCenter.AimedTankbustersLandWithin(member);
 		if (predictedOnPlayer)
 		{
-			hitWithin = Math.Max(hitWithin, DataCenter.BMRNextTankbusterIn + DataCenter.DefaultGCDTotal);
+			hitWithin = Math.Max(hitWithin, DataCenter.BMRTankbusterOnPlayerIn + DataCenter.DefaultGCDTotal);
 		}
 
 		return TankbusterForecast.LongestCopy(member, StatusHelper.RampartStatus, false) >= hitWithin;
@@ -158,7 +162,7 @@ internal static class TankbusterHelp
 		}
 
 		var confirmed = OtherConfiguration.AimedHitConfirmed(actionId);
-		if (confirmed && share < DefensiveValues.LargestStatedBarrierShare && left >= Service.Config.HealthSingleSpell)
+		if (confirmed && !AimedHitIsWorthIt(share, left))
 		{
 			return false;
 		}
@@ -201,6 +205,32 @@ internal static class TankbusterHelp
 		return false;
 	}
 
+	// Whether a measured aimed hit is worth a cooldown: a large shield's share, or it leaves him under the single heal line.
+	private static bool AimedHitIsWorthIt(float share, float left)
+		=> share >= DefensiveValues.LargestStatedBarrierShare || left < Service.Config.HealthSingleSpell;
+
+	/// <summary>
+	/// Whether casts aimed at two or more living members who are no tanks land within the same global cooldown, each worth a
+	/// mitigation by its measured size: a hit on the party, which one member's help does not cover. An unconfirmed figure
+	/// does not count here - two bolts of a pack would else open the party's long cooldowns (concept 13, "Auf einen
+	/// Nicht-Tank gezielt").
+	/// </summary>
+	internal static bool AimedHitsOnSeveral()
+	{
+		var hit = 0;
+		var party = DataCenter.PartyMembers;
+		for (var i = 0; i < party.Count; i++)
+		{
+			if (party[i] is { } member && DataCenter.AimedHitLeaves(member, out var actionId, out var share, out var left, out _)
+				&& OtherConfiguration.AimedHitConfirmed(actionId) && AimedHitIsWorthIt(share, left) && ++hit > 1)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>
 	/// Whether nothing but a barrier or mitigation keeps <paramref name="member"/> alive: an enemy attacks him, he is in the
 	/// critical class, and no heal reaches him (concept 07, "Heilung, die nur geschwächt ankommt", A1641). An announced hit
@@ -229,11 +259,9 @@ internal static class TankbusterHelp
 	}
 
 	/// <summary>
-	/// Help from you for another member's measured tankbuster goes where the hit calls for it, by the size rule of the area
-	/// defence (DataCenter.AreaShareCallsForMitigation): a hit at or above what a large shield absorbs, or one that leaves
-	/// him below the health at which this rotation heals him by itself - mitigation where healing would otherwise be
-	/// needed. Below both, a White Mage spent Divine Benison and Aquaveil on a hit of 20 % of a tank's HP (A364). Not for the player, whose own plan decides for him, not in the single defence he commands, and
-	/// not for a heal (Aurora, Heart of Corundum in the heal path) (A373).
+	/// True when another member's measured tankbuster needs no help from you: confirmed in this game version, below a
+	/// large shield's share and leaving him at or above the single heal line; writes a trace line. False without a
+	/// figure, for the player, for a commanded defence, and on the heal and area defence paths.
 	/// </summary>
 	private static bool MeasuredHitCallsForNoHelp(IBattleChara t)
 	{

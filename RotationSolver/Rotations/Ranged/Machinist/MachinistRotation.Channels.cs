@@ -5,7 +5,7 @@ namespace RotationSolver.Rotations.Ranged.Machinist;
 
 public partial class MachinistRotation
 {
-	// Concept 01, "Die Königin auf einer fallenden Gruppe" (A591): whether the Battery stays from the end of one fight
+	// Concept 01, "Die Automaton Queen auf einer fallenden Gruppe" (A591): whether the Battery stays from the end of one fight
 	// to the start of the next in the same area - stated by no text, measured here: null until the first such pair is
 	// seen.
 	private static bool? _batteryKept;
@@ -17,14 +17,18 @@ public partial class MachinistRotation
 	private static uint _batteryArea;
 
 	/// <summary>
-	/// Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Königin
+	/// Whether the Battery has been seen to stay between two fights in the same area (concept 01, "Die Automaton Queen
 	/// auf einer fallenden Gruppe", A591). Only then is
 	/// holding the Automaton Queen back from a pack about to fall worth it; while it is unknown, or was seen lost, a part of
 	/// her damage beats none.
 	/// </summary>
 	public static bool BatteryKeptBetweenFights => _batteryKept == true;
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Updates the base state and measures whether the Battery stays between two fights: compares its value at the end
+	/// of one with that at the start of the next in the same territory, once per session, and writes the result to the
+	/// trace.
+	/// </summary>
 	protected override void UpdateServices()
 	{
 		base.UpdateServices();
@@ -47,13 +51,14 @@ public partial class MachinistRotation
 
 	/// <summary>
 	/// Whether Flamethrower beats the GCD it replaces and nothing waits on the channel. The Balance, Machinist Basic Guide:
-	/// "If gauge is not usable, beats filler on 2+" - the action's AoE count, checked by its targeting, and Hypercharge
-	/// neither usable nor coming ready in the channel; "Never beats Hypercharge, Chain Saw/Excavator, Drill/Bio"; "Ensure
+	/// "If gauge is not usable, beats filler on 2+"; with the Heat and Battery the filler brings and the auto-attacks the
+	/// channel stops, from three - the action's AoE count, checked by its targeting - and Hypercharge neither usable nor
+	/// coming ready in the channel; "Never beats Hypercharge, Chain Saw/Excavator, Drill/Bio"; "Ensure
 	/// that none of your other major cooldowns (Barrel Stabilizer, Wildfire, Chainsaw, and Air Anchor) will become
 	/// available for the 11 seconds you plan to channel." The channel lasts
 	/// its tooltip's "Duration" from the press; Drill, with its charges, counts once it would fill up, since only then the
 	/// channel costs it time. Reassemble, Double Check and Checkmate are not waited for: the guide does not name them, and a
-	/// third of a charge lost at the cap weighs less than the channel gains on two enemies. The channel binds the player to his place and facing, so the pack stands
+	/// third of a charge lost at the cap weighs less than the channel gains on three enemies. The channel binds the player to his place and facing, so the pack stands
 	/// (<see cref="CustomRotation.DamageAreaSettled(IBaseAction, IBattleChara?)"/>), no area attack is announced however hard it hits, and the
 	/// enemies live through the channel where their time to kill is known (A380).
 	/// </summary>
@@ -84,21 +89,12 @@ public partial class MachinistRotation
 	}
 
 	/// <summary>
-	/// Whether Auto Crossbow on <paramref name="coneTargets"/> enemies deals more than Blazing Shot (Heat Blast below
-	/// its level) with what it brings: its own hit, raised by Overheated, and the recast it takes off both Double Check
-	/// and Checkmate (Gauss Round and Ricochet below their level), whose hits reach the enemies around their target.
-	/// Auto Crossbow takes nothing off them. The Balance (Machinist Basic Guide, 7.3): "Blazing Shot on 1-5, Auto
-	/// Crossbow on 6+" while every target stands in their 5 y, on 4+ with one outside, on 2+ with two or more outside.
+	/// Returns whether Auto Crossbow on this many enemies deals more than Blazing Shot (Heat Blast below its level)
+	/// with the Overheated bonus and the hits its recast cut brings. True also when a potency, the recast cut or a
+	/// recast cannot be read; an unreadable Overheated bonus counts as 0. Notes the figures in the trace once per
+	/// level.
 	/// </summary>
-	/// <remarks>
-	/// The potencies, the falloff, the recast cut and the Overheated bonus are read from the tooltips at the synced
-	/// level (<see cref="ActionTooltip"/>), the recasts from the game, how many enemies the cut actions reach from
-	/// their own target selection - so the breakpoint follows the patch and where the enemies stand (concept 01, "Auto
-	/// Crossbow nur, wo es mehr bringt als Blazing Shot"). A figure that cannot be read answers true: Auto Crossbow
-	/// then goes by its AoE count, as before. DefenseTrace.log notes once per level what was read.
-	/// </remarks>
 	/// <param name="coneTargets">The enemies Auto Crossbow would hit.</param>
-	/// <returns>True when Auto Crossbow deals more, or the figures are not known.</returns>
 	protected bool AutoCrossbowOutdamagesBlazingShot(int coneTargets)
 	{
 		var shotAction = BlazingShotPvE.EnoughLevel ? BlazingShotPvE : HeatBlastPvE;

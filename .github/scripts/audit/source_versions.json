@@ -33,14 +33,14 @@
   },
   {
    "repo": "dajoey/lalalazy",
-   "commit": "8d41ddab10bc08c90cb632d3c5908ac6cba0caf4",
-   "date": "2026-12-31",
+   "commit": "44442159cee010f709882de6c31a8b2ff53c9b9a",
+   "date": "2027-01-01",
    "use": "GluttonyCombo, LazyCrucible: Crucible-Aufzeichnungen, Sanduhr, Futter (A674, A679)"
   },
   {
    "repo": "FFXIV-CombatReborn/BossmodReborn",
-   "commit": "5fba58d03872988513fbb9e96e6d4f7a9c628daa",
-   "date": "2026-12-30",
+   "commit": "c23f880ecfc64e4f26f2a5d5374346d25973bae9",
+   "date": "2026-12-31",
    "use": "Crucible-Module, Mechaniken, Vertrag mit RSR (Konzept 21, Code.md), Blickliste GazeActions.g.cs und Wirkliste BossModCasts.g.cs (Konzept 13), Projektion in die 3D-Welt und Ringe im Modulcode (Konzept 13, A921)"
   },
   {
@@ -75,8 +75,8 @@
   },
   {
    "repo": "Knightmore/Henchman",
-   "commit": "28a226013865834cd2156946b0b20fef223ae341",
-   "date": "2026-12-10",
+   "commit": "6472d8180b47154a9e693f9b1cbd4d15082593a0",
+   "date": "2027-01-01",
    "use": "Automatisierung (A160)"
   },
   {
@@ -129,8 +129,8 @@
   },
   {
    "repo": "ofnature/Daedalus",
-   "commit": "43ec8f5df893fa068c1d7919f4d037ad9ffd9e55",
-   "date": "2026-12-31",
+   "commit": "b06081a5d44b94a20fe947705237e734e4b1d388",
+   "date": "2027-01-01",
    "use": "Feldnotizen, Rotationen aller Jobs, Crucible (A600, A660)"
   },
   {
@@ -141,9 +141,9 @@
   },
   {
    "repo": "OverlayPlugin/OverlayPlugin",
-   "commit": "e4974907b",
-   "date": "2026-12-03",
-   "use": "Mitschnittzeile 261: Speicherstellen von PCTargetID (Blickziel) und NPCTargetID (A724)"
+   "commit": "e5b01e22c18f7e9da940f24f34014ec4640e1538",
+   "date": "2027-01-01",
+   "use": "Mitschnittzeile 261: Speicherstellen von PCTargetID (Blickziel) und NPCTargetID (A724); Zeile 273: gemeldete Arten von ActorControl, seit b2c7787 auch Unterbrechung und Rückstoß (A1824)"
   },
   {
    "repo": "PunishXIV/Orbwalker",
@@ -195,8 +195,8 @@
   },
   {
    "repo": "t3knical/DalamudPlugins",
-   "commit": "0e3c49848754eb019789d6efa6dc8e9bf141b592",
-   "date": "2026-12-31",
+   "commit": "877216e7097b8f8822387ef5498a807cac04482b",
+   "date": "2027-01-01",
    "use": "Tekz-BossmodReborn-Fork (Zielvorrang je Kampf), BeastMasterHelper (A667)"
   },
   {

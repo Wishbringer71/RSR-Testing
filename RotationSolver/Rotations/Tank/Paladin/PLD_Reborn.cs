@@ -113,7 +113,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 		}
 
 		if (HallowedGroundPvE.CanUse(out act)
-		&& Player?.GetHealthRatio() <= HealthForDyingTanks)
+		&& Player?.GetActualHealthRatio() <= HealthForDyingTanks)
 		{
 			return true;
 		}
@@ -127,7 +127,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 		}
 
 		if (CoverPvE.CanUse(out act) && CoverPvE.Target.Target?.DistanceToPlayer() < 10 &&
-			CoverPvE.Target.Target?.GetHealthRatio() < CoverRatio)
+			CoverPvE.Target.Target?.GetActualHealthRatio() < CoverRatio)
 		{
 			return true;
 		}
@@ -179,20 +179,12 @@ public sealed partial class PLD_Reborn : PaladinRotation
 			}
 		}
 
-		// if requiscat is not able to proc confiteor, use it as AOE tool if able, otherwise as Single Target
+		// Without Requiescat Mastery the same, on a pack too: its own hit costs no GCD, and both recast in 60 s (concept 01, A1836).
 		if (!RequiescatMasteryTrait.EnoughLevel)
 		{
-			if (HolyCirclePvE.EnoughLevel && NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
+			if (NumberOfHostilesInRange >= 1 && (IsLastAbility(true, FightOrFlightPvE) || HasFightOrFlight || !Presses(FightOrFlightPvE, inBurst: true)) && RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
 			{
 				return true;
-			}
-
-			if (RequiescatPvE.CanUse(out act, skipAoeCheck: true, usedUp: true))
-			{
-				if (!HolyCirclePvE.EnoughLevel && (NumberOfHostilesInRange == 1 || RequiescatPvE.Target.Target.IsBossFromIcon()))
-				{
-					return true;
-				}
 			}
 		}
 
@@ -229,13 +221,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (UseReprisal(out act))
 		{
 			return true;
 		}
@@ -278,14 +264,8 @@ public sealed partial class PLD_Reborn : PaladinRotation
 				return true;
 			}
 
-			if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-				&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-			{
-				return true;
-			}
-
 			// If Reprisal can be used, use it and return true.
-			if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+			if (UseReprisal(out act))
 			{
 				return true;
 			}
@@ -376,7 +356,7 @@ public sealed partial class PLD_Reborn : PaladinRotation
 	[RotationDesc(ActionID.ShieldBashPvE)]
 	protected override bool MyInterruptGCD(out IAction? act)
 	{
-		if (LowBlowPvE.Cooldown.IsCoolingDown && ShieldBashPvE.CanUse(out act))
+		if (!WaitsFor(LowBlowPvE) && ShieldBashPvE.CanUse(out act))
 		{
 			return true;
 		}

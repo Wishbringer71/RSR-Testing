@@ -47,14 +47,15 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// A stun of the set that ends the enemy's cast before it goes off: those that deal damage first, Sticky Tongue last, as it
-	/// draws the enemy in. None on an enemy immune to stuns, whatever "Don't use Stun actions on immune enemies" says - as a
-	/// stop it would do nothing - and none under Swiftcast, which stays for a raise.
+	/// A stun of the set that ends the enemy's cast before it goes off: those that deal damage first, Sticky Tongue
+	/// last, as it draws the enemy in. None on an enemy immune to stuns or a boss BossModReborn's module does not name
+	/// for a stun, whatever "Don't use Stun actions on immune enemies" says - as a stop it would do nothing - and none
+	/// under Swiftcast, which stays for a raise.
 	/// </summary>
 	private protected bool StunStopsCast(IBattleChara enemy, float left, float lag, out IAction? act)
 	{
 		act = null;
-		if (Player is not { } player || !StunWatch.CanStillBeStunned(enemy)
+		if (Player is not { } player || !StunWatch.TakesStun(enemy)
 			|| MaskedCarnivaleHelper.IsImmuneTo(enemy, CarnivaleControl.Stun) || StatusHelper.PlayerHasStatus(true, StatusID.Swiftcast))
 		{
 			return false;

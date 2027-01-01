@@ -54,8 +54,8 @@ public partial class BlueMageRotation
 		foreach (var enemy in targets)
 		{
 			if (enemy == null || !enemy.IsEnemy()
-				|| (onlyAffected && (enemy.Level > DataCenter.PlayerSyncedLevel() || OwnHitWatch.FlatOrLethalDoesNothing(enemy)
-					|| MaskedCarnivaleHelper.LostOn(enemy, CarnivaleControl.FlatOrDeath))))
+				|| (onlyAffected && (enemy.Level > DataCenter.PlayerSyncedLevel() || OwnHitWatch.FlatOrLethalDoesNothing(enemy, action.ID)
+					|| MaskedCarnivaleHelper.LostOn(enemy, MaskedCarnivaleHelper.LethalControlOf(action.ID)))))
 			{
 				continue;
 			}
@@ -67,19 +67,17 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether Mortal Flame pays on the target its <c>CanUse</c> chose. It burns until that target dies and only one of its
-	/// effects is active at a time, so: its ticks until the target's estimated death must bring more potency than the filler
-	/// would in its cast; with the effect already on another living enemy, the target must have that many ticks more ahead
-	/// than the bearer, or the move costs a GCD and takes the bearer's ticks. Both sides come from the effect texts, so the
-	/// measured damage per potency cancels out. An unknown time to kill counts as long on a fresh target and keeps the effect
-	/// where it is when it would move (concept 01, "Ewige Flammen", A940).
+	/// Decides whether Mortal Flame pays on the target its CanUse chose: its ticks until the estimated death must
+	/// outweigh the filler in its cast, beyond those left on an own bearer when it would move. Unknown time to kill
+	/// counts as long on a fresh target, else the effect stays. False out of combat or while it is left to another Blue
+	/// Mage.
 	/// </summary>
 	/// <param name="flame">Mortal Flame, asked after its <c>CanUse</c> chose its target.</param>
 	protected bool MortalFlamePays(IBaseAction flame)
 	{
 		if (flame.Target.Target is not { } target
 			|| !target.StatusFlags.HasFlag(Dalamud.Game.ClientState.Objects.Enums.StatusFlags.InCombat)
-			|| AnotherPlayerBurns(StatusID.MortalFlame_3643)
+			|| LeftToAnotherBlueMage(StatusID.MortalFlame_3643)
 			|| !ActionTooltip.TryStatedPotency(flame.ID, out var potency) || potency <= 0f
 			|| !TryFiller(out var fillerPotency, out var fillerTime))
 		{
@@ -108,11 +106,9 @@ public partial class BlueMageRotation
 	private static float TicksIn(float seconds) => MathF.Floor(seconds / (float)TimeSpan.FromMilliseconds(DotTickTracker.TickMs).TotalSeconds);
 
 	/// <summary>
-	/// Whether <paramref name="action"/>, a spell without a recast of its own, should go before Sonic Boom: it brings more
-	/// potency per time over the enemies it reaches, and on a single target only without a longer cast - a longer cast costs
-	/// the weaving room the Blue Mage's many abilities need, which is why Sonic Boom (1 s) is the filler at Blue Academy,
-	/// WrathCombo and BossMod. True without Sonic Boom in the set or a figure in either text, so the old order stays
-	/// (concept 01, "Füllreihenfolge").
+	/// Checks whether a spell without a recast goes before Sonic Boom: more potency per time over the enemies it
+	/// reaches, and on one target only without a longer cast, unless a Masked Carnivale target is weaker to it than to
+	/// Sonic Boom. True without Sonic Boom in the set or a figure in either text.
 	/// </summary>
 	/// <param name="action">The spell, asked after its <c>CanUse</c> chose its targets.</param>
 	protected bool OverSonicBoom(IBaseAction action)
@@ -203,13 +199,13 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether the player's HP, shields left out, is above the share of maximum HP the text of <paramref name="action"/>
-	/// says it consumes (Wild Rage, 50%), so paying it leaves HP. False without a figure in the text.
+	/// Whether the share of maximum HP the text of <paramref name="action"/> says it consumes (Wild Rage, 50%) leaves the
+	/// player's HP, shields left out, above the critical class (concept 07). False without a figure in the text.
 	/// </summary>
 	protected static bool HealthAboveStatedCost(ActionID action)
 	{
 		return Player is { MaxHp: > 0 } player && ActionTooltip.TryStatedHealthCost((uint)action, out var cost)
-			&& player.CurrentHp > player.MaxHp * cost;
+			&& player.CurrentHp > player.MaxHp * (cost + HealthForDyingTanks);
 	}
 
 	/// <summary>
@@ -225,17 +221,15 @@ public partial class BlueMageRotation
 	}
 
 	/// <summary>
-	/// Whether the 15 s of Waning Nocturne put anyone at risk (concept 01, "Mondflöte", "Sicherheit"): tank or healer mimicry,
-	/// a member in the critical class or an announced area cast that would put one there, the player's own health carried
-	/// forward over the window into the critical class, a raidwide BossModReborn predicts within the window, or a tankbuster
-	/// on the player within it. Where the chance is measured: the health trend, the announcement, BossModReborn's timeline;
-	/// without a module only the first two.
+	/// True while nothing endangers the player or party over Waxing and Waning Nocturne: no tank or healer mimicry in a
+	/// party, no member in or put into the critical class, no fall of the own health into it, within that time no tankbuster
+	/// on the player and no raidwide BossModReborn predicts that would put a member there, taken as large as the largest of
+	/// this fight. Names the reason in why otherwise.
 	/// </summary>
 	/// <param name="why">The reason it is not safe, or empty.</param>
-	/// <returns>True when nothing of that holds.</returns>
 	protected bool MoonFluteSafe(out string why)
 	{
-		if (IsTank || IsHealer)
+		if (DataCenter.PartyMembers.Count > 1 && (IsTank || IsHealer))
 		{
 			why = IsTank ? "tank mimicry: Waning Nocturne leaves no mitigation" : "healer mimicry: Waning Nocturne leaves no heals";
 			return false;
@@ -254,9 +248,10 @@ public partial class BlueMageRotation
 			return false;
 		}
 
-		if (BMRRaidwideWithin(window))
+		if (BMRRaidwideWithin(window) && DataCenter.LargestPartyHitEndangers(out var who))
 		{
-			why = $"BossMod predicts a raidwide in {BMRRaidwideIn:F0} s";
+			why = $"BossMod predicts a raidwide in {BMRRaidwideIn:F0} s, and "
+				+ (who.Length > 0 ? $"the largest of this fight would put {who} into the critical class" : "this fight has shown none yet");
 			return false;
 		}
 
@@ -279,14 +274,9 @@ public partial class BlueMageRotation
 	private static bool _setEditedByPlayer;
 
 	/// <summary>
-	/// Writes one improvement of the active set per call, out of combat (concept 01, "Verbessern statt ersetzen"): the
-	/// filler where it is missing, the partners of the chains one part of which is in the set, then damage spells with a
-	/// recast from recast groups the set lacks. It takes only free slots or slots whose spell RSR does not cast at this
-	/// level - a plain-potency spell that is neither the best single-target nor the best area filler, or a fixed-damage
-	/// spell that does not beat the filler. Cooldowns in the set stay, as do heals, defence, movement,
-	/// mimicry, raises, interrupts and every spell with an additional effect stay. A slot is written only while its spell
-	/// does not recast. After a write nothing more is written until the slot shows the new spell, so a write the game
-	/// refuses - a duty that forbids changing the set - stops the improvement in that area.
+	/// Writes one improvement of the spell set per call, out of combat, into a free slot, one with a filler or
+	/// fixed-damage spell RSR does not cast, or, for Sonic Boom, a weaker best filler. Stops for the session once the
+	/// player changed the set, never writes in the Masked Carnivale, and waits until the last write shows.
 	/// </summary>
 	protected unsafe void ImproveActiveSet()
 	{
@@ -359,6 +349,11 @@ public partial class BlueMageRotation
 		DefenseTrace.Line($"blue mage set: slot {slot + 1} #{old} -> {add.Name} #{add.ID} ({why})");
 	}
 
+	/// <summary>
+	/// Finds the next single change that improves the active Blue Mage spell set: a missing filler, chain partner or
+	/// damage cooldown, and the slot it goes to. Uses only empty slots or fillers RSR would not cast; false when
+	/// nothing improves.
+	/// </summary>
 	private bool TryPlanSetChange(uint[] slots, out int slot, out IBaseAction add, out string why)
 	{
 		slot = -1;
@@ -575,6 +570,11 @@ public partial class BlueMageRotation
 
 	// Which learned spells of value found no slot, once per state of the set. While a spell in the set recasts, its slot
 	// cannot be judged.
+	/// <summary>
+	/// Writes to the trace which learned spells of value found no slot, or that all have one, only when that list
+	/// changed since the last line. Does nothing while a spell in the set recasts, since its slot cannot be judged
+	/// then.
+	/// </summary>
 	private static void NoteLeftOut(List<(IBaseAction Spell, float Value, string Why)> wanted, Dictionary<uint, IBaseAction> inSet)
 	{
 		foreach (var action in inSet.Values)

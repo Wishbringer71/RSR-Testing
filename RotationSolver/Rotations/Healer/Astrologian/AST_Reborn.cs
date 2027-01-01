@@ -25,7 +25,9 @@ public sealed partial class AST_Reborn : AstrologianRotation
 	[RotationConfig(CombatType.PvE, Name = "Enable Swiftcast Restriction Logic to attempt to prevent actions other than Raise when you have swiftcast")]
 	public bool SwiftLogic { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use both stacks of Lightspeed while moving")]
+	[RotationConfig(CombatType.PvE, Name = "Use the last charge of Lightspeed while moving, when it is back for your burst",
+		Tooltip = "In a fight: on, RSR also spends the last charge while you move, if the next one is there when Divination is.\nIt also goes while someone needs a heal you cannot cast on the move.\n"
+			+ "Off, the last charge always stays for the burst.")]
 	public bool LightspeedMove { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use GCDs to heal. (Ignored if you are the only healer in party, or while a party member is about to fall)",
@@ -490,7 +492,7 @@ public sealed partial class AST_Reborn : AstrologianRotation
 
 		if (InCombat)
 		{
-			if (!HasLightspeed && IsMoving && LightspeedPvE.CanUse(out act, usedUp: LightspeedMove))
+			if (!HasLightspeed && IsMoving && LightspeedPvE.CanUse(out act, usedUp: LightspeedMove) && LightspeedToSpare)
 			{
 				return true;
 			}
@@ -524,9 +526,12 @@ public sealed partial class AST_Reborn : AstrologianRotation
 			return base.DefenseSingleGCD(out act);
 		}
 
+		// A barrier only under Neutral Sect; without it the spell is a regen and stops no hit. Asked of the barrier, not of the
+		// regen, which may run there already (concept 01, "Wann ein Zauber unter Neutral Sect als Abwehr zählt", A1829).
 		// The same triggers hold the single-target barrier too (an Astrologian special rule), for a target that carries
 		// their effect; it yields when the player or a tank is in the critical class.
-		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE)) && AspectedBeneficPvE.CanUse(out act)
+		if ((HasNeutralSect || IsLastAction(false, NeutralSectPvE))
+			&& AspectedBeneficPvE.CanUse(out act, skipStatusProvideCheck: true, targetFilter: static t => !t.HasStatus(true, StatusID.NeutralSect_1921))
 			&& !SingleDefenseStretched(AspectedBeneficPvE, "Astrologian: Macrocosmos or Collective Unconscious still in effect",
 				MacrocosmosPvE, CollectiveUnconsciousPvE))
 		{
@@ -554,7 +559,9 @@ public sealed partial class AST_Reborn : AstrologianRotation
 		}
 
 		// Below Helios Conjunction's level Aspected Helios lays the same barrier under Neutral Sect (concept 01, A1549).
+		// Once, and again when its barrier is gone: a second one on an unspent barrier only replaces it (A1829).
 		if ((NeutralSectPvE.CanUse(out _) || HasNeutralSect || IsLastAction(false, NeutralSectPvE))
+			&& !StatusHelper.PlayerHasStatus(true, StatusID.NeutralSect_1921)
 			&& (HeliosConjunctionPvE.EnoughLevel ? HeliosConjunctionPvE : AspectedHeliosPvE).CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: !HeliosConjunctionPvE.EnoughLevel))
 		{
 			return true;

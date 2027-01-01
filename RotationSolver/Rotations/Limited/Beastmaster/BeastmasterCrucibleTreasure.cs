@@ -99,18 +99,13 @@ public partial class BeastmasterRotation
 		Recommend(offers);
 	}
 
+	/// <summary>
+	/// Clicks the given offer in the Crucible treasure window and remembers it as taken; a piece of beast gear counts
+	/// as held from then on.
+	/// </summary>
 	private static unsafe void Take(AtkUnitBase* treasure, int row, List<(int Row, ushort Item, int Price)> offers)
 	{
-		ReadOnlySpan<int> sent = [TreasureTakeCallback, row];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		treasure->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(treasure, [TreasureTakeCallback, row]);
 		_ = _treasureTaken.Add(row);
 		foreach (var offer in offers)
 		{
@@ -125,7 +120,7 @@ public partial class BeastmasterRotation
 				taken.Gear.Add(offer.Item);
 				_gearTaken = taken;
 				var known = _gearSeen is { } seen && seen.Run == CrucibleBoard.Run;
-				NoteGearHeld(known ? new List<ushort>(_gearSeen!.Value.Gear) : [], known ? _gearSeen!.Value.Slots : 0);
+				StoreGearHeld(known ? new List<ushort>(_gearSeen!.Value.Gear) : [], known ? _gearSeen!.Value.Slots : 0);
 			}
 		}
 
@@ -141,21 +136,7 @@ public partial class BeastmasterRotation
 	private static unsafe void ReadHoldings(out List<ushort> heldItems, out int itemSlots, out List<CrucibleGear> owned, out int gearSlots,
 		out uint board)
 	{
-		heldItems = [];
-		itemSlots = 0;
-		var director = EventFramework.Instance() is var framework && framework != null ? framework->GetInstanceContentDirector() : null;
-		if (director != null && director->InstanceContentType == InstanceContentType.CrucibleOfTheUnbroken)
-		{
-			var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
-			itemSlots = crucible->Inventory.Length;
-			for (var i = 0; i < itemSlots; i++)
-			{
-				if (crucible->Inventory[i].ItemId != 0)
-				{
-					heldItems.Add(crucible->Inventory[i].ItemId);
-				}
-			}
-		}
+		ReadInventory(out heldItems, out itemSlots);
 
 		var gear = CrucibleGearTable;
 		owned = [];
@@ -185,6 +166,11 @@ public partial class BeastmasterRotation
 			? stages->ContentId : 0;
 	}
 
+	/// <summary>
+	/// Picks the best offer of an open Crucible treasure and writes a verdict for every offer weighed. When none adds
+	/// safety it takes a damage item or buff while an item slot is free, else harmless gear, or a trade when slots are
+	/// full; recomputes only when offers or holdings change.
+	/// </summary>
 	private static void Recommend(List<(int Row, ushort Item, int Price)> offers)
 	{
 		ReadHoldings(out var heldItems, out var itemSlots, out var owned, out var gearSlots, out var board);
@@ -219,7 +205,7 @@ public partial class BeastmasterRotation
 			var items = CrucibleItems;
 			foreach (var (row, id, _) in offers)
 			{
-				if (items.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff)
+				if (heldItems.Count < itemSlots && items.TryGetValue(id, out var item) && item.Kind is CrucibleItemKind.Damage or CrucibleItemKind.Buff)
 				{
 					pick = new CrucibleShopPick(row, ClientItemName(id, item.Name), 0, Loc.Say("nothing here adds safety; for damage in the final fight"));
 					break;

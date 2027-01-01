@@ -6,9 +6,9 @@ namespace RotationSolver.UI;
 /// <summary>
 /// The fork's diagnostic lines, where they can be read during a fight.
 ///
-/// They used to live only in the configuration window - the AoE store and the last rated hit in the
+/// The configuration window shows them too - the AoE store and the last rated hit in the
 /// list tab, the potion reason in the action detail behind Debug Mode, the rotation's own status in
-/// the rotation tab - and nobody has that window open while fighting. A line that is only visible
+/// the rotation tab - but nobody has that window open while fighting. A line that is only visible
 /// when the fight is over is a later evaluation, not a decision in the fight; this window shows the same
 /// lines while the decision is being made.
 /// </summary>
@@ -26,6 +26,9 @@ internal sealed class DiagnosticsWindow : Window
 		RespectCloseHotkey = false;
 	}
 
+	/// <summary>
+	/// Sets the window's background color and its flags from the settings for no mouse input and no moving.
+	/// </summary>
 	public override void PreDraw()
 	{
 		ImGui.PushStyleColor(ImGuiCol.WindowBg, Service.Config.InfoWindowBg);
@@ -42,6 +45,10 @@ internal sealed class DiagnosticsWindow : Window
 		base.PreDraw();
 	}
 
+	/// <summary>
+	/// Restores the background color and turns the ShowDiagnosticsWindow setting off when the player closed the window
+	/// by its button.
+	/// </summary>
 	public override void PostDraw()
 	{
 		ImGui.PopStyleColor();
@@ -49,6 +56,10 @@ internal sealed class DiagnosticsWindow : Window
 		WindowCloseButton.TurnOffIfCloseButtonPressed(this, Service.Config.ShowDiagnosticsWindow);
 	}
 
+	/// <summary>
+	/// Draws the live diagnostics: the rotation's own status, the area damage table, the last area heal weighed, held
+	/// defenses, Walking Dead, withheld movement actions and why each enabled HP potion does not go.
+	/// </summary>
 	public override void Draw()
 	{
 		LockedWindow.KeepInSight(Service.Config.IsInfoWindowNoMove);

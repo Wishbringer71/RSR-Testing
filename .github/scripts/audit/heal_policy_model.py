@@ -66,6 +66,13 @@ CAPALL on top of YIELD saves 1.2 of 74 members with partial hits (error 0.5, 240
 is safer than THRESH wherever members die and saves 0.4 to 2.7 spells a fight outside the dungeon, where it costs 0.2, so
 the plugin carries it.
 
+Two scenarios ("... measured") draw the unannounced hits as often, as wide and as large as they come in the logs (MEASURED);
+the others stress the rules with more of them. Result (01.01.2027, 6000 fights): the order of the rules stays. There is no
+knee above which higher thresholds save nobody: all four 5 points lower lose 0.6 members more per 100 fights in the light
+party, 5 to 10 points higher save 0.2 to 0.3 there and 0.8 to 1.5 in the raid, at 320 to 525 heal spells a life - the
+defaults stay, weighed in concept 18. The cap, the skipped samples, the grounds, the shorter lead and the constants judge
+as they do in the other scenarios.
+
 The comparisons below each move one mechanism of the rule the plugin follows (PLUGIN), 6000 fights per scenario, calculated
 31.12.2026; the figures are in concept 08.
 
@@ -516,6 +523,34 @@ def act(party, healer, t, announced, buster, pending, stats):
     # A damage GCD.
 
 
+# Hits without a warning in the fights themselves (43 logs of 05. to 30.12.2026, 646 and 1,026 fight minutes): on party members
+# other than tanks, from 15 % of their HP on and less than all of it, no enemy casting an action of that id or name within
+# 10 s before and no cast of the source ended within 2.5 s. Hits per 180 s; how many events took one, two, ... members; the
+# size at the shares SIZE_AT of the hits, drawn between them. Size and width were measured to be as good as independent.
+SIZE_AT = (0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 0.98, 1.0)
+MEASURED = {
+    "mixed measured": (0.93, (159, 13, 6), (0.15, 0.15, 0.16, 0.17, 0.19, 0.20, 0.23, 0.28, 0.34, 0.47, 0.52, 0.70, 0.81)),
+    "raid measured": (5.52, (746, 94, 53, 37, 13, 49, 48),
+                      (0.15, 0.17, 0.19, 0.20, 0.22, 0.25, 0.28, 0.33, 0.39, 0.53, 0.66, 0.79, 1.0)),
+}
+
+
+def measured_hits(kind, rng, seconds, others):
+    """The unannounced hits of one fight as MEASURED: their starts at random, the gaps exponential."""
+    hits, events_by_width, sizes = MEASURED[kind]
+    widths = [min(width, len(others)) for width in range(1, len(events_by_width) + 1)]
+    mean_gap = 180.0 / hits * sum(w * n for w, n in zip(widths, events_by_width)) / sum(events_by_width)
+    events = []
+    t = rng.expovariate(1.0 / mean_gap)
+    while t < seconds:
+        share = rng.random()
+        part = next(i for i in range(len(SIZE_AT) - 1) if share < SIZE_AT[i + 1])
+        size = sizes[part] + (sizes[part + 1] - sizes[part]) * (share - SIZE_AT[part]) / (SIZE_AT[part + 1] - SIZE_AT[part])
+        events.append((t, None, rng.sample(others, rng.choices(widths, events_by_width)[0]), size))
+        t += rng.expovariate(1.0 / mean_gap)
+    return events
+
+
 def scenario_hits(kind, rng, seconds, party):
     """Damage of one fight: a rate per member and time, and a list of (time, cast start or None when unannounced,
     targets, amount)."""
@@ -551,7 +586,7 @@ def scenario_hits(kind, rng, seconds, party):
             events.append((t, None, [rng.choice(others)], rng.uniform(0.40, 0.90)))
             t += rng.uniform(15, 30)
         return lambda i, now: auto if i == tank[0] else 0.0, events
-    raid = kind == "raid"
+    raid = kind.startswith("raid")
     wide = (0.45, 0.70) if raid else (0.30, 0.55)
     t = rng.uniform(10, 20)
     while t < seconds:
@@ -571,7 +606,11 @@ def scenario_hits(kind, rng, seconds, party):
             size = rng.randint(2, len(party) - 2)
             events.append((t, t - 4.0, rng.sample(range(len(party)), size), rng.uniform(0.30, 0.60)))
             t += rng.uniform(10, 18)
-    if kind not in ("boss", "partial"):
+    if kind in MEASURED:
+        for t, start, targets, amount in measured_hits(kind, rng, seconds, others):
+            # Sizes are shares of the member's own HP; the model's amounts are in units of a damage dealer's.
+            events.extend((t, start, [i], amount * party[i].max) for i in targets)
+    elif kind not in ("boss", "partial"):
         t = rng.uniform(8, 15)
         while t < seconds:
             events.append((t, None, [rng.randrange(len(party))], rng.uniform(0.15, 0.40 if not raid else 0.35)))
@@ -588,6 +627,8 @@ SCENARIOS = [
     ("boss, light party: the same, unannounced hits and a bleed after each raidwide", "mixed", "TDHD"),
     ("raid, full party: harder raidwides, unannounced hits, bleed; two healers", "raid", "TTHHDDDD"),
     ("full party: raidwides, and hits on two to six members every 10-18 s; two healers", "partial", "TTHHDDDD"),
+    ("boss, light party: unannounced hits as often and as large as measured", "mixed measured", "TDHD"),
+    ("raid, full party: unannounced hits as often, as wide and as large as measured; two healers", "raid measured", "TTHHDDDD"),
 ]
 # Only for --grounds: what a heal held back costs most.
 SURPRISE = ("light party: light raidwides, and hits of 40 to 90 % without a cast bar on one member", "surprise", "TDHD")
@@ -819,6 +860,16 @@ def self_test():
         party[0].hp += gain
         stats.regen_used += gain
     assert abs(party[0].hp - 1.0) < 1e-9 and abs(stats.regen_used - 0.05) < 1e-9
+    # The measured scenarios hit as often as measured, on members other than tanks.
+    for kind, count in (("mixed measured", 4), ("raid measured", 8)):
+        party = [Member(role) for role in ("TDHD" if count == 4 else "TTHHDDDD")]
+        others = [i for i, member in enumerate(party) if member.role != "T"]
+        drawn = [event for seed in range(2000) for event in measured_hits(kind, random.Random(seed), 180.0, others)]
+        rate = sum(len(event[2]) for event in drawn) / 2000
+        assert abs(rate - MEASURED[kind][0]) < 0.1 * MEASURED[kind][0], (kind, rate)
+        assert all(party[i].role != "T" for event in drawn for i in event[2])
+        large = sum(event[3] >= 0.4 for event in drawn) / len(drawn)
+        assert abs(large - (0.155 if count == 4 else 0.19)) < 0.03, (kind, large)
     # A constructed defect: a healer who never heals loses members where THRESH loses none.
     never = summary_one("boss", "TDHD", "NEVER", 10)
     thresh = summary_one("boss", "TDHD", "THRESH", 10)

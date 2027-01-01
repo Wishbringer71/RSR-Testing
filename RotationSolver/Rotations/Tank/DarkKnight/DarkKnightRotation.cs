@@ -208,7 +208,7 @@ public partial class DarkKnightRotation
 	{
 		//setting.SpecialType = SpecialActionType.MeleeRangedAttack;
 		// Without the type it opens from melee range too; the hold after Shadowstride applies all the same (A1448).
-		setting.ActionCheck = static () => !IActionHelper.LastActionMovedForward();
+		setting.ActionCheck = static () => !DashLanding.CarriedToTarget();
 	}
 
 	static partial void ModifySouleaterPvE(ref ActionSetting setting)
@@ -248,6 +248,7 @@ public partial class DarkKnightRotation
 	static partial void ModifyStalwartSoulPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => Blood <= 80;
+		CapOnlyWhileSpent(ref setting, static () => BloodIsSpent);
 		setting.ComboIds = [ActionID.UnleashPvE];
 		setting.CreateConfig = () => new ActionConfig()
 		{
@@ -339,6 +340,8 @@ public partial class DarkKnightRotation
 		// one on someone else - and never stopped overwriting a barrier already on the target, which
 		// discards the Dark Arts trigger it was cast for. Both ids, because the game has two.
 		setting.TargetStatusProvide = [StatusID.BlackestNight, StatusID.BlackestNight_1308];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 		setting.UnlockedByQuestID = 68455;
 		setting.IsFriendly = true;
 	}
@@ -455,7 +458,7 @@ public partial class DarkKnightRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		return (LivingDeadPvE.CanUse(out act)
-			&& Player != null && Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
+			&& Player != null && Player?.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
 	}
 
 	#region PvP Actions Unassignable

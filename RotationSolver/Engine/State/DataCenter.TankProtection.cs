@@ -55,6 +55,9 @@ internal static partial class DataCenter
 		return IsHostileCastingStopBase(h, static act => OtherConfiguration.HostileCastingStop.Contains(act.RowId));
 	}
 
+	/// <summary>
+	/// Gets the sheet row of the action the character is casting; false, with an empty row, when there is none.
+	/// </summary>
 	private static bool TryGetCastAction(IBattleChara h, out Action action)
 	{
 		var row = Service.GetSheet<Action>().GetRowOrDefault(h.CastActionId);
@@ -62,6 +65,7 @@ internal static partial class DataCenter
 		return row is { RowId: not 0 };
 	}
 
+	/// <summary>True when any queued visual effect passes the given check; false for an empty queue.</summary>
 	public static bool IsCastingVfx(ConcurrentQueue<VfxNewData> vfxData, Func<VfxNewData, bool> isVfx)
 	{
 		if (vfxData == null || vfxData.IsEmpty)
@@ -79,6 +83,10 @@ internal static partial class DataCenter
 		return false;
 	}
 
+	/// <summary>
+	/// True while a stack marker for several hits in a row is queued, on anyone, the player's own party or not. False
+	/// without a player.
+	/// </summary>
 	public static bool IsCastingMultiHit()
 	{
 		return IsCastingVfx(VfxDataQueue, s =>
@@ -225,49 +233,6 @@ internal static partial class DataCenter
 		return BMRTankbusterNames(member);
 	}
 
-	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster names <paramref name="member"/> (concept 09, "Wen eine Vorhersage außer
-	/// dir nennt", A1357): the player by bit 0 of its mask, another living tank of the party once <see
-	/// cref="BMRTankbusterNamesEveryOtherTank"/>.
-	/// </summary>
-	private static bool BMRTankbusterNames(IBattleChara member)
-	{
-		return Player.Object is { } player && player.GameObjectId == member.GameObjectId
-			? BMRTankbusterHitsPlayer == true
-			: BMRTankbusterNamesEveryOtherTank && !member.IsDead && member.IsJobCategory(JobRole.Tank);
-	}
-
-	/// <summary>
-	/// Whether BossModReborn's imminent tankbuster names at least as many party members beside the player as the party has
-	/// other living tanks. A tankbuster is for the tanks, so those it names are they. Which of its slots holds whom is not
-	/// asked: a slot is kept until its member leaves and then filled anew, so the order cannot be told from here.
-	/// </summary>
-	private static bool BMRTankbusterNamesEveryOtherTank
-	{
-		get
-		{
-			if (BMRTankbusterHitsPlayer == null)
-			{
-				return false;
-			}
-
-			// Bits 1 to 7 are the party beside the player; from 8 on come other alliances and friendly figures.
-			var named = System.Numerics.BitOperations.PopCount(BMRNextDamagePlayers & 0xFE);
-			var tanks = 0;
-			var playerId = Player.Object?.GameObjectId ?? 0;
-			var party = PartyMembers;
-			for (var i = 0; i < party.Count; i++)
-			{
-				if (party[i] is { IsDead: false } member && member.GameObjectId != playerId && member.IsJobCategory(JobRole.Tank))
-				{
-					tanks++;
-				}
-			}
-
-			return tanks > 0 && named >= tanks;
-		}
-	}
-
 	private static readonly FrameCached<bool> _unnamedTankbusterIsForAnotherTank = new(FindUnnamedTankbusterForAnotherTank);
 
 	// Until when the tankbuster the rule gave to the other tank lands, on the stopwatch's clock; and the territory in
@@ -283,6 +248,11 @@ internal static partial class DataCenter
 	/// </summary>
 	private static bool UnnamedTankbusterIsForAnotherTank => _unnamedTankbusterIsForAnotherTank.Value;
 
+	/// <summary>
+	/// True when BossModReborn predicts a tankbuster without a usable target and the scene points to another tank.
+	/// Remembers when it lands, so a hit on the player after all is noticed, and stays false in an area where that has
+	/// happened.
+	/// </summary>
 	private static bool FindUnnamedTankbusterForAnotherTank()
 	{
 		if (Player.Object is not { } player || !BMRTankbusterImminent || BMRTankbusterHitsPlayer != null
@@ -301,6 +271,11 @@ internal static partial class DataCenter
 		return true;
 	}
 
+	/// <summary>
+	/// True when another living tank is in the party and a marker or known tankbuster cast is aimed at another member,
+	/// or, without such a sign, enemies attack another tank and none the player. False once a tankbuster is cast at the
+	/// player or reaches him.
+	/// </summary>
 	private static bool SceneNamesAnotherTank(IBattleChara player)
 	{
 		if (IsHostileCastingTankBusterAtMe)
@@ -342,13 +317,16 @@ internal static partial class DataCenter
 		return otherTank && (aimedAtOther || EnemiesAttackAnotherTankOnly(player.GameObjectId));
 	}
 
+	/// <summary>
+	/// True when an enemy attacks another living tank of the party and none attacks the player. Enemies on other
+	/// members do not matter.
+	/// </summary>
 	private static bool EnemiesAttackAnotherTankOnly(ulong playerId)
 	{
 		var attacked = false;
-		var hostiles = AllHostileTargets;
-		for (var i = 0; hostiles != null && i < hostiles.Count; i++)
+		foreach (var enemy in LivingEnemies)
 		{
-			if (hostiles[i] is not { IsDead: false } enemy || enemy.TargetObjectId == 0)
+			if (enemy.TargetObjectId == 0)
 			{
 				continue;
 			}
@@ -413,7 +391,7 @@ internal static partial class DataCenter
 		var latest = LastTankbusterCastLandsWithin(id, false);
 		if (BMRTankbusterNames(member))
 		{
-			latest = Math.Max(latest, BMRNextTankbusterIn + DefaultGCDTotal);
+			latest = Math.Max(latest, BMRTankbusterOnIn(member) + DefaultGCDTotal);
 		}
 
 		return latest >= 0f && member.ImperviousThrough(latest);
@@ -444,21 +422,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// What the one tankbuster aimed at <paramref name="member"/> takes and leaves him, by the tankbuster table, as shares
-	/// of his maximum HP: <paramref name="share"/> under the mitigation that still stands at the hit
-	/// (<see cref="TankbusterTable.PredictedShare"/>), <paramref name="left"/> his HP now plus the barriers that still
-	/// stand then, less that share. <paramref name="actionId"/> names the hit. False when this cannot be said: nothing or
-	/// more than one tankbuster aimed at him, a hit the table has not measured, a marker with neither a cast nor a learned
-	/// hit, a BossModReborn prediction on him, or a member who is not a tank - the table rates hits on tanks (A312).
+	/// Says what the one tankbuster aimed at the member takes and leaves him, as shares of his maximum HP, under what
+	/// stands until its last hit; no coming heal counted. False for a non-tank, none or several tankbusters at him, an
+	/// unmeasured hit, or, for the player only, a BossModReborn prediction on him.
 	/// </summary>
-	/// <remarks>
-	/// Recognition, the footing of the tankbuster plan (concept 09, "Die Rechnung"): the highest measured sum of a cast's
-	/// hits, HP now, only what stands until its last hit - the cast's rest plus one GCD plus the series' span -, no heal
-	/// that might come. The hit is a cast at him, a
-	/// tankbuster cast at no other member while a marker stands on him, or with a marker and no such cast the hit learned
-	/// after the same marker in this area (<see cref="TankbusterMarkerWatch.LearnedHitOn"/>), counted without what lies
-	/// on an enemy, as the plan counts it. For help from others: whether it is called for is the reader's question (A373).
-	/// </remarks>
 	internal static bool AimedTankbusterLeaves(IBattleChara member, out uint actionId, out float share, out float left)
 	{
 		actionId = 0;
@@ -491,7 +458,8 @@ internal static partial class DataCenter
 	/// <summary>
 	/// How often over <paramref name="member"/> has what the tankbuster aimed at him takes: his HP and the barrier that
 	/// stands at the hit, over the measured hit under his mitigation and the attacker's, as in the tankbuster plan. Below one
-	/// it kills him. A hit the table has not measured counts as his whole maximum HP, the same for everyone. Of several
+	/// it kills him. A hit the table has not measured counts as his whole maximum HP, the same for everyone, and so does a smaller
+	/// figure the running game version has not confirmed (A1778). Of several
 	/// members aimed at, the help goes to the lowest (concept 09, "Hilfe für das Ziel eines Tankbusters", A1314).
 	/// </summary>
 	internal static float TankbusterReserve(IBattleChara member)
@@ -504,9 +472,10 @@ internal static partial class DataCenter
 		_ = TryGetAimedTankbuster(member, out var actionId, out var attacker, out var remaining);
 		var horizon = remaining + DefaultGCDTotal + TankbusterTable.SeriesSpan(actionId);
 		var share = TankbusterTable.PredictedShare(actionId, member, attacker, horizon);
-		if (share <= 0f)
+		if (share <= 0f || !OtherConfiguration.TankbusterConfirmed(actionId))
 		{
-			share = TankbusterTable.MitigationFactor(actionId, member, attacker, horizon) / (1f + TankbusterTable.MaxHpRaise(member, horizon));
+			share = Math.Max(share,
+				TankbusterTable.MitigationFactor(actionId, member, attacker, horizon) / (1f + TankbusterTable.MaxHpRaise(member, horizon)));
 		}
 
 		var maxHp = (float)member.MaxHp;
@@ -534,7 +503,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		var predicted = BMRTankbusterNames(member) ? BMRNextTankbusterIn + DefaultGCDTotal : 0f;
+		var predicted = BMRTankbusterNames(member) ? BMRTankbusterOnIn(member) + DefaultGCDTotal : 0f;
 		return Math.Max(predicted, LastTankbusterCastLandsWithin(id, true));
 	}
 
@@ -573,7 +542,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		if (hits == 0 && marked && TankbusterMarkerWatch.LearnedHitOn(id, out var learned, out var learnedIn, out _))
+		if (hits == 0 && marked && TankbusterMarkerWatch.LearnedHitOn(id, out var learned, out var learnedIn, out _, out _))
 		{
 			hits = 1;
 			actionId = learned;
@@ -646,18 +615,18 @@ internal static partial class DataCenter
 			+ $" and leaves {left:P0}, above the single heal line {line:P0} and under a large shield");
 	}
 
-	// An enemy - a helper too - casting at the member with this id an action on the tankbuster list or one the
-	// tankbuster table has measured, in the window of the cast recognition.
+	// An enemy - a helper too - casting a known tankbuster at the member with this id.
 	private static bool IsKnownTankbusterCastAt(IBattleChara? h, ulong id)
-	{
-		if (h == null || h.CastTargetObjectId != id)
-		{
-			return false;
-		}
+		=> h != null && h.CastTargetObjectId == id && IsKnownTankbusterCast(h);
 
-		return IsHostileCastingBase(h, act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
+	/// <summary>
+	/// True while the caster, a helper too, casts an action on the tankbuster list or one the tankbuster table has measured,
+	/// in the answer window of a known cast (<see cref="IsCastInAnswerWindow"/>, A1787): most of them are cast for less than
+	/// two GCDs, and help was due for little more than a second.
+	/// </summary>
+	internal static bool IsKnownTankbusterCast(IBattleChara h)
+		=> IsCastInAnswerWindow(h, static act => OtherConfiguration.HostileCastingTank.Contains(act.RowId)
 			|| TankbusterForecast.IsLearned(act.RowId));
-	}
 
 	/// <summary>
 	/// Would a press made now reach the server before a hit BossModReborn predicts <paramref name="hitIn"/> seconds

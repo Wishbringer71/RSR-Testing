@@ -53,7 +53,11 @@ internal static class MovementLock
 	/// </summary>
 	internal static bool LockFailsAgainstAi { get; private set; }
 
-	/// <summary>Whether BossMod leaves the player's spot outside its forbidden zones; true without BossMod.</summary>
+	/// <summary>
+	/// Whether no forbidden zone of BossMod lies on the player's spot, now or later, and the spot is inside its arena; true
+	/// without BossMod. Before BossModReborn 7.5.8.40 its dash check answers, which also refuses every spot while a module
+	/// forbids dashes.
+	/// </summary>
 	internal static bool BossModSpotSafe()
 	{
 		var player = Player.Object;
@@ -62,24 +66,28 @@ internal static class MovementLock
 			return true;
 		}
 
-		// BossMod's own zone list says it exactly; its IPC answers through the dash check, which also refuses every spot
-		// while a module forbids dashes.
-		return SpotZoneActivation() is { } activation ? activation == float.MaxValue : DataCenter.IsMovementDestinationSafe(player.Position);
+		return DataCenter.BMRSpotActivation is { } activation ? activation == float.MaxValue : DataCenter.IsMovementDestinationSafe(player.Position);
 	}
 
 	/// <summary>
-	/// The player's spot is in danger: BossMod forbids it, or RSR sees a hit only a step avoids landing within
-	/// <paramref name="window"/> seconds (<see cref="RaiseProtection.FirstDodgeableWithin"/>), or the game shows a mechanic
-	/// that may need his feet (<see cref="DataCenter.MechanicNeedsFeet"/>).
+	/// The player has to leave his spot within <paramref name="window"/> seconds: a zone of BossMod on it turns active, RSR
+	/// sees a hit only a step avoids (<see cref="RaiseProtection.FirstDodgeableWithin"/>), or the game shows a mechanic that
+	/// may need his feet (<see cref="DataCenter.MechanicNeedsFeet"/>). The edge of BossMod's arena alone says nothing.
 	/// </summary>
-	internal static bool SpotInDanger(float window)
-		=> Danger(window, out _);
+	internal static bool MustLeaveWithin(float window)
+		=> SpotDangerIn() <= window || RaiseProtection.FirstDodgeableWithin(window) is not null || DataCenter.MechanicNeedsFeet(window, out _);
+
+	/// <summary>
+	/// Whether the lock lets go for a spell of <paramref name="castTime"/> seconds, or for what is left of one: danger on the
+	/// spot, whenever it comes (<see cref="SpellDanger"/>).
+	/// </summary>
+	internal static bool SpellLetsGo(float castTime) => SpellDanger(castTime, out _);
 
 	/// <summary>
 	/// Whether the player can walk during a spell of <paramref name="castTime"/> seconds: the option is off or unlocked by
-	/// hand, or the lock lets go because his spot is in danger before the spell ends.
+	/// hand, or the lock lets go because his spot is in danger.
 	/// </summary>
-	internal static bool LetsWalk(float castTime) => DataCenter.NoPoslock || SpotInDanger(castTime);
+	internal static bool LetsWalk(float castTime) => DataCenter.NoPoslock || SpellLetsGo(castTime);
 
 	/// <summary>
 	/// The earliest enemy cast landing within <paramref name="window"/> seconds that certainly reaches the player and that a
@@ -90,11 +98,10 @@ internal static class MovementLock
 		=> EarliestCertainDodgeable() is { } hit && hit.LandsIn <= window ? hit : null;
 
 	/// <summary>
-	/// Whether a channel must not start now: a step would end it before it pays off - a BossMod zone on the spot or a cast
-	/// that certainly reaches it lands within the channel's purpose (<see cref="PurposeLeft"/>), or BossMod's AI walks and
-	/// must move at once (its leeway spent) or was measured not to be stopped by the game's lock. Only certain signs bar:
-	/// RSR's broader sight counts an unlearned raidwide as one to step out of, and Passage of Arms would be barred right
-	/// before the raidwide it is for. A channel whose main effect outlasts a break starts anyway. With and without the lock.
+	/// Whether a channel must not start now: its spot turns dangerous or a gaze to turn from lands within its purpose,
+	/// BossMod's AI walks and must move or was not stopped by the lock, the player walks unlocked, or the next GCD would
+	/// cut its finish. Never barred: one whose effect outlasts a break, a party one before a hit within 5 s, a finish one
+	/// with a member critical.
 	/// </summary>
 	internal static bool ChannelStartBarred(uint actionId)
 	{
@@ -132,24 +139,25 @@ internal static class MovementLock
 				}
 			}
 
-			// The next step of a walking player ends it at once, unless the lock stops him for it.
-			if (channel.Party is null && DataCenter.IsMoving && (DataCenter.NoPoslock || !channel.Ticked()))
+			// The next step of a walking player ends it at once, unless the lock stops him for it. A party mitigation too: pressed
+			// for a hit later than its own time, it would run out before the hit and be on recast.
+			if (DataCenter.IsMoving && (DataCenter.NoPoslock || !channel.Ticked()))
 			{
 				return true;
 			}
 
 			var duration = DefensiveValues.DurationByActionId.TryGetValue(actionId, out var seconds) ? seconds : float.MaxValue;
 			var window = PurposeLeft(channel, duration);
-			return SpotDangerIn() <= window || CertainDodgeableWithin(window) is not null
-				|| (DataCenter.BMRIsNavigating && (LockFailsAgainstAi || (BossModLeewayKnown() && DataCenter.BMRMaxCastTime <= 0f)));
+			return SpotDangerIn() <= window || CertainDodgeableWithin(window) is not null || GazeWatch.TurnDueWithin(window)
+				|| (DataCenter.BMRIsNavigating && (LockFailsAgainstAi || BossModLeeway() <= 0f));
 		}
 
 		return false;
 	}
 
 	/// <summary>
-	/// The ticked channel this action starts, if any (the adjusted id, as the press goes out); a pause filler is pressed only
-	/// standing and never holds the player, so it is none here.
+	/// True while the action, by its adjusted id as the press goes out, starts a ticked channel. A pause filler is
+	/// pressed only standing and never holds the player, so it counts as none.
 	/// </summary>
 	internal static bool IsTickedChannelPress(ActionID action)
 	{
@@ -186,7 +194,7 @@ internal static class MovementLock
 	/// <summary>
 	/// Whether the lock lets go during a spell: the game has its answer (the slidecast window - moving no longer breaks it,
 	/// <c>CastInfo.ResponseSourceSequence</c>), BossMod moves the player (it moves mid-spell only when its goal would
-	/// otherwise be out of reach), or the spot is in danger before the spell ends.
+	/// otherwise be out of reach), or the spot is in danger (<see cref="SpellDanger"/>).
 	/// </summary>
 	internal static unsafe bool CastYields(out string reason)
 	{
@@ -211,7 +219,7 @@ internal static class MovementLock
 		}
 
 		var left = info != null ? Math.Max(0f, info->TotalCastTime - info->CurrentCastTime) : 0f;
-		return Danger(left, out reason);
+		return SpellDanger(left, out reason);
 	}
 
 	/// <summary>Whether the lock lets go before a spell RSR is about to press: BossMod moves, or the spot is in danger.</summary>
@@ -223,7 +231,7 @@ internal static class MovementLock
 			return true;
 		}
 
-		return Danger(castTime, out reason);
+		return SpellDanger(castTime, out reason);
 	}
 
 	/// <summary>
@@ -234,7 +242,7 @@ internal static class MovementLock
 	/// </summary>
 	internal static bool ChannelYields(in Channel channel, float left, out string reason)
 	{
-		if (DataCenter.BMRMoveRequested && Danger(left, out reason))
+		if (DataCenter.BMRMoveRequested && Danger(left, left, out reason))
 		{
 			reason = "you leave: " + reason;
 			return true;
@@ -247,7 +255,8 @@ internal static class MovementLock
 
 		if (!DataCenter.BMRIsNavigating)
 		{
-			return Danger(channel.Finish is null ? left : PurposeLeft(channel, left), out reason);
+			var purpose = channel.Finish is null ? left : PurposeLeft(channel, left);
+			return Danger(purpose, purpose, out reason);
 		}
 
 		return AiMustMove(PurposeLeft(channel, left), out reason) && !HoldsForParty(channel);
@@ -305,15 +314,14 @@ internal static class MovementLock
 		return AiMustMove(left, out reason);
 	}
 
-	// When BossMod's AI must walk. Its movement module knows its leeway on its own path (Hints.MaxCastTime, from the path's
-	// LeewaySeconds): the player may stand while it is above zero, as BossMod lets its own spell finish. The classic AI gives
-	// none (unlimited); then a zone on the spot, or a hit RSR sees, before the channel ends with the walk counted in.
+	// When BossMod's AI must walk: once its leeway on its own path is spent - it counts a second in reserve before every
+	// landing. Where it gives none, a zone on the spot, or a hit RSR sees, before the channel ends with the walk counted in.
 	private static bool AiMustMove(float left, out string reason)
 	{
-		if (BossModLeewayKnown())
+		if (BossModLeeway() is { } leeway)
 		{
-			reason = DataCenter.BMRMaxCastTime <= 0f ? "BossMod's leeway on its path is spent" : string.Empty;
-			return DataCenter.BMRMaxCastTime <= 0f;
+			reason = leeway <= 0f ? "BossMod's leeway on its path is spent" : string.Empty;
+			return leeway <= 0f;
 		}
 
 		var horizon = left + WalkToAiDestination();
@@ -334,17 +342,34 @@ internal static class MovementLock
 		return false;
 	}
 
-	// BossMod's movement module reports its leeway as the cast limit; the classic AI leaves it unlimited, and the player's
-	// own movement keys set it to zero.
-	private static bool BossModLeewayKnown() => DataCenter.BMRMaxCastTime < float.MaxValue && !DataCenter.BMRMoveRequested;
+	// How long the player may stand on BossMod's path: since 7.5.8.40 in every setting of its AI; before, only its movement
+	// module reports it, as the cast limit - the classic AI leaves that unlimited, and the player's own movement keys set it
+	// to zero. Null where it is not known.
+	private static float? BossModLeeway()
+		=> DataCenter.BMRNaviLeeway ?? (DataCenter.BMRMaxCastTime < float.MaxValue && !DataCenter.BMRMoveRequested ? DataCenter.BMRMaxCastTime : null);
 
-	// Seconds until a BossMod zone on the player's spot turns active - from BossMod's zone list, else the earliest zone
-	// anywhere while the spot is forbidden; float.MaxValue when the spot is free.
-	/// <summary>Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe.</summary>
+	/// <summary>
+	/// Seconds until BossMod's zone on the player's spot activates; float.MaxValue when the spot is safe. Where BossMod does
+	/// not say it for a spot and this one is forbidden, the activation of the earliest zone anywhere. The edge of its arena alone
+	/// is no zone: a module may draw the arena smaller than the floor.
+	/// </summary>
 	internal static float SpotDangerIn()
-		=> SpotZoneActivation() ?? (BossModSpotSafe() ? float.MaxValue : DataCenter.BMRForbiddenZonesNextActivation);
+		=> DataCenter.BMROutsideArena ? float.MaxValue : DataCenter.BMRSpotActivation ?? (BossModSpotSafe() ? float.MaxValue : DataCenter.BMRForbiddenZonesNextActivation);
 
-	private static bool Danger(float window, out string reason)
+	/// <summary>
+	/// Danger for a spell with <paramref name="left"/> seconds to go: any avoidable hit on the spot, whenever it lands, as the
+	/// way out of a large area takes longer than what is left after a long spell - a raise of 8 s would hold the player in a
+	/// circle of 8 yalms that lands at 8.3 s. A status that runs out up to a GCD after the spell counts for the same reason.
+	/// </summary>
+	private static bool SpellDanger(float left, out string reason)
+		=> Danger(float.MaxValue, left + DataCenter.DefaultGCDTotal, out reason);
+
+	/// <summary>
+	/// True when the lock should let go because the player's spot is in danger: BossMod forbids it or draws its arena without
+	/// it, a dodgeable hit lands within window seconds, or a shown mechanic may need his feet, a status among them that
+	/// runs out within statusWindow. The reason names the first that applies and is empty when none does.
+	/// </summary>
+	private static bool Danger(float window, float statusWindow, out string reason)
 	{
 		if (!BossModSpotSafe())
 		{
@@ -358,7 +383,7 @@ internal static class MovementLock
 			return true;
 		}
 
-		return DataCenter.MechanicNeedsFeet(window, out reason);
+		return DataCenter.MechanicNeedsFeet(statusWindow, out reason);
 	}
 
 	// Seconds the AI needs to its destination at the speed it reads; zero when either is unknown.
@@ -376,8 +401,9 @@ internal static class MovementLock
 	}
 
 	// Whether staying in danger saves a member's life (A1392): he is in the critical class, the hit lands after the mitigation
-	// that stays on him for a while anyway, and - where the hit is measured - he dies without it and lives with it. Not while
-	// the player is in the critical class himself, nor while another party mitigation of the job answers the same hit.
+	// that stays on him for a while anyway, he dies without it and lives with it, and no other party mitigation of the job
+	// that is ready saves him too. Not while the player is in the critical class himself, nor for a hit not measured: the area
+	// strikes the player for certain, that the few percent decide is unlikely.
 	private static bool HoldsForParty(in Channel channel)
 	{
 		var player = Player.Object;
@@ -386,20 +412,34 @@ internal static class MovementLock
 			return false;
 		}
 
-		foreach (var replacement in channel.Replacements)
+		var landsIn = AnnouncedPartyHitIn(out var caster);
+		if (caster == null)
 		{
-			if (ReadyNow(replacement) && (replacement != ActionID.ReprisalPvE || EnemyInReachAtGoal(replacement)))
-			{
-				return false;
-			}
+			return false;
 		}
 
-		var landsIn = AnnouncedPartyHitIn(out var caster);
 		foreach (var member in DataCenter.PartyMembers)
 		{
 			if (member != null && member.GameObjectId != player.GameObjectId && !member.IsDead
 				&& member.HasStatus(true, party) && member.IsInCriticalClass() && member.StatusTime(true, party) < landsIn
-				&& (caster == null || DataCenter.MitigationDecidesLife(caster, member, party, landsIn)))
+				&& DataCenter.MitigationDecidesLife(caster, member, party, landsIn)
+				&& !ReplacementSaves(channel, player.MaxHp, caster, member, landsIn))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	// Whether another party mitigation of the job, ready now, brings the member through the same hit: Divine Veil's barrier, or
+	// Reprisal with an enemy in its reach from where the player walks to.
+	private static bool ReplacementSaves(in Channel channel, float maxHp, IBattleChara caster, IBattleChara member, float landsIn)
+	{
+		foreach (var replacement in channel.Replacements)
+		{
+			if (ReadyNow(replacement) && (replacement != ActionID.ReprisalPvE || EnemyInReachAtGoal(replacement))
+				&& DataCenter.SurvivesAreaHitWith((uint)replacement, maxHp, caster, member, landsIn))
 			{
 				return true;
 			}
@@ -441,27 +481,14 @@ internal static class MovementLock
 			&& manager->GetActionStatus(ActionType.Action, (uint)Service.GetAdjustedActionId(action), player.GameObjectId) == 0;
 	}
 
-	// Per game frame: the zone activation on the player's spot (several readers ask each frame) and the earliest certain hit.
-	private static DateTime _spotFrame;
-	private static float? _spotActivation;
+	// The earliest certain hit, once per game frame: several readers ask for it.
 	private static DateTime _certainFrame;
 	private static AnnouncedHitOnPlayer? _certain;
 
-	// Seconds until a BossMod zone on the player's spot turns active, float.MaxValue when none; null when the zones cannot
-	// be read (no BossMod, or its list unreadable - then BossMod's IPC answers).
-	private static float? SpotZoneActivation()
-	{
-		var frame = Svc.Framework.LastUpdate;
-		if (frame != _spotFrame)
-		{
-			_spotFrame = frame;
-			var player = Player.Object;
-			_spotActivation = player == null || DataCenter.BMRIsPositionSafe == null ? null : BMRZones_Reflection.ActivationAt(player.Position);
-		}
-
-		return _spotActivation;
-	}
-
+	/// <summary>
+	/// Returns the enemy cast that ends first among those certain to reach the player and avoidable by a step, with the
+	/// seconds left, or null. Looks at every casting enemy, helpers included; worked out once per frame.
+	/// </summary>
 	private static AnnouncedHitOnPlayer? EarliestCertainDodgeable()
 	{
 		var frame = Svc.Framework.LastUpdate;

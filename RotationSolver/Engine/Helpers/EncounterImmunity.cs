@@ -116,7 +116,7 @@ internal static class EncounterImmunity
 			new(TargetHas: [StatusID.BlindToGrief], PlayerHas: [StatusID.PallOfGrief]),
 			new(TargetHas: [StatusID.BlindToRage], PlayerHas: [StatusID.PallOfRage]),
 		]),
-		new("Resistance statuses", static () => DataCenter.TerritoryID is 508 or 281 or 359,
+		new("Resistance statuses", static () => DataCenter.TerritoryID is 281 or 359,
 		[
 			new(TargetHas: [StatusID.MagicResistance, StatusID.MantleOfTheWhorl], PlayerRoles: [JobRole.RangedMagical, JobRole.Healer]),
 			new(TargetHas: [StatusID.RangedResistance, StatusID.VeilOfTheWhorl], PlayerRoles: [JobRole.RangedPhysical]),

@@ -1,6 +1,6 @@
 # BLU — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BlueMageRotation`
 - Rotation: `RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs`
@@ -203,6 +203,8 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Bristle | Regel prüft | Song of Torment |
 | Bristle | Regel sperrt vorher | Song of Torment |
 | Deep Clean | StatusNeed Begrimed | Peat Pelt |
+| Devour | Regel sperrt vorher | Ruby Dynamics |
+| Devour | Regel sperrt vorher | The Rose of Destruction |
 | Divination Rune | Regel sperrt vorher | Goblin Punch |
 | Divine Cataract | StatusNeed AuspiciousTrance | Status AuspiciousTrance |
 | Drill Cannons | StatusNeed Petrification | Level 5 Petrify |
@@ -212,11 +214,16 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Faze | Regel prüft | Sharpened Knife |
 | Goblin Punch | StatusNeed MightyGuard | Mighty Guard |
 | High Voltage | StatusNeed Dropsy_1736 | Aqua Breath |
+| Mustard Bomb | Regel sperrt vorher | Ruby Dynamics |
+| Mustard Bomb | Regel sperrt vorher | The Rose of Destruction |
 | Northerlies | StatusNeed Dropsy_1736 | Aqua Breath |
+| Peripheral Synthesis | Regel sperrt vorher | Ruby Dynamics |
+| Peripheral Synthesis | Regel sperrt vorher | The Rose of Destruction |
 | Perpetual Ray | Regel sperrt vorher | Black Knight's Tour |
 | Perpetual Ray | Regel prüft | Sharpened Knife |
 | Perpetual Ray | Regel sperrt vorher | White Knight's Tour |
 | Phantom Flurry | StatusNeed PhantomFlurry | Phantom Flurry |
+| Ruby Dynamics | Regel prüft | The Rose of Destruction |
 | Sharpened Knife | StatusNeed Stun | Bomb Toss |
 | Sharpened Knife | StatusNeed Stun | Faze |
 | Sharpened Knife | Regel prüft | Perpetual Ray |
@@ -242,11 +249,11 @@ direkt: 103 · nur gelesen: 23 · ungenutzt: 11
 | Tatami-gaeshi | Regel prüft | Sharpened Knife |
 | the Dragon's Voice | StatusNeed DeepFreeze_1731 | the Ram's Voice |
 | the Dragon's Voice | StatusNeed DeepFreeze_1731 | White Death |
-| the Ram's Voice | Regel prüft | Ultravibration |
 | Tingle | Regel prüft | Triple Trident |
 | Ultravibration | StatusNeed Petrification | Level 5 Petrify |
 | Ultravibration | StatusNeed DeepFreeze_1731 | the Ram's Voice |
 | Ultravibration | StatusNeed DeepFreeze_1731 | White Death |
+| Whistle | Regel prüft | Tingle |
 | Whistle | Regel prüft | Triple Trident |
 | White Death | StatusNeed TouchOfFrost | Status TouchOfFrost |
 | White Knight's Tour | Regel prüft | Black Knight's Tour |

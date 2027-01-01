@@ -91,9 +91,10 @@ public partial class CustomRotation
 		{
 			// Only a cast that threatens someone (concept 03, A612): a stun on an idle enemy only pulls it. Every such cast
 			// Interject does not take - not interruptible, with "Interrupt enemy casts" off, before Interject is learned or
-			// while it recharges -, on an enemy a stun still holds and in time (concept 08, "Entscheidung").
-			return o is IBattleChara b && !b.IsBossFromIcon() && !IsMoving && b.CastActionId != 0 && !DataCenter.InterjectTakes(b)
-				&& b.CastThreatensParty() && b.CanStillBeStopped(ActionID.LowBlowPvE) && StunWatch.CanStillBeStunned(b);
+			// while it recharges -, on an enemy a stun still holds and in time (concept 08, "Entscheidung"). On the move only a
+			// cast worth stopping (A1788): the stunned enemy falls 5 s behind the pack being gathered.
+			return o is IBattleChara b && b.CastActionId != 0 && (!IsMoving || SleepInterruptWatch.IsCastWorthStopping(b)) && !InterjectTakes(b)
+				&& b.CastThreatensParty() && b.CanStillBeStopped(ActionID.LowBlowPvE) && StunWatch.TakesStun(b);
 		};
 	}
 

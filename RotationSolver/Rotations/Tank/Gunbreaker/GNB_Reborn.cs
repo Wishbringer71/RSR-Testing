@@ -126,14 +126,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (!noMercyHold
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!noMercyHold && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!noMercyHold && UseReprisal(out act))
 		{
 			return true;
 		}
@@ -245,13 +238,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (UseReprisal(out act))
 		{
 			return true;
 		}
@@ -280,14 +267,14 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 			switch (AuroraUsage)
 			{
 				case AuroraUsageStrategy.SelfOnly:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Self))
+					if (AuroraHeal(TargetType.Self, out act))
 					{
 						return true;
 					}
 					break;
 
 				case AuroraUsageStrategy.TankbusterTarget:
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
+					if (AuroraHeal(TargetType.Tankbuster, out act))
 					{
 						return true;
 					}
@@ -298,7 +285,7 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 					// Aurora is a heal, not a barrier against one hit: it goes by the heal target order (concept 07),
 					// not to whoever has the fewest points, which was a barely hurt damage dealer as often as the
 					// member the heal flag was raised for (A283).
-					if (AuroraPvE.CanUse(out act, targetOverride: TargetType.Heal))
+					if (AuroraHeal(TargetType.Heal, out act))
 					{
 						return true;
 					}
@@ -319,7 +306,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (GnashingFangPvE.EnoughLevel && !ReignOfBeastsPvE.EnoughLevel && Ammo >= 1 && (InGnashingFang || GnashingFangPvE.Cooldown.WillHaveOneChargeGCD(1)))
+			if (GnashingFangPvE.EnoughLevel && !ReignOfBeastsPvE.EnoughLevel && Ammo >= 1 && (InGnashingFang
+				|| (GnashingFangStartsIn(EnemiesAroundMe()) && GnashingFangPvE.Cooldown.WillHaveOneChargeGCD(1))))
 			{
 				return true;
 			}
@@ -399,7 +387,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 		if (HasNoMercy && BowShockPvE.CanUse(out act, skipAoeCheck: true))
 		{
 			//AOE CHECK
-			if (DemonSlicePvE.CanUse(out _) && !IsFullParty)
+			// In a pack Sonic Break goes late or not at all, so Bow Shock does not wait for it.
+			if (DemonSlicePvE.CanUse(out _) && (!IsFullParty || EnemiesAroundMe() >= ReferencePack))
 			{
 				return true;
 			}
@@ -508,7 +497,8 @@ public sealed partial class GNB_Reborn : GunbreakerRotation
 				return true;
 			}
 
-			if (HasNoMercy && SonicBreakPvE.CanUse(out act) && SonicBreakWorthIn(pack))
+			// In a pack No Mercy gives more to a cartridge on Fated Circle; Sonic Break stays ready longer than No Mercy runs.
+			if (HasNoMercy && !(pack >= ReferencePack && FatedCirclePvE.CanUse(out _)) && SonicBreakPvE.CanUse(out act) && SonicBreakWorthIn(pack))
 			{
 				return true;
 			}

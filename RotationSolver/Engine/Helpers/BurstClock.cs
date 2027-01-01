@@ -168,6 +168,11 @@ internal sealed class BurstClock
 		_cadences.Sort();
 	}
 
+	/// <summary>
+	/// Counts the bursts in one fight's ask windows: the first window and each one that follows a longer pause than the
+	/// gap. Adds the time between consecutive bursts to the cadences; the last start and the first start after a gap
+	/// from the pull are NaN without one.
+	/// </summary>
 	private void CountFight(IReadOnlyList<(float Start, float End)> windows, float gap, out int starts, out float lastStart, out float later)
 	{
 		starts = 0;

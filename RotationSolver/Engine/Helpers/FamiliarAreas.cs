@@ -10,6 +10,9 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static class FamiliarAreas
 {
+	/// <summary>
+	/// Counts over uses of a familiar's area: how many other enemies were in the fight and how many of them it reached.
+	/// </summary>
 	private struct Reach
 	{
 		public int Others;

@@ -13,6 +13,10 @@ namespace RotationSolver.Engine.Helpers;
 /// </summary>
 internal static class BurstWatch
 {
+	/// <summary>
+	/// One watched cooldown with what the current fight gathered on it: seconds ready now and in counted stretches, how
+	/// often CanUse refused it and why, and how often it was accepted but not taken.
+	/// </summary>
 	private sealed class Watched(IBaseAction action)
 	{
 		public readonly IBaseAction Action = action;
@@ -190,6 +194,10 @@ internal static class BurstWatch
 		watched.Current = 0f;
 	}
 
+	/// <summary>
+	/// Fills the watch list anew for the given rotation with the current job's PvE and PvP actions that have a recast
+	/// group beside the GCD, leaving out defence, movement without damage and investigating actions; empty for null.
+	/// </summary>
 	private static void Rebuild(ICustomRotation? rotation)
 	{
 		_rotation = rotation;

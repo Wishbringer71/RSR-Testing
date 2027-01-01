@@ -381,8 +381,8 @@ public partial struct ActionTargetInfo
 
 			var priority = OtherConfiguration.DancePartnerPriority;
 			var playerId = Player.Object!.GameObjectId;
-			var partner = FirstByJobPriority(priority, m => m.GameObjectId != playerId && inReach.Contains(m.GameObjectId) && !m.HasStatus(false, PoorOrPartneredStatuses))
-				?? FirstByJobPriority(priority, m => m.GameObjectId != playerId && inReach.Contains(m.GameObjectId) && !m.HasStatus(false, PoorTargetStatuses));
+			// Another dancer and their partner count by rank: two partnerships work beside each other (concept 01, DNC).
+			var partner = FirstByJobPriority(priority, m => m.GameObjectId != playerId && inReach.Contains(m.GameObjectId) && !m.HasStatus(false, PoorTargetStatuses));
 			if (partner != null)
 			{
 				return partner;
@@ -738,12 +738,9 @@ public partial struct ActionTargetInfo
 				// Everyone healable is a candidate. Only a status that nullifies healing outright
 				// takes a target out; a protective status merely moves it back in the queue.
 				//
-				// This used to read `if (!o.NoNeedHealingInvuln())`, which collected the exact opposite set:
-				// the function (CanBeHealed since 7.5.7.1) returns true when NO protective status is up
-				// (an absent status has trivially "ended"), so the list held only the invulnerable
-				// and was empty in the ordinary case. Everything below it - the healer pass, the
-				// tank pass, the worst-hurt pick - then ran over nothing and the caller fell back
-				// to the tank-stance holder, so the worst-hurt member could never be chosen.
+				// CanBeHealed returns true when NO protective status is up (an absent status has trivially
+				// "ended"). Negated, it would collect only the invulnerable: in the ordinary case nobody,
+				// and the caller would fall back to the tank-stance holder instead of the worst-hurt member.
 				//
 				// Demoting rather than excluding is what the protection actually warrants: the
 				// invulnerability window is the safest moment to heal, and when it ends the target
@@ -1158,6 +1155,12 @@ public partial struct ActionTargetInfo
 				battleChara = highPriorityHostiles;
 			}
 
+			// Concept 03, "BossModReborns Reihenfolge und Sperren" (A1702): an explicit command chooses past it.
+			if (commandTargeting == null)
+			{
+				battleChara = BossModOrder.HighestRanked(battleChara, hostileOrder != null);
+			}
+
 			return FindHostileRaw();
 		}
 
@@ -1184,7 +1187,9 @@ public partial struct ActionTargetInfo
 			}
 
 			var sort = commandTargeting.HasValue || IsSortType(effectiveType) ? effectiveType : ToTargetType(DataCenter.TargetingType);
-			return PickByTargeting(battleChara, sort);
+			var byPack = (commandTargeting ?? DataCenter.TargetingType) == TargetingType.HighHPInPacks
+				&& (commandTargeting.HasValue || !IsSortType(effectiveType));
+			return byPack && sort == TargetType.HighHP ? MinBy(battleChara, AddsFirstHighHpCompare) : PickByTargeting(battleChara, sort);
 		}
 
 		IBattleChara? FindBeAttackedTarget()
@@ -1644,7 +1649,6 @@ public partial struct ActionTargetInfo
 	}
 
 	private static readonly StatusID[] PoorTargetStatuses = [StatusID.DamageDown_2911, StatusID.DamageDown, StatusID.Weakness, StatusID.BrinkOfDeath];
-	private static readonly StatusID[] PoorOrPartneredStatuses = [.. PoorTargetStatuses, StatusID.DancePartner, StatusID.ClosedPosition];
 
 	private static IBattleChara? FirstByJobPriority(List<Job> priority, Func<IBattleChara, bool> predicate)
 	{

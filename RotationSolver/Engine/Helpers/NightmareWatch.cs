@@ -73,6 +73,10 @@ internal static class NightmareWatch
 	internal static bool? HoldsKind(IBattleChara enemy)
 		=> _kinds.TryGetValue(enemy.NameId, out var holds) ? holds : null;
 
+	/// <summary>
+	/// Stores for this session whether a Nightmare holds this enemy's kind (name id) and traces it; does nothing when
+	/// that is already known.
+	/// </summary>
 	private static void Learn(IBattleChara enemy, bool holds, string what)
 	{
 		if (!_kinds.TryGetValue(enemy.NameId, out var known) || known != holds)

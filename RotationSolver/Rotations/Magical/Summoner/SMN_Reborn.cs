@@ -33,19 +33,30 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Crimson Cyclone when moving")]
 	public bool AddCrimsonCycloneMoving { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Raise while in solar bahamut")]
+	// One text for the four switches that spend Swiftcast on a spell of damage.
+	private const string SwiftcastPrice = "In a fight: Swiftcast goes before this spell, so it needs no cast time, also on the move.\n"
+			+ "Price: Swiftcast may be recharging when someone dies, and your raise then takes its full cast.\n"
+			+ "While a raise can go, it takes Swiftcast first.";
+
+	[RotationConfig(CombatType.PvE, Name = "Raise while in solar bahamut",
+		Tooltip = "In a fight: a dead member gets your raise during Solar Bahamut too, for one of its spells.\n"
+			+ "Off: he waits until Solar Bahamut ends.")]
 	public bool SBRaise { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Ruin when not enough level for Ruby Rite")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Ruin when not enough level for Ruby Rite",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnLowST { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Outburst when not enough level for Ruby Rite")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Outburst when not enough level for Ruby Rite",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnLowAOE { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Garuda")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Garuda",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnGaruda { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Rite if you are not high enough level for Garuda")]
+	[RotationConfig(CombatType.PvE, Name = "Use Swiftcast on Ruby Rite if you are not high enough level for Garuda",
+		Tooltip = SwiftcastPrice)]
 	public bool AddSwiftcastOnRuby { get; set; } = false;
 
 	[RotationConfig(CombatType.PvE, Name = "Order")]
@@ -65,7 +76,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 	[RotationConfig(CombatType.PvE, Name = "Use Physick above level 30")]
 	public bool Healbot { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Swiftcast for movement uptime: only use it on Ruby Rite/Slipstream while moving")]
+	[RotationConfig(CombatType.PvE, Name = "Swiftcast for movement uptime: only use it on Ruby Rite/Slipstream while moving",
+		Tooltip = "In a fight: while you keep moving, Swiftcast goes before Ruby Rite or Slipstream, so you keep casting.\n"
+			+ "Price: Swiftcast may be recharging when someone dies, and your raise then takes its full cast.\n"
+			+ "While a raise can go, it takes Swiftcast first.")]
 	public bool SwiftcastMovementUptime { get; set; } = false;
 
 	public enum SwiftcastMovementPriority : byte
@@ -193,219 +207,12 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		return base.HealSingleAbility(nextGCD, out act);
 	}
 
-	// Lowest percentage first, and the caster himself when there is nobody else.
-	//
-	// It used to be TargetType.LowHP, which sorts by CURRENT health points, not by share. Those are
-	// different questions and the difference decides who gets the heal: a caster at full health can
-	// hold fewer points than a tank at half, because the pools differ by that much. The sort then
-	// hands back somebody who needs nothing while the tank keeps falling - and the cast is spent.
-	//
-	// The game itself measures this action in shares, which settles which of the two is meant: the
-	// Rekindle effect text arms its heal-over-time "when HP falls below 75%". A target picked by
-	// points can therefore be one the follow-up effect will never trigger on.
-	//
-	// The self fallback is not a formality. Rekindle only exists during the Phoenix phase, so a
-	// cast that finds no target is lost with the phase, and 400 potency on oneself beats nothing.
-	private bool TryRekindle(out IAction? act)
-	{
-		// Asked from GeneralAbility, outside the heal dispatch that checks Scalebound and Shackled
-		// Healing - so it checks them itself.
-		if (StatusHelper.PlayerHealingPunished())
-		{
-			act = null;
-			return false;
-		}
-
-		if (RekindlePvE.CanUse(out act, targetOverride: TargetType.LowHPPercent))
-		{
-			return true;
-		}
-
-		return RekindlePvE.CanUse(out act, targetOverride: TargetType.Self);
-	}
-
 	// What the Lux Solaris decision says right now, and why and when it last chose to cast - kept
 	// apart, because casting spends Refulgent Lux and the current line turns to "no Refulgent Lux"
 	// in the next frame. A choice is not yet a cast (the dispatch can still pick another action in
 	// the slot); whether it went out is the landing line, from the effect itself.
 	private string _luxWhy = "not asked yet";
 	private string _luxLastChoice = "none yet";
-
-	private bool TryLuxSolaris(bool manual, out IAction? act)
-	{
-		act = null;
-		if (!LuxSolarisDecision(manual, out _luxWhy))
-		{
-			return false;
-		}
-
-		// Aimed at the caster: Lux Solaris is point-blank, and the decision has already measured the
-		// need in its radius. Aimed as a heal, the targeting would ask its own heal ratio again and
-		// turn down the small heal the expiry rule allows.
-		if (!LuxSolarisPvE.CanUse(out act, targetOverride: TargetType.Self))
-		{
-			_luxWhy += " - but the action itself is not usable (disabled, level, cooldown)";
-			return false;
-		}
-
-		_luxLastChoice = $"{_luxWhy} ({LocalClock.Now:HH:mm:ss})";
-		return true;
-	}
-
-	/// <summary>
-	/// Whether Lux Solaris should go out now - concept 01, "Wann Lux Solaris zündet", asked in
-	/// its order: prohibitions, the radius, the heal landing in full, a member in
-	/// danger, and the expiry of Refulgent Lux.
-	/// </summary>
-	private bool LuxSolarisDecision(bool manual, out string why)
-	{
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.RefulgentLux))
-		{
-			why = "no Refulgent Lux";
-			return false;
-		}
-
-		// 1. Prohibitions. A heal that punishes the people around, or cannot heal at all.
-		if (StatusHelper.PlayerHealingPunished())
-		{
-			why = "held: Scalebound, or Shackled Healing with others nearby";
-			return false;
-		}
-
-		// 2. The radius. Point-blank around the caster; the game gives the radius.
-		var radius = LuxSolarisPvE.TargetInfo.EffectRange;
-		List<IBattleChara> inRadius = [];
-		foreach (var member in PartyMembers)
-		{
-			if (member != null && !member.IsDead && member.DistanceToPlayer() <= radius
-				&& !member.HealingDoesNothing())
-			{
-				inRadius.Add(member);
-			}
-		}
-
-		// Living Dead waiting for its trigger comes before everything, even a member in danger and
-		// the expiry: in Savage and Extreme it answers a tankbuster, and a dead tank is the wipe.
-		// Lux Solaris waits for Walking Dead and then heals several at once, the tank among them.
-		foreach (var member in inRadius)
-		{
-			if (member.IsHeldForDeathTrigger())
-			{
-				why = $"held: {member.Name} waits for Living Dead to trigger";
-				return false;
-			}
-		}
-
-		// The action's own AoE count, "Number of targets needed to use this action". The setting text
-		// binds, and for a heal a target is a hurt member: the self-centred heal path in
-		// ActionTargetInfo counts them so (GetCanAffects drops the full ones), for every use, the heal
-		// command included. By default it is 1 - "somebody in the radius is hurt".
-		var hurt = 0;
-		foreach (var member in inRadius)
-		{
-			if (member.CurrentHp < member.MaxHp)
-			{
-				hurt++;
-			}
-		}
-
-		var asked = Math.Max(1, (int)LuxSolarisPvE.Config.AoeCount);
-		if (hurt < asked)
-		{
-			why = hurt == 0
-				? "nobody in the radius is hurt"
-				: $"waiting: {hurt} hurt in the radius, its AoE count asks for {asked}";
-			return false;
-		}
-
-		if (manual)
-		{
-			why = "manual heal command";
-			return true;
-		}
-
-		// 3. The heal lands in full: on the caster, or on everyone else in the radius. The amount is
-		// measured, not derived from the potency; 0 means not measured since the last zone change.
-		var heal = DataCenter.GetObservedHealPerCast((uint)ActionID.LuxSolarisPvE);
-		if (heal > 0)
-		{
-			if (Player != null && Missing(Player) >= heal)
-			{
-				why = "your own missing health takes a full heal";
-				return true;
-			}
-
-			// "Bei allen anderen gruppenmitgliedern im radius": the others, not the caster - the
-			// caster's own case is the line above, and counting him here made this test a copy of it. With nobody
-			// else in the radius there is nobody to measure, and the test does not hold.
-			var others = 0;
-			var everyoneTakesItAll = true;
-			foreach (var member in inRadius)
-			{
-				if (member.GameObjectId == Player?.GameObjectId)
-				{
-					continue;
-				}
-
-				others++;
-				if (Missing(member) < heal)
-				{
-					everyoneTakesItAll = false;
-					break;
-				}
-			}
-
-			if (others > 0 && everyoneTakesItAll)
-			{
-				why = "everyone else in the radius takes a full heal";
-				return true;
-			}
-		}
-
-		// 4. A member in danger: the heal chain's own critical class (concept 07), unprotected and at
-		// or below HealthForDyingTanks in effective health. A Walking Dead bearer at 1 HP counts.
-		foreach (var member in inRadius)
-		{
-			if (member.IsInCriticalClass())
-			{
-				why = $"{member.Name} is in danger";
-				return true;
-			}
-		}
-
-		// 5. Refulgent Lux about to run out: any heal beats none. It gives way only to a damage
-		// ability whose enabling status ends before the next weave window - that one loses its value
-		// by waiting, a small heal does not lose much. In this window (after the demi phase) that is
-		// Mountain Buster under Titan's Favor, and Searing Flash in its last window before Ruby's Glimmer
-		// ends (concept 01, "Searing Flash vor dem Ende von Ruby's Glimmer") - only while there is an
-		// enemy to hit and the action is enabled and learnt, otherwise nothing would take the slot. Not
-		// CanUse: that would also write the action's target into the target state.
-		if (StatusHelper.PlayerWillStatusEndGCD(3, 0, true, StatusID.RefulgentLux))
-		{
-			var nextWindow = DataCenter.DefaultGCDRemain + DataCenter.DefaultGCDTotal;
-			if (HasHostilesInRange && MountainBusterPvE.IsEnabled && MountainBusterPvE.EnoughLevel
-				&& StatusEndsBefore(StatusID.TitansFavor, nextWindow))
-			{
-				why = "Refulgent Lux runs out - one slot for Mountain Buster first, its Titan's Favor ends sooner";
-				return false;
-			}
-
-			if (HasHostilesInRange && SearingFlashPvE.IsEnabled && SearingFlashPvE.EnoughLevel
-				&& StatusEndsBefore(StatusID.RubysGlimmer, nextWindow))
-			{
-				why = "Refulgent Lux runs out - one slot for Searing Flash first, its Ruby's Glimmer ends sooner";
-				return false;
-			}
-
-			why = "Refulgent Lux runs out and someone in the radius is hurt";
-			return true;
-		}
-
-		why = heal > 0
-			? "waiting: a full heal would still overheal someone in the radius"
-			: "waiting: heal not measured since the last zone change";
-		return false;
-	}
 
 	#endregion
 
@@ -677,9 +484,10 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		// pass, for every raiser alike (A402). Upstream reads the same setting here again (df7215872); a second path
 		// for one job would go past the central path's weave condition, and a gap there is a gap for every raiser.
 		// The potion is in GeneralAbility, after the defence passes (A497).
-		if (SwiftcastPvE.CanUse(out act))
+		// None of the damage switches while a raise would take it (A1695).
+		if (SwiftcastPvE.CanUse(out act) && !SwiftcastWaitsForRaise)
 		{
-			if (SwiftcastMovementUptime && !HasSwift && !ShouldHoldRaiseSwift)
+			if (SwiftcastMovementUptime && !HasSwift)
 			{
 				if (ShouldSwiftcastForMovement())
 				{
@@ -1148,10 +956,6 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		IsMoving &&
 		MovingTime > MovementTimeThreshold;
 
-	private bool ShouldHoldRaiseSwift =>
-		(HasSwift || IsLastAction(ActionID.SwiftcastPvE)) &&
-		MergedStatus.HasFlag(AutoStatus.Raise);
-
 	private bool SwiftcastReadyForMovement =>
 		SwiftcastMovementUptime &&
 		HasSufficientMovement &&
@@ -1159,8 +963,7 @@ public sealed partial class SMN_Reborn : SummonerRotation
 		!HasSwift &&
 		SwiftcastPvE.EnoughLevel &&
 		SwiftcastPvE.IsEnabled &&
-		!SwiftcastPvE.Cooldown.IsCoolingDown &&
-		!ShouldHoldRaiseSwift;
+		!SwiftcastPvE.Cooldown.IsCoolingDown;
 
 	// Instants that cover movement without burning Swiftcast.
 	private bool HasCheaperMovementOption =>

@@ -2,6 +2,10 @@ namespace RotationSolver.Rotations.Tank.Warrior;
 
 public partial class WarriorRotation
 {
-	/// <summary>Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035).</summary>
+	/// <summary>
+	/// Offers Tomahawk on an enemy that attacks a member who is no tank while Provoke does not come back within this
+	/// GCD. False without the tank stance, in PvP, without an enemy to provoke, or where the area combo fetches that
+	/// enemy.
+	/// </summary>
 	protected override bool ProvokeGCD(out IAction? act) => TankRangedPickUp(TomahawkPvE, out act);
 }

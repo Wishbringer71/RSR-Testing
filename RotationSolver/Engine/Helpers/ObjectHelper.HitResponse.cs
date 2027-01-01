@@ -41,59 +41,10 @@ public static partial class ObjectHelper
 	internal static float GetHealLeadTime() => _healLead.Value;
 
 	/// <summary>
-	/// Is anything actually threatening this character right now?
+	/// Whether any living party member is forecast to reach zero HP within the heal lead time, the rest of this GCD
+	/// plus one, by the corrected time to death. A member with no measured fall never counts. Bounds every rule that
+	/// yields a GCD; answers for the whole party, not the tank alone.
 	/// </summary>
-	/// <remarks>
-	/// An emergency heal on a freshly raised player is right when danger is coming, a big heavy area
-	/// attack for one - but when the player has no aggro, no area attack is coming and no other
-	/// damage is due, a HoT or smaller heals or both are enough.
-	///
-	/// That is three questions, and the tree can answer all three:
-	/// <list type="bullet">
-	/// <item>aimed at - an enemy is attacking this member, or casting something that will land on
-	/// them (<see cref="DataCenter.TargetedPartyMembers"/>)</item>
-	/// <item>an announced area cast - <see cref="DataCenter.IsHostileCastingAOE"/></item>
-	/// <item>damage actually arriving - the health trend has a finite time to zero</item>
-	/// </list>
-	///
-	/// Deliberately not a rule about raising. A player who has just been resurrected is only the
-	/// most visible case: he holds a few percent, carries no aggro and takes no damage, so every
-	/// threshold in the tree reads him as the most urgent member in the party while nothing at all
-	/// is happening to him. The same is true of a damage dealer who has just run out of an area
-	/// effect. The condition is danger, not raising.
-	///
-	/// The third arm is why this is worth the name: aggro and an announced cast are both predictions
-	/// that can miss - a boss mechanic that neither casts nor retargets shows up in neither - and
-	/// the health trend catches what they miss, one sample after the first hit lands. An emergency
-	/// heal is an ability without a cast time, so the cost of finding out that way is a delay, not a
-	/// death.
-	///
-	/// Errs towards "threatened": every arm that cannot answer says yes by staying silent, and the
-	/// caller then behaves exactly as it does today.
-	/// </remarks>
-	/// <summary>
-	/// Is anybody in the party going to fall before a heal decided on now could reach them?
-	/// </summary>
-	/// <remarks>
-	/// The bound on every rule that yields a GCD: suspending something is only right while
-	/// the incoming damage is still manageable. Manageable is not a number of enemies and not a sum
-	/// of their output - it is whether the group holds, and that is measured rather than set.
-	///
-	/// A rule that gives up a GCD costs the party exactly that GCD. So the question is whether
-	/// everyone survives it with enough left over to be healed afterwards, which is the same lead
-	/// time the forward-looking health uses: the rest of this GCD plus one for the cast.
-	///
-	/// Nobody falling means NaN everywhere, and NaN is not a short time - it is no death in sight.
-	/// So a party being held steady never trips this, however many enemies are standing on it, and
-	/// a single member actually going down stops the hold even if the pack is small. That is the
-	/// intended shape: the old proxy measured the pack, and a big pack that is being healed through
-	/// is precisely where stretching the throttle pays.
-	///
-	/// It answers for the whole party rather than for the tank alone, which is deliberately
-	/// conservative: a damage dealer standing in fire blocks the hold even though the stun would not
-	/// have helped him. The cost of that is one GCD of stun stretching, and the group's
-	/// survival ranks ahead of output.
-	/// </remarks>
 	internal static bool AnyPartyMemberFallingWithinHealWindow()
 	{
 		var lead = GetHealLeadTime();
@@ -194,8 +145,8 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// <see cref="GetForecastHealthRatio(IBattleChara)"/> for a heal of the given kind: an off-GCD heal
-	/// (<paramref name="instant"/>) looks ahead only as far as the current animation lock.
+	/// GetForecastHealthRatio(IBattleChara) for a heal of the given kind: an off-GCD heal (instant) looks ahead only
+	/// until the current animation lock and any cast in progress have ended.
 	/// </summary>
 	public static float GetForecastHealthRatio(this IBattleChara battleChara, bool instant)
 	{
@@ -203,22 +154,20 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// The health ratio this character is expected to hold <paramref name="seconds"/> from now, at the
-	/// measured net rate - every heal, barrier and mitigation already in it - with the forecast error of
-	/// the time to death taken out (<see cref="GetCorrectedTTK"/>). Today's ratio while the health is not
-	/// falling on balance. For a cooldown whose worth lasts that long, asked independently of "Heal ahead
-	/// of incoming damage", whose text promises the moment a heal lands.
+	/// The health ratio expected seconds from now at the measured net rate, with the forecast error taken out
+	/// (GetCorrectedTTK). Today's ratio while the health is not falling on balance, 0 once the forecast time to
+	/// death has run out. Independent of "Heal ahead of incoming damage".
 	/// </summary>
 	internal static float GetHealthRatioIn(this IBattleChara battleChara, float seconds)
 	{
-		var ratio = battleChara.GetHealthRatio();
+		var ratio = battleChara.GetActualHealthRatio();
 		var ttk = battleChara.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk <= 0f || seconds <= 0f)
+		if (float.IsNaN(ttk) || seconds <= 0f)
 		{
 			return ratio;
 		}
 
-		return ratio * Math.Clamp(1f - (seconds / ttk), 0f, 1f);
+		return ttk <= 0f ? 0f : ratio * Math.Clamp(1f - (seconds / ttk), 0f, 1f);
 	}
 
 	/// <summary>

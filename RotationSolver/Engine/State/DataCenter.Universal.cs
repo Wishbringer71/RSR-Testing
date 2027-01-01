@@ -66,6 +66,23 @@ internal static partial class DataCenter
 		}
 	}
 
+	/// <summary>Whether a command for this action still waits in the queue and its time has not run out.</summary>
+	internal static bool IsCommanded(IAction action)
+	{
+		lock (_nextActsLock)
+		{
+			foreach (var next in NextActs)
+			{
+				if (next.Act.ID == action.ID && next.DeadTime >= DateTime.UtcNow)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
+
 	// A779: the length of the last combat and the territory it was fought in, so a rotation can tell whether the pull
 	// before this one here reached a later burst (set by ActionUpdater when combat ends).
 	internal static float LastPullSeconds { get; set; }
@@ -78,8 +95,9 @@ internal static partial class DataCenter
 	private static bool _combatFrameSeen;
 
 	/// <summary>
-	/// True through a fight that was already on at the first frame RSR counted combat time: its start is not known, and
-	/// the combat time counts from the plugin's load. <c>CombatElapsedLess</c> answers no while it holds.
+	/// True through a fight whose start RSR did not see: on at the first frame RSR counted combat time, or against an enemy
+	/// that was fighting and hurt when first seen. The combat time counts from the load or that first sight.
+	/// <c>CombatElapsedLess</c> answers no while it holds.
 	/// </summary>
 	internal static bool CombatStartUnknown { get; private set; }
 
@@ -103,26 +121,63 @@ internal static partial class DataCenter
 		return false;
 	}
 
-	/// <summary>Called by <c>ActionUpdater</c> every frame it reads the combat state, after it did.</summary>
-	internal static void CombatFrame(bool starts, bool ends)
+	/// <summary>
+	/// Tracks how the fight began, once per frame after the combat state is read, and returns the tick its time counts
+	/// from. A fight already running on the first frame seen has an unknown start; combat on that frame without an enemy
+	/// fighting the party stays pending until one does. Otherwise the start is the player's combat status or, where sooner,
+	/// the moment the enemy the party fights was seen to begin (<see cref="FightStart"/>), asked until one is found. All is
+	/// cleared when combat ends.
+	/// </summary>
+	/// <param name="starts">Whether the combat status came on in this frame.</param>
+	/// <param name="ends">Whether it went out in this frame.</param>
+	/// <param name="now">The tick of this frame.</param>
+	/// <param name="start">The tick the combat time counts from so far.</param>
+	internal static long CombatFrame(bool starts, bool ends, long now, long start)
 	{
 		if (starts)
 		{
+			start = now;
 			CombatStartUnknown = !_combatFrameSeen && AnyEnemyFightsParty();
 			CombatStartPending = !_combatFrameSeen && !CombatStartUnknown;
+			_enemyStartAsked = _combatFrameSeen;
 		}
 		else if (ends)
 		{
-			CombatStartUnknown = false;
-			CombatStartPending = false;
+			CombatStartUnknown = CombatStartPending = CombatJoinedLate = _enemyStartAsked = false;
 		}
-		else if (CombatStartPending && AnyEnemyFightsParty())
+		else if (CombatStartPending)
 		{
-			CombatStartPending = false;
+			// The combat time stays at zero until an enemy fights the party (A1451).
+			start = now;
+			CombatStartPending = !AnyEnemyFightsParty();
+		}
+
+		if (_enemyStartAsked && FightStart.TryFind(out var began, out var known))
+		{
+			_enemyStartAsked = false;
+			var late = (float)TimeSpan.FromMilliseconds(start - began).TotalSeconds;
+			CombatStartUnknown = !known;
+			CombatJoinedLate = !known || late > DefaultGCDTotal;
+			if (CombatJoinedLate)
+			{
+				DefenseTrace.Line($"combat joined late: an enemy fighting the party was seen fighting {late:F1} s before your combat status"
+					+ (known ? string.Empty : ", already hurt - the start is not known, so no rule takes this for the opener"));
+			}
+
+			start = Math.Min(start, began);
 		}
 
 		_combatFrameSeen = true;
+		return start;
 	}
+
+	private static bool _enemyStartAsked;
+
+	/// <summary>
+	/// True through a fight the player entered more than a GCD after it began, or whose start is unknown: raised in the middle
+	/// of it, or joining one under way. The first burst seen in it is not the pull's.
+	/// </summary>
+	internal static bool CombatJoinedLate { get; private set; }
 
 	/// <summary>
 	/// The party's living tank: with two of them the one in tank stance, who holds the pack, otherwise the first; null if
@@ -181,13 +236,6 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// The most cast time left on any untargetable enemy-side figure, whatever it casts, in seconds - zero when none
-	/// casts. Rebuilt with <see cref="AreaCasters"/>; read by the tankbuster marker watch, which waits for every enemy
-	/// cast that runs while a marker stands, the helpers' included (A334).
-	/// </summary>
-	internal static float LongestHelperCastRemaining { get; set; }
-
-	/// <summary>
 	/// Whether an untargetable enemy casting this action is read as an enemy: the action is on the area,
 	/// tankbuster or knockback list, or the tankbuster table has measured it. The list itself is the evidence of
 	/// hostility - an id is there only once it hit the party, or by the shipped list (A277, A303).
@@ -208,10 +256,32 @@ internal static partial class DataCenter
 	internal static bool IsAreaCastEnemy(IBattleChara h) => h.IsEnemy() || AreaCastHelperIds.Contains(h.GameObjectId);
 
 	/// <summary>
-	/// Whom each enemy last struck, and when, from the effect handler. The provoke delay ends with an enemy's first hit on
+	/// Whom each enemy last struck, and when, from the effect handler. The provoke delay ends at the latest with an enemy's first hit on
 	/// the party member it turned to (A500).
 	/// </summary>
 	internal static readonly ConcurrentDictionary<ulong, (ulong Target, DateTime At)> LastStrikeByEnemy = new();
+
+	/// <summary>How far each enemy's auto-attack reaches, from the action it last swung with (concept 18, "Tarnung: Zufallsverzögerungen").</summary>
+	internal static readonly ConcurrentDictionary<ulong, float> SwingReachByEnemy = new();
+
+	// The plain attack most enemies swing with, for one that has not swung yet (row 870 "attack" of the action sheet).
+	private const uint PlainEnemyAttack = 870;
+
+	/// <summary>
+	/// Whether the enemy can strike this member from where both stand: hitbox to hitbox within the reach of its
+	/// auto-attack, as seen this fight or the plain one of the action sheet, or while it casts at him.
+	/// </summary>
+	internal static bool CanStrike(IBattleChara enemy, IBattleChara member)
+	{
+		if (enemy.IsCasting && enemy.CastTargetObjectId == member.GameObjectId)
+		{
+			return true;
+		}
+
+		var reach = SwingReachByEnemy.TryGetValue(enemy.GameObjectId, out var seen) ? seen
+			: Service.GetSheet<Action>().GetRowOrDefault(PlainEnemyAttack)?.Range ?? 0f;
+		return HorizontalDistance(enemy.Position, member.Position) - enemy.HitboxRadius - member.HitboxRadius <= reach;
+	}
 
 	/// <summary>
 	/// The dead another player is casting a raise on right now, by object id: the caster whose raise lands
@@ -297,7 +367,15 @@ internal static partial class DataCenter
 		}
 	}
 
+	/// <summary>When the player last died, in milliseconds of <see cref="Environment.TickCount64"/>; 0 before the first death.</summary>
+	internal static long LastOwnDeathTick { get; set; }
+
 	// A blue mage counts in the role of his Aetheric Mimicry through IsJobCategory (A526, A559).
+	/// <summary>
+	/// True while a living party member has the role, the player left out when asked. With healing and raising of party
+	/// NPCs turned off, living NPC companions of that role count too. A blue mage counts in the role of his Aetheric
+	/// Mimicry.
+	/// </summary>
 	private static bool AnyLiving(JobRole role, bool excludeSelf)
 	{
 		var playerId = Player.Object?.GameObjectId ?? 0;
@@ -328,7 +406,7 @@ internal static partial class DataCenter
 	/// <summary>
 	/// No healer is alive and an enemy attacks the player, with "Without a living healer, spend your defence to stay
 	/// alive longer" on: the single-target defence stands open for it (<c>StateUpdater.ShouldAddDefenseSingle</c>,
-	/// A361). Unless a tankbuster opens it as well (<see cref="TankbusterOpensDefence"/>), a mitigation on the player
+	/// A361). Unless a tankbuster on him opens it as well (<see cref="TankbusterOnPlayerOpensDefence"/>), a mitigation on the player
 	/// goes only once it is back before the next tankbuster on him (<see cref="TankbusterForecast.NextOnPlayerIn"/>).
 	/// </summary>
 	public static bool UnhealedUnderAttack { get; set; }
@@ -345,6 +423,10 @@ internal static partial class DataCenter
 	// and PartyMembers is set in another part file; the body runs only when called, after the type initializer (concept 24).
 	private static readonly FrameCached<bool> _knownTankbusterAtATank = new(KnownTankbusterAtATank);
 
+	/// <summary>
+	/// True when a tankbuster is known to be aimed at a living tank of the party, the player included: by marker, by a
+	/// listed or measured cast at him, or by a BossModReborn prediction that names him.
+	/// </summary>
 	private static bool KnownTankbusterAtATank()
 	{
 		var party = PartyMembers;
@@ -363,7 +445,8 @@ internal static partial class DataCenter
 	/// <summary>
 	/// A tankbuster, or the player, opens the single-target defence this frame: his command, a listed tankbuster cast
 	/// at him, BossModReborn's imminent one, or for a tank a known tankbuster aimed at either tank. What the defence
-	/// spends then is for that hit; the pull rule and an attack on an unhealed player are the other sources.
+	/// spends then is for that hit; the pull rule and an attack on an unhealed player are the other sources. Asked for what
+	/// helps whoever is hit, a debuff on the enemy.
 	/// </summary>
 	/// <remarks>
 	/// Known, not the unlisted reading "an enemy casting at the one it attacks" that also opens a tank's defence: that
@@ -374,6 +457,23 @@ internal static partial class DataCenter
 	internal static bool TankbusterOpensDefence =>
 		CommandStatus.HasFlag(AutoStatus.DefenseSingle) || IsHostileCastingTankBusterAtMe || BMRTankbusterImminent
 		|| (Role == JobRole.Tank && _knownTankbusterAtATank.Value);
+
+	private static readonly FrameCached<bool> _knownTankbusterAtPlayer = new(KnownTankbusterAtPlayer);
+
+	/// <summary>
+	/// True when a tankbuster is known to be aimed at the player: by marker, by a listed or measured cast, or by a
+	/// BossModReborn prediction that names him.
+	/// </summary>
+	private static bool KnownTankbusterAtPlayer() => Player.Object is { } player && IsTankbusterAimedAt(player);
+
+	/// <summary>
+	/// As <see cref="TankbusterOpensDefence"/>, for what protects the player alone: one on the other tank does not count. It
+	/// released the player's own big mitigation in his pull for a hit it does nothing about (concept 09, "Die Abwehr im
+	/// Pull", A1780).
+	/// </summary>
+	internal static bool TankbusterOnPlayerOpensDefence =>
+		CommandStatus.HasFlag(AutoStatus.DefenseSingle) || IsHostileCastingTankBusterAtMe || BMRTankbusterReachesPlayer
+		|| (Role == JobRole.Tank && _knownTankbusterAtPlayer.Value);
 
 	/// <summary>
 	/// Is someone alive who could raise, in the set the current raise settings draw targets from?
@@ -407,20 +507,21 @@ internal static partial class DataCenter
 		|| (Service.Config.RaiseType is RaiseType.PartyAndAllianceSupports or RaiseType.PartyAndAllianceHealers or RaiseType.All
 			&& AllianceMembers.Count > 0);
 
-	/// <inheritdoc cref="AnyLivingRaiser(bool)"/>
+	/// <summary>
+	/// True when someone alive in the party could raise; with a raise setting that includes the alliance, also someone
+	/// there. healersOnly counts healer jobs alone, otherwise Summoner, Arcanist and Red Mage as well. MP and cooldowns are not
+	/// checked.
+	/// </summary>
 	/// <param name="excludeSelf">Skip the player, for callers asking whether anyone *else* can.</param>
 	/// <param name="healersOnly">
 	/// Count only the healer jobs, leaving Summoner and Red Mage out.
-	///
 	/// The two "only healer" hard cast modes ask for this, because their option text does: "Raise
 	/// while Swiftcast is on cooldown and other <i>healers</i> are dead". The wider question - can
 	/// anybody raise - would hold the hard cast back on the strength of a living Summoner, that is
 	/// on an assumption about what another player is going to do. The option text binds: those
 	/// modes wait for healers and for nobody else.
-	///
 	/// The feather keeps the wide set, because its option text is the opposite one and says
 	/// raiser: a Phoenix Down goes out when nobody left can raise at all.
-	///
 	/// The level check applies either way - a healer below <see cref="RaiseLevel"/> has no raise to
 	/// wait for.
 	/// </param>
@@ -438,6 +539,36 @@ internal static partial class DataCenter
 			&& HasLivingRaiser(AllianceMembers, excludeSelf, healersOnly);
 	}
 
+	/// <summary>
+	/// Whether the player's job raises: his rotation names a raise (<see cref="CustomRotation.RaiseAction"/>) and he has its
+	/// level. Not a list of jobs: it left out the blue mage, who raises in any role with Angel Whisper in his set (concept 11,
+	/// "Die Bezugsmenge: wer gilt als lebender Rezzer", A1825).
+	/// </summary>
+	/// <param name="ready">Only a raise that can go now: leaves out Angel Whisper while it recharges. A raise on the GCD alone
+	/// is always ready.</param>
+	internal static bool PlayerRaisesByJob(bool ready)
+		=> CurrentRotation is CustomRotation { RaiseAction: { EnoughLevel: true } raise }
+			&& !(ready && !raise.Info.IsGeneralGCD && raise.Cooldown.IsCoolingDown);
+
+	/// <summary>
+	/// Whether a phantom job or an action of the duty gives the player a raise, whatever his job (concept 11, "Die
+	/// Phönixfeder", A1789).
+	/// </summary>
+	/// <param name="ready">
+	/// Only a raise that can go now: leaves out Variant Raise while it recharges, and Variant Raise II, whose uses are
+	/// limited and not read.
+	/// </param>
+	internal static bool PlayerRaisesByDuty(bool ready)
+		=> DutyRotation.ChemistLevel >= 3
+			|| DutyRotation.WhiteMageLevel >= 4
+			|| (StatusHelper.PlayerHasStatus(false, StatusID.VariantRaiseSet) && !(ready && ActionID.VariantRaisePvE.IsCoolingDown()))
+			// Criterion dungeons: every member carries it, whatever the job.
+			|| (!ready && Array.IndexOf(DutyActions, (uint)ActionID.VariantRaiseIiPvE) >= 0);
+
+	/// <summary>
+	/// True when the list holds a living healer, or without healersOnly a Summoner, Arcanist or Red Mage, whose level
+	/// has the raise. excludeSelf leaves out the player. False for a missing list.
+	/// </summary>
 	private static bool HasLivingRaiser(IEnumerable<IBattleChara>? members, bool excludeSelf, bool healersOnly)
 	{
 		if (members == null)
@@ -458,7 +589,7 @@ internal static partial class DataCenter
 			}
 
 			if (member.IsJobCategory(JobRole.Healer)
-				|| (!healersOnly && member.IsJobs(ECommons.ExcelServices.Job.SMN)))
+				|| (!healersOnly && member.IsJobs(ECommons.ExcelServices.Job.SMN, ECommons.ExcelServices.Job.ACN)))
 			{
 				if (member.Level >= RaiseLevel)
 				{
@@ -478,20 +609,9 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// The level at which a healer or a Summoner has their raise, and the one at which a Red Mage has
-	/// Verraise.
-	///
-	/// <see cref="CanRaise"/> has always applied these to the player. <see cref="HasLivingRaiser"/> did
-	/// not apply them to anyone else, so a Red Mage below 64 - every level-synced run through the older
-	/// content - counted as a living raiser and held back the feather that was the only way anyone was
-	/// getting up. Sharing the two numbers is what keeps the question from being answered differently
-	/// for the player than for the party.
-	///
-	/// For another party member the level comes from ICharacter.Level, which is what the client shows
-	/// for them. That it reports the synced level inside a synced duty is what WrathCombo assumes too
-	/// (its InFATE counts the player in a FATE only while LocalPlayer.Level is at most the FATE's
-	/// maximum) - another tool, not a game source. Were it the true level, an under-levelled raiser would
-	/// still count as living, which is the state before this check and no worse.
+	/// Returns the level at which a healer or Summoner learns their raise, read from the action sheet and kept; Red
+	/// Mage's Verraise has a level of its own. Applied to the player and other members alike, so that a raiser below it
+	/// does not count.
 	/// </summary>
 	private static byte RaiseLevel => _raiseLevel ??= LevelOf(ActionID.RaisePvE);
 
@@ -499,21 +619,6 @@ internal static partial class DataCenter
 	private static byte VerraiseLevel => _verraiseLevel ??= LevelOf(ActionID.VerraisePvE);
 
 	private static byte? _raiseLevel;
-
-	/// <summary>
-	/// Whether the tank's interrupt takes this cast: it can be interrupted
-	/// (<see cref="ObjectHelper.CanInterrupt"/>, which includes "Interrupt enemy casts"), and Interject is learned at the
-	/// player's level and off cooldown. Every other threatening cast is Low Blow's (concept 08, "Entscheidung").
-	/// </summary>
-	internal static bool InterjectTakes(IBattleChara enemy)
-		=> enemy.CanInterrupt()
-			&& (ECommons.GameHelpers.Player.Object?.Level ?? 0) >= InterjectLevel
-			&& !ActionID.InterjectPvE.IsCoolingDown();
-
-	/// <inheritdoc cref="RaiseLevel"/>
-	private static byte InterjectLevel => _interjectLevel ??= LevelOf(ActionID.InterjectPvE);
-
-	private static byte? _interjectLevel;
 
 	private static byte? _verraiseLevel;
 
@@ -638,11 +743,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether an enemy cast certainly reaches the player and a step avoids it: not aimed at him, of a shape measured exactly
-	/// here (a circle or a line, and a cone or a ring whose omen names its angle or inner circle - without, they count as a
-	/// full circle in <see cref="AreaCastReaches"/>; A731), and leaving a living party member other than him outside -
-	/// unlike a raidwide, which reaches everyone. False without such a member to compare (concept 03, "Bewegungssperre beim
-	/// Wirken und die KI von BossMod", A652).
+	/// Whether an enemy cast certainly reaches the player and a step avoids it: not aimed at him, of a shape measured
+	/// exactly here (a circle, a line, a cross or a charge with a width, and a cone or a ring whose omen names its
+	/// angle or inner circle), and leaving a living party member other than him outside - unlike a raidwide, which
+	/// reaches everyone. False without such a member to compare.
 	/// </summary>
 	internal static bool CastCertainlyDodgeable(IBattleChara h)
 	{
@@ -656,7 +760,7 @@ internal static partial class DataCenter
 		// A731: a cone with its angle and a ring with its inner circle in the omen are measured too, and the circle of type 5.
 		var (degrees, inner) = OmenShape(act);
 		var measured = (CastType)act.CastType is CastType.Circle or CastType.StraightLine or CastType.Unknown5
-			|| act.CastType == LineFromCasterCastType
+			|| act.CastType == LineFromCasterCastType || IsCross(act) || IsCharge(act)
 			|| (IsConeCastType(act.CastType) && degrees > 0f)
 			|| ((CastType)act.CastType == CastType.Donut && (degrees > 0f || inner > 0f));
 		if (!measured || !AreaCastReaches(h, act, player))
@@ -676,10 +780,10 @@ internal static partial class DataCenter
 	}
 
 	/// <summary>
-	/// Whether the player cannot walk out of the area of this cast in <paramref name="left"/> seconds: a circle whose edge is
-	/// farther than he runs in that time, or a cast without an effect range, which reaches everyone. False for every other
-	/// shape - a cone, a ring and a line have a near edge - and without a known speed (concept 13, "Ungelistet und
-	/// unausweichlich", A1377).
+	/// Whether the player cannot walk out of the area of this cast in the seconds left: a circle whose edge is farther
+	/// than he runs in that time, or a cast without an effect range, which reaches everyone - a charge with a width
+	/// excepted, whose sheet names no range. False for every other shape, whose edge is near, and without a known
+	/// speed.
 	/// </summary>
 	internal static bool CastCannotBeLeft(IBattleChara h, float left)
 	{
@@ -691,7 +795,7 @@ internal static partial class DataCenter
 
 		if (act.EffectRange == 0)
 		{
-			return true;
+			return !IsCharge(act);
 		}
 
 		// Only a plain circle: of the other types the shape gives a full circle where the omen names no angle or inner circle.
@@ -701,22 +805,56 @@ internal static partial class DataCenter
 			&& shape.Reach + player.HitboxRadius - HorizontalDistance(player.Position, shape.Centre) > speed * left;
 	}
 
+	/// <summary>A place an area may reach: a member where he stands, or where he would land.</summary>
+	/// <param name="Position">The place.</param>
+	/// <param name="Hitbox">The radius counted in favour of the hit.</param>
+	/// <param name="Id">Whose place it is: an area aimed at him reaches him anywhere.</param>
+	internal readonly record struct Spot(Vector3 Position, float Hitbox, ulong Id)
+	{
+		/// <summary>The place a figure stands on, with its hitbox.</summary>
+		internal static Spot Of(IBattleChara figure) => new(figure.Position, figure.HitboxRadius, figure.GameObjectId);
+	}
+
 	/// <summary>
-	/// Whether a listed area cast reaches <paramref name="member"/>, from the shape the game data gives it.
+	/// The name of an enemy cast running now whose area covers <paramref name="landing"/> and not the place the player stands on;
+	/// null without one. The landing point counts with his hitbox, his own place without it, so standing just outside is not
+	/// taken for being in it already. Left out: an action that only aids enemies, and one aimed at
+	/// <paramref name="leapTarget"/>, the member he would leap to (concept 03, "Sicherheit des Landepunkts", A1757).
 	/// </summary>
-	/// <remarks>
-	/// <para>A single-target action with a cast range hits the one it is cast at and nobody else (A192);
-	/// a self-targeted action with no effect range is the scripted party-wide kind and reaches everyone.
-	/// A circle cast at someone is centred on them; a line reaches what lies in its width; a circle
-	/// around the caster is measured from the caster's centre. BossModReborn sizes none of its circle
-	/// shapes by the caster's hitbox; measured from the hitbox edge, a large boss stretched every
-	/// point-blank cast by its hitbox - ten yalms reached eighteen (A218). The member's own hitbox counts
-	/// in favour of the hit everywhere.</para>
-	/// <para>Ground-placed circles keep the old measure: their centre is only in the native cast data.
-	/// A cone takes the angle its omen names and a ring its inner circle (<see cref="OmenShape"/>); without, both count as a
-	/// circle. Types 3, 4 and 5 reach past the caster's hitbox (A731).</para>
-	/// </remarks>
+	internal static string? CastCoversOnly(Vector3 landing, IBattleChara? leapTarget)
+	{
+		if (Player.Object is not { } player)
+		{
+			return null;
+		}
+
+		var there = Spot.Of(player) with { Position = landing };
+		var here = Spot.Of(player) with { Hitbox = 0f };
+		var member = leapTarget != null && !leapTarget.IsEnemy() ? leapTarget.GameObjectId : 0;
+		foreach (var h in CastingEnemies)
+		{
+			if (h != null && h.IsValid() && h.IsCasting && (member == 0 || h.CastTargetObjectId != member)
+				&& !OnlyAidsEnemy(h.CastActionId) && TryGetCastAction(h, out var act)
+				&& AreaCastReaches(h, act, there) && !AreaCastReaches(h, act, here))
+			{
+				var name = act.Name.ToString();
+				return name.Length > 0 ? name : "an enemy cast without a name";
+			}
+		}
+
+		return null;
+	}
+
+	/// <summary>
+	/// True when the area cast reaches the member by the shape the game data gives it, his hitbox counted, or when
+	/// another hit of the same attack does: adjacent rows of the same name without a cast time. A single-target action
+	/// reaches only its target, a self-targeted one without an effect range everyone.
+	/// </summary>
 	private static bool AreaCastReaches(IBattleChara h, Action act, IBattleChara member)
+		=> AreaCastReaches(h, act, Spot.Of(member));
+
+	/// <summary>The same question for a place instead of a member where he stands.</summary>
+	private static bool AreaCastReaches(IBattleChara h, Action act, in Spot member)
 	{
 		if (AreaShapeReaches(h, act, member))
 		{
@@ -772,23 +910,35 @@ internal static partial class DataCenter
 		}, act);
 	}
 
-	private static bool AreaShapeReaches(IBattleChara h, Action act, IBattleChara member)
+	/// <summary>
+	/// True when the area of an enemy's cast covers this member, by the shape, size and direction of the game's data
+	/// and both hitboxes. A targeted single hit reaches only its target; an action without a radius counts as reaching
+	/// everyone, except a charge with a width, which covers the bar to the place it lands.
+	/// </summary>
+	private static bool AreaShapeReaches(IBattleChara h, Action act, in Spot member)
 	{
 		if ((CastType)act.CastType == CastType.Targeted && act.Range > 0)
 		{
-			return h.CastTargetObjectId == member.GameObjectId;
+			return h.CastTargetObjectId == member.Id;
 		}
 
 		// A766: a cone or a line hits where it points, not whom it names; a circle or ring on a target hits its target.
 		var (degrees, inner) = OmenShape(act);
 		var directional = (act.CastType is (byte)CastType.StraightLine or LineFromCasterCastType && act.XAxisModifier > 0)
-			|| ((IsConeCastType(act.CastType) || (CastType)act.CastType == CastType.Donut) && degrees > 0f);
-		if (act.EffectRange == 0 || (h.CastTargetObjectId == member.GameObjectId && !directional))
+			|| ((IsConeCastType(act.CastType) || (CastType)act.CastType == CastType.Donut) && degrees > 0f)
+			|| IsCross(act);
+		if ((act.EffectRange == 0 && !IsCharge(act)) || (h.CastTargetObjectId == member.Id && !directional))
 		{
 			return true;
 		}
 
 		var aimedAt = CastAimedAt(h);
+
+		// A charge to a place the game does not name could go anywhere.
+		if (IsCharge(act) && ChargeEnd(h, aimedAt) is null)
+		{
+			return true;
+		}
 
 		// A920: circles and lines come from the one description the area display draws.
 		if (PlainAreaShape(h, act, aimedAt, degrees, inner) is { } shape)
@@ -806,7 +956,7 @@ internal static partial class DataCenter
 		// A731: a ring spares who stands wholly inside its inner circle.
 		var centre = act.Range > 0 && !act.CanTargetSelf && aimedAt != null ? aimedAt.Position : h.Position;
 		var distance = HorizontalDistance(member.Position, centre);
-		return distance - member.HitboxRadius <= act.EffectRange && distance + member.HitboxRadius >= inner;
+		return distance - member.Hitbox <= act.EffectRange && distance + member.Hitbox >= inner;
 	}
 
 	// The target a cast names, while it is another valid character than the caster.
@@ -825,33 +975,52 @@ internal static partial class DataCenter
 	/// <summary>
 	/// A920 (concept 13, "Flächenanzeige: eine richtige Anzeige je Wirken"): a circle or a line as the game lays it for an enemy cast - a line
 	/// from the caster in the direction the game keeps (A766), a circle on the place the game keeps, on the target it names
-	/// (moving with it) or around the caster. The reach is measured without the struck member's hitbox. Null for a cone by
+	/// (moving with it) or around the caster, a cross as two bars through the caster. The reach is measured without the struck member's hitbox. Null for a cone by
 	/// its omen and a ring with its inner circle, which only the hit test knows.
 	/// </summary>
-	internal readonly record struct AreaShape(bool Line, Vector3 Centre, Vector3 Direction, float Reach, float HalfWidth, ulong Follows)
+	internal readonly record struct AreaShape(bool Line, Vector3 Centre, Vector3 Direction, float Reach, float HalfWidth, ulong Follows, bool Cross = false)
 	{
-		internal bool Reaches(IBattleChara member)
+		/// <summary>
+		/// True when the member's hitbox touches the circle, the line or one of a cross's two bars. A circle that follows a target is measured from
+		/// where that target stands now.
+		/// </summary>
+		internal bool Reaches(in Spot member)
 		{
 			if (!Line)
 			{
 				return HorizontalDistance(member.Position, Follows != 0 && Svc.Objects.SearchById(Follows) is { } followed ? followed.Position : Centre)
-					- member.HitboxRadius <= Reach;
+					- member.Hitbox <= Reach;
 			}
 
 			var toMember = member.Position - Centre;
 			toMember.Y = 0;
 			var along = Vector3.Dot(Direction, toMember);
 			var across = Vector3.Cross(Direction, toMember).Length();
-			return along >= -member.HitboxRadius && along <= Reach + member.HitboxRadius && across <= HalfWidth + member.HitboxRadius;
+			if (Cross && across <= Reach + member.Hitbox && MathF.Abs(along) <= HalfWidth + member.Hitbox)
+			{
+				return true;
+			}
+
+			return along >= (Cross ? -Reach : 0f) - member.Hitbox && along <= Reach + member.Hitbox
+				&& across <= HalfWidth + member.Hitbox;
 		}
 	}
 
+	/// <summary>
+	/// Returns the circle, line or cross an enemy's cast will cover, in yalms and world position; null for a cone or a ring,
+	/// which cannot be described that way.
+	/// </summary>
 	internal static AreaShape? PlainAreaShape(IBattleChara h, Action act)
 	{
 		var (degrees, inner) = OmenShape(act);
 		return PlainAreaShape(h, act, CastAimedAt(h), degrees, inner);
 	}
 
+	/// <summary>
+	/// Returns the circle, line or cross of a cast: around its target and moving with it, along the caster's direction, from
+	/// the caster to where a charge ends, at the chosen place or around the caster. Null for a cone or ring whose shape is known; an unknown one counts as a full
+	/// circle.
+	/// </summary>
 	private static AreaShape? PlainAreaShape(IBattleChara h, Action act, IBattleChara? aimedAt, float degrees, float inner)
 	{
 		if ((CastType)act.CastType == CastType.Circle && act.Range > 0 && !act.CanTargetSelf && !act.TargetArea && aimedAt != null)
@@ -867,6 +1036,23 @@ internal static partial class DataCenter
 			{
 				return new(true, h.Position, Vector3.Normalize(direction), act.EffectRange + casterRadius, act.XAxisModifier / 2f, 0);
 			}
+		}
+
+		if (IsCross(act))
+		{
+			var direction = CastDirection(h);
+			if (direction.LengthSquared() > 0f)
+			{
+				return new(true, h.Position, Vector3.Normalize(direction), act.EffectRange, act.XAxisModifier / 2f, 0, true);
+			}
+		}
+
+		if (IsCharge(act) && ChargeEnd(h, aimedAt) is { } end)
+		{
+			var way = end - h.Position;
+			way.Y = 0;
+			var length = way.Length();
+			return new(true, h.Position, length > 0f ? way / length : CastDirection(h), length, act.XAxisModifier / 2f, 0);
 		}
 
 		if (act.TargetArea)
@@ -917,6 +1103,18 @@ internal static partial class DataCenter
 		return place.LengthSquared() > 0f ? place : null;
 	}
 
+	// Cast type 11 is a cross of two bars through the caster, 8 a charge along a bar to where he lands; the enum names
+	// neither. Without a width they stay what the sheet's range says (concept 13, "Wen die Form erreicht, aus den Spieldaten").
+	private const byte CrossCastType = 11;
+	private const byte ChargeCastType = 8;
+
+	private static bool IsCross(Action act) => act.CastType == CrossCastType && act.XAxisModifier > 0;
+
+	internal static bool IsCharge(Action act) => act.CastType == ChargeCastType && act.XAxisModifier > 0;
+
+	// Where a charge ends: the place the game keeps for the cast, else the target it names; null without either.
+	private static Vector3? ChargeEnd(IBattleChara h, IBattleChara? aimedAt) => CastLocation(h) ?? aimedAt?.Position;
+
 	// A731: cast type 13 is a cone like type 3 (Cone), which the enum does not name, measured from the caster's centre.
 	private const byte ConeFromCentreCastType = 13;
 
@@ -924,24 +1122,24 @@ internal static partial class DataCenter
 
 	// A731: whether <member> stands in a cone from <origin> towards <direction> - within its reach and its angle, its hitbox
 	// in favour of the hit.
-	private static bool InCone(Vector3 origin, Vector3 direction, float reach, float degrees, IBattleChara member)
+	private static bool InCone(Vector3 origin, Vector3 direction, float reach, float degrees, in Spot member)
 	{
 		var toMember = member.Position - origin;
 		toMember.Y = 0;
 		var distance = toMember.Length();
-		if (distance - member.HitboxRadius > reach)
+		if (distance - member.Hitbox > reach)
 		{
 			return false;
 		}
 
 		direction.Y = 0;
-		if (distance <= member.HitboxRadius || direction.LengthSquared() <= 0f)
+		if (distance <= member.Hitbox || direction.LengthSquared() <= 0f)
 		{
 			return true;
 		}
 
 		var cosine = Math.Clamp(Vector3.Dot(Vector3.Normalize(direction), toMember / distance), -1f, 1f);
-		var allowance = MathF.Asin(Math.Min(1f, member.HitboxRadius / distance));
+		var allowance = MathF.Asin(Math.Min(1f, member.Hitbox / distance));
 		return MathF.Acos(cosine) <= float.DegreesToRadians(degrees / 2f) + allowance;
 	}
 
@@ -989,8 +1187,9 @@ internal static partial class DataCenter
 	internal static IReadOnlyList<BmrRaidwideCast> BMRRaidwideCasts => _bmrRaidwideCasts;
 
 	/// <summary>
-	/// Called with every reading of <see cref="BMRNextRaidwideIn"/>, after the hostile lists of the same update
-	/// are built: keeps <see cref="BMRRaidwideCasts"/> for the prediction it describes.
+	/// Keeps BMRRaidwideCasts for the prediction read now: finds the enemy casts begun since the last reading when the
+	/// landing time is new, clears them when nothing is predicted. Called with every reading of BMRNextRaidwideIn after
+	/// the hostile lists are built; also closes a small-cast hold whose time is over, with a trace line.
 	/// </summary>
 	internal static void NoteBmrRaidwide(float raidwideIn)
 	{
@@ -1021,6 +1220,10 @@ internal static partial class DataCenter
 		_bmrRaidwideCasts = previousRead == DateTime.MinValue ? [] : CastsBegunBetween(previousRead - lag, now);
 	}
 
+	/// <summary>
+	/// Lists the enemy casts, untargetable helpers included, that began after the first time and up to the second,
+	/// judged by how long each has been running. Each caster appears once.
+	/// </summary>
 	private static List<BmrRaidwideCast> CastsBegunBetween(DateTime after, DateTime until)
 	{
 		List<BmrRaidwideCast> begun = [];
@@ -1039,7 +1242,7 @@ internal static partial class DataCenter
 			}
 		}
 
-		foreach (var h in AllHostileTargets)
+		foreach (var h in LivingEnemies)
 		{
 			if (h != null && h.HasNativeState())
 			{
@@ -1093,6 +1296,27 @@ internal static partial class DataCenter
 	public static bool AnyLivingHealer(bool excludeSelf)
 	{
 		return AnyLiving(JobRole.Healer, excludeSelf);
+	}
+
+	/// <summary>
+	/// Every living enemy within 48 yalms, whether or not RSR may attack it: <see cref="AllHostileTargets"/> and the
+	/// invulnerable, spiked and held-back ones, and out of PvP those out of sight. Read by whoever asks who is attacked, never
+	/// for a target. Without the sleepers of a deep dungeon, who strike nobody (concept 07, "Die Aggro", A1826).
+	/// </summary>
+	internal static List<IBattleChara> LivingEnemies { get; } = [];
+
+	/// <summary>Whether a living enemy has the object <paramref name="id"/> for its target, one RSR may not attack included.</summary>
+	internal static bool AnyEnemyAttacks(ulong id)
+	{
+		foreach (var hostile in LivingEnemies)
+		{
+			if (hostile.TargetObjectId == id)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	// Fields only this part reads; they read no other static at start, so no order binds them to another file (concept 24).

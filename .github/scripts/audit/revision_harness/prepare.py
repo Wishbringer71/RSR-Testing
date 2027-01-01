@@ -24,7 +24,7 @@ STORE = re.compile(r'^\tprivate static readonly RevisedStore<(\w+)> (\w+) = new\
 # Each: (what the store says, what the defect says) - one per way the design could lose or double a reading.
 MUTANTS = [
     ('merged.Count = Math.Max(mine.Count, theirs.Count);', 'merged.Count = mine.Count + theirs.Count;'),
-    ('entry.Inherited = Combine(entry.Inherited, current, true);', 'entry.Inherited ??= null;'),
+    ('entry.Inherited = Combine(taken, current, true);', 'entry.Inherited ??= null;'),
     ('if (entry != null && TryKnown(entry, out var known) && Same(higher(known, value), known))', 'if (false)'),
     ('file = ReadFile<RevisionFile<TValue>>(path + ".bak");', 'file = null;'),
     ('&& current.Game == _game && current.Method == method && current.Clean > 0;', '&& current.Count > 0;'),
@@ -37,6 +37,12 @@ MUTANTS = [
     ('&& (entry.Inherited == null || !SameHistory(entry.Inherited, refutedHere)))', '&& false)'),
     # Stage 3: the old file is written from what the readers see only, so a refuted value is lost with the revision file.
     ('if (entry.Refuted != null && TryKnown(entry, out var known))', 'if (false && TryKnown(entry, out var known))'),
+    # The evidence across versions (concept 13, rule 2): what one version began is forgotten; counted for nothing; lost
+    # after the refutation it helped to; a version that knows less replaces the evidence.
+    ('entry.Begun = Combine(entry.Begun, ended, true);', 'entry.Begun = null;'),
+    ('against = Combine(begun, current, true);', ';'),
+    ('Raise(entry.Begun, ref value, ref found);', ';'),
+    ('if (ended.Clean >= Math.Max(taken.Clean, SpreadReadings))', 'if (true)'),
     # Stage 4 (LearnedLocks.cs): a taken-over lock tried again and again; tried while the version is unreadable; a refuted
     # kind still locked; a resistance from elsewhere after a refutation unseen; the limit of a version not the lowest; a
     # fallback limit at a count the kind took; an action laying the status refuted although it did in this version, or
@@ -50,7 +56,13 @@ MUTANTS = [
     ('mark.Value = here ? Math.Min(mark.Value, slept) : slept;', 'mark.Value = slept;'),
     ('|| found.Limit <= floor)', ')'),
     ('if (sighting.With == 0 && sighting.Without >= RefuteLandings', 'if (sighting.Without >= RefuteLandings'),
-    ('sighting.Before += sighting.With;', ';'),
+    ('sighting.Before = sighting.With;', ';'),
+    # The landings with the property added up over every version; those without kept from a version that showed it too,
+    # or begun anew with every version.
+    ('sighting.Before = sighting.With;', 'sighting.Before += sighting.With;'),
+    ('\t\t\t\tsighting.Without = 0;\n\t\t\t}\n\n\t\t\tsighting.With = 0;', '\t\t\t}\n\n\t\t\tsighting.With = 0;'),
+    ('\t\t\t\tsighting.Without = 0;\n\t\t\t}\n\n\t\t\tsighting.With = 0;',
+     '\t\t\t}\n\n\t\t\tsighting.Without = 0;\n\t\t\tsighting.With = 0;'),
     ('&& sighting.Without > sighting.Before)', ')'),
     # The damage over time per game version (DotReading.cs, A1043): a new version that does not move the running layer
     # aside; a merge that takes the oldest earlier layer instead of the newest; an unreadable version that starts a layer;
@@ -64,15 +76,19 @@ MUTANTS = [
     ('if (revised != null && !revised(id))\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;', 'if (false)\n\t\t\t\t\t{\n\t\t\t\t\t\tcontinue;'),
     ('\t\t\t\t\t\tif (!revised(id))\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshown[id] = value;', '\t\t\t\t\t\tif (false)\n\t\t\t\t\t\t{\n\t\t\t\t\t\t\tshown[id] = value;'),
     # The hits after a tankbuster marker (MeasureMarkerHit, A1047): a later reading in the version that confirmed the delay
-    # counted for a refutation; readings that scatter refute; a confirming reading keeps the gathered later ones; the
+    # counted for a refutation; a confirming reading keeps the gathered later ones; the
     # longest of them becomes the delay; a refutation after one reading.
     ('if (game == null || game == known.Game)', 'if (game == null)'),
-    ('&& known.LaterLongest <= known.LaterShortest + MarkerDelayScatter)', ')'),
     ('if (known.LaterReadings > 0 || known.LaterGame != null)', 'if (false)'),
     # The delay's tolerance back as a share: a hit laid 0.4 s later would count as the old delay (A1262).
     ('delay <= known.Delay + MarkerDelayScatter', 'delay <= known.Delay * Roll'),
-    ('known.Delay = known.LaterShortest;', 'known.Delay = known.LaterLongest;'),
-    ('if (known.LaterReadings >= SteadyReadings', 'if (known.LaterReadings >= 1'),
+    ('known.Delay = known.LaterShortest;', 'known.Delay = known.Latest;'),
+    ('if (!scatters && known.LaterReadings >= SteadyReadings', 'if (!scatters && known.LaterReadings >= 1'),
+    # A marker before hits at several times: its later readings refute; the longest delay, which a later reading of a new
+    # version raises at once, taken for that scatter; the spread added up over versions, so a moved hit counts as scatter.
+    ('if (!scatters && known.LaterReadings >= SteadyReadings', 'if (known.LaterReadings >= SteadyReadings'),
+    ('scatters |= NoteSpread(known, delay, game);', 'scatters |= Math.Max(known.Latest, delay) > known.Delay + MarkerDelayScatter;'),
+    ('var here = known.SpreadGame == game;', 'var here = known.SpreadGame != null;'),
     # A file held by another program at load (concept 13, "Die Werte und ihr Schutz"): the store written over all the
     # same; the file not recognised as kept unread.
     ('_writable = !kept;', '_writable = true;'),

@@ -84,6 +84,10 @@ internal class EnumSearch(PropertyInfo property) : Searchable(property)
 		}
 
 		DrawPopupItem(Loc.Text("Reset to Default Value."), ResetToDefault);
+		if (Setting is { Scoped: true } setting)
+		{
+			DrawPopupItem(UiString.ConfigRow_ResetAllJobs.GetDescription(), () => ConfigStore.Instance?.Reset(setting, true));
+		}
 
 		var isFirst = true;
 		foreach (Enum enumValue in Enum.GetValues(_property.PropertyType))

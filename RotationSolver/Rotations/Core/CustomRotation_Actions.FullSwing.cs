@@ -27,6 +27,10 @@ public partial class CustomRotation
 				&& PvPDamageTaken.DamageToKill(enemy) <= potency * PvPDamageTaken.DamagePerPotency);
 	}
 
+	/// <summary>
+	/// Returns whether this enemy targets the player or a living party member who is in the critical health class.
+	/// False when it targets anyone else or nobody.
+	/// </summary>
 	private static bool AttacksSomeoneCritical(IBattleChara enemy)
 	{
 		var target = enemy.TargetObjectId;

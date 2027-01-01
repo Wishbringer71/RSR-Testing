@@ -313,9 +313,6 @@ public partial class ReaperRotation
 	static partial void ModifyHellsIngressPvE(ref ActionSetting setting)
 	{
 		setting.StatusProvide = [StatusID.EnhancedHarpe, StatusID.Bind];
-		// While the button is Regress the cast would go out as Regress and move back to the gate,
-		// not forward: StatusProvide lets it through in Enhanced Harpe's last refresh GCDs.
-		setting.ActionCheck = () => !RegressPvEIngressReady;
 		setting.IsFriendly = true;
 		setting.SpecialType = SpecialActionType.FixedDistanceMoveForward;
 		// "Quickly dash 15 yalms forward" (effect text).
@@ -325,8 +322,6 @@ public partial class ReaperRotation
 	static partial void ModifyHellsEgressPvE(ref ActionSetting setting)
 	{
 		setting.StatusProvide = [StatusID.EnhancedHarpe, StatusID.Bind];
-		// Same as Hell's Ingress: never cast as Regress.
-		setting.ActionCheck = () => !RegressPvEEgressReady;
 		setting.IsFriendly = true;
 		setting.SpecialType = SpecialActionType.FixedDistanceMoveBackward;
 		// "Quickly dash 15 yalms backwards" (effect text).
@@ -387,27 +382,27 @@ public partial class ReaperRotation
 
 	static partial void ModifySoulSlicePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => !HasEnshrouded && !HasSoulReaver && Soul <= 50;
+		setting.ActionCheck = () => !HasEnshrouded && !HasSoulReaver && !SoulSliceRunsOver;
 	}
 
 	static partial void ModifySoulScythePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => !HasEnshrouded && !HasSoulReaver && Soul <= 50;
+		setting.ActionCheck = () => !HasEnshrouded && !HasSoulReaver && !SoulSliceRunsOver;
 	}
 
 	static partial void ModifyGibbetPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => HasSoulReaver && Shroud <= 90;
+		setting.ActionCheck = () => HasSoulReaver && !ShroudRunsOver;
 	}
 
 	static partial void ModifyGallowsPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => HasSoulReaver && Shroud <= 90;
+		setting.ActionCheck = () => HasSoulReaver && !ShroudRunsOver;
 	}
 
 	static partial void ModifyGuillotinePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => HasSoulReaver && Shroud <= 90;
+		setting.ActionCheck = () => HasSoulReaver && !ShroudRunsOver;
 	}
 
 	static partial void ModifyArcaneCirclePvE(ref ActionSetting setting)
@@ -505,7 +500,11 @@ public partial class ReaperRotation
 
 	static partial void ModifyHarvestMoonPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => HarvestMoonPvEReady && HasSoulsow && Soul <= 90;
+		setting.ActionCheck = () => HarvestMoonPvEReady && HasSoulsow && !HarvestMoonRunsOver;
+		setting.CreateConfig = () => new ActionConfig()
+		{
+			AoeCount = 2,
+		};
 	}
 
 	static partial void ModifyLemuresSlicePvE(ref ActionSetting setting)
@@ -525,17 +524,17 @@ public partial class ReaperRotation
 
 	static partial void ModifyExecutionersGibbetPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => ExecutionersGibbetPvEReady && HasExecutioner && Shroud <= 90;
+		setting.ActionCheck = () => ExecutionersGibbetPvEReady && HasExecutioner && !ShroudRunsOver;
 	}
 
 	static partial void ModifyExecutionersGallowsPvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => ExecutionersGallowsPvEReady && HasExecutioner && Shroud <= 90;
+		setting.ActionCheck = () => ExecutionersGallowsPvEReady && HasExecutioner && !ShroudRunsOver;
 	}
 
 	static partial void ModifyExecutionersGuillotinePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => ExecutionersGuillotinePvEReady && HasExecutioner && Shroud <= 90;
+		setting.ActionCheck = () => ExecutionersGuillotinePvEReady && HasExecutioner && !ShroudRunsOver;
 	}
 
 	static partial void ModifyPerfectioPvE(ref ActionSetting setting)

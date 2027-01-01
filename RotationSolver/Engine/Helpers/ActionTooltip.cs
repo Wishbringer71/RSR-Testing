@@ -19,8 +19,8 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static partial class ActionTooltip
 {
-	private static readonly Dictionary<(uint ActionId, int Level), string> _texts = [];
-	private static readonly Dictionary<(Regex Pattern, uint ActionId, int Level, bool Highest), float> _statedFigures = [];
+	private static readonly Dictionary<(uint ActionId, (int Job, int Level) State), string> _texts = [];
+	private static readonly Dictionary<(Regex Pattern, uint ActionId, (int Job, int Level) State, bool Highest), float> _statedFigures = [];
 	private static readonly object _gate = new();
 
 	private static readonly Regex StatedComboPotency = new(@"Combo Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
@@ -29,7 +29,7 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedHealerCurePotency = new(@"[Cc]ure potency is increased to (?<value>\d[\d,]*) when you are under", RegexOptions.Compiled);
 	private static readonly Regex StatedPositionalPotency = new(@"(?m)^(?<value>\d[\d,]*) when executed from a target's", RegexOptions.Compiled);
 	private static readonly Regex StatedFuryPotency = new(@"Fury Potency: (?<value>\d[\d,]*)", RegexOptions.Compiled);
-	private static readonly Regex StatedGaugeGain = new(@"Increases (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
+	private static readonly Regex StatedGaugeGain = new(@"(?:Increases|increasing the) (?:[A-Z]\w+ )+Gauge by (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedGaugeCost = new(@"Gauge Cost: (?<value>\d+)", RegexOptions.Compiled);
 	private static readonly Regex StatedHealthBelow = new(@"HP is below (?<value>\d{1,3})%", RegexOptions.Compiled);
 	private static readonly Regex StatedPeakHealth = new(@"maximum value when the target has (?<value>\d{1,3})% HP or less", RegexOptions.Compiled);
@@ -37,15 +37,15 @@ internal static partial class ActionTooltip
 	private static readonly Regex StatedHealthCost = new(@"Consumes (?<value>\d{1,3})% of your maximum HP", RegexOptions.Compiled);
 	private static readonly Regex DealsWithGuard = new(@"Ignores the effects of Guard|Removes (?:target's )?Guard|Removes Guard from|defensive bonus of Guard",
 		RegexOptions.Compiled);
-	private static readonly Dictionary<uint, bool> _handlesGuard = [];
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _handlesGuard = new();
 	private static readonly Regex SetsCrowdControl = new(@"Additional Effect: (?:Stun|Bind|Heavy|Silence|Deep Freeze)\b|Forcibly transforms target",
 		RegexOptions.Compiled);
-	private static readonly Dictionary<uint, bool> _appliesCrowdControl = [];
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _appliesCrowdControl = new();
 
 	// "Cannot be executed while bound.", "Unable to cast if bound."
 	private static readonly Regex BarredWhileBound = new(@"\b(?:while|if) bound\b", RegexOptions.IgnoreCase | RegexOptions.Compiled);
-	private static readonly Dictionary<uint, bool> _barredWhileBound = [];
-	private static readonly Dictionary<uint, bool> _statesDamage = [];
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _barredWhileBound = new();
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _statesDamage = new();
 	private static readonly Regex DealsWord = new(@"\b(?:deals?|dealing|delivers?|delivering)\b", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 	private static readonly HashSet<(uint ActionId, int Level)> _unreadPotency = [];
 	private static readonly Regex StatedFalloff = new(@"(?<value>\d{1,2})% less for all remaining enemies", RegexOptions.Compiled);
@@ -80,16 +80,39 @@ internal static partial class ActionTooltip
 	// The Beastmaster's Gauge, the one text of the sheet that begins so (concept 03, A1523).
 	private static readonly Regex Investigates = new(@"^Investigates\b", RegexOptions.Compiled);
 
+	// Where the game's text module keeps the two parameters the effect texts ask for (FFXIVClientStructs, MacroDecoder.cs;
+	// the texts count them from one): the player's job and the synced level.
+	private const int TextJobParameter = 67;
+	private const int TextLevelParameter = 71;
+
+	/// <summary>
+	/// The job and the synced level the game evaluates an effect text with at this moment - what a kept text or a figure read
+	/// from one holds for. Read from the game's text module itself: role actions state their trait only for a job of the role,
+	/// so the level alone would keep the text of the job played before, and the character's job may change before the text
+	/// module follows. The player's own job and synced level where the module is not there (concept 03, "Die AoE-Zahl folgt den
+	/// Wirktexten der Stufe").
+	/// </summary>
+	internal static unsafe (int Job, int Level) TextState()
+	{
+		var module = FFXIVClientStructs.FFXIV.Client.UI.Misc.RaptureTextModule.Instance();
+		if (module == null || module->GlobalParameters.LongCount <= TextLevelParameter)
+		{
+			return ((int)DataCenter.Job, DataCenter.PlayerSyncedLevel());
+		}
+
+		return (module->GlobalParameters[TextJobParameter].IntValue, module->GlobalParameters[TextLevelParameter].IntValue);
+	}
+
 	/// <summary>
 	/// The evaluated effect text of <paramref name="actionId"/>, empty when the sheet has no row for it or the
 	/// evaluation fails.
 	/// </summary>
 	public static string Text(uint actionId)
 	{
-		var level = DataCenter.PlayerSyncedLevel();
+		var state = TextState();
 		lock (_gate)
 		{
-			if (_texts.TryGetValue((actionId, level), out var known))
+			if (_texts.TryGetValue((actionId, state), out var known))
 			{
 				return known;
 			}
@@ -97,56 +120,71 @@ internal static partial class ActionTooltip
 			var text = string.Empty;
 			try
 			{
-				var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-				if (sheet != null && sheet.TryGetRow(actionId, out var row))
+				if (!EnglishSheet.TryRow<ActionTransient>(actionId, out var row))
 				{
-					text = Svc.SeStringEvaluator.Evaluate(row.Description, default, ClientLanguage.English).ToString();
+					return string.Empty;
+				}
+
+				if (row is { } found)
+				{
+					text = Svc.SeStringEvaluator.Evaluate(found.Description, default, ClientLanguage.English).ToString();
 				}
 			}
 			catch (Exception)
 			{
-				// A sheet or an evaluation that fails answers nothing; each reader keeps its own fallback. Not kept: a
-				// failure of the moment would stand for the action for the rest of the session.
+				// As a sheet that cannot be read: each reader keeps its own fallback, and nothing is kept, or a failure of the
+				// moment would stand for the action for the rest of the session.
 				return string.Empty;
 			}
 
-			_texts[(actionId, level)] = text;
+			_texts[(actionId, state)] = text;
 			return text;
 		}
 	}
 
+	/// <summary>
+	/// The effect text of <paramref name="actionId"/> as the English sheet has it, without the figures a level or trait
+	/// decides; on any thread. Empty when the sheet has no row, null when it cannot be read.
+	/// </summary>
+	private static string? SheetText(uint actionId)
+		=> EnglishSheet.TryRow<ActionTransient>(actionId, out var row) ? row?.Description.ToString() ?? string.Empty : null;
+
+	// The evaluated text for a question whose answer does not depend on the level; null where there is none.
+	private static string? EvaluatedText(uint actionId) => Text(actionId) is { Length: > 0 } text ? text : null;
+
+	/// <summary>
+	/// What <paramref name="judge"/> makes of the action's effect text as <paramref name="read"/> gives it, kept per action in
+	/// <paramref name="known"/> (concept 24); <paramref name="unread"/>, not kept, while there is no text to judge.
+	/// </summary>
+	private static TAnswer KeptAnswer<TAnswer>(System.Collections.Concurrent.ConcurrentDictionary<uint, TAnswer> known, uint actionId,
+		Func<uint, string?> read, Func<string, TAnswer> judge, TAnswer unread = default) where TAnswer : struct
+		=> known.TryGetValue(actionId, out var answer) ? answer : read(actionId) is { } text ? known[actionId] = judge(text) : unread;
+
 	// A834: a heal in the text - "Restores own HP and the HP of nearby party members" (Assize).
 	private static readonly Regex RestoresHp = new(@"Restores [^.]*HP", RegexOptions.Compiled);
-	private static readonly Dictionary<uint, bool> _healsToo = [];
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _healsToo = new();
 
 	/// <summary>
 	/// A834: whether the effect text of <paramref name="actionId"/> also heals the party - Assize, Macrocosmos, Pneuma -, kept
 	/// per action. A heal of the player alone or of the Kardion target (Holy Circle, Dyskrasia, Abyssal Drain) is a side
-	/// effect of an attack and does not count. Game thread. False when the sheet has no row.
+	/// effect of an attack and does not count. Game thread. False when the sheet has no row; a sheet that cannot be read
+	/// answers no for this call only.
 	/// </summary>
-	public static bool HealsToo(uint actionId)
-	{
-		if (_healsToo.TryGetValue(actionId, out var heals))
-		{
-			return heals;
-		}
-
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			heals = sheet != null && sheet.TryGetRow(actionId, out var row) && HealsParty(row.Description.ToString());
-		}
-		catch (Exception)
-		{
-			heals = false;
-		}
-
-		_healsToo[actionId] = heals;
-		return heals;
-	}
+	public static bool HealsToo(uint actionId) => KeptAnswer(_healsToo, actionId, SheetText, HealsParty);
 
 	private static bool HealsParty(string text)
 		=> RestoresHp.IsMatch(text) && text.Contains("party members", StringComparison.Ordinal);
+
+	// The sentence an action that cleanses at once begins with - Esuna, the Warden's Paean, Exuviation, Scouring Ash (all 17 texts of the sheet
+	// with "detrimental effect" read, xivapi v2, 01.01.2027). Recuperation cleanses only when its effect expires and is left out by the small letter.
+	private static readonly Regex CleansesText = new(@"Removes (a single|one|one select) detrimental effect from", RegexOptions.Compiled);
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _cleanses = new();
+
+	/// <summary>
+	/// Whether <paramref name="actionId"/> takes a status off a member as it lands, by its English effect text (concept 07, "Reinigung oder
+	/// Heilung", A1861). Kept per action.
+	/// </summary>
+	public static bool Cleanses(uint actionId) => KeptAnswer(_cleanses, actionId, SheetText, static text => CleansesText.IsMatch(text));
 
 	private static readonly Regex RestoresAnyHp = new(@"\brestores [^.]*HP", RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
@@ -156,11 +194,11 @@ internal static partial class ActionTooltip
 	private static readonly Regex ProtectsText = new(@"absorbs damage|\bbarrier\b|damage taken|suffer \d+% of all damage",
 		RegexOptions.Compiled | RegexOptions.IgnoreCase);
 
-	// What only strengthens a heal to come (concept 07, "Heilung außerhalb des Kampfes", A1405). An effect that lasts until it
-	// is used again (Wisdom of the Templar) is put on out of combat and is none of these.
+	// What only strengthens a heal to come (concept 07, "Heilung außerhalb des Kampfes", A1405).
 	private static readonly Regex AmplifiesText = new(@"healing magic potency|HP recovery|cure potency of|also recover HP|critical HP is restored",
 		RegexOptions.Compiled | RegexOptions.IgnoreCase);
-	private static readonly Regex LastsUntilReuse = new(@"effect ends upon reuse", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly Regex EndsUponReuse = new(@"effect ends upon reuse", RegexOptions.Compiled | RegexOptions.IgnoreCase);
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _lastsUntilReuse = new();
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, CareKind> _care = new();
 
 	/// <summary>A1010: how an action cares for HP by its effect text.</summary>
@@ -184,34 +222,21 @@ internal static partial class ActionTooltip
 	/// damage taken) or only strengthens a heal to come, by its English effect text; protection first where a text names both. Kept per action once the sheet is
 	/// read. None when the sheet has no row.
 	/// </summary>
-	public static CareKind CareOf(uint actionId)
-	{
-		if (_care.TryGetValue(actionId, out var kind))
-		{
-			return kind;
-		}
+	public static CareKind CareOf(uint actionId) => KeptAnswer(_care, actionId, SheetText, CareIn);
 
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			if (sheet == null)
-			{
-				return CareKind.None;
-			}
+	/// <summary>How an effect text cares for HP: protection first where it names both, None where it names neither.</summary>
+	private static CareKind CareIn(string text)
+		=> ProtectsText.IsMatch(text) ? CareKind.Protect
+			: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal
+			: AmplifiesText.IsMatch(text) ? CareKind.Amplify : CareKind.None;
 
-			var text = sheet.TryGetRow(actionId, out var row) ? row.Description.ToString() : string.Empty;
-			kind = ProtectsText.IsMatch(text) ? CareKind.Protect
-				: RestoresAnyHp.IsMatch(text) || KeepsHpText.IsMatch(text) ? CareKind.Heal
-				: AmplifiesText.IsMatch(text) && !LastsUntilReuse.IsMatch(text) ? CareKind.Amplify : CareKind.None;
-		}
-		catch (Exception)
-		{
-			return CareKind.None;
-		}
-
-		return _care[actionId] = kind;
-	}
-
+	/// <summary>
+	/// Whether the effect of <paramref name="actionId"/> lasts until it is used again (Mighty Guard, Wisdom of the Templar):
+	/// put on once before the fight, it is there for all of it (concept 07, "Heilung außerhalb des Kampfes", A1783). Kept per
+	/// action.
+	/// </summary>
+	internal static bool LastsUntilReuse(uint actionId)
+		=> KeptAnswer(_lastsUntilReuse, actionId, SheetText, static text => EndsUponReuse.IsMatch(text));
 
 	/// <summary>
 	/// Whether the effect text of <paramref name="actionId"/> says the action itself deals damage to the enemies around the
@@ -228,8 +253,9 @@ internal static partial class ActionTooltip
 	public static bool DeliversAttackAround(uint actionId) => TextMatches(actionId, AttacksAllNearby);
 
 	/// <summary>
-	/// Whether the effect text of <paramref name="actionId"/> strikes or afflicts enemies without one as its target, in the
-	/// wordings only PvP has (concept 25, "PvP: Limit Break", A1496). Read as <see cref="DamagesEnemiesAround"/>.
+	/// Tells whether the effect text of actionId strikes or afflicts enemies without one as its target, by PvP
+	/// wordings; ask it only of PvP actions, since 'to all enemies in a straight line' also stands in PvE texts. Reads
+	/// the sheet's text without evaluating it, on any thread; false when the sheet has no row.
 	/// </summary>
 	internal static bool StrikesEnemiesWithoutTarget(uint actionId) => TextMatches(actionId, StrikesEnemiesUnaimed);
 
@@ -252,37 +278,14 @@ internal static partial class ActionTooltip
 	/// is read; game thread not needed.
 	/// </summary>
 	public static bool HealsOnlyOverTime(uint actionId)
-	{
-		if (_onlyOverTime.TryGetValue(actionId, out var known))
-		{
-			return known;
-		}
-
-		var kind = CareOf(actionId);
-		if (kind != CareKind.Heal)
-		{
-			// None also stands for a sheet not read yet, and is not kept.
-			return false;
-		}
-
-		var text = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English)?.GetRowOrDefault(actionId)?.Description.ToString();
-		return text != null && (_onlyOverTime[actionId] = OverTimeText.IsMatch(text)
+		=> KeptAnswer(_onlyOverTime, actionId, SheetText, static text => CareIn(text) == CareKind.Heal && OverTimeText.IsMatch(text)
 			&& !text.StartsWith("Restores", StringComparison.Ordinal) && !text.Contains("Changes ", StringComparison.Ordinal));
-	}
 
-	private static bool TextMatches(uint actionId, Regex wording)
-	{
-		try
-		{
-			var sheet = Svc.Data.GetExcelSheet<ActionTransient>(ClientLanguage.English);
-			return sheet != null && sheet.TryGetRow(actionId, out var row) && wording.IsMatch(row.Description.ToString());
-		}
-		catch (Exception)
-		{
-			// No sheet, no answer: the action keeps the classification it had before.
-			return false;
-		}
-	}
+	/// <summary>
+	/// Tests the action's English tooltip text against the pattern; false when the sheet or the row is missing or
+	/// reading it throws.
+	/// </summary>
+	private static bool TextMatches(uint actionId, Regex wording) => SheetText(actionId) is { } text && wording.IsMatch(text);
 
 	/// <summary>
 	/// The figure the first match of <paramref name="pattern"/> captures as "value" in the text of
@@ -364,8 +367,9 @@ internal static partial class ActionTooltip
 	}
 
 	/// <summary>
-	/// Every damage potency the tooltip of <paramref name="actionId"/> states, added up: an attack and the additional damage
-	/// it deals after it, as Meteodrive's two hits of 12,000 (concept 25, "PvP: Limit Break", A756). False when it states none.
+	/// Adds up every 'potency of N' in the tooltip of actionId: an attack and the additional damage it deals after it,
+	/// as Meteodrive's two hits. Potencies worded otherwise - a combo, a positional, the ticks of a damage over time -
+	/// are left out. False when it states none.
 	/// </summary>
 	public static bool TryStatedTotalPotency(uint actionId, out float total)
 	{
@@ -389,27 +393,7 @@ internal static partial class ActionTooltip
 	/// Unverwundbarkeit", A757). Kept per action: the text does not change within a session.
 	/// </summary>
 	public static bool HandlesGuard(uint actionId)
-	{
-		lock (_gate)
-		{
-			if (_handlesGuard.TryGetValue(actionId, out var known))
-			{
-				return known;
-			}
-		}
-
-		var text = Text(actionId);
-		var handles = DealsWithGuard.IsMatch(text);
-		if (text.Length > 0)
-		{
-			lock (_gate)
-			{
-				_handlesGuard[actionId] = handles;
-			}
-		}
-
-		return handles;
-	}
+		=> KeptAnswer(_handlesGuard, actionId, EvaluatedText, static text => DealsWithGuard.IsMatch(text));
 
 	/// <summary>
 	/// Whether the text of <paramref name="actionId"/> states damage - a potency, or that it deals or delivers something.
@@ -417,32 +401,16 @@ internal static partial class ActionTooltip
 	/// (concept 03, "Gegner mit Stacheln", A1335). True while the text cannot be read.
 	/// </summary>
 	public static bool StatesDamage(uint actionId)
-	{
-		lock (_gate)
-		{
-			if (_statesDamage.TryGetValue(actionId, out var known))
-			{
-				return known;
-			}
-		}
-
-		var text = Text(actionId);
-		if (text.Length == 0)
-		{
-			return true;
-		}
-
-		var states = PotencyWord.IsMatch(text) || DealsWord.IsMatch(text);
-		lock (_gate)
-		{
-			_statesDamage[actionId] = states;
-		}
-
-		return states;
-	}
+		=> KeptAnswer(_statesDamage, actionId, EvaluatedText, static text => PotencyWord.IsMatch(text) || DealsWord.IsMatch(text), unread: true);
 
 	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it interrupts its target (Flying Sardine).</summary>
 	public static bool InterruptsTarget(uint actionId) => Text(actionId).Contains("Interrupts target", StringComparison.Ordinal);
+
+	/// <summary>
+	/// Whether the tooltip of <paramref name="actionId"/> says it changes the Monk's form: under Perfect Balance such a
+	/// weaponskill opens a chakra, any other none.
+	/// </summary>
+	public static bool ChangesForm(uint actionId) => Text(actionId).Contains("Changes form to", StringComparison.Ordinal);
 
 	/// <summary>Whether the tooltip of <paramref name="actionId"/> says it takes the player down (Self-destruct, Final Sting).</summary>
 	public static bool IncapacitatesSelf(uint actionId) => Text(actionId).Contains("incapacitating self", StringComparison.Ordinal);
@@ -453,58 +421,19 @@ internal static partial class ActionTooltip
 	/// target under Resilience, Guard or a like state nullifies (concept 25, "PvP: Wechselwirkungen und Synergien", A757).
 	/// </summary>
 	public static bool AppliesCrowdControl(uint actionId)
-	{
-		lock (_gate)
-		{
-			if (_appliesCrowdControl.TryGetValue(actionId, out var known))
-			{
-				return known;
-			}
-		}
-
-		var text = Text(actionId);
-		var applies = SetsCrowdControl.IsMatch(text);
-		if (text.Length > 0)
-		{
-			lock (_gate)
-			{
-				_appliesCrowdControl[actionId] = applies;
-			}
-		}
-
-		return applies;
-	}
+		=> KeptAnswer(_appliesCrowdControl, actionId, EvaluatedText, static text => SetsCrowdControl.IsMatch(text));
 
 	/// <summary>
 	/// Whether the tooltip of <paramref name="actionId"/> bars it under Bind (concept 25, "PvP: Gemeinsame Aktionen",
 	/// A1345). False while the text cannot be read.
 	/// </summary>
 	public static bool IsBarredWhileBound(uint actionId)
-	{
-		lock (_gate)
-		{
-			if (_barredWhileBound.TryGetValue(actionId, out var known))
-			{
-				return known;
-			}
-		}
-
-		var text = Text(actionId);
-		var barred = BarredWhileBound.IsMatch(text);
-		if (text.Length > 0)
-		{
-			lock (_gate)
-			{
-				_barredWhileBound[actionId] = barred;
-			}
-		}
-
-		return barred;
-	}
+		=> KeptAnswer(_barredWhileBound, actionId, EvaluatedText, static text => BarredWhileBound.IsMatch(text));
 
 	/// <summary>
-	/// The share of its HP below which the tooltip of <paramref name="actionId"/> says it defeats a target ("incapacitating
-	/// foes whose HP is below 50%"), as a ratio; false when it states none (concept 25, "PvP: Limit Break", A756).
+	/// Reads the first 'HP is below N%' in the tooltip of actionId as a ratio: the share below which it defeats a
+	/// target ('incapacitating foes whose HP is below 50%'), or the share of the player's own HP where the text names
+	/// that (Revenge Blast). False when it states none.
 	/// </summary>
 	public static bool TryStatedHealthBelow(uint actionId, out float ratio)
 	{
@@ -534,47 +463,57 @@ internal static partial class ActionTooltip
 		return TryStatedKept(actionId, StatedRaisedPotencyLowHealth, out potency);
 	}
 
-	// A figure read once per action and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck):
+	// A figure read once per action, job and level, for a check asked every frame (Revenge Blast's and Wild Rage's ActionCheck):
 	// the text does not change at a level, and a Match per frame allocates. NaN marks "the text states none". Only a read
 	// from a text that exists is kept, so an empty text before the sheets load is asked again.
-	private static bool TryStatedKept(uint actionId, Regex pattern, out float value)
+	private static bool TryStatedKept(uint actionId, Regex pattern, out float value) => TryStatedKept(actionId, pattern, false, out value);
+
+	// The highest figure a pattern matches in the text, kept likewise.
+	private static bool TryStatedHighestKept(uint actionId, Regex pattern, out float value) => TryStatedKept(actionId, pattern, true, out value);
+
+	// The first figure the pattern matches, or the highest.
+	private static bool TryStatedKept(uint actionId, Regex pattern, bool ofAll, out float value)
 	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), false);
+		var key = (pattern, actionId, TextState(), ofAll);
+		float figure;
 		lock (_gate)
 		{
-			if (_statedFigures.TryGetValue(key, out var known))
+			if (!_statedFigures.TryGetValue(key, out figure))
 			{
-				value = float.IsNaN(known) ? 0f : known;
-				return !float.IsNaN(known);
+				figure = ofAll ? Highest(actionId, pattern) : TryStated(actionId, pattern, out var first) ? first : float.NaN;
+				if (Text(actionId).Length > 0)
+				{
+					_statedFigures[key] = figure;
+				}
 			}
 		}
 
-		var stated = TryStated(actionId, pattern, out value);
-		if (Text(actionId).Length > 0)
-		{
-			lock (_gate)
-			{
-				_statedFigures[key] = stated ? value : float.NaN;
-			}
-		}
-
-		return stated;
+		value = float.IsNaN(figure) ? 0f : figure;
+		return !float.IsNaN(figure);
 	}
 
-	/// <summary>
-	/// The potency one hit of <paramref name="actionId"/> deals as its tooltip states it, with its positional met: the
-	/// highest of "a potency of 310" and "370 when executed from a target's flank"; with <paramref name="fury"/>, the
-	/// highest "Fury Potency" (Pouncing Coeurl's "Coeurl's Fury Potency: 460", "Flank Coeurl's Fury Potency: 520") where
-	/// the text states one. False when it states no potency. Concept 01, "Perfect Balance und das Burstfenster"
-	/// (A963): the order of a Solar sequence.
-	/// </summary>
-	public static bool TryHitPotency(uint actionId, bool fury, out float potency)
+	/// <summary>The highest figure the pattern captures as "value" in the evaluated text; NaN when it states none.</summary>
+	private static float Highest(uint actionId, Regex pattern)
 	{
-		return TryHitPotency(actionId, fury, true, out potency);
+		var highest = float.NaN;
+		foreach (Match match in pattern.Matches(Text(actionId)))
+		{
+			if (float.TryParse(match.Groups["value"].Value.Replace(",", string.Empty), NumberStyles.Float,
+				CultureInfo.InvariantCulture, out var figure) && (float.IsNaN(highest) || figure > highest))
+			{
+				highest = figure;
+			}
+		}
+
+		return highest;
 	}
 
 	/// <summary>
-	/// The same; with <paramref name="positionalMet"/> false, the first figure the text states, the one from any side.
+	/// The potency one hit of <paramref name="actionId"/> deals as its tooltip states it. With <paramref name="positionalMet"/>
+	/// the highest of "a potency of 310" and "370 when executed from a target's flank"; with <paramref name="fury"/>, the
+	/// highest "Fury Potency" (Pouncing Coeurl's "Coeurl's Fury Potency: 460", "Flank Coeurl's Fury Potency: 520") where
+	/// the text states one. Without the positional the first figure, the one from any side. False when it states no potency.
+	/// Concept 01, MNK, "Je Form die Fläche oder die Einzelziel-Aktion, was mehr bringt" and "Perfect Balance und das Burstfenster".
 	/// </summary>
 	public static bool TryHitPotency(uint actionId, bool fury, bool positionalMet, out float potency)
 	{
@@ -609,42 +548,6 @@ internal static partial class ActionTooltip
 	{
 		return TryStatedKept(spenderId, StatedGaugeCost, out var cost) && cost > 0f
 			&& TryStatedKept(spenderId, StatedPotency, out var potency) ? potency / cost : 0f;
-	}
-
-	// The highest figure a pattern matches in the text, kept like TryStatedKept.
-	private static bool TryStatedHighestKept(uint actionId, Regex pattern, out float value)
-	{
-		var key = (pattern, actionId, DataCenter.PlayerSyncedLevel(), true);
-		lock (_gate)
-		{
-			if (_statedFigures.TryGetValue(key, out var known))
-			{
-				value = float.IsNaN(known) ? 0f : known;
-				return !float.IsNaN(known);
-			}
-		}
-
-		var text = Text(actionId);
-		var highest = float.NaN;
-		foreach (Match match in pattern.Matches(text))
-		{
-			if (float.TryParse(match.Groups["value"].Value.Replace(",", string.Empty), NumberStyles.Float,
-				CultureInfo.InvariantCulture, out var figure) && (float.IsNaN(highest) || figure > highest))
-			{
-				highest = figure;
-			}
-		}
-
-		if (text.Length > 0)
-		{
-			lock (_gate)
-			{
-				_statedFigures[key] = highest;
-			}
-		}
-
-		value = float.IsNaN(highest) ? 0f : highest;
-		return !float.IsNaN(highest);
 	}
 
 	/// <summary>
@@ -887,6 +790,10 @@ internal static partial class ActionTooltip
 		return CompareAreaToSingle(area, targets, single, tieToArea: true);
 	}
 
+	/// <summary>
+	/// Compares the total tooltip potency of an area action on the given number of enemies with that of a single-target
+	/// action on one; true when either potency cannot be read, and on a tie only with tieToArea.
+	/// </summary>
 	private static bool CompareAreaToSingle(uint area, int targets, uint single, bool tieToArea)
 	{
 		if (!TryPotencyOn(area, targets, out var areaTotal) || !TryPotencyOn(single, 1, out var singleTotal))

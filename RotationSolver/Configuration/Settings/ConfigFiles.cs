@@ -36,7 +36,9 @@ internal static class ConfigFiles
 		var target = Path.Combine(Path.GetDirectoryName(path)!, $"{Path.GetFileNameWithoutExtension(path)}.downgrade-{LocalClock.Now:yyyyMMdd-HHmmss}.json");
 		try
 		{
-			File.Move(path, target, true);
+			// Copied, not moved: were the second step refused, a missing list would count as deleted, and the next save would
+			// put the empty one over the last good copy as well.
+			File.Copy(path, target, true);
 			File.Copy(copy, path, true);
 			return target;
 		}

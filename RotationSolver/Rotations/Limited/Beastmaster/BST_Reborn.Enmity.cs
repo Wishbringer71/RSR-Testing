@@ -124,6 +124,10 @@ public sealed partial class BST_Reborn
 		Arrival,
 	}
 
+	/// <summary>
+	/// The kinds of enmity events written to the trace; each has its own memory of last subject and time, so the same
+	/// note is not repeated every frame.
+	/// </summary>
 	private enum EnmityNote : byte
 	{
 		Snarl,
@@ -141,6 +145,11 @@ public sealed partial class BST_Reborn
 	private static readonly DateTime[] _noteAt = new DateTime[Enum.GetValues<EnmityNote>().Length];
 
 	// `once`: a state that lasts (a Snarl held back) is written once per subject, until ForgetEnmityNote.
+	/// <summary>
+	/// Returns whether a trace note is due and, when it is, records its subject and time. The same subject again waits
+	/// a GCD; with once, a lasting state (a Snarl held back) is written once until the subject changes or
+	/// ForgetEnmityNote.
+	/// </summary>
 	private static bool EnmityNoteDue(EnmityNote note, ulong subject, bool once = false)
 	{
 		var now = DateTime.UtcNow;
@@ -239,6 +248,10 @@ public sealed partial class BST_Reborn
 		FollowSnarl(player);
 	}
 
+	/// <summary>
+	/// Tracks the edge distance to the target and marks it as standing out of reach once it has not come closer over a
+	/// whole GCD. Starts over with a new target or when the target turns between the familiar and the player.
+	/// </summary>
 	private void FollowReach(IBattleChara player, IBattleChara target)
 	{
 		var now = DateTime.UtcNow;
@@ -395,6 +408,9 @@ public sealed partial class BST_Reborn
 		EndPull();
 	}
 
+	/// <summary>
+	/// Clears the target being pulled in with Challenge and lets the next pull be written to the trace again.
+	/// </summary>
 	private static void EndPull()
 	{
 		_pullTarget = 0;
@@ -647,6 +663,10 @@ public sealed partial class BST_Reborn
 		return true;
 	}
 
+	/// <summary>
+	/// Returns the trace text that says why Snarl is used: HP at the floor, HP loss expected until Snarl is ready
+	/// again, an arriving enemy the familiar covers, or the general situation.
+	/// </summary>
 	private string SnarlLine(SnarlWhy why, float playerHp, float familiarHp, float playerLoss, float playerWindow)
 	{
 		return why switch

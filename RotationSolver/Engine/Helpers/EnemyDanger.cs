@@ -4,21 +4,17 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// How dangerous each enemy is to the party right now, per second, and which one to attack first by it: the enemy whose
-/// danger per second is largest against its HP (Smith's rule: the order that keeps the sum of danger times lifetime
-/// smallest). For a beastmaster or a blue mage with no tank and no healer alive beside him (concept 03, "Zielart ohne
-/// Tank und Heiler", A537, A538, A541).
+/// Rates how dangerous each enemy is to the party a second and orders targets by it against HP, for a beastmaster or
+/// blue mage without living tank or healer. Rate counts damage dealt and heal gain since the first hit, plus an
+/// announced hit; the order counts them over the time the enemy fights, with a GCD of what its kind or the others
+/// showed.
 /// </summary>
-/// <remarks>
-/// <para>Danger per second: the damage the enemy dealt to the player and the party members in this fight, over the time
-/// since its first hit; a hit it announces by a cast at the player or reaching him, at once, with the size the learned
-/// tables give it, over the cast time left; and for an enemy that heals other enemies, the damage those deal in the time
-/// the heal gains them.</para>
-///
-/// <para>The rate is recorded on the game thread by the effect handler and read there by the target selection.</para>
-/// </remarks>
 internal static partial class EnemyDanger
 {
+	/// <summary>
+	/// What one enemy did to the party in this fight: damage and hits, healing of other enemies and what it gained
+	/// them, and the moments its rate per second is counted from.
+	/// </summary>
 	private sealed class Record
 	{
 		// Its first hit or heal; the stream it deals counts from here.
@@ -48,6 +44,10 @@ internal static partial class EnemyDanger
 	private static uint _byKindIn;
 	private static uint _recordsIn;
 
+	/// <summary>
+	/// Starts an enemy's record at the current time and area; its name id is 0 when the enemy is neither given nor
+	/// found by its id.
+	/// </summary>
 	private static Record NewRecord(ulong source, IBattleChara? known = null)
 	{
 		var now = DateTime.UtcNow;
@@ -98,7 +98,11 @@ internal static partial class EnemyDanger
 		}
 	}
 
-	/// <summary>A674: the hostile targets of this update - each one with a record stands in the list now.</summary>
+	/// <summary>
+	/// Takes the hostile targets of this update: starts a record for each one in combat without one, marks those with a
+	/// record as seen now, and clears all records, kept for their kinds, on a change of area and once nobody fights any
+	/// more. Also follows the Crucible's summons.
+	/// </summary>
 	internal static void Seen(List<IBattleChara> hostiles)
 	{
 		FollowSummons(hostiles);
@@ -206,6 +210,10 @@ internal static partial class EnemyDanger
 		_lead = 0;
 	}
 
+	/// <summary>
+	/// Adds the enemy's danger per second and its hits to the figures kept for its kind, which hold for one area only;
+	/// skips one that never hit, has no name or never stood among the hostile targets.
+	/// </summary>
 	private static void Keep(Record record)
 	{
 		if (record.Hits == 0 || record.NameId == 0u || !record.Listed)
@@ -270,6 +278,24 @@ internal static partial class EnemyDanger
 		return rate + cast;
 	}
 
+	/// <summary>
+	/// The HP the party loses per second to every living enemy in combat (<see cref="Rate"/>), one RSR may not attack now
+	/// included: it strikes on (concept 07, "Die Aggro", A1847).
+	/// </summary>
+	internal static float PartyStream()
+	{
+		var stream = 0f;
+		foreach (var enemy in DataCenter.LivingEnemies)
+		{
+			if (enemy != null && enemy.CurrentHp > 0 && enemy.InCombat())
+			{
+				stream += Rate(enemy, out _, out _);
+			}
+		}
+
+		return stream;
+	}
+
 	// The part of it that has landed: the enemy's own hits and the heal gain, since the first of them.
 	private static float MeasuredRate(IBattleChara enemy, out int hits)
 	{
@@ -287,6 +313,10 @@ internal static partial class EnemyDanger
 	// counts on everyone it hits, so this is rather above what one enemy would lose with every hit on it.
 	private static readonly FrameCached<float> _enemyLoss = new(SumEnemyLoss);
 
+	/// <summary>
+	/// Adds up the HP all hostile targets lose per second, each from its HP over its time to kill; 0 while none has a
+	/// finite one.
+	/// </summary>
 	private static float SumEnemyLoss()
 	{
 		var sum = 0f;
@@ -317,6 +347,10 @@ internal static partial class EnemyDanger
 	}
 
 	// From the first hit to now, at least a GCD: one hit right now is no rate of its own.
+	/// <summary>
+	/// Returns the seconds from the enemy's first hit to now, or to when it was last seen or hit once it is gone from
+	/// the hostile list, at least a GCD: one hit right now is no rate of its own.
+	/// </summary>
 	private static double Elapsed(Record record)
 	{
 		return Math.Max((End(record) - record.First).TotalSeconds, DataCenter.DefaultGCDTotal);
@@ -340,6 +374,11 @@ internal static partial class EnemyDanger
 
 	// A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables give
 	// it, over the cast time left (at least a GCD). Zero when it casts nothing measured at him.
+	/// <summary>
+	/// A hit the enemy announces by its cast now: at the player, or reaching him, with the share the learned tables
+	/// give it - an aimed one under the mitigation still standing when it lands -, over the cast time left (at least a
+	/// GCD). Zero when it casts nothing measured at him.
+	/// </summary>
 	private static float AnnouncedRate(IBattleChara enemy)
 	{
 		var player = Player.Object;
@@ -358,9 +397,7 @@ internal static partial class EnemyDanger
 		var share = 0f;
 		if (aimed)
 		{
-			share = player.IsJobCategory(JobRole.Tank)
-				? TankbusterTable.PredictedShare(id, player, enemy)
-				: TankbusterTable.PredictedAimedShare(id, player, enemy);
+			share = TankbusterTable.PredictedShareOf(id, player, enemy, enemy.TotalCastTime - enemy.CurrentCastTime);
 		}
 
 		if (share <= 0f)
@@ -403,9 +440,9 @@ internal static partial class EnemyDanger
 	private static readonly FrameCached<Dictionary<ulong, (float Priority, float Uncertainty)>> _priorities = new(() => []);
 
 	/// <summary>
-	/// The order of the target selection: the larger priority first, the fewer HP first while neither has one. The enemy
-	/// the player attacks now keeps its place until another is surely more urgent - its priority less its uncertainty above
-	/// this one's plus its own -, so the target does not jump on measurement noise.
+	/// Compares for the target selection: the larger priority first; while neither has one, the Crucible sheet's
+	/// strength over HP where it rates both, else the fewer HP first. The enemy attacked now keeps its place until
+	/// another's priority less its uncertainty exceeds this one's plus its own, so the target does not jump on noise.
 	/// </summary>
 	internal static int Compare(IBattleChara a, IBattleChara b)
 	{

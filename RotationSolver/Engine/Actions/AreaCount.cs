@@ -80,13 +80,19 @@ internal static class AreaCount
 		// Ninja.
 		new([[ActionID.DeathBlossomPvE], [ActionID.HakkeMujinsatsuPvE]],
 			[[ActionID.SpinningEdgePvE], [ActionID.GustSlashPvE], [ActionID.AeolianEdgePvE]]),
+		new([[ActionID.KatonPvE]],
+			[[ActionID.RaitonPvE]]),
+		new([[ActionID.HutonPvE]],
+			[[ActionID.SuitonPvE]]),
+		new([[ActionID.DotonPvE]],
+			[[ActionID.RaitonPvE]]),
 		// Reaper.
 		new([[ActionID.SpinningScythePvE], [ActionID.NightmareScythePvE]],
 			[[ActionID.SlicePvE], [ActionID.WaxingSlicePvE], [ActionID.InfernalSlicePvE]]),
 	];
 
 	private static readonly Dictionary<uint, Exchange> ByArea = Index();
-	private static readonly ConcurrentDictionary<(uint Action, int Level), Figures> Known = [];
+	private static readonly ConcurrentDictionary<(uint Action, int Level, (int Job, int Level) Text), Figures> Known = [];
 	private static readonly ConcurrentDictionary<uint, (int Level, int Count)> Told = [];
 
 	/// <summary>Whether the number of <paramref name="action"/> follows from the potencies until the player sets one.</summary>
@@ -124,9 +130,35 @@ internal static class AreaCount
 		return count;
 	}
 
+	/// <summary>
+	/// Whether the last step of a begun single target combo beats one GCD of <paramref name="area"/> on the enemies it
+	/// would hit: by potency alone, or because it fills the gauge faster while the area reaches no more than the number it
+	/// asks for. The area attack would break the combo, whose strongest step is the last. Ask both for <c>CanUse</c>
+	/// first. False where the player set a number of his own for the area, or a tooltip states no potency (concept 03,
+	/// "Der letzte Schritt einer begonnenen Kombination", A1736).
+	/// </summary>
+	public static bool FinisherGoesFirst(IBaseAction area, IBaseAction finisher)
+	{
+		var targets = area.Target.AffectedTargets?.Length ?? 0;
+		if (targets == 0 || area.Config.AoeCount != area.Config.AppliedDefaultAoeCount || !ByArea.TryGetValue(area.ID, out var exchange)
+			|| !TryFigures(area.ID, exchange, out var figures) || !ActionTooltip.TryStepPotency(finisher.AdjustedID, out var last, out _))
+		{
+			return false;
+		}
+
+		var (first, further, single) = (figures.First, figures.Further, figures.Single);
+		Situation(exchange, ref first, ref further, ref single);
+		return last > first + (further * (targets - 1))
+			|| (targets <= Of(area) && ActionTooltip.GaugeGainOfAll(finisher.AdjustedID) > ActionTooltip.GaugeGainOfAll(area.AdjustedID));
+	}
+
+	/// <summary>
+	/// Gets the potency per GCD of an area attack and of the single target one it replaces at the synced level, cached
+	/// per action, level and the job and level its texts are evaluated with. False when either side has no learned step or a tooltip states no potency.
+	/// </summary>
 	private static bool TryFigures(uint id, Exchange exchange, out Figures figures)
 	{
-		var key = (id, DataCenter.PlayerSyncedLevel());
+		var key = (id, DataCenter.PlayerSyncedLevel(), ActionTooltip.TextState());
 		if (Known.TryGetValue(key, out figures))
 		{
 			return true;
@@ -177,6 +209,10 @@ internal static class AreaCount
 		return true;
 	}
 
+	/// <summary>
+	/// Returns the last action of a list, ordered by level, that the player's synced level has, or null when none is
+	/// learned.
+	/// </summary>
 	private static ActionID? Learned(ActionID[] versions)
 	{
 		var level = DataCenter.PlayerSyncedLevel();
@@ -191,7 +227,12 @@ internal static class AreaCount
 		return null;
 	}
 
-	/// <summary>What a status of the player adds to one side, by the tooltip that names it.</summary>
+	/// <summary>
+	/// Changes the potencies by a status of the player, as the tooltips state it: Barrage replaces the area's potency
+	/// and triples the single target one, Acceleration adds to Impact, a running Doton adds Hollow Nozuchi to the
+	/// Ninja's area combo. Adds what a text states beside the hit: the Raiju Raiton grants, and every hit of Doton over its
+	/// duration. Leaves them as they are otherwise.
+	/// </summary>
 	private static void Situation(Exchange exchange, ref float first, ref float further, ref float single)
 	{
 		if (Learned(exchange.Area[^1]) is not { } last)
@@ -219,12 +260,48 @@ internal static class AreaCount
 				first += nozuchi / exchange.Area.Length;
 				further += nozuchi / exchange.Area.Length;
 				break;
+
+			case ActionID.KatonPvE:
+				single += RaijuGain();
+				break;
+
+			case ActionID.DotonPvE when ActionTooltip.TryStatedDuration((uint)last, out var lasts):
+				// The patch hits when it is laid and with every tick after that.
+				var hits = 1f + (long)TimeSpan.FromSeconds(lasts).TotalMilliseconds / DotTickTracker.TickMs;
+				first *= hits;
+				further *= hits;
+				single += RaijuGain();
+				break;
 		}
+	}
+
+	private static readonly ActionID[][] NinjaCombo = [[ActionID.SpinningEdgePvE], [ActionID.GustSlashPvE]];
+
+	/// <summary>
+	/// What the Raiju that Raiton grants brings over the combo GCD it takes the place of, the combo with its stronger
+	/// finisher from its side; 0 before Raiju is learned or where a text states no potency.
+	/// </summary>
+	private static float RaijuGain()
+	{
+		if (DataCenter.LevelOf(ActionID.FleetingRaijuPvE) > DataCenter.PlayerSyncedLevel()
+			|| !ActionTooltip.TryStepPotency((uint)ActionID.FleetingRaijuPvE, out var raiju, out _)
+			|| !TryAverage(NinjaCombo, out var combo, out _, out _)
+			|| !ActionTooltip.TryHighestComboPotency((uint)ActionID.ArmorCrushPvE, out var finisher))
+		{
+			return 0f;
+		}
+
+		var steps = NinjaCombo.Length;
+		return Math.Max(0f, raiju - (((combo * steps) + finisher) / (steps + 1)));
 	}
 
 	// "Upon execution, Refulgent Arrow will strike the selected target three times" (Barrage).
 	private const float BarrageHits = 3f;
 
+	/// <summary>
+	/// Writes the required number of enemies and its potencies to the trace, once per action until the level or the
+	/// number changes.
+	/// </summary>
 	private static void Tell(IBaseAction action, int count, float first, float further, float single)
 	{
 		var told = (DataCenter.PlayerSyncedLevel(), count);
@@ -237,6 +314,9 @@ internal static class AreaCount
 		DefenseTrace.Line($"area count of {action.Name} at level {told.Item1}: {count} (per GCD {first:F0} and {further:F0} for each further enemy, against {single:F0})");
 	}
 
+	/// <summary>
+	/// Builds the lookup from every area action id, in all its versions and combo steps, to the exchange it belongs to.
+	/// </summary>
 	private static Dictionary<uint, Exchange> Index()
 	{
 		Dictionary<uint, Exchange> index = [];

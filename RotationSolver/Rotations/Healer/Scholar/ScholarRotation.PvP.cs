@@ -48,6 +48,10 @@ public partial class ScholarRotation
 	private protected static readonly Func<IBattleChara, bool> WithoutGalvanize = static member =>
 		!member.HasStatus(true, StatusID.Galvanize_3087);
 
+	/// <summary>
+	/// True when at least one living character other than the centre stands within the effect radius of Deployment
+	/// Tactics (PvP) around it and lacks the given status applied by the player.
+	/// </summary>
 	private static bool AnotherWithout(IReadOnlyList<IBattleChara> around, IBattleChara centre, StatusID status)
 	{
 		var reach = EffectRangeOf((uint)ActionID.DeploymentTacticsPvP);

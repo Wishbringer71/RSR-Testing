@@ -1,3 +1,4 @@
+using ECommons.DalamudServices;
 using ECommons.ExcelServices;
 using GameStatus = FFXIVClientStructs.FFXIV.Client.Game.Status;
 
@@ -19,13 +20,21 @@ namespace RotationSolver.Engine.Helpers;
 /// </remarks>
 internal static class DotOnParty
 {
+	/// <summary>One damage or heal over time tick: when it came and how many HP it changed.</summary>
 	private readonly record struct Tick(DateTime At, uint Amount);
 
 	// One instance of a status: the same status from two enemies is two. Late: first seen on a member the update before
 	// did not watch - he joined, or the record was reset -, so when it began is unknown and its end teaches no lifetime.
 	// Last: the last update that still saw it.
+	/// <summary>
+	/// Names one instance of a status: the member, the status and its source - the same status from two enemies is two.
+	/// </summary>
 	private readonly record struct Instance(uint Member, uint Status, uint Source);
 
+	/// <summary>
+	/// What is known of one enemy damage over time on a member: since when and until when it was seen, whether the game
+	/// states no end for it, the area, and whether its beginning was missed.
+	/// </summary>
 	private readonly record struct Seen(DateTime Since, DateTime Last, bool StatesNoEnd, uint Area, bool Late);
 
 	/// <summary>How one member's damage ahead was weighed, for the trace of a decision.</summary>
@@ -48,6 +57,20 @@ internal static class DotOnParty
 	/// <summary>Whether any party member carries an enemy damage over time.</summary>
 	internal static bool AnyDot => _seen.Count > 0;
 
+	/// <summary>Whether the party member <paramref name="entityId"/> carries an enemy damage over time.</summary>
+	internal static bool AnyDotOn(uint entityId)
+	{
+		foreach (var instance in _seen.Keys)
+		{
+			if (instance.Member == entityId)
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
 	/// <summary>
 	/// A damage-over-time tick on <paramref name="entityId"/> (ActorControl 0x605): the aggregated one with
 	/// <paramref name="statusId"/> 0. A ground effect's tick, with its status, is left out: it lasts as long as he stands
@@ -65,8 +88,9 @@ internal static class DotOnParty
 		// Only a tick one instance of one status dealt alone can teach that status, and one a barrier swallowed whole
 		// teaches nothing. Above the level the content syncs to or in an unrestricted party (A466), a tick is smaller than in sync and would rate the damage
 		// over time too low for the synced runs after it (A452).
-		if (amount == 0 || DataCenter.OutOfContentSync || !TryOnlyInstance(entityId, out var instance)
-			|| !_seen.TryGetValue(instance, out var seen))
+		if (amount == 0 || !TryOnlyInstance(entityId, out var instance)
+			|| !_seen.TryGetValue(instance, out var seen)
+			|| DataCenter.OutOfSyncReason(Svc.Objects.SearchById(instance.Source) as IBattleChara) != null)
 		{
 			return;
 		}
@@ -150,6 +174,10 @@ internal static class DotOnParty
 		}
 	}
 
+	/// <summary>
+	/// True while the last heal tick of this status on any party member is recent enough that it still counts as
+	/// ticking.
+	/// </summary>
 	private static bool HealsAnyone(uint statusId, DateTime now)
 	{
 		foreach (var (key, tick) in _hot)
@@ -170,6 +198,9 @@ internal static class DotOnParty
 		return (now - tick.At).TotalMilliseconds * 2 <= DotTickTracker.TickMs * 3;
 	}
 
+	/// <summary>
+	/// Returns the longest remaining time in seconds of this status on any party member; 0 when nobody carries it.
+	/// </summary>
 	private static float LongestCarried(uint statusId)
 	{
 		var longest = 0f;
@@ -415,7 +446,11 @@ internal static class DotOnParty
 		return ((Job)member.ClassJob.RowId).ToString();
 	}
 
-	/// <summary>Whether every enemy damage over time on <paramref name="member"/> is one Esuna clears.</summary>
+	/// <summary>
+	/// True when every enemy damage over time on member is one Esuna is about to clear: dispellable, with enough time
+	/// left, and borne by no other party member - one that is stays with the heal over time. True as well when he
+	/// carries none.
+	/// </summary>
 	internal static bool OnlyDispellable(IBattleChara member)
 	{
 		foreach (ref readonly var status in member.GetStatuses())
@@ -534,6 +569,10 @@ internal static class DotOnParty
 		return tick > 0f;
 	}
 
+	/// <summary>
+	/// Returns what was learned of a status in an area: the count and strength of its ticks and the count and length of
+	/// its observed lifetimes, by the current game version once that has measured one; all 0 when unknown.
+	/// </summary>
 	private static (int Ticks, float Strength, int Ends, float Lifetime) Learned(uint area, uint status)
 	{
 		lock (OtherConfiguration.DotStoreGate)
@@ -614,6 +653,9 @@ internal static class DotOnParty
 		return count == 1;
 	}
 
+	/// <summary>
+	/// Tells whether the party member with this entity id is alive; false when no party member has the id.
+	/// </summary>
 	private static bool BearerAlive(uint entityId)
 	{
 		foreach (var member in DataCenter.PartyMembers)
@@ -628,6 +670,10 @@ internal static class DotOnParty
 	}
 
 	// Called under the store's gate.
+	/// <summary>
+	/// Returns the learned reading of a status in an area and creates empty entries for area and status where none is
+	/// stored, so it writes to the store. Called under the store's gate.
+	/// </summary>
 	private static DotReading Reading(uint area, uint status)
 	{
 		if (!OtherConfiguration.DotOnParty.TryGetValue(area, out var known))
@@ -643,6 +689,7 @@ internal static class DotOnParty
 		return reading;
 	}
 
+	/// <summary>Removes the entries of everyone who is not in the party as last recorded.</summary>
 	private static void Forget<T>(Dictionary<uint, T> byMember)
 	{
 		List<uint>? stale = null;

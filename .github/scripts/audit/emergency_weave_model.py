@@ -2,7 +2,8 @@
 """An emergency heal ability between two hard casts (concept 07, "Die Notfallheilung zwischen zwei Zaubern"; A479).
 
 Not a code scanner - a model calculator, in a closed loop. Two locks keep abilities out of the last half second before
-the GCD (CustomRotation.Ability and RSCommands.DoAction, 0.5 s). After a hard-cast spell the time left to the next GCD
+the GCD (CustomRotation.Ability and RSCommands.DoAction, 0.5 s until RSR has measured the delay in the area, then the
+measured lock and rest). After a hard-cast spell the time left to the next GCD
 is its recast minus its cast, both shortened alike by spell speed and Presence of Mind. The model computes that window
 for the healers' hard-cast heals, and replays a tank fight (Great Gubal Library, from a trace) with Benediction
 pressed when the GCD came free instead of never - after checking that this moment was the absolute emergency: the

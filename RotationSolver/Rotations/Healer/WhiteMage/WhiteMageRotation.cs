@@ -51,21 +51,21 @@ public partial class WhiteMageRotation
 	public static float LilyTime => LilyTimeRaw - DataCenter.DefaultGCDRemain;
 
 	/// <summary>
-	/// Determines if the Lily timer will expire after the specified time.
+	/// Determines if the next lily comes within the specified time.
 	/// </summary>
 	/// <param name="time">The time in seconds to check against the Lily timer.</param>
-	/// <returns>True if the Lily timer will expire after the specified time; otherwise, false.</returns>
+	/// <returns>True if the next lily comes within the specified time; otherwise, false.</returns>
 	protected static bool LilyAfter(float time)
 	{
 		return LilyTime <= time;
 	}
 
 	/// <summary>
-	/// Determines if the Lily timer will expire after a specified number of GCDs and an optional offset.
+	/// Determines if the next lily comes within a specified number of GCDs and an optional offset.
 	/// </summary>
 	/// <param name="gcdCount">The number of GCDs to check against the Lily timer.</param>
 	/// <param name="offset">An optional offset in seconds to add to the GCD time.</param>
-	/// <returns>True if the Lily timer will expire after the specified number of GCDs and offset; otherwise, false.</returns>
+	/// <returns>True if the next lily comes within the specified number of GCDs and offset; otherwise, false.</returns>
 	protected static bool LilyAfterGCD(uint gcdCount = 0, float offset = 0)
 	{
 		return LilyAfter(GCDTime(gcdCount, offset));
@@ -266,7 +266,8 @@ public partial class WhiteMageRotation
 
 	static partial void ModifyAfflatusSolacePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Lily > 0 && BloodLily < 3;
+		// The Blood Lily in full bloom forbids no lily, it only takes no further one (A1852).
+		setting.ActionCheck = () => Lily > 0;
 	}
 
 	static partial void ModifyAsylumPvE(ref ActionSetting setting)
@@ -319,6 +320,8 @@ public partial class WhiteMageRotation
 		// Divine Benison itself, even when shielding someone else. Both ids, because the game has
 		// two under this name.
 		setting.TargetStatusProvide = [StatusID.DivineBenison, StatusID.DivineBenison_1404];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 	}
 
 	static partial void ModifyPlenaryIndulgencePvE(ref ActionSetting setting)
@@ -367,7 +370,7 @@ public partial class WhiteMageRotation
 
 	static partial void ModifyAfflatusRapturePvE(ref ActionSetting setting)
 	{
-		setting.ActionCheck = () => Lily > 0 && BloodLily < 3;
+		setting.ActionCheck = () => Lily > 0;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			AoeCount = 1,
@@ -397,6 +400,8 @@ public partial class WhiteMageRotation
 	static partial void ModifyAquaveilPvE(ref ActionSetting setting)
 	{
 		setting.TargetStatusProvide = [StatusID.Aquaveil];
+		// Whoever cast it: the game replaces a standing one, so a second player's would spend his cooldown for nothing (A1797).
+		setting.StatusFromSelf = false;
 	}
 
 	static partial void ModifyLiturgyOfTheBellPvE(ref ActionSetting setting)

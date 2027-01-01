@@ -54,7 +54,7 @@ public partial class BeastmasterRotation
 	/// at the end is decided now. A1228: by the forecast corrected for each enemy's measured error (concept 03, "Die
 	/// korrigierte Restzeit der Gruppe"); the uncorrected one ran long just before the fall, and the window opened late.
 	/// </summary>
-	private static bool FinalFightEndsNow => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
+	private static bool FinalFightEndsNow => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown && !FinalFightGoesOn
 		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal;
 
 	/// <summary>
@@ -62,8 +62,29 @@ public partial class BeastmasterRotation
 	/// window in which the spare healing fills him up for the score. A heal that comes too early costs only an item that is
 	/// worthless after the fight; one that comes too late cost "Unversehrter Bändiger" in three measured runs.
 	/// </summary>
-	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown
+	private static bool FinalFightEndsWithin(int healItems) => InCombat && CrucibleBoard.IsFinalFight && DataCenter.IsPackTimeToKillKnown && !FinalFightGoesOn
 		&& DataCenter.PackTimeToKillCorrected <= DataCenter.DefaultGCDTotal * (healItems + 1);
+
+	/// <summary>
+	/// K15 (A1847): whether an enemy of this fight's sheet lives that RSR may not attack now - invulnerable, or held back by a
+	/// kill rule. The time to kill knows only those it may attack, so the fight does not end with them.
+	/// </summary>
+	private static bool FinalFightGoesOn
+	{
+		get
+		{
+			foreach (var enemy in DataCenter.LivingEnemies)
+			{
+				if (enemy.InCombat() && !DataCenter.AllHostileTargets.Contains(enemy)
+					&& CrucibleBoard.EnemyOf(enemy.NameId) != null)
+				{
+					return true;
+				}
+			}
+
+			return false;
+		}
+	}
 
 	/// <summary>
 	/// K11 (A585): what each familiar last left a fight with, beside what the team agent showed for it then; filled by the
@@ -306,10 +327,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// K15: whether the player's HP now, and with <paramref name="withHeldHealing"/> the healing items held, carry the
-	/// heaviest way to the final fight, included, without a rest: above what the way demands fight by fight - each fight's
-	/// learned net loss and deepest dip without his own healing, with the gear worn - plus his potion line (A709). False
-	/// while a fight on the way was never measured: the safe side.
+	/// Returns whether the player's HP now, with withHeldHealing plus the healing items held, exceed what the heaviest
+	/// way to the final fight demands without a rest or his own healing, plus his potion line. An unmeasured ordinary
+	/// fight counts as the board's heaviest measured; false where the way or an elite or final fight is unknown.
 	/// </summary>
 	private static bool CarriesToFinal(bool withHeldHealing, out float share, out float? load)
 	{
@@ -332,6 +352,11 @@ public partial class BeastmasterRotation
 	// A709: a fight's net loss and deepest dip with the gear worn, as LoadNow takes the raw load. A799: an ordinary fight never
 	// measured counts as heavy as the heaviest measured of the board, as the shop counts it (K13); an unmeasured elite or
 	// final fight leaves the way unknown - it is heavier than the others (A661, A1214).
+	/// <summary>
+	/// Returns a fight's net loss and deepest dip with the gear worn. An ordinary fight never measured counts as heavy
+	/// as the heaviest measured of the board, its final fight left out; null for an unmeasured elite or final fight, or
+	/// while no fight of the board is measured, and that fight is noted as the unmeasured one.
+	/// </summary>
 	private static (float Through, float Peak)? NeedNow(uint battle)
 	{
 		if (CrucibleBoard.NetLoad(battle) is { } net && CrucibleBoard.DipLoad(battle) is { } dip)
@@ -366,6 +391,9 @@ public partial class BeastmasterRotation
 		return heaviest;
 	}
 
+	/// <summary>
+	/// Converts a damage share measured without gear into the share of maximum HP it costs with the gear worn now.
+	/// </summary>
 	private static float WornShare(float bare)
 	{
 		var (hp, taken, _, _) = WornFactors();
@@ -419,6 +447,10 @@ public partial class BeastmasterRotation
 		return !_scoreGearTaken;
 	}
 
+	/// <summary>
+	/// Records that a campsite was offered in this run, which ends the no-rest score bonus, and writes it to the trace.
+	/// Does nothing once the bonus is already gone.
+	/// </summary>
 	private static void NoteRestOffered()
 	{
 		if (NoRestBonusStands)
@@ -598,10 +630,9 @@ public partial class BeastmasterRotation
 	private static (int Run, string State) _richesTraced = (-1, string.Empty);
 
 	/// <summary>
-	/// K15 (A829, rule 2): the tokens the shop keeps for "Talerregen" (Rolling in Riches) - so many that, without another
-	/// purchase, the run ends with the bonus's tokens: <paramref name="tokens"/> now and what the fights to the final fight,
-	/// on the shortest way and the final fight not counted, earn at the least rate measured. 0 while the board grants no such bonus,
-	/// the player does not carry the way (<paramref name="carries"/>), or the tokens cannot reach it as measured.
+	/// Returns the tokens the shop keeps for Rolling in Riches, so that with the fights before the final one at the
+	/// least measured rate the run still reaches it; 0 without the bonus, while the way is not carried or out of reach.
+	/// Also stores tokens and fights as the last shop's and learns the board's tokens per fight.
 	/// </summary>
 	private static int TokensToKeep(int tokens, bool carries)
 	{
@@ -662,13 +693,21 @@ public partial class BeastmasterRotation
 
 	// K15 (A829): the tokens "Talerregen" asks for, read from its English condition ("at least 2,000 territory tokens");
 	// 0 while the sheet does not name them.
-	private static int RichesTokens => _richesTokens ??= ReadRichesTokens();
+	private static int RichesTokens => (_richesTokens ??= ReadRichesTokens()) ?? 0;
 	private static int? _richesTokens;
 
-	private static int ReadRichesTokens()
+	/// <summary>
+	/// Reads the number of territory tokens the Rolling in Riches bonus requires from its English condition text; 0
+	/// when the number is missing, null when the sheet could not be read.
+	/// </summary>
+	private static int? ReadRichesTokens()
 	{
-		var text = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.XBMScoreBonus>(Dalamud.Game.ClientLanguage.English)
-			?.GetRowOrDefault((uint)CrucibleBoard.ScoreBonus.RollingInRiches)?.Unknown1.ToString() ?? string.Empty;
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.XBMScoreBonus>((uint)CrucibleBoard.ScoreBonus.RollingInRiches, out var bonus))
+		{
+			return null;
+		}
+
+		var text = bonus?.Unknown1.ToString() ?? string.Empty;
 		var start = 0;
 		while (start < text.Length && !char.IsAsciiDigit(text[start]))
 		{

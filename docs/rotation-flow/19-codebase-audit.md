@@ -30,6 +30,31 @@ falsch war und was jetzt gilt; die Regel dazu trägt das genannte Konzept.
 | Rotationsoptionen, Klassensuchen | 26.10.2026 | – | Jede Rotationsoption hat einen Leser, jede einschränkende Option wird an allen Aufrufstellen ihrer Aktion gefragt, Bewegungsaktionen im Schadenspfad laufen über die zentrale Sprungprüfung (A358) |
 | Oberfläche | 26.10.2026, `SearchableConfigs`, `MainWindow_Actions`, `MainWindow_List`, Steuerfenster | „Reset to Default Value.“ im Rechtsklickmenü setzte jeden Schalter auf aus statt auf seine Voreinstellung: Wer „Heal ahead of incoming damage“ oder „Raise with Swiftcast or Dualcast“ zurücksetzte, heilte danach nicht mehr vor dem Treffer oder belebte ohne Swiftcast wieder. Das Zurücksetzen liest jetzt die Voreinstellung wie bei allen anderen Typen (A407, Konzept 18, „Darstellung, Steuerung, Sonderfunktionen“) | Nur anzeigend und ohne Wirkung im Kampf, nicht zeilenweise gelesen: Diagnose-, Zeitleisten-, Lehr-, Tutorial-, Änderungs- und Osterei-Fenster |
 
+## Abweichungen in fremden Rotationen
+
+Die Lesung aller Funktionen (31.12.2026, Konzept 27) hat auch die fremden Rotationen erfasst. Der Fork ändert sie nicht: Sie gehören
+ihren Autoren bei Upstream, die Abhilfe verlangt meist eine Entscheidung über ihre Absicht, und jede Zeile des Forks darin ist
+Merge-Logistik. Wer eine davon spielt, findet hier, was sie im Kampf anders tut als gedacht. *Stand:* gelesen; am Code ein zweites Mal
+geprüft sind die mit ✓, die übrigen sind vor einer Änderung zu prüfen.
+
+| Rotation | Befund und Wirkung im Kampf |
+|---|---|
+| `BeirutaAST` | Hat Lightspeed nur eine Ladung, hält nichts sie für Divination zurück; sie kann kurz davor auf Bewegung gehen. |
+| `BeirutaSGE`, `BeirutaSCH` | Ixochole und Indomitability folgen teils der Potenz statt den eigenen Heilschwellen des Spielers. |
+| `BeirutaSCH` | Beide Deployment-Strategien im Countdown wählen ihren Tank ohne die Einstellung zur Tankwahl. |
+| `BeirutaWHM` | ✓ Ein Astrologe zählt nicht als Job mit Gruppenbuff: Ist er der einzige, wird Misery nicht für den Burst gehalten. Vor dem Burst kann die letzte Lilie gehen, bei Bewegung bleibt sie dagegen liegen, beides gegen den Text der Einstellung. |
+| `BeirutaPCT` | Mit nur einer Ladung wird Striking Muse nicht für Starry Muse gehalten; bei vollen Ladungen von Living Muse rechnet der Füller ein Gemälde zu viel. |
+| `BeirutaRDM` | Mit Dualcast im Countdown geht Verthunder sofort hinaus, also vor dem Pull. ✓ Bleibt Embolden nach dem Start der Vorbereitung aus, hält die nächste Vorbereitung nicht mehr. „[Melee combo] Wait up to 2s when out of range“ wirkt nicht: Außer Reichweite fällt auch nach den 2 s kein GCD; am Überlauf des Manas startet vor Embolden doch keine Combo; „[Melee combo] Don't start it while moving“ hält in Nahkampfreichweite auch die unter Manafication. |
+| `BeirutaNIN` | Zwei Voreinstellungen für Tränke sind unter der Stufe von Kunai's Bane gleich; Hyoton wird nie gewirkt. ✓ Ten Chi Jin beginnt ab drei Gegnern immer den Weg zu Doton; liegt Doton noch, fällt das dritte Ninjutsu aus. |
+| `RabbsBLM` | Unter 100 fehlt auf Stufe 99 bei drei Zielen der Wechsel über Transpose; der Thunder-DoT kann bis Sekunde 60 fehlen, wenn das Ziel wechselt; bei zwei Zielen wird Transpose nicht eingewoben. |
+| `ChurinSMN`, `ChurinMCH` | Der Trank zur Eröffnung geht im Countdown nie, wenn eine Vorlaufzeit eingestellt ist. |
+| `ChurinSMN` | Die Voreinstellung für M4S überschreibt eigene Einstellungen und stellt sie danach nicht zurück. ✓ Unter der Stufe von Summon Bahamut gehen weder die Edelsteinzauber noch Ruin, weil dort `InBigSummon` immer gilt. „Use Swiftcast on Garuda“ mit Swiftcast auf Abklingzeit lässt Slipstream liegen und hält bis zum Ablauf jeden anderen GCD. |
+| `ChurinMCH` | ✓ Drill kurz vor der Rückkehr hält Hypercharge nicht, solange er nur eine Ladung hat; unter der Stufe von Chain Saw geht Hypercharge nie. ✓ Unter Stufe 54 fehlt der Füllzauber auf ein Ziel, von 60 bis 63 der dritte Schritt der Combo; unter Stufe 66 gehen Gauss Round und Ricochet nie; ab 68 bekommt Drill unter dem Trank Reassemble nicht mehr. |
+| `ChurinBRD` | ✓ Mit eigenen Liedzeiten gehen Empyreal Arrow, Army's Paeon und die Burst-Stärkungen nie. Ohne Radiant Finale (Stufe) geht Battle Voice nur im ersten Umlauf nach einem Countdown, Raging Strikes und Barrage mit ihr; unter der Stufe von Burst Shot fehlt der Füllzauber; Sidewinder wartet nicht auf den Burst; „Only use DOTs on targets with Boss Icon“ lässt auch zähe Gegner ohne Symbol zu. |
+| `ChurinDNC` | ✓ Der Trank zählt nie als eben benutzt; ✓ der Ausschluss direkt nach einem Finish greift nie; ✓ eine von BossMod vorhergesagte Pause sperrt Standard Step auch dann, wenn sie erst in Minuten kommt; steht Devilment außerhalb des Finish bereit, fällt kein anderer oGCD, auch keine Abwehr. ✓ Ein geschwächter Tanzpartner wird nie getauscht, weil die Wahl des neuen nur ohne Tanzpartner einen nennt; ohne erreichbaren Damage Dealer bleibt er ab Werk ohne Partner. |
+| `ChurinDRK` | ✓ Unter der Stufe von Flood of Shadow gehen auch Edge und Flood of Darkness und The Blackest Night nie; ✓ ohne geplanten Trank wird Salted Earth zurückgehalten. Edge und Flood of Darkness erzwingen beide zuerst Flood; unter der Stufe von Scarlet Delirium bleiben die freien Bloodspiller von Delirium liegen. |
+| `ChurinMNK` | ✓ Die Statustabelle endet, ohne begonnen zu haben, wenn sie nicht sichtbar ist (nur Anzeige). ✓ Ohne Fury geht nur Dragon Kick, Twin Snakes oder Demolish: unter deren Stufe fehlt der Schlag der Form. ✓ Masterful Blitz geht nur als Phantom Rush, Elixir Burst oder Rising Phoenix; andere Chakren-Folgen und niedrigere Stufen geben ihn nie aus. Six-sided Star am Kampfende ruft niemand. |
+
 ## Methode
 
 - Je Bereich zuerst, was ein Prüfskript mit Selbsttest fassen kann – eine Fehlerklasse, die sich wiederholen kann,

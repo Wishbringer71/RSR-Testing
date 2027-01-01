@@ -20,8 +20,8 @@ namespace RotationSolver.Engine.Helpers;
 internal static class ActionPenaltyWatch
 {
 	// A cast of a learned action: when its bar ends, when it was last seen, whether its landing reaches the player, and its
-	// target as the cast bar shows it - the one landing that can show the action no longer lays the status (concept 13,
-	// "Stufe 4", 4c).
+	// target as the cast bar shows it - only on him, or on everybody hit where it is the caster itself, can a landing show
+	// that the action no longer lays the status (concept 13, "Stufe 4", 4c).
 	private readonly record struct Cast(uint Action, DateTime EndsAt, DateTime SeenAt, bool ReachesPlayer, ulong Target);
 
 	private static readonly Dictionary<ulong, Cast> _casting = [];
@@ -30,6 +30,8 @@ internal static class ActionPenaltyWatch
 	private static readonly Dictionary<ulong, Cast> _landing = [];
 	private static readonly HashSet<ulong> _seen = [];
 	private static readonly List<ulong> _gone = [];
+	// The party members the landing just read damaged and would have laid the status on.
+	private static readonly List<ulong> _struck = [];
 	private static DateTime _tracedLanding = DateTime.MinValue;
 
 	/// <summary>The enemy actions learned to lay such a status, as of this update.</summary>
@@ -63,8 +65,9 @@ internal static class ActionPenaltyWatch
 	}
 
 	/// <summary>
-	/// Follows the casts of learned actions whose status the player has not taken off the list, every enemy-side figure included - the helpers
-	/// that resolve many of them.
+	/// Follows, once per update in combat, the casts of learned actions by every enemy-side figure, helpers included,
+	/// and keeps an ended cast up to a GCD until its landing is seen. Skips actions whose status the player took off
+	/// the list and those the game version refuted; out of combat it forgets all casts.
 	/// </summary>
 	internal static void Update()
 	{
@@ -142,8 +145,8 @@ internal static class ActionPenaltyWatch
 
 	/// <summary>
 	/// An enemy action's landing: it resolves the wait for it; if it laid a status that damages every action on a party
-	/// member, the action is learned; and if a learned action hit its target, a party member, without laying it, that is
-	/// counted towards refuting it (concept 13, "Stufe 4", 4c).
+	/// member, the action is learned; and if a learned action hit its target, a party member, or as an area around its
+	/// caster any member, without laying it on anyone, that is counted towards refuting it (concept 13, "Stufe 4", 4c).
 	/// </summary>
 	internal static void ObserveLanding(ActionEffectSet set)
 	{
@@ -185,9 +188,11 @@ internal static class ActionPenaltyWatch
 			return;
 		}
 
+		// A cast at a player shows it on him alone; one at the caster itself, an area around it, on everybody it damages.
+		var around = castTarget != 0 && castTarget == sourceId;
 		var laid = 0u;
-		var targetHit = false;
-		var targetUnclear = false;
+		var laidOutside = false;
+		_struck.Clear();
 		foreach (var effect in set.TargetEffects)
 		{
 			var onParty = effect.TargetID == player.GameObjectId;
@@ -196,18 +201,16 @@ internal static class ActionPenaltyWatch
 				onParty |= member != null && member.GameObjectId == effect.TargetID;
 			}
 
-			if (!onParty)
-			{
-				continue;
-			}
-
-			var isTarget = castTarget != 0 && effect.TargetID == castTarget;
+			var isTarget = onParty && castTarget != 0 && (around || effect.TargetID == castTarget);
+			var targetHit = false;
+			var targetUnclear = false;
 			effect.ForEach(entry =>
 			{
 				if (entry.type == ActionEffectType.ApplyStatusEffectTarget && entry.value != 0
 					&& NoCastingStatusHelper.DamagesEveryAction(entry.value) && !NoCastingStatusHelper.TakenOffTheList(entry.value))
 				{
-					laid = entry.value;
+					laid = onParty ? entry.value : laid;
+					laidOutside |= !onParty;
 				}
 				else if (isTarget && entry.type is ActionEffectType.Damage or ActionEffectType.BlockedDamage or ActionEffectType.ParriedDamage)
 				{
@@ -222,6 +225,11 @@ internal static class ActionPenaltyWatch
 					targetUnclear = true;
 				}
 			});
+
+			if (targetHit && !targetUnclear)
+			{
+				_struck.Add(effect.TargetID);
+			}
 		}
 
 		if (laid != 0)
@@ -230,12 +238,17 @@ internal static class ActionPenaltyWatch
 			return;
 		}
 
-		if (castTarget != 0 && targetHit && !targetUnclear)
+		// On anybody outside the party it shows as well that the action still lays it.
+		if (_struck.Count > 0 && !laidOutside)
 		{
-			SeenWithout(action, castTarget);
+			SeenWithout(action);
 		}
 	}
 
+	/// <summary>
+	/// Stores that an enemy action lays a status that damages every action, and notes the sighting for the current game
+	/// version, which lifts an earlier refutation. The trace names only a new or changed entry and a lifted refutation.
+	/// </summary>
 	private static void Learn(Lumina.Excel.Sheets.Action action, uint status)
 	{
 		var game = OtherConfiguration.GameVersion;
@@ -269,9 +282,9 @@ internal static class ActionPenaltyWatch
 			+ " - no action under way when it lands from now on");
 	}
 
-	// A learned action landed on its target, a party member, with damage and laid the status on nobody. A target that carried
-	// it already says nothing; nor does a landing in a game version that cannot be read.
-	private static void SeenWithout(Lumina.Excel.Sheets.Action action, ulong target)
+	// A learned action landed with damage on those it would lay the status on (_struck) and laid it on nobody. One who
+	// carried it already says nothing; nor does a landing in a game version that cannot be read.
+	private static void SeenWithout(Lumina.Excel.Sheets.Action action)
 	{
 		var game = OtherConfiguration.GameVersion;
 		uint status;
@@ -283,7 +296,13 @@ internal static class ActionPenaltyWatch
 			}
 		}
 
-		if (Svc.Objects.SearchById(target) is IBattleChara member && member.HasStatus(false, (StatusID)status))
+		var shows = false;
+		foreach (var id in _struck)
+		{
+			shows |= Svc.Objects.SearchById(id) is not IBattleChara member || !member.HasStatus(false, (StatusID)status);
+		}
+
+		if (!shows)
 		{
 			return;
 		}
@@ -302,8 +321,8 @@ internal static class ActionPenaltyWatch
 		}
 
 		_ = OtherConfiguration.SaveActionPenaltySightings();
-		DefenseTrace.Line($"{action.Name.ToString()} #{action.RowId} hit its target without status #{status}: {sighting.Without} landing(s) without,"
-			+ $" {sighting.With} with it in game version {game}, {sighting.Before} with it before"
+		DefenseTrace.Line($"{action.Name.ToString()} #{action.RowId} hit its target without status #{status}: {sighting.Without} landing(s) without it since the last"
+			+ $" version with it, {sighting.With} with it in game version {game}, {sighting.Before} with it before"
 			+ (refuted ? " - refuted: it holds no spells until it lays the status again" : string.Empty));
 	}
 
@@ -402,6 +421,7 @@ internal static class ActionPenaltyWatch
 			+ $" (round trip {Math.Max(0f, TankbusterForecast.RoundTrip):F2} s)");
 	}
 
+	/// <summary>Forgets the casts and awaited landings being watched; what was learned stays.</summary>
 	internal static void Clear()
 	{
 		_casting.Clear();

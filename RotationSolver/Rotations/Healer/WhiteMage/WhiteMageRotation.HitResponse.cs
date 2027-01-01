@@ -17,8 +17,8 @@ public partial class WhiteMageRotation
 	/// group (concept 08, "Ein gegnerisches Wirken stoppen").
 	/// </summary>
 	/// <remarks>
-	/// It goes where the enemy stands in the radius, can still be stunned (StunWatch: no Stun Resistance, not worn
-	/// down by repeated stuns) and enough of its cast is left: Holy's own cast, the GCD still running, the time to its
+	/// It goes where the enemy stands in the radius, takes a stun (StunWatch.TakesStun: no Stun Resistance, not worn
+	/// down, no boss but one BossModReborn names) and enough of its cast is left: Holy's own cast, the GCD still running, the time to its
 	/// effect and from there until the stun holds, over two seconds, on the last of the enemies in the radius
 	/// (SleepInterruptWatch.ControlTakesHoldIn). Holy's area count does not apply here, the stop is the reason; neither do the White Mage
 	/// rotation's holds for the stun stretch, the Dark Knight's barrier or a slowed pack, which weigh later or
@@ -28,7 +28,7 @@ public partial class WhiteMageRotation
 	{
 		act = null;
 		var holy = HolyIiiPvE.EnoughLevel ? HolyIiiPvE : HolyPvE;
-		if (!holy.EnoughLevel || !StunWatch.CanStillBeStunned(enemy) || enemy.DistanceToPlayer() > holy.Info.EffectRange
+		if (!holy.EnoughLevel || !StunWatch.TakesStun(enemy) || enemy.DistanceToPlayer() > holy.Info.EffectRange
 			|| Player is not { } player)
 		{
 			return false;
@@ -64,10 +64,9 @@ public partial class WhiteMageRotation
 	private static byte? _liturgyMaxStacks;
 
 	/// <summary>
-	/// The triggers a Liturgy of the Bell laid now would still collect from an enemy attack that is hitting the player
-	/// and another party member in a series: what that action has been seen to reach in a row - one trigger a second,
-	/// within the bell's duration - less what has landed so far. 0 when no such series runs or none is learned yet
-	/// (concept 08, "Glockenspiel", A349).
+	/// Returns the triggers a Liturgy of the Bell laid now would still collect from a learned series on the player and
+	/// another member: one running, less the hits landed, or one an enemy cast announces within the next GCD, in full.
+	/// One trigger a second within the bell's duration; 0 for neither (concept 08, "Glockenspiel").
 	/// </summary>
 	protected static int LiturgyTriggersLeft => HitSeries.TriggersLeft();
 

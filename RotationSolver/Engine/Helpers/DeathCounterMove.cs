@@ -4,14 +4,10 @@ using RotationSolver.Integrations.IPC;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 03, "Tödlicher Zähler" (A990): while a status that kills when its counter reaches zero runs on the player and
-/// healing does not end it (<see cref="StatusHelper.IsDeathCounter"/>), BossMod's "Automatic movement" with pathfinding
-/// walks him to where the fight's module puts the cure - its goal zones and inverted forbidden zones, the tiles of the
-/// Taurus of the Crucible's second board among them. RSR switches its own preset on only for that time, never while
-/// BossMod's AI has walked in this fight or another preset is active. An AI in movement mode "Positional only" never walks
-/// to the cure and keeps RSR's preset from moving, so RSR sets the mode to "Full" for the counter, unsaved (A1003). It
-/// judges itself: a counter that runs out while BossMod walks him is a failure, and the second one for a status stops the
-/// move for it until the area changes.
+/// Lets BossMod walk the player to the cure while a status that kills at zero and healing does not end runs on him: by
+/// RSR's own preset or, where BossMod has no presets, its AI; never over another active preset. An AI of the player's that
+/// walks already is lent the values for the counter, unsaved - with presets only the mode "Full" for "Positional only". A
+/// second failure stops it for that status in the area.
 /// </summary>
 internal static class DeathCounterMove
 {
@@ -21,15 +17,17 @@ internal static class DeathCounterMove
 	private const string PresetJson = "{\"Name\":\"" + PresetName + "\",\"Modules\":{"
 		+ "\"BossMod.Autorotation.MiscAI.NormalMovement\":[{\"Track\":\"Destination\",\"Option\":\"Pathfind\"}]}}";
 
-	// Without presets BossMod's AI walks him (A1614): the fight's module alone says where he stands, so nothing else in the AI's
-	// settings may draw him elsewhere, and it neither targets nor acts.
+	// Without presets BossMod's AI walks him (A1614), his own AI included: the fight's module alone says where he stands, so
+	// nothing else in the AI's settings may draw him elsewhere - to a fixed spot it walks without reading the module's zones -,
+	// and it neither targets nor acts.
+	private static readonly (string Name, string Value)[] _fullMovement = [("MovementMode", "Full")];
 	private static readonly (string Name, string Value)[] _moduleAlone =
 	[
 		("AllowActions", "false"), ("FollowSlot", "0"), ("FollowTarget", "false"), ("StayNearTarget", "false"), ("StayNearRole", "None"),
 		("LooseFollow", "false"), ("StayInLeylines", "false"), ("AlwaysGoToPositional", "false"), ("MoveToFixedSpot", "false"), ("UptimeRange", "Any"),
 	];
 
-	private static bool _created, _refused, _leftoverChecked;
+	private static readonly BossModPreset _preset = new(PresetName, PresetJson, "death counter move");
 	private static uint _status;
 	private static string _statusName = string.Empty;
 	private static float _left;
@@ -51,6 +49,8 @@ internal static class DeathCounterMove
 	private static string? _modeLentFrom;
 	// A1530: BossMod named its effective mode, so "Full" stands as its override; whether another plugin had set one before.
 	private static bool _modeByOverride, _modeOverriddenBefore;
+	// Without presets: the counter's values stand on the player's own running AI.
+	private static bool _aiLent;
 
 	// A1396: BossMod reads its goal zones only while the player is not casting, and computes the way beside the game thread:
 	// one frame asks, one computes, one takes the answer. RSR's updates come at most once a frame, so counting them never
@@ -82,6 +82,11 @@ internal static class DeathCounterMove
 	/// <summary>RSR's own preset walks the player now; the positional move gives way while it does.</summary>
 	internal static bool Active { get; private set; }
 
+	/// <summary>
+	/// Per frame: follows the death counter on the player, judges the last one, and starts, pauses or ends BossMod's
+	/// walk to the cure. It runs only with MoveToEndDeathCounter on, RSR active and in combat, and not for a status
+	/// switched off in this area.
+	/// </summary>
 	internal static void Update()
 	{
 		if (BossModIpc.HasPresets)
@@ -89,15 +94,7 @@ internal static class DeathCounterMove
 			_ = BossModMove.AiWalks();
 		}
 
-		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
-		{
-			_leftoverChecked = true;
-			if (!Active && BossModIpc.HasPresets && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-			{
-				BossModMove.Clear(PresetName, "death counter move");
-				DefenseTrace.Line($"death counter move: {PresetName} was still active from an earlier session - switched off");
-			}
-		}
+		_preset.SwitchOffLeftover(Active);
 
 		var player = Player.Object;
 		CountCastFree(player);
@@ -154,12 +151,12 @@ internal static class DeathCounterMove
 			return;
 		}
 
-		// With the mode lent, the AI walks him: RSR's preset gives way to it and to the player's, the mode stays.
+		// With the mode or the values lent, the AI walks him: RSR's preset gives way to it and to the player's, they stay.
 		var aiWalks = BossModMove.AiWalks();
-		var lent = (BossModIpc.HasPresets || aiWalks) && LendFullMovement(status, left);
+		var lent = BossModIpc.HasPresets ? LendFullMovement(status, left) : aiWalks && !BossModMove.MovementPaused && LendToAi(status, left);
 		why = aiWalks ? "BossMod's AI walks you in this fight"
 			: BossModMove.MovementPaused ? "BossMod's movement is paused"
-			: _refused ? "BossMod refused the preset"
+			: _preset.Refused ? BossModPreset.RefusedReason
 			: BossModMove.ForeignPreset() is { } other ? $"your BossMod preset {other} is active"
 			: string.Empty;
 		if (why.Length > 0)
@@ -208,6 +205,10 @@ internal static class DeathCounterMove
 		return _standsForGaze = stands;
 	}
 
+	/// <summary>
+	/// Counts the frames since the player last cast, up to the number BossMod needs to answer. When BossMod's way
+	/// appears only just after a cast has begun, that number grows by one, as long as the wait stays under a GCD.
+	/// </summary>
 	private static void CountCastFree(IBattleChara? player)
 	{
 		if (player is not { IsCasting: true })
@@ -230,6 +231,10 @@ internal static class DeathCounterMove
 		}
 	}
 
+	/// <summary>
+	/// Ends the move and forgets the pending verdict and the statuses that failed or were switched off, so each is
+	/// tried again in the new area.
+	/// </summary>
 	internal static void AreaChanged()
 	{
 		Stop("area changed");
@@ -279,6 +284,10 @@ internal static class DeathCounterMove
 		}
 	}
 
+	/// <summary>
+	/// Notes that a counter ran out while BossMod walked the player; the second failure of the same status switches the
+	/// move off for it until the area changes.
+	/// </summary>
 	private static void Failed(uint status, string name, float walked)
 	{
 		var second = !_failedOnce.Add(status);
@@ -291,6 +300,10 @@ internal static class DeathCounterMove
 			+ (second ? " - off for it in this area, the second time" : string.Empty));
 	}
 
+	/// <summary>
+	/// Starts the walk to the cure with RSR's own BossMod preset, created on first use, or with BossMod's AI where it
+	/// has no presets. Does nothing while it runs or after BossMod refused it for this status.
+	/// </summary>
 	private static void Open(uint status, float left)
 	{
 		if (Active)
@@ -298,22 +311,10 @@ internal static class DeathCounterMove
 			return;
 		}
 
-		if (BossModIpc.HasPresets && !_created)
+		if (!_preset.Ready(out var why))
 		{
-			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
-			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
-			{
-				TraceWhyNot("BossMod has no preset interface");
-				return;
-			}
-
-			_created = true;
-			_refused = !created;
-			if (_refused)
-			{
-				DefenseTrace.Line($"death counter move: BossMod refused the preset {PresetName} - its module or option has another name now");
-				return;
-			}
+			TraceWhyNot(why);
+			return;
 		}
 
 		if (status == _notTakenFor)
@@ -322,7 +323,7 @@ internal static class DeathCounterMove
 		}
 
 		if (!(BossModIpc.HasPresets ? BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) == true
-			: BossModMove.TakeAi(PresetName, [("MovementMode", "Full")], _moduleAlone)))
+			: BossModMove.TakeAi(PresetName, _fullMovement, _moduleAlone)))
 		{
 			_notTakenFor = status;
 			TraceWhyNot("BossMod did not take the preset");
@@ -330,6 +331,8 @@ internal static class DeathCounterMove
 		}
 
 		Active = true;
+		// The player switched his own AI off meanwhile: RSR's hold carries the values from now on.
+		_aiLent = false;
 		_castFree = 0;
 		Begin(status, left);
 		DefenseTrace.Line($"death counter move: {_statusName} runs, {left:F1} s left - BossMod walks you");
@@ -345,6 +348,25 @@ internal static class DeathCounterMove
 			(_castFree, _wayLeft) = (0, 0f);
 			_tracedWhyNot = null;
 		}
+	}
+
+	// The player's own AI walks: it gets the counter's values until the counter ends. Asked once per counter.
+	private static bool LendToAi(uint status, float left)
+	{
+		if (_aiLent || _modeAskedFor == status)
+		{
+			return _aiLent;
+		}
+
+		_modeAskedFor = status;
+		_aiLent = BossModMove.LendToAi(PresetName, _fullMovement, _moduleAlone);
+		if (_aiLent)
+		{
+			Begin(status, left);
+			DefenseTrace.Line($"death counter move: {_statusName} runs, {left:F1} s left - BossMod's AI walks you by the fight's module alone");
+		}
+
+		return _aiLent;
 	}
 
 	// Concept 03, the section on BossMod's AI in "Positional only" mode (A1003): in that mode BossMod's AI only walks to positionals, and while it
@@ -416,6 +438,10 @@ internal static class DeathCounterMove
 		return true;
 	}
 
+	/// <summary>
+	/// Notes that BossMod's AI movement mode was changed from positional only to full for this counter, starts acting
+	/// for it and traces it. The mode itself is set by the caller.
+	/// </summary>
 	private static void ModeLent(uint status, float left)
 	{
 		_modeLentFrom = ModePositional;
@@ -449,16 +475,19 @@ internal static class DeathCounterMove
 		}
 	}
 
-	// An override another plugin removed or changed meanwhile is no longer RSR's. Since the renamed interface each plugin
-	// holds its own: with RSR's gone, the other one counts again without RSR setting it anew (A1593).
+	// An override another plugin removed or changed meanwhile is no longer RSR's.
 	private static bool OverrideGivenBack(string original)
 		=> BMRInfo_IPCSubscriber.AiIsMovementModeOverridden?.Invoke() == true
 			&& BMRInfo_IPCSubscriber.AiGetMovementMode?.Invoke() == ModeFull
-			&& (_modeOverriddenBefore && BossModIpc.HasPresets
+			&& (_modeOverriddenBefore
 				? BMRInfo_IPCSubscriber.AiSetMovementModeOverride?.Invoke(original)
 				: BMRInfo_IPCSubscriber.AiClearMovementModeOverride?.Invoke()) == true;
 
 	// An explicit set, unsaved, touches this one field only.
+	/// <summary>
+	/// Sets BossMod's AI movement mode back to original, unsaved and this one field only, and returns true; returns
+	/// false and changes nothing when the mode no longer stands on RSR's "Full" or cannot be read.
+	/// </summary>
 	private static bool SettingGivenBack(string original)
 	{
 		if (BMRInfo_IPCSubscriber.Configuration is not { } configuration || configuration([ModeNode, ModeField], false) is not [ModeFull])
@@ -470,6 +499,10 @@ internal static class DeathCounterMove
 		return true;
 	}
 
+	/// <summary>
+	/// Takes RSR's walk away from BossMod if it is active; the counter stays followed and a lent AI movement mode
+	/// stays.
+	/// </summary>
 	private static void ClosePreset()
 	{
 		if (!Active)
@@ -481,6 +514,10 @@ internal static class DeathCounterMove
 		BossModMove.Clear(PresetName, "death counter move");
 	}
 
+	/// <summary>
+	/// Ends everything RSR does for the current counter: closes the preset, gives back the AI movement mode or the
+	/// values lent to the player's AI, and traces the reason. Does nothing when RSR acts for none.
+	/// </summary>
 	private static void Stop(string why)
 	{
 		if (!Acting)
@@ -490,11 +527,19 @@ internal static class DeathCounterMove
 
 		ClosePreset();
 		GiveModeBack();
+		if (_aiLent)
+		{
+			_aiLent = false;
+			BossModMove.GiveAiBack();
+		}
+
 		_status = 0;
+		_modeAskedFor = 0;
 		_standsForGaze = false;
 		DefenseTrace.Line($"death counter move: off for {_statusName} - {why}");
 	}
 
+	/// <summary>Traces why the move does not run, once until the reason changes.</summary>
 	private static void TraceWhyNot(string why)
 	{
 		if (_tracedWhyNot != why)

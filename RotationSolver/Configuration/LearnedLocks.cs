@@ -124,7 +124,11 @@ internal sealed class SleepLockMarks
 /// </summary>
 internal static class SleepLockRules
 {
-	/// <summary>Whether an enemy kind is locked as resistant.</summary>
+	/// <summary>
+	/// Returns how the lock of an enemy kind as resistant to sleep stands: None when nothing was learned or it was
+	/// refuted since, Holds when it was seen or tried in the running game version or the version is unreadable, else
+	/// TakenOver, which still allows one try.
+	/// </summary>
 	/// <param name="resistant">The learned resistances per kind.</param>
 	/// <param name="marks">The lock marks.</param>
 	/// <param name="kind">The kind.</param>
@@ -230,7 +234,11 @@ internal static class SleepLockRules
 		return diminishing.TryGetValue(kind, out var limit) ? (limit, false) : null;
 	}
 
-	/// <summary>Whether an enemy action is locked as one a sleep does not stop.</summary>
+	/// <summary>
+	/// Returns how the lock of an enemy action as one a sleep does not stop stands: None when the stored outcomes do
+	/// not say so, Holds when it was seen or tried in the running game version or the version is unreadable, else
+	/// TakenOver, which still allows one try.
+	/// </summary>
 	/// <param name="unstoppable">The stored outcomes say a sleep cannot stop it.</param>
 	/// <param name="marks">The lock marks.</param>
 	/// <param name="action">The action.</param>
@@ -333,6 +341,7 @@ internal static class SleepLockRules
 		return keys.Count > 0;
 	}
 
+	/// <summary>Returns the mark stored for the id, adding an empty one to the dictionary when there is none.</summary>
 	private static SleepLockMark MarkOf(Dictionary<uint, SleepLockMark> marks, uint id)
 	{
 		if (!marks.TryGetValue(id, out var mark))
@@ -359,10 +368,15 @@ internal sealed class Sighting
 	/// <summary>Landings in that version that showed the property.</summary>
 	public int With { get; set; }
 
-	/// <summary>Landings in that version that reached where the property would show, and did not show it.</summary>
+	/// <summary>
+	/// Landings since the last version that showed the property that reached where it would show, and did not show it.
+	/// </summary>
 	public int Without { get; set; }
 
-	/// <summary>Landings with the property in earlier versions; one for an action learned before it was counted.</summary>
+	/// <summary>
+	/// Landings with the property in the latest earlier version that showed it; one for an action learned before it was
+	/// counted.
+	/// </summary>
 	public int Before { get; set; }
 
 	/// <summary>The running version refuted it: the list no longer acts on the action until it shows the property again.</summary>
@@ -370,9 +384,9 @@ internal sealed class Sighting
 }
 
 /// <summary>
-/// When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after the running
-/// version saw it land without its property at least twice, more often than it was seen with the property before, and
-/// never with it. What counts as a landing without the property is the caller's: it must have reached where the property
+/// When a learned enemy action is refuted (concept 13, rule 6, "Pyretisch-Wirken", and "Stufe 7"): only after it landed
+/// without its property at least twice since the last version that showed it, more often than it was seen with the
+/// property in that version, and in the running one never with it. What counts as a landing without the property is the caller's: it must have reached where the property
 /// would show. Pure, as <see cref="SleepLockRules"/>.
 /// </summary>
 internal static class SightingRules
@@ -383,7 +397,10 @@ internal static class SightingRules
 	/// </summary>
 	internal const int RefuteLandings = 2;
 
-	/// <summary>Whether the running version refuted the action.</summary>
+	/// <summary>
+	/// True while a refutation of the action stands, set in the running game version or in an earlier one: a new
+	/// version does not lift it, only a landing that shows the property again does.
+	/// </summary>
 	internal static bool IsRefuted(Dictionary<uint, Sighting> sightings, uint action)
 	{
 		return sightings.TryGetValue(action, out var sighting) && sighting.Refuted;
@@ -437,7 +454,9 @@ internal static class SightingRules
 		return false;
 	}
 
-	// The sighting of the running version: the counts of an earlier one move to Before.
+	// The sighting of the running version. An earlier one that showed the property is what the landings without are counted
+	// against from then on, and its own landings without belong to the unchanged action; those of one that never showed it
+	// go on counting - with one or two landings between two hotfixes nothing would be refuted otherwise.
 	private static Sighting Running(Dictionary<uint, Sighting> sightings, uint action, bool learned, string game)
 	{
 		if (!sightings.TryGetValue(action, out var sighting))
@@ -447,9 +466,13 @@ internal static class SightingRules
 		}
 		else if (sighting.Game != game)
 		{
-			sighting.Before += sighting.With;
+			if (sighting.With > 0)
+			{
+				sighting.Before = sighting.With;
+				sighting.Without = 0;
+			}
+
 			sighting.With = 0;
-			sighting.Without = 0;
 			sighting.Game = game;
 		}
 

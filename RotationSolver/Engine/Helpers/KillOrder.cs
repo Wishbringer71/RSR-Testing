@@ -86,6 +86,11 @@ internal static class KillOrder
 	/// </summary>
 	internal static float OwnSpeed => DataCenter.BMRPlayerSpeed > 0f ? DataCenter.BMRPlayerSpeed : _measuredSpeed;
 
+	/// <summary>
+	/// Called once per frame to measure the player's horizontal running speed (yalms per second): sums path and time
+	/// while he moves and, when he stops, stores the average if the movement lasted at least a GCD. Without a player it
+	/// only resets the running sums.
+	/// </summary>
 	private static void MeasureOwnSpeed()
 	{
 		var now = DateTime.UtcNow;
@@ -442,6 +447,11 @@ internal static class KillOrder
 
 	// Rule 3, only at a time (A675): the final hourglass is no target, and no area catches it, while a press now could break
 	// it on a beat that points Death at the player; otherwise it comes first.
+	/// <summary>
+	/// Holds the final hourglass back from targeting and areas while a press now could break it on a beat that points
+	/// Death at the player and a safe press still fits before its cast ends; otherwise puts it first. Holds nothing at
+	/// full HP, with gear against Doom, or while the needle is missing or not yet seen to turn.
+	/// </summary>
 	private static void HoldAgainstTheNeedle(List<IBattleChara> all)
 	{
 		IBattleChara? hourglass = null;
@@ -551,6 +561,7 @@ internal static class KillOrder
 		return needle;
 	}
 
+	/// <summary>Rounds a rotation in radians to the nearest quarter turn and returns it as 0 to 3.</summary>
 	private static int QuarterOf(float rotation)
 	{
 		var quarter = (int)Math.Round(rotation / (Math.Tau / Quarters));
@@ -614,6 +625,10 @@ internal static class KillOrder
 
 	// Whether the needle at this heading points into the player's half: no cone narrower than 180 degrees reaches him from
 	// the side or behind, and the sheet gives Death no angle (concept 21, K12).
+	/// <summary>
+	/// True while the player stands within reach of the needle and the needle at this heading points into his half: no
+	/// cone narrower than 180 degrees reaches him from the side or behind, and the sheet gives Death no angle.
+	/// </summary>
 	private static bool Faces(int quarter, Vector3 needle, Vector3 player, float reach)
 	{
 		var dx = player.X - needle.X;
@@ -630,10 +645,18 @@ internal static class KillOrder
 	// Gear that makes the player immune to Death's Doom: the hourglass then falls as soon as it can.
 	private static bool DoomResisted()
 	{
-		_doomName ??= Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English)?.GetRowOrDefault(DeathDoom)?.Name.ToString() ?? string.Empty;
-		return _doomName.Length > 0 && BeastmasterRotation.WornResists(_doomName);
+		if (_doomName == null && EnglishSheet.TryRow<Lumina.Excel.Sheets.Status>(DeathDoom, out var doom))
+		{
+			_doomName = doom?.Name.ToString() ?? string.Empty;
+		}
+
+		return _doomName is { Length: > 0 } && BeastmasterRotation.WornResists(_doomName);
 	}
 
+	/// <summary>
+	/// Puts every living enemy with the given name id on the held list with this reason and, with noArea set, also on
+	/// the list no area attack may hit.
+	/// </summary>
 	private static void Hold(List<IBattleChara> all, uint nameId, bool noArea, string reason)
 	{
 		foreach (var battleChara in all)
@@ -657,6 +680,10 @@ internal static class KillOrder
 		}
 	}
 
+	/// <summary>
+	/// Forbids area attacks on the enemy while its HP are no more than the largest hit the player has landed in this
+	/// area; does nothing for a dead or healthier enemy. Traces it once per enemy and area.
+	/// </summary>
 	private static void HoldAreaUnderOwnHit(IBattleChara battleChara)
 	{
 		var largest = CrucibleBoard.LargestOwnHit;
@@ -672,6 +699,10 @@ internal static class KillOrder
 		}
 	}
 
+	/// <summary>
+	/// Marks one enemy as held (no target) with the reason, and with noArea set also as one no area attack may hit; a
+	/// later reason overwrites the earlier one.
+	/// </summary>
 	private static void Add(IBattleChara battleChara, bool noArea, string reason)
 	{
 		_ = _held.Add(battleChara.GameObjectId);
@@ -683,6 +714,7 @@ internal static class KillOrder
 		_reasons[battleChara.GameObjectId] = reason;
 	}
 
+	/// <summary>True when an enemy with this name id is in this update's list of living ones.</summary>
 	private static bool AnyLiving(uint nameId)
 	{
 		foreach (var battleChara in _living)
@@ -696,6 +728,10 @@ internal static class KillOrder
 		return false;
 	}
 
+	/// <summary>
+	/// Returns the display name of a living enemy with this name id, or the id as text when none is in this update's
+	/// list.
+	/// </summary>
 	private static string NameOf(uint nameId)
 	{
 		foreach (var battleChara in _living)

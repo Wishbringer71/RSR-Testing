@@ -51,49 +51,47 @@ public static partial class StatusHelper
 	/// Which attacks this status turns back on whoever makes them, by its own text in the English status sheet: spikes,
 	/// counters and reflections (concept 03, "Gegner mit Stacheln", A571, A588). "physical" in the text narrows it to
 	/// physical attacks, "magic" or "-aspected" to magic ones, "ranged" to attacks from range; otherwise every attack. None
-	/// for any other status, and when the sheet cannot be read.
+	/// for any other status, and when the sheet cannot be read. A status that turns back only what comes from the sides and
+	/// rear (<see cref="CountersFromBehindOnly"/>) counts here as if it turned back every side.
 	/// </summary>
 	internal static AttackKinds CounteredAttacks(uint statusId)
 	{
-		return _counteredAttacks.GetOrAdd(statusId, static key =>
+		return TextAnswer(_counteredAttacks, statusId, static text =>
 		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return AttackKinds.None;
-				}
-
-				var text = row.Description.ToString();
-				if (!HitsAttackers.IsMatch(text) && !(Reflects.IsMatch(text) && ReflectsAttacks.IsMatch(text)))
-				{
-					return AttackKinds.None;
-				}
-
-				var kinds = AttackKinds.None;
-				if (text.Contains("physical", StringComparison.OrdinalIgnoreCase))
-				{
-					kinds |= AttackKinds.Physical;
-				}
-
-				if (text.Contains("magic", StringComparison.OrdinalIgnoreCase) || text.Contains("-aspected", StringComparison.OrdinalIgnoreCase))
-				{
-					kinds |= AttackKinds.Magic;
-				}
-
-				if (text.Contains("ranged", StringComparison.OrdinalIgnoreCase))
-				{
-					kinds |= AttackKinds.Ranged;
-				}
-
-				return kinds == AttackKinds.None ? AttackKinds.Any : kinds;
-			}
-			catch (Exception)
+			if (!HitsAttackers.IsMatch(text) && !(Reflects.IsMatch(text) && ReflectsAttacks.IsMatch(text)))
 			{
 				return AttackKinds.None;
 			}
+
+			var kinds = AttackKinds.None;
+			if (text.Contains("physical", StringComparison.OrdinalIgnoreCase))
+			{
+				kinds |= AttackKinds.Physical;
+			}
+
+			if (text.Contains("magic", StringComparison.OrdinalIgnoreCase) || text.Contains("-aspected", StringComparison.OrdinalIgnoreCase))
+			{
+				kinds |= AttackKinds.Magic;
+			}
+
+			if (text.Contains("ranged", StringComparison.OrdinalIgnoreCase))
+			{
+				kinds |= AttackKinds.Ranged;
+			}
+
+			return kinds == AttackKinds.None ? AttackKinds.Any : kinds;
 		});
+	}
+
+	/// <summary>
+	/// Whether the status turns attacks back only from the sides and rear of its bearer, by its own text in the English status
+	/// sheet: "Attacks from the sides and rear are turned back on the attacker." (Strong of Shield 2538, Stronger Together
+	/// 2539). Concept 03, "Gegner mit Stacheln" (A1746). A sheet that cannot be read answers no.
+	/// </summary>
+	internal static bool CountersFromBehindOnly(uint statusId)
+	{
+		return TextAnswer(_countersFromBehindOnly, statusId, static text =>
+			text.Contains("from the sides and rear are turned back", StringComparison.OrdinalIgnoreCase));
 	}
 
 	/// <summary>
@@ -115,19 +113,8 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static bool DiesToAnyHit(uint statusId)
 	{
-		return _diesToAnyHit.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				return sheet != null && sheet.TryGetRow(key, out var row)
-					&& row.Description.ToString().Contains("Taking damage results in instant death", StringComparison.OrdinalIgnoreCase);
-			}
-			catch (Exception)
-			{
-				return false;
-			}
-		});
+		return TextAnswer(_diesToAnyHit, statusId, static text =>
+			text.Contains("Taking damage results in instant death", StringComparison.OrdinalIgnoreCase));
 	}
 
 	/// <summary>
@@ -140,27 +127,11 @@ public static partial class StatusHelper
 	/// </summary>
 	internal static AttackKinds NullifiedAttacks(uint statusId)
 	{
-		return _nullifiedAttacks.GetOrAdd(statusId, static key =>
-		{
-			try
-			{
-				var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-				if (sheet == null || !sheet.TryGetRow(key, out var row))
-				{
-					return AttackKinds.None;
-				}
-
-				var text = row.Description.ToString();
-				return text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
-					: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
-					: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic
-					: AttackKinds.None;
-			}
-			catch (Exception)
-			{
-				return AttackKinds.None;
-			}
-		});
+		return TextAnswer(_nullifiedAttacks, statusId, static text =>
+			text.Contains("Impervious to most physical attacks", StringComparison.Ordinal) ? AttackKinds.Physical
+				: text.Contains("Impervious to most attacks", StringComparison.Ordinal) ? AttackKinds.Any
+				: text.Contains("Reflecting magic", StringComparison.Ordinal) ? AttackKinds.Magic
+				: AttackKinds.None);
 	}
 
 	/// <summary>A1221: whether this status nullifies a physical hit on its bearer.</summary>
@@ -182,6 +153,8 @@ public static partial class StatusHelper
 
 	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _diesToAnyHit = new();
 
+	private static readonly System.Collections.Concurrent.ConcurrentDictionary<uint, bool> _countersFromBehindOnly = new();
+
 	// Concept 03, "Gegner mit Stacheln" (A571, A588), the English status texts (xivapi, 05.11.2026): spikes "dealing fire
 	// damage to attackers", "dealing ice damage to and slowing down attackers", "deal ice damage to the attacking opponent"
 	// (Ice Spikes 1307, 1720, on physical damage only); counters "Countering any physical attacks",
@@ -189,7 +162,7 @@ public static partial class StatusHelper
 	// reflections "All physical attacks are reflected back at the dealer", "Reflecting magic back on its caster",
 	// "Magic attacks are being absorbed and reflected". "Certain death when counter reaches zero" (Doom) is none of them.
 	private static readonly System.Text.RegularExpressions.Regex HitsAttackers = new(
-		@"damage to (?:and [^.]*?)?attackers|damage to the attacking opponent|\bcountering\b|\bcounter damage\b|damage back to its source",
+		@"damage to (?:and [^.]*?)?attackers|damage to the attacking opponent|\bcountering\b|\bcounter damage\b|damage back to its source|turned back on the attacker",
 		System.Text.RegularExpressions.RegexOptions.IgnoreCase | System.Text.RegularExpressions.RegexOptions.CultureInvariant);
 
 	private static readonly System.Text.RegularExpressions.Regex Reflects = new(@"\breflect",
@@ -286,5 +259,28 @@ public static partial class StatusHelper
 		}
 
 		return known.Contains(name);
+	}
+
+	/// <summary>
+	/// Leaves of the weaknesses recorded for this kind of enemy those it carries now: called when it has just shown one that
+	/// was not recorded. An enemy can carry two at once; one that is merely missing otherwise stays recorded, since they
+	/// can run out one after the other (concept 13, "Stufe 7").
+	/// </summary>
+	internal static void KeepShownWeaknesses(IBattleChara enemy)
+	{
+		var records = DataCenter.IsInNorthHorn ? OtherConfiguration.NorthHornWeaknessRecords
+			: DataCenter.IsInSouthHorn ? OtherConfiguration.SouthHornWeaknessRecords : null;
+		if (records == null || !records.TryGetValue(enemy.NameId, out var known))
+		{
+			return;
+		}
+
+		foreach (var weakness in OccultWeaknessStatuses)
+		{
+			if (!enemy.HasStatus(false, weakness))
+			{
+				_ = known.Remove(weakness.ToString());
+			}
+		}
 	}
 }

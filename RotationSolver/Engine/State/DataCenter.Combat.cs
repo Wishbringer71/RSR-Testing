@@ -449,7 +449,7 @@ internal static partial class DataCenter
 		HitSeries.CutShort();
 		OwnHitWatch.EndFight();
 		Watcher.ClearLandings();
-		NoteOwnMarkerHit();
+		ClearMarkers();
 		ActionPenaltyWatch.Clear();
 		_partyHpStatsCacheTick = long.MinValue;
 		_refinedHpCache.Clear();
@@ -496,6 +496,7 @@ internal static partial class DataCenter
 	{
 		ResetCombatRecords();
 		AllHostileTargets.Clear();
+		LivingEnemies.Clear();
 		AllHostileTargetIds.Clear();
 		AllianceMembers.Clear();
 		PartyMembers.Clear();
@@ -611,7 +612,7 @@ internal static partial class DataCenter
 	/// </summary>
 	/// <remarks>
 	/// The sheet's rows, read 27.09.2026 through v2.xivapi.com: 1 slashing, 2 piercing, 3 blunt, 4 shot,
-	/// 5 magic, 6 breath, 7 sound, 8 limit break. This used to test row 7 as physical, which is sound.
+	/// 5 magic, 6 breath, 7 sound, 8 limit break. Row 7 is sound, not physical.
 	/// </remarks>
 	public static bool IsPhysicalDamageIncoming()
 	{
@@ -620,7 +621,7 @@ internal static partial class DataCenter
 
 	private static bool AnyHostileCasting(Func<Action, bool> check)
 	{
-		return AnyHostile(h => h != null && h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action));
+		return AnyCasting(h => h.CastActionId != 0 && TryGetCastAction(h, out var action) && check(action));
 	}
 
 	/// <summary>
@@ -710,8 +711,9 @@ internal static partial class DataCenter
 
 	/// <summary>
 	/// True while an attack of Lakshmi that Vril is for resolves within 3 seconds, or Alluring Embrace is to come. In the Extreme
-	/// version a charge returns rarely, so Stotram, The Pall of Light and The Pull of Light count only while she has Chanchala and
-	/// they reach the player; without it Vril only turns them into a heal (concept 03, A1486).
+	/// version a charge returns rarely, so Stotram, The Pall of Light, The Pull of Light, Blissful Spear and - for a healer, as it
+	/// marks both - Hand of Beauty count only while she has Chanchala and they reach the player; without it Vril only turns
+	/// them into a heal (concept 03, A1486, A1729).
 	/// </summary>
 	public static bool IsLakshmiCastingSpecialIndicator()
 	{
@@ -728,7 +730,9 @@ internal static partial class DataCenter
 		return EmanationEX && AnyHostile(static h => IsCastResolving(h, 3f, "Lakshmi", 8521, 8522, 8523)
 			|| (h != null && h.HasStatus(false, StatusID.Chanchala_1410) && (IsCastResolving(h, 3f, "Lakshmi", 8519)
 				|| (IsCastResolving(h, 3f, "Lakshmi", 8540, 8541) && CastReachesPlayer(h))
-				|| (IsCastResolving(h, 3f, "Lakshmi", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId))));
+				|| (IsCastResolving(h, 3f, "Lakshmi", 8542, 8543) && h.CastTargetObjectId == Player.Object?.GameObjectId)
+				|| (Role == JobRole.Healer && IsCastResolving(h, 3f, "Lakshmi", 8525)))))
+			|| (EmanationEX && IsBlissfulSpearUnderChanchala());
 	}
 
 	private static bool IsCastResolving(IBattleChara? hostile, float seconds, string source, params ReadOnlySpan<uint> castIds)
@@ -825,13 +829,14 @@ internal static partial class DataCenter
 
 	private static readonly FrameCached<bool> _isHostileCastingAoe = new(() => InCombat && (IsCastingAreaVfx() || IsAnyHostileCastingArea()));
 	private static readonly FrameCached<bool> _isHostileCastingToTank = new(() => InCombat && (IsCastingTankVfx() || IsAnyHostileCastingTank()));
-	private static readonly FrameCached<bool> _isHostileCastingStop = new(() => InCombat && Service.Config.CastingStop && AnyHostile(IsHostileStop));
+	private static readonly FrameCached<bool> _isHostileCastingStop = new(() => InCombat && Service.Config.CastingStop && AnyCasting(IsHostileStop));
 	private static readonly FrameCached<bool> _areHostilesCastingKnockback = new(IsAnyHostileCastingKnockback);
 
-	// Over the targetable enemies; a reader that must see the untargetable helpers too walks AreaCasters (A277, A303).
+	// Over the living enemies, one no attack may hit for a phase included (A1846); a reader that must see the untargetable helpers
+	// too walks AreaCasters (A277, A303).
 	private static bool AnyHostile(Func<IBattleChara, bool> predicate)
 	{
-		var targets = AllHostileTargets;
+		var targets = LivingEnemies;
 		for (var i = 0; i < targets.Count; i++)
 		{
 			var h = targets[i];

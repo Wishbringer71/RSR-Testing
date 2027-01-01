@@ -155,7 +155,7 @@ internal static class HotCarry
 				continue;
 			}
 
-			var ratio = member.IsDead ? 0f : member.GetHealthRatio();
+			var ratio = member.IsDead ? 0f : member.GetActualHealthRatio();
 			if (!_off && (member.IsDead || (member.IsInCriticalClass() && ratio < leftAt)))
 			{
 				_off = true;
@@ -209,6 +209,9 @@ internal static class HotCarry
 		}
 	}
 
+	/// <summary>
+	/// True when a hit on this member was recorded within the last 3 s tick of heals and damage over time.
+	/// </summary>
 	private static bool HitWithinTick(ulong id)
 	{
 		lock (_hitGate)
@@ -218,6 +221,10 @@ internal static class HotCarry
 	}
 
 	// Whether his HP now is below a level he had within the last tick.
+	/// <summary>
+	/// True while his HP now is below a level he had within the last tick; true as well for a member without a recorded
+	/// course, so an unknown one counts as fallen.
+	/// </summary>
 	private static bool FellWithinTick(ulong id, uint hp)
 	{
 		if (!_course.TryGetValue(id, out var course))
@@ -236,6 +243,10 @@ internal static class HotCarry
 		return false;
 	}
 
+	/// <summary>
+	/// Records the member's HP whenever it changes and keeps the changes of the last 3 s tick plus the level that tick
+	/// began with. Time in milliseconds.
+	/// </summary>
 	private static void Follow(IBattleChara member, long now)
 	{
 		if (!_course.TryGetValue(member.GameObjectId, out var course))
@@ -273,7 +284,7 @@ internal static class HotCarry
 	/// </summary>
 	internal static void NoteLeftAlone(IBattleChara member)
 	{
-		var ratio = member.GetHealthRatio();
+		var ratio = member.GetActualHealthRatio();
 		_watched[member.GameObjectId] = ratio;
 		if (_now.Add(member.GameObjectId) && !_before.Contains(member.GameObjectId))
 		{

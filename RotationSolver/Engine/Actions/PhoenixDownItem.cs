@@ -3,6 +3,10 @@ using Lumina.Excel.Sheets;
 
 namespace RotationSolver.Engine.Actions;
 
+/// <summary>
+/// The Phoenix Down as an item that raises the picked dead member. Goes with the setting on, optionally only while no
+/// raiser lives, when the game accepts the body and nothing is expected to break the feather's cast.
+/// </summary>
 internal sealed class PhoenixDownItem : BaseItem
 {
 	// The feather's cast from the Item sheet: 8 s (CastTimeSeconds of item 4570, read 26.10.2026). Since patch 7.3 it can be
@@ -11,6 +15,10 @@ internal sealed class PhoenixDownItem : BaseItem
 
 	private string _lastWait = string.Empty;
 
+	/// <summary>
+	/// Reads the feather's cast time in seconds and sets its check: a dead member the game accepts it on, and a cast
+	/// that can run to its end.
+	/// </summary>
 	public PhoenixDownItem(Item item) : base(item)
 	{
 		_castTime = item.CastTimeSeconds;
@@ -39,7 +47,7 @@ internal sealed class PhoenixDownItem : BaseItem
 		get
 		{
 			var ttk = ECommons.GameHelpers.Player.Object?.GetCorrectedTTK() ?? float.NaN;
-			return float.IsNaN(ttk) || ttk <= 0f || ttk > _castTime;
+			return float.IsNaN(ttk) || ttk > _castTime;
 		}
 	}
 
@@ -80,8 +88,8 @@ internal sealed class PhoenixDownItem : BaseItem
 	/// <summary>
 	/// Would the game let this feather go out on this corpse, right now?
 	///
-	/// This used to ask <see cref="ObjectHelper.CanBeRaised"/>, which runs CanUseActionOnTarget
-	/// against the Raise spell. That is the wrong question for an item, and it is wrongest for the
+	/// Not <see cref="ObjectHelper.CanBeRaised"/>, which runs CanUseActionOnTarget against the Raise
+	/// spell. That is the wrong question for an item, and it is wrongest for the
 	/// only people a feather is for: a tank or a damage job has no Raise. The client's action status
 	/// answers for level and learning - BadStatus carries 573, "Not learned or not high enough
 	/// level", for exactly that reason - so a check phrased as a spell can fail on the carrier
@@ -118,5 +126,13 @@ internal sealed class PhoenixDownItem : BaseItem
 		return manager->GetActionStatus(ActionType.Item, hq ? ID + 1000000 : ID, target.GameObjectId) == 0;
 	}
 
-	protected override bool CanUseThis => Service.Config.UsePhoenixDown && ((Service.Config.UsePhoenixDownHealerLogic && !DataCenter.AnyLivingRaiser(excludeSelf: false)) || !Service.Config.UsePhoenixDownHealerLogic) && DataCenter.DeathTarget != null;
+	/// <summary>
+	/// True when the Phoenix Down setting is on and a dead member is picked; with the option for no living raiser on,
+	/// only while nobody alive, the player included, could raise.
+	/// </summary>
+	protected override bool CanUseThis => Service.Config.UsePhoenixDown
+		&& (!Service.Config.UsePhoenixDownHealerLogic
+			|| (!DataCenter.AnyLivingRaiser(excludeSelf: false) && !DataCenter.PlayerRaisesByJob(ready: true)
+				&& !DataCenter.PlayerRaisesByDuty(ready: true)))
+		&& DataCenter.DeathTarget != null;
 }

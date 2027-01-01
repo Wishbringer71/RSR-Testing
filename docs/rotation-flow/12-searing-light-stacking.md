@@ -170,15 +170,27 @@ dazwischen, deckt alle sechs Umbral Impulse und danach zwei GCDs des ersten Prim
 hinter ihm, weil er im Angriffszweig zuerst gefragt wird.
 
 **Wann die Beschwörung folgen kann.** Drei Lagen, in denen die Abklingzeit bereit ist und die Beschwörung trotzdem nicht kommt:
-- *Karfunkel ist fort.* Jede große Beschwörung verlangt es („Can only be executed while Carbuncle is summoned“), und eine Primal schickt es weg („Current pet will leave the battlefield while Topaz Titan is present, and return once gone“). Es steht
-  5,6 bis 8,0 s nach der Primal wieder da, im Median 5,9 s (259 Beschwörungen in den Mitschnitten vom 02. bis 25.12.2026). „Die nächste Demi steht an“ heißt deshalb: Abklingzeit bis zum nächsten GCD bereit, Karfunkel da, und das Spiel lehnt die Beschwörung nicht ab (`CarbuncleStands`).
-- *Der Kampf hat noch nicht begonnen.* RSR beschwört eine Demi erst im Kampf. Eine Primal ging davor als erster Schlag hinaus und hielt die bereite Demi 6 bis 8 s auf (viermal in diesen Mitschnitten). Steht Karfunkel und ist die Demi zum nächsten GCD bereit, eröffnet der Füller – Ruin IV mit Rand
-  des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`). In Bewegung, wo kein Füller geht, schlägt weiter die Primal zuerst zu. *Bilanz:* Die erste Demi kommt rund 5 s früher und mit ihr jede weitere; der Preis ist der stärkere erste Treffer der Primal (800 gegen 400 Potenz), deren Phase nach der Demi wiederkommt.
-- *Die Gegner fallen vorher.* Searing Light trägt wie die übrigen Gruppen-Schadensbuffs eine Restzeit-Schwelle von 10 s (Konzept 03, „Das Ende der Gruppe“) und bleibt für das nächste Rudel. Die Beschwörung geht: Ihre Abklingzeit ist halb so lang, und ihre stärksten Treffer fallen in den ersten GCDs.
+- *Karfunkel ist fort.* Jede große Beschwörung verlangt es („Can only be executed while Carbuncle is summoned“), und
+  eine Primal schickt es weg („Current pet will leave the battlefield while Topaz Titan is present, and return once
+  gone“). Es steht
+  5,6 bis 8,0 s nach der Primal wieder da, im Median 5,9 s (259 Beschwörungen in den Mitschnitten vom 02. bis
+  25.12.2026). „Die nächste Demi steht an“ heißt deshalb: Abklingzeit bis zum nächsten GCD bereit, Karfunkel da, und das
+  Spiel lehnt die Beschwörung nicht ab (`CarbuncleStands`).
+- *Der Kampf hat noch nicht begonnen.* RSR beschwört eine Demi erst im Kampf. Eine Primal ging davor als erster Schlag
+  hinaus und hielt die bereite Demi 6 bis 8 s auf (viermal in diesen Mitschnitten). Steht Karfunkel und ist die Demi zum
+  nächsten GCD bereit, eröffnet der Füller – Ruin IV mit Rand
+  des Ruins, sonst Ruin III oder Tri-disaster –, und die Demi folgt (`DemiWaitsForCombat`), auch Solar Bahamut bei ausgeschaltetem Burst (A1792): Der Schalter hält Searing Light zurück, keine Beschwörung (S10). In Bewegung, wo kein Füller
+  geht, schlägt weiter die Primal zuerst zu. *Bilanz:* Die erste Demi kommt rund 5 s früher und mit ihr jede weitere;
+  der Preis ist der stärkere erste Treffer der Primal (800 gegen 400 Potenz), deren Phase nach der Demi wiederkommt.
+- *Die Gegner fallen vorher.* Searing Light trägt wie die übrigen Gruppen-Schadensbuffs eine Restzeit-Schwelle von 10 s
+  (Konzept 03, „Das Ende der Gruppe“) und bleibt für das nächste Rudel. Die Beschwörung geht: Ihre Abklingzeit ist halb
+  so lang, und ihre stärksten Treffer fallen in den ersten GCDs.
 
-Weil der Buff erst hinter der Beschwörung fällt, läuft er in keiner dieser Lagen ins Leere. Vor ihr gezündet tat er es: Vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der Beschwörung (Mitschnitt vom 25.12.2026).
+Weil der Buff erst hinter der Beschwörung fällt, läuft er in keiner dieser Lagen ins Leere. Vor ihr gezündet tat er es:
+Vier von 21 eigenen Einsätzen lagen 4,1 bis 7,5 s vor der Beschwörung (Mitschnitt vom 25.12.2026).
 
-**„Bereit bis zum nächsten GCD" zählt in Sekunden ab jetzt** (`ActionCooldownInfo.ReadyWithin`). `WillHaveOneCharge` zählt ab dem nächsten GCD; mit dem Rest des laufenden GCDs als Spanne zählte es ihn doppelt (A1584).
+**„Bereit bis zum nächsten GCD" zählt in Sekunden ab jetzt** (`ActionCooldownInfo.ReadyWithin`). `WillHaveOneCharge`
+zählt ab dem nächsten GCD; mit dem Rest des laufenden GCDs als Spanne zählte es ihn doppelt (A1584).
 
 **Welche Demi als nächste kommt** (`NextBigSummonIsBurst`), fragen der Kampfbeginn und die aufgehobenen Necrotize; die
 Zündung braucht es nicht. Das Spiel nennt sie zweimal: in der Jobanzeige („The type of Demi is also indicated and changes upon
@@ -251,8 +263,8 @@ Phase und verfallen erst mit ihr, ihre Abklingzeit hängt an der Beschwörung. D
 - der Buff kommt so zurück, dass danach noch zwei GCDs der Demi bleiben – vier Einschiebeplätze für ihn, Enkindle und
   Astral Flow, einer als Reserve;
 - der Gegner überlebt die Rückkehr und diese zwei GCDs, und der Buff wird nicht für den nächsten Kampf aufgehoben;
-- der Buff wird nicht länger zurückgehalten, als die Demi Platz lässt (A1672). Hält RSR ihn für eine angekündigte Pause (Konzept 03, „K1,
-  erster Schritt – Grundlagen“, `DowntimeHold.HeldFor`), zählt deren Ende als Rückkehr: Der Boss verschwindet 5 s nach Solar, der Buff geht
+- der Buff wird nicht länger zurückgehalten, als die Demi Platz lässt (A1672). Hält RSR ihn für eine angekündigte Pause (Konzept 03,
+  „K1 – Pausen: Grundlagen“, `DowntimeHold.HeldFor`), zählt deren Ende als Rückkehr: Der Boss verschwindet 5 s nach Solar, der Buff geht
   erst danach, und Exodus und Sunflare fielen sonst mit der Demi aus – 2500 Potenz für 125. Steht der Buff eines anderen Beschwörers auf
   einem Mitglied, ohne dich erreicht zu haben, kommt deiner ebenso wenig; die Abschlüsse und die Tinktur gehen gleich.
 
@@ -465,9 +477,10 @@ Zündung hängt damit vom Zeitpunkt ab:
 | nach 19 s (Restzeit 1 s) | 19 s |
 | nach Ablauf | 20 s, volle Wirkung |
 
-`IsStatusProvided` (`ActionBasicInfo.cs:668`) sperrt die Zündung, solange der Status länger als
+`IsStatusProvided` (`ActionBasicInfo.cs:670`) sperrt die Zündung, solange der Status länger als
 `StatusRefreshGcdCount` GCDs steht. Für Searing Light ist das ab Werk 0: RSR zündet, wenn der laufende Buff auf null steht, und jede Zündung bringt volle
-20 s (Regel aller Gruppen-Schadensbuffs, Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen ist“). Entscheidend dafür ist `StatusFromSelf = false` in `ModifySearingLightPvE`: `PlayerHasStatus`
+20 s (Regel aller Gruppen-Schadensbuffs, Konzept 03, „Ein Gruppen-Schadensbuff wartet, bis der laufende ganz abgelaufen
+ist“). Entscheidend dafür ist `StatusFromSelf = false` in `ModifySearingLightPvE`: `PlayerHasStatus`
 (`StatusHelper.PlayerHasStatus`, Quellenfilter in `AnyStatusMatches`) filtert nur bei `isFromSelf` auf die
 eigene Quelle, hier zählt also jeder fremde Buff. **Er ist das einzige Abstimmungsmittel zwischen Clients, die einander nicht kennen**, und jede
 Erweiterung des Zündfensters ist nur deshalb ungefährlich, weil er dahinter steht: Mehr Gelegenheiten
@@ -494,10 +507,13 @@ dort steht:
   über den Server und ist von hier nicht zu verhindern.
 
 In 17 der 85 Paare traf der erste Buff den zweiten Beschwörer. Eines fiel gleichzeitig, sieben zündeten 1,2 bis 1,7 s nach dem ersten, höchstens
-0,6 s nachdem der Buff im Mitschnitt angekommen war [Schätzung: gedrückt, bevor er auf ihrem Client stand]. Fünf folgten nach 3,5 bis 4,5 s, wofür keine Ursache belegt ist; vier nach 15,2 bis 18,8 s, passend zur Freigabe kurz vor dem Ablauf. Sein eigener Beschwörer war an keinem beteiligt,
+0,6 s nachdem der Buff im Mitschnitt angekommen war [Schätzung: gedrückt, bevor er auf ihrem Client stand]. Fünf folgten
+nach 3,5 bis 4,5 s, wofür keine Ursache belegt ist; vier nach 15,2 bis 18,8 s, passend zur Freigabe kurz vor dem Ablauf.
+Sein eigener Beschwörer war an keinem beteiligt,
 und mit welchem Werkzeug die anderen spielten, zeigt kein Mitschnitt.
 
-**Der gemeldete Kampf** (Mitschnitt vom 25.12.2026, Schatzkarten zu dritt, zwei Beschwörer mit diesem Build, Stand vor der Änderung) zeigt beide Ursachen. Von sechs Einsätzen, die einem des anderen binnen 25 s
+**Der gemeldete Kampf** (Mitschnitt vom 25.12.2026, Schatzkarten zu dritt, zwei Beschwörer mit diesem Build, Stand vor
+der Änderung) zeigt beide Ursachen. Von sechs Einsätzen, die einem des anderen binnen 25 s
 folgten, fiel einer im selben Augenblick, einer nach 2,1 s – vor der Ankunft des Status –, drei nach 15,4 bis 16,3 s – im alten Vorlauf, einer davon von ihm –, einer
 nach dem Ablauf. Die fünf überschnittenen verloren zusammen rund 50 s Buff.
 
@@ -747,7 +763,8 @@ Sekunden zu zählen beantwortet eine andere Frage als „wo zahlt sich die Ladun
 Abdeckungstabellen in „Abdeckung in Sekunden, ein bis fünf Beschwörer“ sind Zwischengröße.
 
 **Die Gruppe, die tatsächlich vorkommt, ist die gemischte:** Ein Beschwörer folgt dieser Regel, die anderen sind fremde
-Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 31.12.2026), drei Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
+Spieler mit eigener Rotation. Gemessen mit `searing_light_coverage.py` (Abschnitt „V8", Lauf am 31.12.2026), drei
+Beschwörer, über alle Reihenfolgen gemittelt, wer bei gleichzeitiger Gelegenheit zuerst zündet.
 Zwischen den Demis laufen die drei Primals in der voreingestellten Reihenfolge Titan, Garuda, Ifrit; ausgewichen wird in
 den Titan-Block. „V2" ist die Regel ohne Ausweichklausel (jede große Beschwörung mit zweitem Beschwörer), „V8" die
 gebaute mit ihr; „V8 (Plugin)" bildet das Buch nach, das `SummonerRotation` führt (von Hand, „Grenzen“),
@@ -1038,8 +1055,8 @@ mit Selbsttest; wann es läuft: Konzept 24, „Kosten der CI“). Das Modell:
   Solar dem Buff davon“;
 - bildet die Phasenbuchung des Plugins von Hand nach: Ändert sich `UpdateSearingPhaseBook`, `AllSearingPhasesHeld` oder
   `BurstPhaseHeldByAnother`, gelten die Zahlen der Spalte „V8 (Plugin)" erst nach Anpassung der Modi, die das Buch
-  nachbilden (`PLUGIN_MODES`; die Spalte „plugin" der Ausgabe rechnet den Modus `plugin_narrow`, die Regel des Plugins)
-  (*Technische Schuld*, TODO, „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“).
+  nachbilden (`PLUGIN_MODES`; die Spalte „plugin" der Ausgabe rechnet den Modus `plugin_narrow`, die Regel des Plugins).
+  Die Bindung an diese Funktionen hält `check_model_mirrors.py` (Konzept 27, „Modelle, die eine Regel des Codes nachbilden“).
 
 **Der Burst-Anteil ist eine Annahme;** der Schaden außerhalb des Bursts ist als gleichmäßig modelliert, was
 er nicht ist — die Beschwörungsfenster sind selbst Spitzen (das Anderthalb- bis Zweifache eines gleich
@@ -1050,4 +1067,4 @@ nicht überschätzt.
 
 ## Offene Punkte
 
-In `TODO.md`: „Searing-Light-Abdeckungsmodell bildet die Phasenbuchung von Hand nach“.
+Keine.

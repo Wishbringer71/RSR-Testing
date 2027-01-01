@@ -32,6 +32,8 @@ public sealed unsafe partial class AnimationLockTweak
 	// The controller: what it cuts beyond the measured envelope; whether a request since the last answer went without one.
 	private float _extra;
 	private bool _missing;
+	// Whether a request in the zone has gone without an answer yet: until then the controller climbs in large steps.
+	private bool _refusedInZone;
 
 	// The zone's delays, for the rest the current cut leaves of each, and that rest's mean plus mean deviation.
 	private readonly List<float> _delays = [];
@@ -92,6 +94,10 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
+	/// <summary>
+	/// Starts the lock and delay measurements anew when the area has changed and looks for other lock tools again. What
+	/// an action kept after its lock is carried over as an estimate until the first answer.
+	/// </summary>
 	private void ResetOnZoneChange()
 	{
 		var zone = Svc.ClientState.TerritoryType;
@@ -112,7 +118,7 @@ public sealed unsafe partial class AnimationLockTweak
 		_extra = _keptByCut = 0f;
 		_delays.Clear();
 		_castSequences.Clear();
-		_missing = _heldInZone = false;
+		_missing = _refusedInZone = _heldInZone = false;
 		ScheduleOtherTools(true);
 	}
 
@@ -136,6 +142,11 @@ public sealed unsafe partial class AnimationLockTweak
 		});
 	}
 
+	/// <summary>
+	/// Looks for another tool that shortens the animation lock, XivAlexander or NoClippy with its compensation on, and
+	/// stores its name so that RSR does not shorten as well; null when there is none or RSR has taken NoClippy over.
+	/// Traces a new find.
+	/// </summary>
 	private void LookForOtherTools()
 	{
 		try
@@ -158,6 +169,9 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
+	/// <summary>
+	/// True when XivAlexander is loaded into the game's process; false also when the list of modules cannot be read.
+	/// </summary>
 	private static bool XivAlexanderLoaded()
 	{
 		try
@@ -183,7 +197,9 @@ public sealed unsafe partial class AnimationLockTweak
 
 	/// <summary>
 	/// Learns the delay of an answer to the last request and returns what may come off its lock: the zone's measured
-	/// envelope of the network round trip plus the controller's extra, both from the earlier answers.
+	/// envelope of the network round trip plus the controller's extra, both from the earlier answers. Until the zone's
+	/// first request without an answer the extra climbs in steps of the whole spread of delays, after it frame by
+	/// frame.
 	/// </summary>
 	private float Learn(float delay)
 	{
@@ -191,16 +207,22 @@ public sealed unsafe partial class AnimationLockTweak
 		var cut = 0f;
 		if (_delayCount >= 2 && _lastReqInitialAnimLock > 0f)
 		{
-			var step = MeanFrameTime;
-			var share = step / _lastReqInitialAnimLock;
+			var frame = MeanFrameTime;
+			var share = frame / _lastReqInitialAnimLock;
 			var envelope = Math.Max(0f, _delayLeast - _delayDeviation);
+			var most = Math.Max(0f, _delayMost - envelope);
+			// Until the first request without an answer, which takes the large step back, the step is all that can come off
+			// beyond the envelope: by the frame the extra grows with its square, 0.10 ms per answer at 144 FPS, and each zone
+			// begins anew (A1753).
+			var step = _refusedInZone ? frame : Math.Max(frame, most);
 			// No more than the longest delay of the zone can come off: a server that refuses nothing would let the extra grow
 			// without end, and a later refusal would need as many steps down (A753).
 			_extra = _missing ? Math.Max(0f, _extra - step * (1 - share))
-				: Math.Min(_extra + step * share, Math.Max(0f, _delayMost - envelope));
+				: Math.Min(_extra + step * share, most);
 			cut = envelope + _extra;
 		}
 
+		_refusedInZone |= _missing;
 		_missing = false;
 		var n = _delayCount;
 		_delayDeviation = n == 0 ? 0f : (_delayDeviation * n + Math.Abs(delay - _delayMean)) / (n + 1);
@@ -367,6 +389,10 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
+	/// <summary>
+	/// True when RSR has switched off the named setting of BossModReborn for this session and still has to give it
+	/// back.
+	/// </summary>
 	private bool HasTakenOver(string field)
 	{
 		foreach (var (taken, _) in _bossModTakenOver)
@@ -438,6 +464,11 @@ public sealed unsafe partial class AnimationLockTweak
 	// ---- The fight's line: GCDs, weaves, GCDs a lock held back (NoClippy's measure), GCD time with nothing queued, and
 	// requests the server did not answer.
 
+	/// <summary>
+	/// The sums of one fight's action timing: answers, delays and rest after the lock in seconds, how often and by how
+	/// much the lock was shortened, GCDs and abilities, GCDs a lock held back, idle time and requests without an
+	/// answer. Written out by TraceFight.
+	/// </summary>
 	private struct FightTiming
 	{
 		public int Answers, Reduced, Gcds, Abilities, Clips, Unanswered, Unseen;
@@ -451,7 +482,11 @@ public sealed unsafe partial class AnimationLockTweak
 	private ushort _lastAnswered;
 	private bool _tookOverFor;
 
-	/// <summary>A request of the player left: a GCD or an ability without cast (a cast is neither).</summary>
+	/// <summary>
+	/// Notes a request the player just sent: a cast's sequence number is kept apart, an instant one is stored with its
+	/// action, kind and time since the last answer. In combat counts it for the fight's line, as a GCD (casts included)
+	/// or an ability; a cast that is no GCD is not counted. Only an ability without cast marks the last request as one.
+	/// </summary>
 	internal void NoteRequest(ActionManager* manager, ActionType actionType, uint actionId)
 	{
 		var isCast = manager->CastSpellId != 0;
@@ -483,7 +518,11 @@ public sealed unsafe partial class AnimationLockTweak
 		}
 	}
 
-	/// <summary>An answer of the server to the player's request <paramref name="sequence"/>; a gap is a request without one.</summary>
+	/// <summary>
+	/// Takes in the server's answer to a request sequence: every instant request skipped since the last answer counts
+	/// as unanswered and shrinks the next cut; skipped casts and sequences never seen as a request do not count. In
+	/// combat also counts answers to requests RSR never saw. Drops requests up to this one and keeps the answer's time.
+	/// </summary>
 	internal void NoteAnswer(ushort sequence)
 	{
 		// A1575 (concept 03, T5): an answered number that no request had means an action ran past the hook, and the gaze
@@ -541,6 +580,10 @@ public sealed unsafe partial class AnimationLockTweak
 	private readonly List<(ushort Sequence, uint Action, bool Gcd, float SinceAnswer)> _instantRequests = [];
 	private DateTime _lastAnswerAt = DateTime.MinValue;
 
+	/// <summary>
+	/// True when a request of the player with this sequence number, instant or cast, was recorded and not yet cleared;
+	/// a false answer means an action ran past RSR's hook.
+	/// </summary>
 	private bool SawRequest(ushort sequence)
 	{
 		foreach (var request in _instantRequests)
@@ -621,6 +664,10 @@ public sealed unsafe partial class AnimationLockTweak
 		_wasInCombat = inCombat;
 	}
 
+	/// <summary>
+	/// Writes one trace line on the action timing of the fight that ended, with delays, weave window, shortened locks
+	/// and GCDs held back, and resets the sums. Writes nothing for a fight without actions.
+	/// </summary>
 	private void TraceFight()
 	{
 		var f = _fight;

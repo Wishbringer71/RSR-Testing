@@ -3,12 +3,11 @@ namespace RotationSolver.Configuration;
 internal partial class Configs
 {
 	/// <summary>
-	/// Carries the settings of a file of the format before nodes over field by field, whatever its <see cref="Version"/>: the
-	/// stored values were read into today's type by name, so a setting that still exists keeps its value, a new one takes its
-	/// default and a removed one is dropped. Upstream resets a file of another version to the defaults (A389).
+	/// Brings settings read from the format before nodes to the current version, in place, and returns them. Values are
+	/// kept, except those still at upstream's old default for the interrupt, provoke, raise and after-combat delays and
+	/// the Lucid Dreaming MP line: they take the fork's default, once per file.
 	/// </summary>
 	/// <param name="oldConfigs">The configuration as read from the file.</param>
-	/// <returns>The same configuration at the current version.</returns>
 	internal static Configs Migrate(Configs oldConfigs)
 	{
 		oldConfigs.Version = CurrentVersion;

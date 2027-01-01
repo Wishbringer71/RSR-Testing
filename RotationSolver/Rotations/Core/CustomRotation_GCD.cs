@@ -169,14 +169,14 @@ public partial class CustomRotation
 				IBaseAction.TargetOverride = TargetType.Move;
 				if (ActiveDutyRotation?.MoveForwardGCD(out act) == true)
 				{
-					if (act is IBaseAction b && LeapDistance(b) > 5)
+					if (act is IBaseAction b && LeapIsWorthGcd(b))
 					{
 						return act;
 					}
 				}
 				if (MoveForwardGCD(out var action))
 				{
-					if (action is IBaseAction b && LeapDistance(b) > 5)
+					if (action is IBaseAction b && LeapIsWorthGcd(b))
 					{
 						return action;
 					}
@@ -333,7 +333,7 @@ public partial class CustomRotation
 			if (!DataCenter.MergedStatus.HasFlag(AutoStatus.NoCasting))
 			{
 				// Concept 08, "Schaden über Zeit: HoT gegen DoT": a heal over time on
-				// whom an enemy's damage over time alone takes below the single-heal threshold before it ends - after every
+				// whom an enemy's damage over time takes below the single-heal threshold before it ends - after every
 				// heal, defence and raise above, ahead of the damage GCDs.
 				if (CanCastHeals && HotAgainstDot(out act))
 				{
@@ -470,30 +470,6 @@ public partial class CustomRotation
 		return usedPhoenix;
 	}
 
-	/// <summary>
-	/// Is anyone besides the player still standing who could take this raise?
-	///
-	/// This is what the "only healer" hard cast modes mean to ask: hard casting costs eight seconds
-	/// of GCD and is only worth it when nobody else can do it instead. The branches used to build
-	/// two sets of party healers and compare their sizes, which counted healers rather than raisers,
-	/// excluded the player from both - so a lone healer compared 0 == 0 behind a "&gt; 0" guard and
-	/// never hard cast at all - and could not express "nobody else" in the first place.
-	///
-	/// The reference set lives in <see cref="DataCenter.AnyLivingRaiser(bool, bool)"/>, shared with
-	/// the Phoenix Down decision, which asks the same question with the player counted.
-	///
-	/// Healers only, as the option texts bind: every one of these modes says "other <i>healers</i>
-	/// are dead" in its own option text, and the
-	/// wider raiser set would hold the hard cast back because a Summoner is alive - an assumption
-	/// about what a stranger is going to do with a corpse. In an eight-man party with one healer
-	/// down that is the difference between the dead player getting up now and waiting on somebody
-	/// else. The feather keeps the wide set; there the option text says raiser.
-	/// </summary>
-	private static bool AnyOtherLivingRaiser()
-	{
-		return DataCenter.AnyLivingRaiser(excludeSelf: true, healersOnly: true);
-	}
-
 	private bool RaiseSpell(out IAction? act, bool mustUse)
 	{
 		act = null;
@@ -502,6 +478,14 @@ public partial class CustomRotation
 		{
 			if (DataCenter.CommandStatus.HasFlag(AutoStatus.Raise))
 			{
+				// With the GCD free no ability path runs before the raise: Swiftcast first, as in the automatic branch, and the
+				// command stands until the raise itself (A1791).
+				IBaseAction.ShouldEndSpecial = false;
+				if (SwiftcastBeforeGcd(out act))
+				{
+					return true;
+				}
+
 				IBaseAction.ShouldEndSpecial = true;
 				if (ActiveDutyRotation?.RaiseGCD(out act) == true)
 				{

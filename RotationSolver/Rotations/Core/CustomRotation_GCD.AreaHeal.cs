@@ -42,6 +42,11 @@ public partial class CustomRotation
 		return true;
 	}
 
+	/// <summary>
+	/// Returns whether the area heal restores more in total than the single heal, counted without overhealing, while it
+	/// also reaches the single heal's target and lifts them out of need. False when a target is missing or neither
+	/// heal's amount is known.
+	/// </summary>
 	private static bool AreaHealBeatsSingle(IBaseAction? area, IBaseAction? single, out float areaSum, out float singleSum)
 	{
 		areaSum = 0f;
@@ -73,7 +78,7 @@ public partial class CustomRotation
 
 	// What of a heal arrives at him, in HP: less under a status that lowers healing, and no more than he lacks.
 	private static float Arriving(float heal, IBattleChara member)
-		=> Math.Min(heal * HealReduction.Factor(member), (1f - member.GetHealthRatio()) * member.MaxHp);
+		=> Math.Min(heal * HealReduction.Factor(member), (1f - member.GetActualHealthRatio()) * member.MaxHp);
 
 	/// <summary>
 	/// What each heal restores to one member: the smallest full heal measured in this area; with only one of them measured,

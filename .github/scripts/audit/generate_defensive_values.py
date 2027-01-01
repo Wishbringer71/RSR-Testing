@@ -571,6 +571,15 @@ def render(table, durations, enmity=None, statuses=None, traits=None, trait_shar
         "\t\treturn 1f - ((1f - Self) * (1f - split));",
         "\t}",
         "",
+        "\t/// <summary>",
+        "\t/// The share the attacker deals less of a hit of <paramref name=\"attackType\"/>: the physical or the",
+        "\t/// magical figure; neither physical nor magical counts the smaller one.",
+        "\t/// </summary>",
+        "\tpublic float EnemyAgainst(uint attackType)",
+        "\t\t=> AttackTypeKind.IsPhysical(attackType) ? EnemyPhysical",
+        "\t\t\t: AttackTypeKind.IsMagic(attackType) ? EnemyMagical",
+        "\t\t\t: Math.Min(EnemyPhysical, EnemyMagical);",
+        "",
         "\t/// <summary>Whether it protects its bearer at all: mitigation, barrier, raised maximum HP or block.</summary>",
         "\tpublic bool ProtectsBearer => Self > 0f || SelfPhysical > 0f || SelfMagical > 0f || Barrier > 0f || MaxHp > 0f || Guards;",
         "}",
@@ -821,7 +830,7 @@ def self_test():
     """Drive the extraction against constructed effect texts.
 
     Without this a changed sheet format would produce an empty or half-filled table and nothing
-    would fail - the generated file would simply stop carrying the actions it used to.
+    would fail - the generated file would simply carry fewer actions.
     """
     cases = [
         ("Reduces damage taken by 20%. Duration: 20s", {"Self": 0.2}),

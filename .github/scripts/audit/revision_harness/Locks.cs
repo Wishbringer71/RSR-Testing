@@ -248,7 +248,9 @@ static class LockHarness
 		return found;
 	}
 
-	// The counts of an earlier version move to the earlier sightings; an action learned before stage 4 counts one.
+	// An earlier version that showed the status is the one to count against, and its landings without it are the unchanged
+	// action's; the landings without it of versions that never showed it go on counting. An action learned before stage 4
+	// counts one.
 	static void Roll(PenaltyHistory p, string game, bool learned)
 	{
 		if (!p.Started)
@@ -257,7 +259,8 @@ static class LockHarness
 		}
 		else if (p.Version != game)
 		{
-			p.EarlierWith += p.With; p.With = 0; p.Without = 0; p.Version = game;
+			if (p.With > 0) { p.EarlierWith = p.With; p.Without = 0; }
+			p.With = 0; p.Version = game;
 		}
 	}
 

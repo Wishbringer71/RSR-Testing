@@ -18,10 +18,18 @@ internal static partial class FileReplace
 
 	private const uint ReplaceExisting = 0x1; // MOVEFILE_REPLACE_EXISTING
 
+	/// <summary>
+	/// Moves or renames a file through the Windows API; returns false on refusal instead of throwing, with the reason
+	/// in the last system error.
+	/// </summary>
 	[LibraryImport("kernel32.dll", EntryPoint = "MoveFileExW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
 	[return: MarshalAs(UnmanagedType.Bool)]
 	private static partial bool MoveFileEx(string existing, string target, uint flags);
 
+	/// <summary>
+	/// Copies a file through the Windows API; returns false on refusal instead of throwing, or when the target exists
+	/// and overwriting is ruled out.
+	/// </summary>
 	[LibraryImport("kernel32.dll", EntryPoint = "CopyFileW", SetLastError = true, StringMarshalling = StringMarshalling.Utf16)]
 	[return: MarshalAs(UnmanagedType.Bool)]
 	private static partial bool CopyFile(string existing, string target, [MarshalAs(UnmanagedType.Bool)] bool failIfExists);
@@ -142,7 +150,10 @@ internal static partial class FileReplace
 		return false;
 	}
 
-	/// <summary>The trace line of a refused attempt, and of the one that ended it.</summary>
+	/// <summary>
+	/// Writes the trace line of a refused write attempt: file name, attempt number and the reason. The line of the
+	/// attempt that ended the refusal is written by TraceWritten.
+	/// </summary>
 	private static void TraceRefused(string path, int attempt, string refusal)
 		=> DefenseTrace.Line($"save: {Path.GetFileName(path)} refused on attempt {attempt} of {Attempts} ({refusal})");
 

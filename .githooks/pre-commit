@@ -54,3 +54,14 @@ for address in "$author" "$committer"; do
         exit 1
     fi
 done
+
+# The FFLogs client secret of this environment: no provider's pattern knows it, so GitHub's push protection would let it
+# through. The added lines are compared with the value itself, inside the shell, so it stands in no argument list and in
+# no message. Not seen: an encoded form, a binary file, the commit message.
+if [ -n "${FFLogsClientSecret:-}" ]; then
+    case "$(git diff --cached -U0 --no-color --no-ext-diff | grep '^+')" in
+        *"$FFLogsClientSecret"*)
+            echo "pre-commit: refusing this commit - a staged line holds the value of FFLogsClientSecret." >&2
+            exit 1 ;;
+    esac
+fi

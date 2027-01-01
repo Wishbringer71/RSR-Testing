@@ -79,7 +79,7 @@ public static partial class StatusHelper
 			return false;
 		}
 
-		return PlayerWillStatusEndGCD(2, 0, false, NoNeedHealingStatus);
+		return Player.Object.CanBeHealed();
 	}
 
 	/// <summary>
@@ -89,7 +89,7 @@ public static partial class StatusHelper
 	/// </summary>
 	public static bool CanBeHealed(this IBattleChara battleChara)
 	{
-		return battleChara.WillStatusEndGCD(2, 0, false, NoNeedHealingStatus);
+		return !battleChara.OutlastsNextHeal(NoNeedHealingStatus);
 	}
 
 	/// <summary>

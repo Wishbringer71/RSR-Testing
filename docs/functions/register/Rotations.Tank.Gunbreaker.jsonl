@@ -1,0 +1,128 @@
+{"k":"GNB_DefaultPvP","c":"10a0cbc1f0b1","s":"2026-12-31T18:00Z"}
+{"k":"GNB_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"65509fee1efd","s":"2026-12-31T20:24Z"}
+{"k":"GNB_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"22f53ff4e987","s":"2026-12-31T20:24Z"}
+{"k":"GNB_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"b1fe327c7990","s":"2026-12-31T20:24Z"}
+{"k":"GNB_DefaultPvP.GeneralGCD(out IAction?)","c":"4531d6ec9df6","s":"2026-12-31T20:24Z"}
+{"k":"GNB_DefaultPvP.ReadyToRock()","c":"be6204353380","t":"6bef80c557b8","w":"session-1839","s":"2027-01-01T11:25Z","v":[]}
+{"k":"GNB_DefaultPvP.ReadyToRoll()","c":"6b17eea354c3","x":"Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent.","w":"session-1839","s":"2027-01-01T11:25Z","v":[]}
+{"k":"GNB_Reborn","c":"baf75d2bfb15","s":"2026-12-31T18:00Z"}
+{"k":"GNB_Reborn.AttackAbility(IAction, out IAction?)","c":"f11659243efe","s":"2027-01-01T03:23Z"}
+{"k":"GNB_Reborn.AuroraHeal(TargetType, out IAction?)","c":"e2b6ff2f5ca3","t":"574fb971f94b","w":"session-1865","s":"2027-01-01T15:27Z","v":[]}
+{"k":"GNB_Reborn.AuroraUsageStrategy","c":"a40bf389b5b6","s":"2026-12-31T18:00Z"}
+{"k":"GNB_Reborn.BurstMedicineWindow","c":"7c1fe7649a59","s":"2026-12-31T18:00Z"}
+{"k":"GNB_Reborn.CartridgeSpender(int, out IAction?)","c":"0e4e2822deb6","t":"2d654ef1b38f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GNB_Reborn.ChainOutdamagesAreaCombo(int)","c":"7a8bdd58be2a","t":"fb29b724b442","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GNB_Reborn.CountDownAction(float)","c":"da785d4ebb43","x":"Returns Lightning Shot at the very end of the countdown, the burst medicine shortly before that, otherwise the base choice. remainTime is in seconds.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GNB_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"dbfc21d0c587","s":"2027-01-01T09:19Z"}
+{"k":"GNB_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"1a1a5dbcd0b7","s":"2027-01-01T09:19Z"}
+{"k":"GNB_Reborn.EmergencyAbility(IAction, out IAction?)","c":"20aeddf48be9","s":"2026-12-31T20:24Z"}
+{"k":"GNB_Reborn.GeneralGCD(out IAction?)","c":"df971801433d","s":"2027-01-01T03:23Z"}
+{"k":"GNB_Reborn.GnashingFangStartsIn(int)","c":"c410ea441da7","t":"e81501ec5b78","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
+{"k":"GNB_Reborn.HasOwnArmsLengthPullRule","c":"e3ddff9231ce","s":"2026-12-31T18:00Z"}
+{"k":"GNB_Reborn.HealSingleAbility(IAction, out IAction?)","c":"974b146c8958","s":"2027-01-01T14:43Z"}
+{"k":"GNB_Reborn.HeartForCriticalMember(out IAction?)","c":"8619b6087bb9","t":"63c9e514e8b1","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GNB_Reborn.HeartOfStoneStrategy","c":"eea2b061a09e","s":"2026-12-31T18:00Z"}
+{"k":"GNB_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"1534de162e5f","s":"2026-12-31T20:24Z"}
+{"k":"GNB_Reborn.OutdamagesAreaCombo(int, ActionID)","c":"97dcd1ea68d2","s":"2026-12-31T18:00Z"}
+{"k":"GNB_Reborn.OutdamagesAreaCombo(int, float, ReadOnlySpan<ActionID>)","c":"c3e9528d5614","t":"5cd8f3d8d0b5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation","c":"62ef4e0f2656","x":"Base class of all Gunbreaker rotations: cartridge gauge, Continuation and combo checks, Superbolide as an emergency at low health, and the settings of every PvE and PvP action of the job.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GunbreakerRotation.AbdomenTearPvEReady","c":"dc50a8f72fd7","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.AbdomenTearPvPReady","c":"ff77d3e0a0b3","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.Ammo","c":"7d5547283541","t":"f839d5038543","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.AmmoComboStep","c":"fd11e9a6b2f4","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.AreaCombo(out IAction?)","c":"442771144f0c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.AreaComboPays","c":"e0e7b4bf1f08","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.DisplayBaseStatus()","c":"abf83d6f0f90","x":"Draws the Gunbreaker's debug lines: status flags, cartridges, combo step and which PvE and PvP follow-up actions are ready.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GunbreakerRotation.EmergencyAbility(IAction, out IAction?)","c":"10c1eba89df5","s":"2027-01-01T07:22Z"}
+{"k":"GunbreakerRotation.EnemiesAroundMe()","c":"c390fee0962d","t":"97cfcb780c89","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
+{"k":"GunbreakerRotation.EyeGougePvEReady","c":"9023abeb2d9f","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.EyeGougePvPReady","c":"9be314c96d21","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.FatedBrandPvEReady","c":"d0c1d6dd0e67","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.FatedBrandPvPReady","c":"fc263f1b5ae7","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.HasBloodfest","c":"a70403fa974b","t":"cfbe17beac40","x":"True while the player has Bloodfest.","why":"The text names No Mercy, the property reads Bloodfest (GunbreakerRotation.cs:105).","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"GunbreakerRotation.HasNoMercy","c":"014a90696e35","t":"cfbe17beac40","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToBlast","c":"429d10e23305","t":"7c6080b50f07","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToBreak","c":"f468387963bd","t":"f3fd90e336f7","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToGouge","c":"d1da33ee8822","t":"270c3d525fb0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToRaze","c":"06cc02383877","t":"ccdcec1bf01f","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToReign","c":"d10efe47af51","t":"5ad800551911","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToRip","c":"8c4b043e9e1e","t":"cabadbf397e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasReadyToTear","c":"63a0d74be4c1","t":"399c488675cb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.HasTerminalTrigger","c":"9da5f9a93702","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.HypervelocityPvEReady","c":"38fe87b4b1c2","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.HypervelocityPvPReady","c":"b61a606a9c3c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.InGnashingFang","c":"254d1e10bb9c","t":"7d207c37bc01","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.InReignCombo","c":"e71fd20dae6d","t":"f87498264b60","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.Invulnerability","c":"d853ba800a47","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.IsAmmoCapped","c":"00f16776a936","t":"f85cc21fd2bd","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.IsBursting()","c":"3c00b564cffb","x":"Returns true while No Mercy is up or still more than 15 seconds from being ready; false only shortly before it returns and while it stands ready unused. Read by the phantom actions.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GunbreakerRotation.JugularRipPvEReady","c":"2d279a3f16d1","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.JugularRipPvPReady","c":"216281da7a54","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.LionHeartPvEReady","c":"23f50219f4ac","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.MaxAmmo()","c":"6eeca552d828","t":"a06b995e8b07","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.MaxTimerDuration","c":"4d8cec449519","t":"10932d2e9a85","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.MedicineType","c":"06bbc22a714f","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyAbdomenTearPvE(ref ActionSetting)","c":"e7f03fc87375","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyAbdomenTearPvP(ref ActionSetting)","c":"ddea5ed418aa","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyAuroraPvE(ref ActionSetting)","c":"c654cb8a99e7","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyBlastingZonePvE(ref ActionSetting)","c":"ee7282a25708","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyBlastingZonePvP(ref ActionSetting)","c":"c20e46435888","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyBloodfestPvE(ref ActionSetting)","c":"35240d90b42c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyBowShockPvE(ref ActionSetting)","c":"ef57e2cb8596","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyBrutalShellPvE(ref ActionSetting)","c":"25b5ae768019","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyBurstStrikePvE(ref ActionSetting)","c":"aa6851e349c2","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyCamouflagePvE(ref ActionSetting)","c":"b3253c3c5a8c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyContinuationPvE(ref ActionSetting)","c":"2174f33d182b","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyContinuationPvP(ref ActionSetting)","c":"04dd4063cb10","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyDangerZonePvE(ref ActionSetting)","c":"4e1baaf9a93c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyDemonSlaughterPvE(ref ActionSetting)","c":"825e5e18a015","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyDemonSlicePvE(ref ActionSetting)","c":"064c78b2fc8f","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyDoubleDownPvE(ref ActionSetting)","c":"1dfb96889555","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyEyeGougePvE(ref ActionSetting)","c":"a5bf457fe2bd","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyEyeGougePvP(ref ActionSetting)","c":"b09d9820a367","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyFatedBrandPvE(ref ActionSetting)","c":"26ed39c57e6e","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyFatedBrandPvP(ref ActionSetting)","c":"c5a95c1f97df","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyFatedCirclePvE(ref ActionSetting)","c":"48c0304a9343","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyFatedCirclePvP(ref ActionSetting)","c":"ac63cf97cf27","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyGnashingFangPvE(ref ActionSetting)","c":"e373d2b08a5c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyGnashingFangPvP(ref ActionSetting)","c":"2562678b34be","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyGreatNebulaPvE(ref ActionSetting)","c":"2f58951bddb4","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyHeartOfCorundumPvE(ref ActionSetting)","c":"65143d7642e2","s":"2027-01-01T08:46Z"}
+{"k":"GunbreakerRotation.ModifyHeartOfCorundumPvP(ref ActionSetting)","c":"8ea41bf8ecd2","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyHeartOfLightPvE(ref ActionSetting)","c":"3c88e02c45f0","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyHeartOfStonePvE(ref ActionSetting)","c":"67749030f04e","s":"2027-01-01T08:46Z"}
+{"k":"GunbreakerRotation.ModifyHypervelocityPvE(ref ActionSetting)","c":"bee61fcd80bc","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyHypervelocityPvP(ref ActionSetting)","c":"b8cffa21bad2","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyJugularRipPvE(ref ActionSetting)","c":"02095a34a6e3","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyJugularRipPvP(ref ActionSetting)","c":"9c9dc4bb76c5","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyKeenEdgePvE(ref ActionSetting)","c":"663ed9fbef74","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyLightningShotPvE(ref ActionSetting)","c":"4e8448176f2a","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyLionHeartPvE(ref ActionSetting)","c":"059fdbe01703","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyNebulaPvE(ref ActionSetting)","c":"a73abdb03567","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyNoMercyPvE(ref ActionSetting)","c":"69aaeac713d9","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyNobleBloodPvE(ref ActionSetting)","c":"4ce21925dec4","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyReignOfBeastsPvE(ref ActionSetting)","c":"a629f28e6213","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyReleaseRoyalGuardPvE(ref ActionSetting)","c":"05d1ea2f7c30","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyRelentlessRushPvP(ref ActionSetting)","c":"3ba399c0f3ab","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyRoughDividePvP(ref ActionSetting)","c":"68c21130a577","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyRoyalGuardPvE(ref ActionSetting)","c":"7e61da2ed608","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifySavageClawPvE(ref ActionSetting)","c":"69a3b07613ce","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifySavageClawPvP(ref ActionSetting)","c":"052bc422a7bf","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifySolidBarrelPvE(ref ActionSetting)","c":"d9b8dc406c7c","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifySonicBreakPvE(ref ActionSetting)","c":"249864b1f1b2","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifySuperbolidePvE(ref ActionSetting)","c":"635d2fdb56b5","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyTrajectoryPvE(ref ActionSetting)","c":"e58a64c04074","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyWickedTalonPvE(ref ActionSetting)","c":"5da76c19f669","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ModifyWickedTalonPvP(ref ActionSetting)","c":"18f997a5dec6","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.NoRoomForAreaCombo","c":"56ef15faf216","t":"4f26af56d7a5","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
+{"k":"GunbreakerRotation.NobleBloodPvEReady","c":"1a8498b78752","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.NormalMaxAmmo()","c":"1d7924e5b124","t":"ed423e08460d","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.OvercappedAmmo()","c":"70afd8704c5f","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.ProvokeGCD(out IAction?)","c":"9402beb20cca","t":"e6826c7cab5c","w":"reader-14-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"GunbreakerRotation.RoughDividePays(IAction, out IAction?)","c":"d42c8b6a2e68","t":"5788487945da","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.SavageClawPvEReady","c":"0dc565ad6eaa","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.SavageClawPvPReady","c":"bf78768fe3ef","t":"9e290ad64ad4","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"GunbreakerRotation.SonicBreakWorthIn(int)","c":"a62cafd98cb3","t":"a0ad3e2f0efc","w":"session-1741","s":"2027-01-01T03:23Z","v":[]}
+{"k":"GunbreakerRotation.TankStance","c":"cbe4077f3b64","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.WickedTalonPvEReady","c":"89e0d9208272","s":"2026-12-31T18:00Z"}
+{"k":"GunbreakerRotation.WickedTalonPvPReady","c":"daa7c381c5f3","t":"b4938b0a8bf0","w":"-","s":"2026-12-31T18:21Z","v":[["reader-14-2026-12-31","2026-12-31T19:01Z"]]}

@@ -23,7 +23,10 @@ internal static class BossModIpc
 	/// <summary>The name BossModReborn's functions answer under, without the dot.</summary>
 	internal static string Prefix { get; private set; } = Answering() ?? Former;
 
-	/// <summary>BossMod still has presets; the version that renames its functions drops them.</summary>
+	/// <summary>
+	/// True while the interface is bound under BossMod's former name, whose versions still have presets; the version
+	/// that renames its functions drops them. Also true when no BossMod answers, as the former name is the default.
+	/// </summary>
 	internal static bool HasPresets => Prefix == Former;
 
 	/// <summary>Binds the IPC fields of <paramref name="type"/> to the current name and to every later one.</summary>

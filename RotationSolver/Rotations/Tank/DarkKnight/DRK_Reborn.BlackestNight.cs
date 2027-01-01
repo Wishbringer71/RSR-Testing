@@ -40,6 +40,10 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	private static readonly HashSet<uint> _openingTooWeak = [];
 
 	// Without the stance the boss strikes the other tank, and the barrier runs out.
+	/// <summary>
+	/// True when The Blackest Night in the countdown pays: the tank stance is on, so the boss strikes the player, and
+	/// this boss is not recorded as one whose opening blows stayed too weak to break the barrier.
+	/// </summary>
 	private static bool BarrierPaysInOpener => HasTankStance && !_openingTooWeak.Contains(DataCenter.StrongestEnemyName);
 
 	// Not beside the plan while a tankbuster is aimed at another member the help would shield: the plan holds the player
@@ -50,6 +54,10 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 	// Whether the player's own barrier broke: Dark Arts comes with the break, so it is read when the barrier goes. One
 	// line per barrier in DefenseTrace.log, with the stream that came before it and the stun under it - the check on the
 	// rules of this file, without anybody's reading as part of it.
+	/// <summary>
+	/// Follows each frame the player's Blackest Night and writes a trace line when it ends in combat, broken or not.
+	/// Also reads the fight's opening blows, which records or clears the boss as too weak for a countdown barrier.
+	/// </summary>
 	protected override void UpdateInfo()
 	{
 		base.UpdateInfo();
@@ -163,22 +171,16 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			BlackestNightStrategy.TankbusterOrHeavyPull => TankbusterOnMe,
 			// Low health is an emergency, so it waits for nothing.
 			BlackestNightStrategy.TankbusterHeavyPullOrLowHealth =>
-				TankbusterOnMe || Player?.GetHealthRatio() <= BlackestNightHealthRatio,
+				TankbusterOnMe || Player?.GetActualHealthRatio() <= BlackestNightHealthRatio,
 			_ => false,
 		};
 	}
 
 	/// <summary>
-	/// Whether Bloodspiller or Quietus may spend Blood now: inside the burst, or where the Blood
-	/// would not fit into the next Delirium. Outside it the Blood is pooled for the burst.
+	/// True when Bloodspiller or Quietus may spend Blood now: below Delirium's level, under Delirium, inside the burst,
+	/// when the Blood would not fit into the next Delirium, or when saving it for Delirium would lose it. Otherwise the
+	/// Blood is pooled for the burst.
 	/// </summary>
-	/// <remarks>
-	/// The Balance: "Use Bloodspiller under raid buffs, or to prevent overcapping on blood", and
-	/// Bloodspiller "can be delayed without loss, as long as ... Blood Gauge do[es] not overcap". The
-	/// property stood here unread since the rotation rework, built around a Blood cost of Living
-	/// Shadow the action no longer has; Bloodspiller went out at 50 Blood whenever it could (A197).
-	/// Under Delirium the two actions cost nothing (their own check lets them through then).
-	/// </remarks>
 	private bool UseBlood
 	{
 		get
@@ -199,8 +201,8 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 	// "Keep at least 3000 MP" keeps what The Blackest Night costs: Edge or Flood spends only what lies above it, both
 	// costs read from the game. Darkside running out spent the reserve too, and the barrier was missing for the next
-	// tankbuster (A406).
-	private bool EdgeKeepsBlackestNightMp => !TheBlackestNight || HasDarkArts
+	// tankbuster (A406). Before it is learned there is nothing to keep (A1855).
+	private bool EdgeKeepsBlackestNightMp => !TheBlackestNight || HasDarkArts || !TheBlackestNightPvE.Info.EnoughLevelAndQuest()
 		|| CurrentMp >= TheBlackestNightPvE.Info.MPNeed + EdgeOfDarknessPvE.Info.MPNeed;
 
 	// The most one GCD brings is 1400 MP: 600 from Syphon Strike or Stalwart Soul, 600 from a stack of Blood Weapon, 200 from

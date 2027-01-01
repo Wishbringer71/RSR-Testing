@@ -11,6 +11,10 @@ public partial class CustomRotation
 	/// </summary>
 	protected virtual bool BurstMedicineWindow => false;
 
+	/// <summary>
+	/// In combat, with an enemy in maximum range and the rotation's tincture window open, asks for the burst tincture;
+	/// the ability chain calls it ahead of the attack abilities. False in all other cases or when no tincture may go.
+	/// </summary>
 	private bool BurstMedicineAheadOfAttacks(out IAction? act)
 	{
 		act = null;

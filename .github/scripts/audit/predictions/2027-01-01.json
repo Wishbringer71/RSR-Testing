@@ -1,0 +1,128 @@
+[
+ {
+  "id": "server-names-the-recast-of-a-rejection",
+  "archive": "A1717",
+  "kind": "present",
+  "situation": "the server rejected ",
+  "match": "the server rejected .+server's recast \\d+[.,]\\d+ of \\d+[.,]\\d+ s"
+ },
+ {
+  "id": "no-ground-action-before-its-recast",
+  "archive": "A1717",
+  "kind": "absent",
+  "situation": "the server rejected ",
+  "match": "the server rejected (?:Asylum|Refugium|Liturgy of the Bell|Glockenspiel).* with log message 582"
+ },
+ {
+  "id": "listed-area-on-tanks-alone",
+  "archive": "A1718",
+  "kind": "each",
+  "situation": "on the area list but hit tanks alone",
+  "match": "^(?!.*\\(not a tank\\)).*tankbuster series: "
+ },
+ {
+  "id": "listed-knockback-answered-in-time",
+  "archive": "A1720",
+  "kind": "each",
+  "situation": "anti-knockback: .*listed knockback, lands in",
+  "match": "lands in [0-5][.,]\\d s"
+ },
+ {
+  "id": "other-name-follow-up-of-empty-landing",
+  "archive": "A1723",
+  "kind": "present",
+  "situation": "area cast landed: .* #35610 .*\\(0 party members reached\\)",
+  "match": "follow-up of #35610: .* #3561[2-4],"
+ },
+ {
+  "id": "area-heal-stopped-by-others",
+  "archive": "A1730",
+  "kind": "each",
+  "situation": "area heal stopped: ",
+  "match": "area heal stopped: others healed the \\d+ member"
+ },
+ {
+  "id": "detonator-before-wildfire-target-dies",
+  "archive": "A1736",
+  "kind": "each",
+  "situation": "machinist: Detonator with ",
+  "match": "machinist: Detonator with [1-6] stacks on .* forecast to die in \\d+[.,]\\d s"
+ },
+ {
+  "id": "necromancer-own-doom-deaths",
+  "archive": "A1745",
+  "kind": "absent",
+  "situation": "phantom necromancer",
+  "match": "phantom necromancer: not healed to full in time"
+ },
+ {
+  "id": "beastmaster-release-before-tp",
+  "archive": "A1747",
+  "kind": "present",
+  "situation": "beastmaster familiar catalog",
+  "match": "Release of .+ before the TP: (it stops your attackers|you are in danger)"
+ },
+ {
+  "id": "beastmaster-frozen-trick",
+  "archive": "A1748",
+  "kind": "each",
+  "situation": "freezing Trick of ",
+  "match": "freezing Trick of .+ goes first: enemies in Deep Freeze take more from it"
+ },
+ {
+  "id": "defence-ahead-of-queue",
+  "archive": "A1754",
+  "kind": "each",
+  "situation": "defence ahead of the queue: ",
+  "match": "defence ahead of the queue: .+ #[0-9]+ (executed|waits for its charge)"
+ },
+ {
+  "id": "combat-joined-late",
+  "archive": "A1755",
+  "kind": "each",
+  "situation": "combat joined late: ",
+  "match": "combat joined late: an enemy fighting the party was seen fighting -?\\d+[.,]\\d s before your combat status"
+ },
+ {
+  "id": "reaper-last-shroud-kept",
+  "archive": "A1756",
+  "kind": "absent",
+  "situation": "Reaper",
+  "match": "dynamic rotation: (Gibbet|Gallows|Richtpfahl|Galgen|Void Reaping|Cross Reaping|Nichtsmäher|Kreuzmäher) instead of none"
+ },
+ {
+  "id": "crucible-team-weaknesses-line-form",
+  "archive": "A1758",
+  "kind": "each",
+  "situation": "crucible team: weaknesses - ",
+  "match": "crucible team: weaknesses - [0-9]+ familiars miss [0-9] of the board.s [0-9]+ weaknesses - each use counts [0-9]+[.,][0-9].?% more$"
+ },
+ {
+  "id": "pull-opened-names-admission",
+  "archive": "A1762",
+  "kind": "each",
+  "situation": "pull: RSR opened the fight with ",
+  "match": "pull: RSR opened the fight with .+ \\| priority rule (True|False) \\| name set over IPC (True|False) \\| Henched (True|False)$"
+ },
+ {
+  "id": "short-tankbuster-answered-in-first-gcd",
+  "archive": "A1787",
+  "kind": "present",
+  "situation": "\\(measured tankbuster\\) ",
+  "match": "\\(measured tankbuster\\) (1[.,][0-9]|2[.,][0-4]) s left"
+ },
+ {
+  "id": "head-line-aimed-hit-revisions",
+  "archive": "A1794",
+  "kind": "each",
+  "situation": "tankbuster table revisions: ",
+  "match": "tankbuster table revisions: .+ \\| aimed hit table revisions: .+ \\| series revisions: "
+ },
+ {
+  "id": "hits-stood-through-are-learned",
+  "archive": "A1844",
+  "kind": "present",
+  "situation": "move forecast: lead before a hit",
+  "match": "move forecast: stood through a hit \\(\\d+ of \\d+\\)$"
+ }
+]

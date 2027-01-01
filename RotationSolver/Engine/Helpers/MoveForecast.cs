@@ -31,6 +31,11 @@ internal static class MoveForecast
 	private static readonly List<float> _leads = [];
 	private static readonly List<float> _pauses = [];
 
+	// The hits he stood through to the landing: no spell breaks on them, and without them every hit counted as one he leaves
+	// (A1844). _standLanding: when the hit he stands in now lands.
+	private static int _stays;
+	private static DateTime _standLanding = DateTime.MinValue;
+
 	// After a walk broke a spell, until a spell ends whole: a phase in which the player stops and walks again.
 	private static bool _inPhase;
 	private static DateTime _stoppedAt = DateTime.MinValue;
@@ -42,8 +47,9 @@ internal static class MoveForecast
 	private static float _slide;
 
 	/// <summary>
-	/// Whether a spell of <paramref name="castTime"/> seconds must not begin: by the player's measured leads before a hit, or
-	/// by his measured pauses after a broken spell, beginning it costs more than an instant GCD (concept 03, A1339).
+	/// Whether a spell of castTime seconds must not begin: it is longer than the time until a hit that reaches the
+	/// player, or, by his measured leads before a hit or his measured pauses after a broken spell, beginning it costs
+	/// more than an instant GCD.
 	/// </summary>
 	internal static bool Refuses(float castTime)
 	{
@@ -63,22 +69,23 @@ internal static class MoveForecast
 			return false;
 		}
 
-		return castTime > _mustLeaveIn || (_leads.Count > 0 && StartCostsMore(_leads, _mustLeaveIn, -1f, castTime));
+		return castTime > _mustLeaveIn || (_leads.Count > 0 && StartCostsMore(_leads, _mustLeaveIn, -1f, castTime, _stays));
 	}
 
 	/// <summary>
 	/// Whether the expected loss of beginning a spell now is at least that of an instant GCD. Each measurement says when the
 	/// player walks on a clock that reads <paramref name="now"/> and runs in <paramref name="direction"/> (his leads count
-	/// down to the landing, his pauses up from the stop); those already passed are out. A walk before the game has the spell
+	/// down to the landing, his pauses up from the stop); those already passed are out. <paramref name="stays"/> counts the
+	/// measurements in which he did not walk at all. A walk before the game has the spell
 	/// costs the time cast, and the instant follows all the same; one held back costs what the instant is worth less.
 	/// </summary>
 	/// <remarks>That worth runs from nothing lost (Toxikon) to all of it (no instant ready). The loss is linear in it, so only
 	/// its mean decides, and with nothing known of the moment that is half a GCD (<c>cast_start_model.py</c>).</remarks>
-	private static bool StartCostsMore(List<float> walks, float now, float direction, float castTime)
+	private static bool StartCostsMore(List<float> walks, float now, float direction, float castTime, int stays = 0)
 	{
 		var breakable = Math.Max(0f, castTime - _slide);
 		var instantLoss = DataCenter.DefaultGCDTotal / 2f;
-		var ahead = 0;
+		var ahead = stays;
 		var loss = 0f;
 		foreach (var walk in walks)
 		{
@@ -102,12 +109,12 @@ internal static class MoveForecast
 	/// <summary>
 	/// Whether the player is likely walking off a hit during the span that begins in <paramref name="from"/> seconds and ends
 	/// in <paramref name="to"/>: the hit lands after the span begins, and he steps off by his measured lead before it ends.
-	/// A hit that lands before the span is over by then. For a cast that is due later (the Beastmaster's relief, concept 01, B6).
+	/// A hit that lands before the span is over by then. Not when he stood through more of the measured hits than he left. For a cast that is due later (the Beastmaster's relief, concept 01, B6).
 	/// </summary>
 	internal static bool WalksWithin(float from, float to)
 	{
 		Observe();
-		return _mustLeaveIn < float.MaxValue && _mustLeaveIn > from && to > _mustLeaveIn - Lead;
+		return _leads.Count >= _stays && _mustLeaveIn < float.MaxValue && _mustLeaveIn > from && to > _mustLeaveIn - Lead;
 	}
 
 	// Seconds until a hit that reaches the player lands: RSR's certain one, or BossMod's zone on his spot.
@@ -116,6 +123,32 @@ internal static class MoveForecast
 		var certain = MovementLock.CertainDodgeableWithin(float.MaxValue)?.LandsIn ?? float.MaxValue;
 		return Math.Min(certain, MovementLock.SpotDangerIn());
 	}
+
+	/// <summary>
+	/// Learns a hit the player stands through: its landing passes while it reached him to the end and he never walked. A hit
+	/// that goes away before - a cast interrupted, a zone moved - teaches nothing. Landings within a GCD of the last measured
+	/// one are the same measurement, as one spell meets them all.
+	/// </summary>
+	private static void ObserveStand(DateTime now, bool stands)
+	{
+		if (stands && _standLanding != DateTime.MinValue && now >= _standLanding)
+		{
+			_sampledLanding = _standLanding;
+			_stays++;
+			DefenseTrace.Line($"move forecast: stood through a hit ({_stays} of {_stays + _leads.Count})");
+		}
+
+		_standLanding = stands && IsLanding(now) && (now.AddSeconds(_mustLeaveIn) - _sampledLanding).TotalSeconds > DataCenter.DefaultGCDTotal
+			? now.AddSeconds(_mustLeaveIn)
+			: DateTime.MinValue;
+	}
+
+	/// <summary>Whether what reaches the player is a landing ahead of him that a DateTime can hold.</summary>
+	/// <remarks>A989: BossMod gives a zone without a time DateTime.MinValue (already active, about -6.4e10 s over its IPC) and a
+	/// lasting one DateTime.MaxValue - neither is a landing to walk ahead of, and the first one threw here. One float step below
+	/// what is left to DateTime.MaxValue keeps BossMod's own reading of it, a moment apart from this one, out.</remarks>
+	private static bool IsLanding(DateTime now)
+		=> _mustLeaveIn > 0f && _mustLeaveIn < MathF.BitDecrement((float)(DateTime.MaxValue - now).TotalSeconds);
 
 	/// <summary>
 	/// Once per game frame, from the movement update (every frame, the spell's own frames included - the rotation does not
@@ -142,6 +175,8 @@ internal static class MoveForecast
 		// Read only where the spell start uses it: in combat (the reads walk BossMod's zones).
 		_mustLeaveIn = DataCenter.InCombat ? MustLeaveIn() : float.MaxValue;
 
+		ObserveStand(now, !moving && !player.IsDead);
+
 		if (!float.IsNaN(_candidateLead))
 		{
 			if (now >= _candidateLanding)
@@ -157,12 +192,7 @@ internal static class MoveForecast
 
 		if (moving && !_wasMoving)
 		{
-			// A989: only a landing ahead that a DateTime can hold. BossMod gives a zone without a time DateTime.MinValue (already
-			// active, about -6.4e10 s over its IPC) and a lasting one DateTime.MaxValue - neither is a landing to walk ahead of,
-			// and the first one threw here. One float step below what is left to DateTime.MaxValue keeps BossMod's own reading of
-			// it, a moment apart from this one, out.
-			var representable = MathF.BitDecrement((float)(DateTime.MaxValue - now).TotalSeconds);
-			if (_mustLeaveIn > 0f && _mustLeaveIn < representable && now > _sampledLanding)
+			if (IsLanding(now) && now > _sampledLanding)
 			{
 				_sampledLanding = now.AddSeconds(_mustLeaveIn);
 				_candidateLead = _mustLeaveIn;
@@ -232,6 +262,7 @@ internal static class MoveForecast
 		_wasMoving = moving;
 	}
 
+	/// <summary>Adds a measured value in seconds to the samples, traces it and returns the new median.</summary>
 	private static float Learn(List<float> samples, float value, string what)
 	{
 		samples.Add(value);
@@ -240,6 +271,10 @@ internal static class MoveForecast
 		return median;
 	}
 
+	/// <summary>
+	/// Returns the median of the samples without reordering the list; with an even count the mean of the middle two.
+	/// The list must not be empty.
+	/// </summary>
 	private static float Median(List<float> samples)
 	{
 		var sorted = samples.ToArray();

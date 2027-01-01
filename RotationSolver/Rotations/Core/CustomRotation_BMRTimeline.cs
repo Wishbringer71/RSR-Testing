@@ -136,7 +136,7 @@ public partial class CustomRotation
 	/// This was written as <c>(!HasWeaved() || WeaponRemain &gt; LateWeaveWindow) &amp;&amp; CanWeave</c>
 	/// in the commit that introduced it, together with a HasWeaved that could not return false (see
 	/// there). The first half of the disjunction has therefore never contributed, and every consumer
-	/// - all of them in ExtraRotations - was written and tuned against the second half alone.
+	/// - all of them in third-party rotations - was written and tuned against the second half alone.
 	///
 	/// Repairing HasWeaved alone would have woken that half rather than restoring an intent: it
 	/// widens CanEarlyWeave into the late window whenever nothing has been weaved yet, and

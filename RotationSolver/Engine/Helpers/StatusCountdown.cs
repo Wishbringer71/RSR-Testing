@@ -17,6 +17,9 @@ internal static class StatusCountdown
 	// By its source too: the same status laid by two enemies stands twice, each with its own parameter and time.
 	private readonly record struct Laid(uint Status, uint Source);
 
+	/// <summary>
+	/// A status whose countdown the game has sped up: since when, the seconds shown then, and when it really runs out.
+	/// </summary>
 	private readonly record struct Hurried(DateTime From, float Shown, DateTime Due);
 
 	private static readonly Dictionary<Laid, (ushort Param, float Shown)> _before = [];
@@ -41,6 +44,10 @@ internal static class StatusCountdown
 	/// <summary>Once per update, asked or not: the change shows only against the reading before it.</summary>
 	internal static void Update() => _ = _followed.Value;
 
+	/// <summary>
+	/// Compares the player's statuses with the previous reading to find a countdown the game has sped up, and works out
+	/// its real end; one that outlasts it is read as shown from then on. Run once per frame; always returns true.
+	/// </summary>
 	private static bool Follow()
 	{
 		var now = DateTime.UtcNow;
@@ -61,6 +68,14 @@ internal static class StatusCountdown
 				_hurried[laid] = new Hurried(now, status.RemainingTime, now.AddSeconds(status.RemainingTime / HurriedPace));
 				DefenseTrace.Line($"countdown sped up: status #{id} laid anew with parameter {before.Param} -> {status.Param},"
 					+ $" {status.RemainingTime:F1} s shown, due in {status.RemainingTime / HurriedPace:F1} s");
+			}
+
+			// The end stays where it was reckoned: the shown time runs on at the ordinary pace, so a fifth of it later reads too
+			// late - except where the server sent the time left anew, and then it names the end sooner (A1733).
+			else if (_hurried.TryGetValue(laid, out var hurried) && now.AddSeconds(status.RemainingTime / HurriedPace) is var named
+				&& named < hurried.Due)
+			{
+				_hurried[laid] = hurried with { Due = named };
 			}
 
 			_before[laid] = (status.Param, status.RemainingTime);
@@ -105,6 +120,10 @@ internal static class StatusCountdown
 
 	// The parameter is a stack count or the strength of an effect where the sheet says so; then its change says nothing
 	// about the time.
+	/// <summary>
+	/// True when the status sheet gives the status's parameter no meaning of its own - no stacks, no strength of an
+	/// effect -, so a change of it can tell a sped-up countdown. False for any other status and without a sheet row.
+	/// </summary>
 	private static bool ParamSaysNothingElse(uint statusId)
 		=> Service.GetSheet<Lumina.Excel.Sheets.Status>().GetRowOrDefault(statusId) is { MaxStacks: 0, ParamModifier: 0, ParamEffect: 0 };
 }

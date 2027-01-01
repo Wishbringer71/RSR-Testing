@@ -123,6 +123,11 @@ internal static partial class DataCenter
 		NoteSmallCastHold("predicted mitigation", share, actionId, ref _proactiveHeldTracedFor);
 	}
 
+	/// <summary>
+	/// Records that a defence is held back because BossModReborn's predicted raidwide belongs to a small cast or a
+	/// gaze. The first note for a prediction closes the hold before it and writes a trace line; later ones only refresh
+	/// the time.
+	/// </summary>
 	private static void NoteSmallCastHold(string what, float share, uint actionId, ref DateTime tracedFor)
 	{
 		var now = DateTime.UtcNow;
@@ -194,6 +199,10 @@ internal static partial class DataCenter
 		_heldCasts.Count > 0 && now - _smallCastHeldAt <= TimeSpan.FromSeconds(DefaultGCDTotal);
 
 	// Closes a hold whose time is over: its cast landed and nothing larger came with it.
+	/// <summary>
+	/// Closes a small-cast hold whose time is over. Where its cast landed, it writes that the hold was confirmed, as
+	/// nothing larger came with it; a hold whose cast never landed ends without a line.
+	/// </summary>
 	private static void SettleSmallCastHold(DateTime now)
 	{
 		if (_heldCasts.Count == 0 || SmallCastHoldOpen(now))
@@ -209,6 +218,7 @@ internal static partial class DataCenter
 		ForgetSmallCastHold();
 	}
 
+	/// <summary>Forgets the current hold for a small cast: its casts, its time and the damage it landed with.</summary>
 	private static void ForgetSmallCastHold()
 	{
 		_heldCasts = [];

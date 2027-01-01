@@ -10,6 +10,10 @@ namespace RotationSolver.UI.Windows;
 /// </summary>
 internal sealed class CrucibleSpoilsWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible spoils window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleSpoilsWindow() : base("RSR - Crucible spoils")
 	{
 	}
@@ -19,6 +23,11 @@ internal sealed class CrucibleSpoilsWindow : RecommendationWindow
 		return Svc.ClientState.IsLoggedIn && DataCenter.CurrentRotation is BeastmasterRotation && BeastmasterRotation.CrucibleSpoilsOpen;
 	}
 
+	/// <summary>
+	/// Draws the Crucible spoils window: every piece left with take or leave and the reason, under the title Take all
+	/// when every piece is worth it, or a note when nothing is left. It has no button; the player takes the pieces in
+	/// the game's own window.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		var offers = BeastmasterRotation.CrucibleSpoilsOffers;

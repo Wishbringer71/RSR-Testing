@@ -5,8 +5,9 @@
 # KerbalMissionDirector #5, 14.11.2026). check_commit_identity.py tests this hook with a real push.
 . "$(dirname "$0")/python.sh"
 if [ -z "$PYTHON" ]; then
-	echo "pre-push: no working Python found - commit identities not checked here; the CI checks them" >&2
-	exit 0
+	# No run on GitHub follows a push (build.yaml), so what passes here unchecked stays unchecked.
+	echo "pre-push: no working Python found - push refused, because nothing else would check its identities and its code" >&2
+	exit 1
 fi
 # Both read git's lines on stdin; it is read once and handed to each.
 input="$(cat)"

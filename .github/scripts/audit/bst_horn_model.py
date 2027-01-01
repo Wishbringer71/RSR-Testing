@@ -10,7 +10,9 @@ choose among the ready horns are compared:
             Parting Blow for a ready one that does; one whose Trick heals stays out while the danger lasts - a Tempered
             Release's effect outlasts the familiar, so one that protects by it goes on as the cycle has it
          B3 the familiar whose Trick brings the least against the enemies around the target first - the last one stays;
-            at equal damage the one that heals or protects keeps the long stint
+            at equal damage the one that heals or protects keeps the long stint; while a Trick stands ready at the call,
+            the one whose Trick brings most first, since the familiars share one TP gauge and a short fight has one Trick
+  LAST   RULES without that clause: the best Trick last, whatever the gauge holds (rejected, kept to show why)
   WEAKEN RULES, and a Tempered Release that weakens what another ready familiar's Trick deals, or strengthens you, first
          (the rejected B4: kept here to show why)
   KEEPALL RULES, but every familiar that heals or protects stays out while the danger lasts (the draft of B2, rejected)
@@ -31,8 +33,11 @@ From the game sheets (xivapi v2, Action and ActionTransient, 02.11.2026): Trick 
 target, cone or line by CastType), Parting Blow 1,000 or 1,500 under Lingering Vantage, Tempered Release figures as below,
 battlehorn 90 s from retreat (tool sources; on board 1 about 66 s after Parting Blow in an ACT log, A640),
 Trick 3 s, Tempered Release and Borrow 30 s, Parting Blow 10 s.
-ASSUMPTIONS, not from a source, named where used: a Trick every TRICK_EVERY seconds (familiar TP comes from auto-attacks),
-the beastmaster's own potency per second, how long a short stint lasts, -20 % resistance read as +20 % damage taken, and
+MEASURED: the familiars share one TP gauge - it stays through Parting Blow and the next call (494 of them, 144 TP on
+average before and after, A1536) - and fills one Trick per TRICK_EVERY seconds with a familiar out: 2.5 Tricks per 90 s of
+fight (A1533) with a familiar out 61 % of it (A1261). Outside the boards the gauge keeps at least part of its TP between
+fights, on a board every fight starts empty; the reports show both (`first`: seconds until the first Trick).
+ASSUMPTIONS, not from a source, named where used: the beastmaster's own potency per second, how long a short stint lasts, -20 % resistance read as +20 % damage taken, and
 that every enemy in a pack stands within each area's radius of the target.
 """
 import sys
@@ -40,7 +45,7 @@ import sys
 FIGHT = 180.0
 HORN_RECAST = 90.0
 SHORT_STINT = 5.0       # ASSUMPTION: Tempered Release or Borrow, one Trick, then Parting Blow - two GCDs
-TRICK_EVERY = 7.5       # ASSUMPTION: familiar TP for one Trick every three GCDs
+TRICK_EVERY = 22.0      # measured, see above; the potency of a Trick at 100 TP is 500
 OWN_PER_SECOND = 200.0  # ASSUMPTION: the beastmaster's own potency per second, physical
 PARTING = 1500.0
 
@@ -73,7 +78,7 @@ def benefits(provider, beneficiary):
     return kind == "buff"
 
 
-def choose(ready, rule, enemies, danger, ttk):
+def choose(ready, rule, enemies, danger, ttk, trick_ready=False):
     """The horn to call now among the ready ones (familiar names, in the configured order)."""
     if rule == "FIXED":
         return ready[0]
@@ -87,6 +92,9 @@ def choose(ready, rule, enemies, danger, ttk):
         if safe:
             return safe[0]
     order = sorted(ready, key=lambda name: (trick_value(name, enemies), bool(FAMILIARS[name]["safe"]), ready.index(name)))
+    if trick_ready and rule not in ("LAST", "WEAKEN"):
+        best = max(trick_value(name, enemies) for name in ready)
+        order = [name for name in order if trick_value(name, enemies) == best]
     if rule == "WEAKEN" and ttk > SHORT_STINT * 2:
         for name in list(order):
             if any(other != name and benefits(name, other) for other in order):
@@ -103,12 +111,18 @@ def keeps_out(name, rule):
     return rule != "FIXED" and FAMILIARS[name]["safe"] == "trick"
 
 
-def play(horns, rule, enemies_at, danger_from=None, measure=None, fight=FIGHT, recast=HORN_RECAST):
+def play(horns, rule, enemies_at, danger_from=None, measure=None, fight=FIGHT, recast=HORN_RECAST, first=None,
+         state=None):
     """Potency over the fight and the seconds from the danger to a safe familiar; with measure a dict, it also gets
-    the share of the danger covered."""
+    the share of the danger covered. `first`: seconds until the shared gauge holds the first Trick, an empty gauge when
+    not given. `state`: the horns' and the gauge's seconds left at the start, left as they stand at the end."""
     ready_at = {name: 0.0 for name in horns}
+    first = TRICK_EVERY if first is None else first
+    if state:
+        ready_at.update(state["horns"])
+        first = state["trick"]
     t, total, effects, heal_at = 0.0, 0.0, [], None
-    current, leave_at, next_trick = None, 0.0, 0.0
+    current, leave_at, next_trick = None, 0.0, first
     covered = danger_steps = calls = 0
     successor = out_steps = 0
     step = 0.5
@@ -127,7 +141,7 @@ def play(horns, rule, enemies_at, danger_from=None, measure=None, fight=FIGHT, r
         if current is None:
             ready = [n for n in horns if ready_at[n] <= t]
             if ready:
-                current = choose(ready, rule, enemies, danger, ttk=fight - t)
+                current = choose(ready, rule, enemies, danger, ttk=fight - t, trick_ready=t >= next_trick)
                 calls += 1
                 ready_at[current] = float("inf")
                 if rule == "SPREAD":
@@ -162,7 +176,6 @@ def play(horns, rule, enemies_at, danger_from=None, measure=None, fight=FIGHT, r
                     total += value * enemies
                 elif kind in ("weaken", "buff", "protect"):
                     effects.append((kind, value, what, t + seconds))
-                next_trick = t
         effects = [e for e in effects if e[3] > t]
         if current:
             out_steps += 1
@@ -196,7 +209,23 @@ def play(horns, rule, enemies_at, danger_from=None, measure=None, fight=FIGHT, r
         measure["successor"] = successor / out_steps if out_steps else 0.0
         # The familiar still out when the fight ends - it keeps its horn into the next fight (B5, bst_assign_model).
         measure["last"] = current
+    if state is not None:
+        # The familiar still out retreats between fights without a recast (A681).
+        state["horns"] = {n: 0.0 if n == current else max(0.0, ready_at[n] - fight) for n in horns}
+        state["trick"] = max(0.0, next_trick - fight)
     return total, heal_at
+
+
+def chain(horns, rule, enemies, fight, pause, fights=20, recast=HORN_RECAST):
+    """Potency and calls over a chain of short fights: a recast begun in one runs on through the pauses."""
+    state = {"horns": {name: 0.0 for name in horns}, "trick": 0.0}
+    total = calls = 0
+    for _ in range(fights):
+        m = {}
+        gained, _ = play(horns, rule, lambda t: enemies, measure=m, fight=fight, recast=recast, state=state)
+        total, calls = total + gained, calls + m["calls"]
+        state = {"horns": {n: max(0.0, left - pause) for n, left in state["horns"].items()}, "trick": state["trick"]}
+    return total, calls
 
 
 SCENARIOS = {
@@ -213,14 +242,22 @@ SETS = {
 
 
 def report():
-    print("Potency over the fight: FIXED, RULES (change), WEAKEN (change):")
+    print("Potency over the fight, the gauge empty at the start: FIXED, RULES (change), WEAKEN (change against RULES):")
     for set_name, horns in SETS.items():
         for scenario, enemies in SCENARIOS.items():
             fixed, _ = play(horns, "FIXED", enemies)
             rules, _ = play(horns, "RULES", enemies)
             weaken, _ = play(horns, "WEAKEN", enemies)
             print(f"  {set_name:22s} {scenario:32s} {fixed:9.0f}  {rules:9.0f} ({(rules / fixed - 1) * 100:+5.1f} %)"
-                  f"  {weaken:9.0f} ({(weaken / fixed - 1) * 100:+5.1f} %)")
+                  f"  {weaken:9.0f} ({(weaken / rules - 1) * 100:+5.1f} %)")
+    print("\nA pack of four with a Trick standing at the pull, by fight length: RULES and LAST against FIXED:")
+    for set_name, horns in SETS.items():
+        cells = []
+        for fight in (8.0, 11.0, 20.0, 30.0, 45.0, 60.0, 90.0, 180.0):
+            fixed, rules, last = (play(horns, rule, SCENARIOS["pack of four throughout"], fight=fight, first=0.0)[0]
+                                  for rule in ("FIXED", "RULES", "LAST"))
+            cells.append(f"{fight:.0f} s {(rules / fixed - 1) * 100:+.1f}/{(last / fixed - 1) * 100:+.1f}")
+        print(f"  {set_name:22s} " + "  ".join(cells))
     print("\nSeconds from the danger until a familiar that heals or protects is out (horns Slime, Wespe, Mantis):")
     for scenario, enemies in SCENARIOS.items():
         for start in (2.0, 40.0, 100.0):
@@ -287,6 +324,14 @@ def report_schedules():
                     base = base or total
                     cells.append(f"{rule} {m['calls']} calls {(total / base - 1) * 100:+5.1f} % successor {m['successor']:4.0%}")
                 print(f"  recast {recast:3.0f} s  {scenario:24s} {fight:4.0f} s: " + ", ".join(cells))
+    print("\n  Chains of twenty short fights of a pack of four, the recasts running on through the pauses:")
+    for fight, pause in ((11.0, 7.0), (30.0, 7.0), (45.0, 7.0)):
+        base, calls = chain(["Puk", "Wespe", "Slime"], "RULES", 4, fight, pause)
+        cells = [f"RULES {calls} calls"]
+        for rule in ("SPREAD", "EVEN", "RESERVE"):
+            total, calls = chain(["Puk", "Wespe", "Slime"], rule, 4, fight, pause)
+            cells.append(f"{rule} {calls} calls {(total / base - 1) * 100:+5.1f} %")
+        print(f"  {fight:3.0f} s with {pause:.0f} s between: " + ", ".join(cells))
     print("\n  Board 1 (recast 66 s), fights of 80 to 150 s as measured there, mean against RULES:")
     for scenario in ("single target, 180 s", "pack of four throughout"):
         for rule in ("SPREAD", "EVEN", "RESERVE"):
@@ -327,7 +372,17 @@ def self_test():
     # A pack: the area familiar keeps the long stint - more than the configured order with it first.
     f, _ = play(["Puk", "Wespe", "Coblyn"], "FIXED", SCENARIOS["pack of four throughout"])
     r, _ = play(["Puk", "Wespe", "Coblyn"], "RULES", SCENARIOS["pack of four throughout"])
-    assert r > f * 1.05, (f, r)
+    assert r > f, (f, r)
+    # Its long stint has the later Tricks, and the shared gauge gives a short fight one: standing at the pull, it goes to
+    # the area familiar, which then comes first - in no fight length below a Trick's interval does the best Trick last
+    # bring more, and in a fight of a dungeon pull it brings less.
+    for fight in (8.0, 11.0, 15.0, 20.0):
+        r, l = (play(["Puk", "Wespe", "Coblyn"], rule, SCENARIOS["pack of four throughout"], fight=fight, first=0.0)[0]
+                for rule in ("RULES", "LAST"))
+        assert r > l, (fight, r, l)
+    # One gauge for all: three calls at the pull bring one Trick, not three.
+    (one, _), (two, _) = (play(["Puk", "Wespe", "Coblyn"], "FIXED", lambda t: 1, fight=15.0, first=f) for f in (0.0, 20.0))
+    assert one - two == 500, (one, two)
     # Danger: the healing familiar comes at once under the rules, under the fixed order much later.
     _, hf = play(["Slime", "Wespe", "Mantis"], "FIXED", SCENARIOS["single target, 180 s"], danger_from=40.0)
     _, hr = play(["Slime", "Wespe", "Mantis"], "RULES", SCENARIOS["single target, 180 s"], danger_from=40.0)
@@ -375,10 +430,10 @@ def self_test():
     global choose
     original = choose
 
-    def best_first(ready, rule, enemies, danger, ttk):
+    def best_first(ready, rule, enemies, danger, ttk, trick_ready=False):
         if rule == "RULES":
             return max(ready, key=lambda name: trick_value(name, enemies))
-        return original(ready, rule, enemies, danger, ttk)
+        return original(ready, rule, enemies, danger, ttk, trick_ready)
 
     choose = best_first
     try:

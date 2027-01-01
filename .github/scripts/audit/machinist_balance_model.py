@@ -8,7 +8,7 @@ Not a code scanner - a model calculator. Two questions:
    and does it lose battery to the gauge's cap? Compared with The Balance's table (Machinist Basic Guide, "Patch
    Applicable: 7.3", last updated 5 Aug 2025, read 24.10.2026). The rotation's logic is mirrored by hand from
    RotationSolver/Rotations/Ranged/Machinist/MCH_Reborn.cs (GeneralGCD, EmergencyAbility, UseQueen, ToolChargeSoon as
-   of 262c292bd); a change there needs the same change here (TODO, technical debt).
+   of 262c292bd); check_model_mirrors.py reports a change there.
 2. Auto Crossbow: from how many enemies in its cone it out-damages Blazing Shot with the recast Blazing Shot takes
    off Double Check and Checkmate, for each number of enemies those two reach. The plugin computes the same
    comparison at runtime from the tooltips (MachinistRotation.AutoCrossbowOutdamagesBlazingShot); the figures here
@@ -16,9 +16,11 @@ Not a code scanner - a model calculator. Two questions:
 3. Flamethrower: from how many enemies in its cone it out-damages the filler it replaces, with and without the value of
    the Heat and Battery the filler brings - The Balance: "If gauge is not usable, beats filler on 2+" (A380). Job guide,
    patch 7.5 (read 26.10.2026): Flamethrower 120 potency to every enemy in its cone for 10 s, per second by the German
-   text ("im Sekundentakt"); the Heated combo 220, 320, 420 with 5 Heat each and 10 Battery on the last; Scattergun 130
+   text ("im Sekundentakt"), eleven hits with the one at the start (The Balance, Skills Overview); it stops the
+   auto-attacks, estimated at 60 to 100 potency in the time of a GCD; the Heated combo 220, 320, 420 with 5 Heat each and 10 Battery on the last; Scattergun 130
    to every enemy with 10 Heat. Heat is worth what Hypercharge makes of it: 50 Heat buy five Blazing Shots (or Auto
-   Crossbow where it wins) in the time of three filler GCDs; Battery is worth 266 potency per 10 (The Balance).
+   Crossbow where it wins) in the time of three filler GCDs; Battery is worth 237 of the player's
+   potency per 10 (The Balance: the Queen's 2660 at full battery are about 2367 of the player's).
 
 4. Wildfire without a pending Full Metal Field (A964): Barrel Stabilizer comes back later than Wildfire (a job change, a
    death); Wildfire with the next Overheat against waiting for the next Full Metal Field, as the stacks it gathers
@@ -393,10 +395,11 @@ def breakpoint(outside):
 
 
 # Flamethrower against the filler (part 3). The Balance's filler: Heated combo on 1-2 enemies, Scattergun on 3+.
-FLAME_TICK, FLAME_TICK_EVERY = 120, 1.0
+FLAME_TICK, FLAME_HITS, FLAME_SECONDS = 120, 11, 10.0
+AUTO_LOST = (60, 100)   # estimate: one shot of 80 to 100 potency every 2.6 to 3.3 s, per GCD
 COMBO_AVG, COMBO_HEAT, COMBO_BATTERY = (220 + 320 + 420) / 3, 5, 10 / 3
 SCATTER, SCATTER_HEAT = 130, 10
-BATTERY_VALUE = 266 / 10
+BATTERY_VALUE = 2367 / 100
 HYPERCHARGE_HEAT, HYPERCHARGE_SHOTS, HYPERCHARGE_GCDS = 50, 5, 3
 
 
@@ -417,12 +420,12 @@ def filler_with_gauge(n):
 
 def flamethrower(n):
     """Flamethrower's potency in the time of one GCD."""
-    return FLAME_TICK * (GCD / FLAME_TICK_EVERY) * n
+    return FLAME_TICK * FLAME_HITS * (GCD / FLAME_SECONDS) * n
 
 
 def flame_breakpoint(gauge_usable):
     for n in range(1, 20):
-        if flamethrower(n) >= (filler_with_gauge(n) if gauge_usable else filler_raw(n)):
+        if flamethrower(n) > (filler_with_gauge(n) if gauge_usable else filler_raw(n)) + AUTO_LOST[1]:
             return n
     return None
 
@@ -519,11 +522,13 @@ def self_test():
     assert breakpoint(0) == 6, breakpoint(0)
     assert breakpoint(1) == 4, breakpoint(1)
     # Flamethrower: The Balance, "If gauge is not usable, beats filler on 2+"; on one enemy it loses either way. With the
-    # gauge counted two enemies are even (600 against 596), three ahead.
+    # gauge and the auto-attacks the channel stops counted two enemies are even, and three are ahead by the worst estimate.
     assert flame_breakpoint(gauge_usable=False) == 2, flame_breakpoint(False)
-    assert flamethrower(1) < filler_raw(1) and flamethrower(1) < filler_with_gauge(1)
-    assert abs(flamethrower(2) - 600) < 1e-9 and abs(filler_with_gauge(2) - 600) < 10, filler_with_gauge(2)
-    assert flamethrower(3) > filler_with_gauge(3)
+    assert flame_breakpoint(gauge_usable=True) == 3, flame_breakpoint(True)
+    assert flamethrower(1) < filler_raw(1) + AUTO_LOST[0] and flamethrower(1) < filler_with_gauge(1)
+    assert abs(flamethrower(2) - 660) < 1e-9, flamethrower(2)
+    assert filler_with_gauge(2) + AUTO_LOST[0] < flamethrower(2) < filler_with_gauge(2) + AUTO_LOST[1], filler_with_gauge(2)
+    assert flamethrower(3) > filler_with_gauge(3) + AUTO_LOST[1], filler_with_gauge(3)
     # Queen: no battery lost with the cap guard, the opener and one-minute summons as The Balance has them.
     s, _ = run()
     assert s.wasted == 0, s.wasted
@@ -546,7 +551,7 @@ def self_test():
     assert charges_in(20.0, [("E", 0.0)], "full")[1] == charges_in(20.0, [("E", 0.0)], "ready")[0]
     rows = charge_rules(horizons=())
     assert rows[1][2] > rows[0][2] and rows[1][3] < rows[0][3], "keeping them puts more in the window and loses potency"
-    print("self-test ok: breakpoints 6 and 4 as The Balance states them, Flamethrower from 2 without the gauge, no"
+    print("self-test ok: breakpoints 6 and 4 as The Balance states them, Flamethrower from 2 without the gauge and 3 with it, no"
           " battery lost, the switched-off cap guard shows as lost battery")
 
 

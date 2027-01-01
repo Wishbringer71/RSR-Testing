@@ -8,6 +8,10 @@ internal partial class CollapsingHeaderGroup
 	/// <summary>For a title that is the same in every language.</summary>
 	public void SetHeaderIcon(string title, FontAwesomeIcon icon) => SetHeaderIcon(() => title, icon);
 
+	/// <summary>
+	/// Returns the icon registered for a header title in the language shown now; the default icon value when none is
+	/// registered.
+	/// </summary>
 	private FontAwesomeIcon IconOf(string name)
 	{
 		foreach (var (title, icon) in _icons)

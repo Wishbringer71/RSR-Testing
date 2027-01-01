@@ -76,13 +76,9 @@ public partial class SummonerRotation
 			: phase;
 
 	/// <summary>
-	/// Keeps the phase book, watching each phase over its whole length and judging it once, on leaving it.
-	///
-	/// A phase in which somebody else's Searing Light stood at any time is marked seen, and held
-	/// if it was seen the time before as well; one without a foreign buff clears both. That is
-	/// what makes the book self-healing without a clock: a Summoner who stops casting - died,
-	/// left, switched job - stops being found there, and his phase comes back on the next pass. No
-	/// grace period has to be guessed, and no reset point beyond leaving combat is needed.
+	/// Keeps the phase book in combat and clears it outside. On leaving a demi phase it marks it seen if a foreign
+	/// Searing Light stood in it at any time, held if also the time before; none at all clears both, an own one alone
+	/// leaves it unjudged. Also tracks the burst window, the last demi and the names the game gave it.
 	/// </summary>
 	protected void UpdateSearingPhaseBook()
 	{
@@ -145,7 +141,10 @@ public partial class SummonerRotation
 		}
 	}
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Runs the base's update and then the record of the summon phases in which another Summoner's Searing Light was
+	/// up.
+	/// </summary>
 	protected override void UpdateInfo()
 	{
 		base.UpdateInfo();
@@ -205,6 +204,10 @@ public partial class SummonerRotation
 		: JobGauge.IsPhoenixReady ? SearingPhase.Phoenix
 		: SearingPhase.Bahamut;
 
+	/// <summary>
+	/// Returns the phase the big summon button currently stands for: Solar Bahamut, Phoenix or Bahamut; None when it
+	/// shows anything else.
+	/// </summary>
 	private static SearingPhase BigSummonOnButton => Service.GetAdjustedActionId(ActionID.SummonBahamutPvE) switch
 	{
 		ActionID.SummonSolarBahamutPvE => SearingPhase.Solar,
@@ -259,7 +262,7 @@ public partial class SummonerRotation
 	/// again this session: gauge first, then button, then the order (the burst summon follows every
 	/// other one, and a fight starts with it).
 	///
-	/// Either reading used to be enough, so the order overrode the game. It cannot see the game set the
+	/// The order never overrides what the game names: it cannot see the game set the
 	/// order back, nor a demi summoned while the rotation was not running, and a wrong "yes" is the
 	/// costly error: the saved Aetherflow waits for a phase that does not come. A wrong "no" spends it
 	/// a few GCDs ahead of the burst.

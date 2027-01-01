@@ -1084,7 +1084,7 @@ public partial class MainWindow
 			else
 			{
 				ImGui.Text($"Next predicted damage: {nextDamage:F1}s, type {DataCenter.BMRNextDamageType}, "
-					+ $"{(DataCenter.BMRNextDamageHitsPlayer ? "hits you" : "does not hit you")}");
+					+ $"{(DataCenter.BMRHits.Count > 0 && DataCenter.BMRHits[0].HitsPlayer == true ? "hits you" : "does not hit you")}");
 			}
 		}
 

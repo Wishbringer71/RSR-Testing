@@ -63,7 +63,7 @@ internal class InterceptedActionWindow : Window
 
 		var cur = DataCenter.CurrentInterceptedAction;
 
-		if (cur == null)
+		if (cur == null || !DataCenter.IsCommanded(cur))
 		{
 			ImGui.TextColored(M3.TextColor(ImGuiColors.DalamudGrey), Loc.Text("No intercepted actions queued."));
 			return;

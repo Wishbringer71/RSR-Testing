@@ -25,9 +25,8 @@ namespace RotationSolver.UI.Windows;
 /// and its status - stands below the scrolled content, always in sight; a <see cref="List"/> spreads over as many columns
 /// as keep the window no taller than wide while every column keeps 50 characters and all fit the screen.
 ///
-/// It used to size itself with ImGuiWindowFlags.AlwaysAutoResize while the cards wrapped their text at the window's
-/// edge, so the content never asked for more width than it had: in Dear ImGui the team window opened 116 px wide, its
-/// title cut off, and could not be resized (A654).
+/// Not ImGuiWindowFlags.AlwaysAutoResize: the cards wrap their text at the window's edge, so the content never asks for
+/// more width than it has - in Dear ImGui the team window opens 116 px wide, its title cut off, and cannot be resized (A654).
 /// </summary>
 internal abstract class RecommendationWindow : Window
 {
@@ -112,6 +111,9 @@ internal abstract class RecommendationWindow : Window
 		}
 	}
 
+	/// <summary>
+	/// Pushes the compact theme and sets size, position, limits and column count from what the last frame measured.
+	/// </summary>
 	public override void PreDraw()
 	{
 		_theme = M3Style.Push(M3Density.Tight);
@@ -119,6 +121,7 @@ internal abstract class RecommendationWindow : Window
 		Fit();
 	}
 
+	/// <summary>Pops the theme pushed by PreDraw.</summary>
 	public override void PostDraw()
 	{
 		base.PostDraw();
@@ -126,6 +129,11 @@ internal abstract class RecommendationWindow : Window
 		_theme = default;
 	}
 
+	/// <summary>
+	/// Draws the window's content in a scrolling body with the footer below it, and measures the needed height and
+	/// widths and the window's place, from which the next frame derives its size and columns. Derived windows fill
+	/// DrawContent instead.
+	/// </summary>
 	public sealed override void Draw()
 	{
 		_minWidth = 0f;
@@ -560,6 +568,10 @@ internal abstract class RecommendationWindow : Window
 	/// <summary>A list of the window (A816): <see cref="Item"/> before each item moves to the next column where due.</summary>
 	protected readonly struct ListScope(RecommendationWindow window, bool tabled) : IDisposable
 	{
+		/// <summary>
+		/// Moves to the next column when the item with this index starts one; must be called before each item. Does
+		/// nothing for the first item or in a list drawn without columns.
+		/// </summary>
 		public void Item(int index)
 		{
 			if (tabled && index > 0 && index % window._listPerColumn == 0)
@@ -576,6 +588,9 @@ internal abstract class RecommendationWindow : Window
 	/// <summary>A card of the window; closing it closes the card and ends its spacing.</summary>
 	protected readonly struct SectionScope(M3Card.Scope card, RecommendationWindow window) : IDisposable
 	{
+		/// <summary>
+		/// Closes the card and ends its spacing state in the window, so later content is laid out as outside a card.
+		/// </summary>
 		public void Dispose()
 		{
 			card.Dispose();

@@ -24,6 +24,11 @@ public partial class CustomRotation
 
 	// Reserved: a member another rule keeps for something else - Reprisal for the raidwide announced after its effect
 	// and before its recast (K6). It goes only when no bundle without it survives.
+	/// <summary>
+	/// Holds one own mitigation the tankbuster plan can spend: the action, its damage factor, barrier, cost (recast)
+	/// and whether it was refused a moment ago. Reserved marks one another rule keeps for something else, such as
+	/// Reprisal for an announced raidwide; it goes only when no bundle without it survives.
+	/// </summary>
 	private readonly record struct PlanCandidate(IBaseAction Action, float Factor, float Barrier, float Cost, bool Refused,
 		bool Reserved = false);
 
@@ -426,6 +431,7 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>Returns a copy of the list without the candidate at this index.</summary>
 	private static List<PlanCandidate> Without(List<PlanCandidate> candidates, int index)
 	{
 		List<PlanCandidate> rest = [];
@@ -497,15 +503,10 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether a tank needs for himself what <paramref name="help"/> on another member would take - the same button, recast
-	/// group or gauge (concept 09, "Die Triage: wer verzichtet, wenn beide es brauchen"): he is about to die, a pull is on
-	/// him, or a tankbuster on him lands before it is back; for the last two only while his single defence would use it.
+	/// True when a tank needs for himself what help on another member would take (same button, recast group or gauge):
+	/// he is about to die, a pull is on him, the plan for a measured tankbuster needs it, or an unmeasured one lands
+	/// before it is back. Pull and unmeasured one count only while his single defence would use it.
 	/// </summary>
-	/// <remarks>
-	/// How hard an unmeasured tankbuster hits is not known (BossModReborn gives no amount), so an announced one on him counts
-	/// as possibly lethal, unless an invulnerability covers him until it lands. Beyond the window in which BossModReborn names
-	/// who is hit, it is taken to be his while his target has him targeted (an inference: some hit the second in enmity).
-	/// </remarks>
 	/// <param name="help">The action on another member.</param>
 	/// <param name="own">What he would use on himself instead; the same action where it can go on either.</param>
 	/// <param name="usedInDefence">Whether his single defence would use it for the hit.</param>
@@ -549,9 +550,8 @@ public partial class CustomRotation
 
 		// An invulnerability that lasts until the hit lands, a GCD after its cast at most as in the plan, already decides it
 		// (concept 09, "Ist er mit Bestehendem wegsteckbar?").
-		return BMRTankbusterWithin(help.Cooldown.RecastTimeOneChargeRaw)
-			&& (DataCenter.BMRTankbusterHitsPlayer ?? ObjectHelper.PlayerIsTargetOnSelf())
-			&& !TankbusterForecast.PlayerInvulnerableThrough(BMRTankbusterIn + DataCenter.DefaultGCDTotal);
+		return AnnouncedTankbusterOnMeWithin(help.Cooldown.RecastTimeOneChargeRaw)
+			&& !TankbusterForecast.PlayerInvulnerableThrough(DataCenter.BMRTankbusterOnPlayerIn + DataCenter.DefaultGCDTotal);
 	}
 
 	/// <summary>Whether your invulnerability can take the measured tankbuster over from a member the plan loses.</summary>
@@ -625,6 +625,10 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns whether the bundle holds a mitigation that another rule keeps back for something else. Each bit of the
+	/// mask stands for one candidate.
+	/// </summary>
 	private static bool HasReserved(List<PlanCandidate> candidates, int mask)
 	{
 		for (var i = 0; i < candidates.Count; i++)
@@ -638,6 +642,9 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Returns whether the bundle holds a mitigation marked as refused. Each bit of the mask stands for one candidate.
+	/// </summary>
 	private static bool HasRefused(List<PlanCandidate> candidates, int mask)
 	{
 		for (var i = 0; i < candidates.Count; i++)
@@ -651,6 +658,7 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>Makes this the current tankbuster plan and writes it to the trace.</summary>
 	private static void SetPlan(TankbusterPlan plan)
 	{
 		_tankbusterPlan = plan;
@@ -699,11 +707,7 @@ public partial class CustomRotation
 			var self = canSelf ? value.SelfAgainst(cast.AttackType) : 0f;
 			var enemy = cast.Learned || !debuffReaches
 				? 0f
-				: AttackTypeKind.IsPhysical(cast.AttackType)
-					? value.EnemyPhysical
-					: AttackTypeKind.IsMagic(cast.AttackType)
-						? value.EnemyMagical
-						: Math.Min(value.EnemyPhysical, value.EnemyMagical);
+				: value.EnemyAgainst(cast.AttackType);
 			var barrier = canSelf ? value.Barrier + value.MaxHp : 0f;
 			if (self <= 0f && enemy <= 0f && barrier <= 0f)
 			{
@@ -795,6 +799,10 @@ public partial class CustomRotation
 					&& TankbusterForecast.LongestCopy(carrier, statuses, false) >= cast.Horizon)));
 	}
 
+	/// <summary>
+	/// Returns the share of maximum health a hit still takes under the chosen bundle: reduced by its mitigations, then
+	/// by its barriers, never below 0. Also gives the bundle's cost and size.
+	/// </summary>
 	private static float After(float predicted, List<PlanCandidate> candidates, int mask, out float cost, out int count)
 	{
 		var share = predicted;
@@ -817,6 +825,7 @@ public partial class CustomRotation
 		return Math.Max(0f, share - barriers);
 	}
 
+	/// <summary>Returns the actions of the chosen bundle; each bit of the mask stands for one candidate.</summary>
 	private static IBaseAction[] Pick(List<PlanCandidate> candidates, int mask)
 	{
 		List<IBaseAction> picked = [];
@@ -860,6 +869,10 @@ public partial class CustomRotation
 		return InvulnerabilityCovers(cast, InvulnerabilityHorizon(cast, DataCenter.DefaultGCDTotal), windowCounts);
 	}
 
+	/// <summary>
+	/// Returns whether an invulnerability protects the player for the given number of seconds, by its status or by a
+	/// use whose status has not shown yet.
+	/// </summary>
 	private bool InvulnerabilityCovers(TankbusterForecast.Cast cast, float horizon, bool windowCounts)
 	{
 		var invulnerability = Invulnerability;
@@ -897,6 +910,10 @@ public partial class CustomRotation
 		};
 	}
 
+	/// <summary>
+	/// Writes to the trace, once per tankbuster, that Living Dead or Holmgang stands but its aftermath is not secured,
+	/// so the plan mitigates as well. Does nothing when there is no risk.
+	/// </summary>
 	private static void TraceFallAvoided(TankbusterForecast.Cast cast, string risk)
 	{
 		if (risk.Length == 0 || _fallAvoidedTraced == cast.Serial)
@@ -1009,6 +1026,9 @@ public partial class CustomRotation
 				+ $" with the invulnerability line at {HealthForDyingTanks:P0}"));
 	}
 
+	/// <summary>
+	/// Joins the names of the actions with a plus sign for the trace; "nothing left" when there are none.
+	/// </summary>
 	private static string Names(IBaseAction[] actions)
 	{
 		List<string> names = [];
@@ -1072,6 +1092,12 @@ public partial class CustomRotation
 		return false;
 	}
 
+	/// <summary>
+	/// Presses one action of the tankbuster plan on the player once the hit is near enough for its duration to cover
+	/// it, last charge and running status allowed. A refusal outside a lock, cast or stun is noted, which leaves it out
+	/// of the plan for a GCD. On success it traces the reason, sets LifeSavingAhead and remembers the action as a
+	/// single-target defence.
+	/// </summary>
 	private static bool PressForTankbuster(IBaseAction action, TankbusterPlan plan, float gcd, string why, out IAction? act,
 		bool notesRefusal = true, bool isInvulnerability = false)
 	{
@@ -1121,6 +1147,7 @@ public partial class CustomRotation
 			+ $" in {plan.Cast.Remaining:F1} s"
 			+ (TankbusterForecast.RoundTrip > 0f ? $", round trip {TankbusterForecast.RoundTrip:F2} s" : string.Empty), act);
 		LifeSavingAhead = act;
+		NoteDefence(_singleDefences, act);
 		return true;
 	}
 
@@ -1136,9 +1163,9 @@ public partial class CustomRotation
 			return false;
 		}
 
-		// BossModReborn names a target only for its soonest entry, so any prediction before the cast counts,
-		// however far ahead - not only inside the window its own mitigation uses.
-		var bmr = DataCenter.BMRNextTankbusterIn;
+		// Any prediction on the player before the cast counts, or one that names nobody, however far ahead - not only inside
+		// the window its own mitigation uses.
+		var bmr = DataCenter.BMRTankbusterOnPlayerIn;
 		return !Service.Config.UseBmrTimeline || bmr <= 0f || bmr == float.MaxValue
 			|| bmr >= plan.Cast.Remaining - DataCenter.DefaultGCDTotal;
 	}
@@ -1164,15 +1191,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the rated defence aimed at the player is held this cycle, and what of it stays free. Held
-	/// entirely while Hallowed Ground or Superbolide keeps the coming hit off him, while an invulnerability
-	/// lasts over every cast coming at him, or while it is planned for the only one and still to be drawn
-	/// with more than a GCD to go. Held except the planned mitigations while a survivable plan runs for the
-	/// only tankbuster known to come; in the last GCD before the hit, a planned mitigation still missing
-	/// opens it. Not held when nothing survives the hit and the invulnerability is not there to use, nor
-	/// while another tankbuster the plan does not know is coming. Read once per cycle into
-	/// <see cref="IBaseAction.HoldDefenceOnSelf"/>. A command from the player frees what he commanded - the
-	/// commanded action, and the single defence while he commands it -, not the other paths.
+	/// True while the player's rated defence is held: under an invulnerability that covers what comes or is planned for
+	/// the only tankbuster, or beside a survivable plan, whose members stay free (AllowedDefenceOnSelf). Not in the
+	/// last GCD with a member missing, with no healer alive, or for a learned, unannounced or unconfirmed hit.
 	/// </summary>
 	private bool HoldDefenceForTankbuster()
 	{

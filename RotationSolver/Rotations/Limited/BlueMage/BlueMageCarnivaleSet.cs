@@ -61,13 +61,19 @@ public partial class BlueMageRotation
 		CarnivaleStatus = _carnivaleQueue.Count == 0 ? Loc.Say("Every learned spell of the guide is in the set.") : Loc.Say("Writing the set...");
 	}
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Runs the base's per-frame services and then refreshes the Masked Carnivale spell set proposal.
+	/// </summary>
 	protected override void UpdateServices()
 	{
 		base.UpdateServices();
 		UpdateCarnivaleSet();
 	}
 
+	/// <summary>
+	/// While the Masked Carnivale briefing window is open, follows the selected stage, builds the spell proposal for it
+	/// and writes queued spells into the active set. Clears everything when the window is closed.
+	/// </summary>
 	private unsafe void UpdateCarnivaleSet()
 	{
 		var agent = AgentAozContentBriefing.Instance();
@@ -124,6 +130,11 @@ public partial class BlueMageRotation
 
 	// Per point the first learned spell it names; where it asks for a kind of spell and none of those is learned, a learned
 	// one of that kind (StandIn). Physical abilities all count: the guide of stage 32 wants as many as fit.
+	/// <summary>
+	/// Returns the points for a stage: per point of its guide the first learned spell, else a learned one of the kind
+	/// it asks for, else what is missing, and every learned physical ability where it asks for those; then RSR's own
+	/// points for weaknesses, control chains, the basics and enemies nothing else hurts. Empty for an unknown stage.
+	/// </summary>
 	private List<CarnivalePick> Propose(int stage, uint[] slots)
 	{
 		var picks = new List<CarnivalePick>();
@@ -209,9 +220,10 @@ public partial class BlueMageRotation
 		return picks;
 	}
 
-	// Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): Missile for
-	// an enemy fixed damage works on, where the stage names neither Ultravibration nor a required point; both Knight's Tours
-	// for one that takes Bind and Slow but no fixed damage.
+	// Spells for a weakness to control no point of the guide uses (concept 22, "Kontrollketten im Satz", A1514): where the
+	// stage names neither Ultravibration nor a required point, the Ram's Voice and Ultravibration for an enemy open to
+	// Petrification, Missile for another that fixed damage works on; both Knight's Tours for one that takes Bind and Slow
+	// but no fixed damage.
 	private void AddChains(int stage, CarnivaleSets.Pick[] points, Dictionary<uint, IBaseAction> learned, uint[] slots, List<CarnivalePick> picks)
 	{
 		var solved = false;
@@ -224,14 +236,19 @@ public partial class BlueMageRotation
 			}
 		}
 
-		Phrase? halved = null, chained = null;
+		var freezes = !solved && learned.ContainsKey(TheRamsVoicePvE.ID) && learned.ContainsKey(UltravibrationPvE.ID);
+		Phrase? frozen = null, halved = null, chained = null;
 		var acts = StageEnemies(stage);
 		for (var act = 0; act < acts.Count; act++)
 		{
 			foreach (var enemy in acts[act])
 			{
 				var nameId = enemy.BNpcName.RowId;
-				if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.FlatOrDeath))
+				if (freezes && !MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.Petrification))
+				{
+					frozen ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
+				}
+				else if (!MaskedCarnivaleHelper.IsImmuneTo(nameId, CarnivaleControl.FlatOrDeath))
 				{
 					if (MaskedCarnivaleHelper.ResistanceTo(nameId, MissilePvE.Action) != MobResistance.Immune)
 					{
@@ -245,6 +262,14 @@ public partial class BlueMageRotation
 					chained ??= Loc.Say($"{EnemyName(enemy)} (act {act + 1})");
 				}
 			}
+		}
+
+		if (frozen is { } kill)
+		{
+			picks.Add(new CarnivalePick(false, TheRamsVoicePvE.ID, Loc.Say($"{TheRamsVoicePvE.Name} - freezes {kill} for {UltravibrationPvE.Name}"),
+				Array.IndexOf(slots, TheRamsVoicePvE.ID) >= 0));
+			picks.Add(new CarnivalePick(false, UltravibrationPvE.ID, Loc.Say($"{UltravibrationPvE.Name} - kills {kill} once it is frozen"),
+				Array.IndexOf(slots, UltravibrationPvE.ID) >= 0));
 		}
 
 		if (halved is { } half && !solved && learned.ContainsKey(MissilePvE.ID))
@@ -290,22 +315,7 @@ public partial class BlueMageRotation
 				continue;
 			}
 
-			IBaseAction? best = null;
-			var bestInSet = false;
-			var bestWorth = 0f;
-			foreach (var action in learned.Values)
-			{
-				if (WorthAs(basic, action) is not { } worth)
-				{
-					continue;
-				}
-
-				var inSet = Array.IndexOf(slots, action.ID) >= 0;
-				if (best == null || (inSet && !bestInSet) || (inSet == bestInSet && worth > bestWorth))
-				{
-					(best, bestInSet, bestWorth) = (action, inSet, worth);
-				}
-			}
+			var best = BestOf(learned, slots, action => WorthAs(basic, action));
 
 			var kind = basic switch
 			{
@@ -317,7 +327,8 @@ public partial class BlueMageRotation
 			};
 			picks.Add(best == null
 				? new CarnivalePick(false, 0, Loc.Say($"not learned: {kind} (every stage guide expects one)"), false)
-				: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - {kind} (every stage guide expects one)") + ImmuneNote(stage, best.ID), bestInSet));
+				: new CarnivalePick(false, best.ID, Loc.Say($"{best.Name} - {kind} (every stage guide expects one)") + ImmuneNote(stage, best.ID),
+					Array.IndexOf(slots, best.ID) >= 0));
 		}
 	}
 
@@ -409,6 +420,10 @@ public partial class BlueMageRotation
 		return false;
 	}
 
+	/// <summary>
+	/// True when the spell has a stated potency above 0 and the enemy kind is not immune to it; an unknown resistance
+	/// counts as no immunity.
+	/// </summary>
 	private static bool HurtsWith(uint nameId, uint spell)
 	{
 		return ActionTooltip.TryPotencyOn(spell, 1, out var potency) && potency > 0f
@@ -510,6 +525,10 @@ public partial class BlueMageRotation
 	// The enemies of the stage immune to the spell, by the sheet: the guide may name it for enemies the sheet does not list
 	// (stage 28: the fire spell is for the undead that appear in the fight; Durinn is immune to fire), so it is told, not
 	// dropped (A647). Not told for a spell the immunity does not touch: an interrupt, or one without damage (A1353).
+	/// <summary>
+	/// Returns the word for an element in the window's text: fire, ice, wind, earth, lightning or water; for any other
+	/// aspect the enum's own name.
+	/// </summary>
 	private static Phrase ElementName(Aspect element)
 	{
 		return element switch
@@ -524,6 +543,10 @@ public partial class BlueMageRotation
 		};
 	}
 
+	/// <summary>
+	/// Returns a note naming the enemies of the stage, with their act, that are immune to the spell. Empty when none
+	/// is, for a spell that states no damage, and for one that interrupts.
+	/// </summary>
 	private static Phrase ImmuneNote(int stage, uint spell)
 	{
 		if (spell == 0 || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(spell) is not { } row
@@ -548,6 +571,7 @@ public partial class BlueMageRotation
 		return immune.Count == 0 ? Phrase.None : Loc.Say($" - immune: {Phrase.Join(", ", immune)}");
 	}
 
+	/// <summary>Returns the enemy's display name, or "enemy" with its id when the sheet has none.</summary>
 	private static string EnemyName(Lumina.Excel.Sheets.AOZContentBriefingBNpc enemy)
 	{
 		return enemy.BNpcName.ValueNullable is { } row && EnemyNames.Shown(row) is { Length: > 0 } name ? name : $"enemy {enemy.BNpcName.RowId}";
@@ -613,21 +637,15 @@ public partial class BlueMageRotation
 		return acts;
 	}
 
-	// A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and
-	// one in the set before any other. None puts the player down (Self-destruct, Final Sting).
-	private static IBaseAction? StandIn(CarnivaleSets.Kind kind, uint example, Dictionary<uint, IBaseAction> learned, uint[] slots)
+	// The learned spell of the greatest worth, one in the set before any other; null when none has a worth.
+	private static IBaseAction? BestOf(Dictionary<uint, IBaseAction> learned, uint[] slots, Func<IBaseAction, float?> worthOf)
 	{
-		if (kind == CarnivaleSets.Kind.Named || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(example) is not { } model)
-		{
-			return null;
-		}
-
 		IBaseAction? best = null;
 		var bestInSet = false;
 		var bestWorth = 0f;
 		foreach (var action in learned.Values)
 		{
-			if (ActionTooltip.IncapacitatesSelf(action.ID) || WorthAs(kind, action, model) is not { } worth)
+			if (worthOf(action) is not { } worth)
 			{
 				continue;
 			}
@@ -640,6 +658,18 @@ public partial class BlueMageRotation
 		}
 
 		return best;
+	}
+
+	// A learned spell that does what the example does (concept 22, "Ersatz derselben Art", A1354), the most of it first and
+	// one in the set before any other. None puts the player down (Self-destruct, Final Sting).
+	private static IBaseAction? StandIn(CarnivaleSets.Kind kind, uint example, Dictionary<uint, IBaseAction> learned, uint[] slots)
+	{
+		if (kind == CarnivaleSets.Kind.Named || Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(example) is not { } model)
+		{
+			return null;
+		}
+
+		return BestOf(learned, slots, action => ActionTooltip.IncapacitatesSelf(action.ID) ? null : WorthAs(kind, action, model));
 	}
 
 	// How much of what the kind asks for the spell gives; null when it is not of the kind.
@@ -734,6 +764,10 @@ public partial class BlueMageRotation
 		}
 	}
 
+	/// <summary>
+	/// Returns the index of a spell set slot to write to: an empty one, else the last whose spell neither the stage's
+	/// stored sets nor the proposal use; -1 when every slot is needed.
+	/// </summary>
 	private static int FreeSlot(uint[] slots)
 	{
 		var empty = Array.IndexOf(slots, 0u);
@@ -789,6 +823,9 @@ public partial class BlueMageRotation
 		return _spellByNumber.TryGetValue(number, out var id) ? id : 0;
 	}
 
+	/// <summary>
+	/// Returns the spell's name from the game sheet, or "spell" with its book number when it has none.
+	/// </summary>
 	private static string SpellName(uint id, uint number)
 	{
 		return Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(id)?.Name.ToString() is { Length: > 0 } name

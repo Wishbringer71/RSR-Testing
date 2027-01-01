@@ -685,15 +685,24 @@ internal static class BeirutaAccretion
 			return false;
 		}
 
-		if (!action.CanUse(out act,
-				skipStatusProvideCheck: true,
-				skipTargetStatusNeedCheck: true,
-				usedUp: usedUp,
-				skipAoeCheck: true,
-				targetOverride: TargetType.Self))
+		// The central checks judge the action on this member, not on the player (concept 13, A1700).
+		IBaseAction.AimedAt = target;
+		try
 		{
-			act = null;
-			return false;
+			if (!action.CanUse(out act,
+					skipStatusProvideCheck: true,
+					skipTargetStatusNeedCheck: true,
+					usedUp: usedUp,
+					skipAoeCheck: true,
+					targetOverride: TargetType.Self))
+			{
+				act = null;
+				return false;
+			}
+		}
+		finally
+		{
+			IBaseAction.AimedAt = null;
 		}
 
 		action.Target = new TargetResult(target, [target], target.Position);

@@ -43,6 +43,9 @@ internal static class LockedWindow
 		ImGui.SetWindowPos(Vector2.Max(Vector2.Min(position, main.WorkPos + main.WorkSize - size), main.WorkPos));
 	}
 
+	/// <summary>
+	/// Returns whether the point lies inside the rectangle given by its upper-left corner and size, edges included.
+	/// </summary>
 	private static bool Holds(Vector2 min, Vector2 size, Vector2 point)
 		=> point.X >= min.X && point.Y >= min.Y && point.X <= min.X + size.X && point.Y <= min.Y + size.Y;
 }

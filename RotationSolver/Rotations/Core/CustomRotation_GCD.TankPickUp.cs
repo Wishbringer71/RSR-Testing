@@ -77,6 +77,7 @@ public partial class CustomRotation
 		return true;
 	}
 
+	/// <summary>Returns whether the object with this id is among the enemies a tank should provoke now.</summary>
 	private static bool IsProvokeCandidate(ulong id)
 	{
 		foreach (var candidate in DataCenter.ProvokeCandidates)

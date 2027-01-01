@@ -7,6 +7,11 @@ public partial class CustomRotation
 	// The probe of the downtime heal (concept 07, "Die Füllheilung"): a line per heal with its target, the target's
 	// forecast health and the line, so an upload shows each one - the Praetorium case had to be read from ACT.
 	// The GCD path asks every frame until the heal goes out; one line per action and target within a GCD.
+	/// <summary>
+	/// Remembers the downtime heal just asked for, so that IsDowntimeHeal knows its cast, and returns act unchanged.
+	/// Writes a trace line with target, the target's forecast health and the line, once per action and target within a
+	/// GCD, as the GCD path asks every frame until the heal goes out.
+	/// </summary>
 	private static IAction? TraceDowntimeHeal(IAction? act, float line)
 	{
 		var target = (act as IBaseAction)?.Target.Target;
@@ -166,8 +171,8 @@ public partial class CustomRotation
 		// with the factor at its limit is the forecast after one large hit (concept 07, "Heilungen über der Schwelle").
 		var critical = _criticalMembers.Count > 0 ? _criticalMembers[0] : null;
 		DefenseTrace.Line($"critical heal GCD{beside} -> {act?.Name ?? "?"} #{key.Item1}"
-			+ (target != null ? $" on {target.Name.TextValue} at {target.GetHealthRatio():P0}" : string.Empty)
-			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetHealthRatio():P0}, factor "
+			+ (target != null ? $" on {target.Name.TextValue} at {target.GetActualHealthRatio():P0}" : string.Empty)
+			+ (critical != null ? $", critical {critical.Name.TextValue} (now {critical.GetActualHealthRatio():P0}, factor "
 				+ $"{critical.GetTtkBias():0.00}) at {critical.GetForecastEffectiveHpPercent()}% forecast" : string.Empty));
 	}
 
@@ -195,22 +200,22 @@ public partial class CustomRotation
 	/// <summary>
 	/// Is the rotation still going to spend Swiftcast on the raise?
 	///
-	/// The hard cast branches used to ask <c>SwiftcastPvE.Cooldown.IsCoolingDown</c>, which answers
-	/// a different question and leaves a state they cannot get out of. For a healer this rotation
+	/// Not <c>SwiftcastPvE.Cooldown.IsCoolingDown</c>, which answers a different question and leaves
+	/// the hard cast branches a state they cannot get out of. For a healer this rotation
 	/// spends Swiftcast on the raise path alone - the two other triggers in CustomRotation_Ability
 	/// are gated on JobRole.RangedMagical - so with RaisePlayerBySwift off it is never spent, never
-	/// enters recovery, the hard cast branch never fires, and nobody is raised at all. The setting
+	/// enters recovery, the hard cast branch would never fire, and nobody would be raised at all. The setting
 	/// only promises not to spend Swiftcast on raises, not to stop raising.
 	///
-	/// With the setting on, `!SwiftcastComingForRaise` equals the old `IsCoolingDown` in every
+	/// With the setting on, `!SwiftcastComingForRaise` equals `IsCoolingDown` in every
 	/// combination; it differs only for setting-off with Swiftcast ready, which is exactly the
-	/// state that raised nobody.
+	/// state in which that question raises nobody.
 	///
 	/// <c>EnoughLevel</c> closes the same hole one level down. <c>IsCoolingDown</c> reads the recast
 	/// timer (<see cref="ActionIdHelper.IsCoolingDown"/>), and an action the player cannot cast at
 	/// all has no timer running - so a raiser below Swiftcast's level, or synced under it in older
-	/// content, reported "Swiftcast is ready" forever. With the setting on that shut every hard cast
-	/// branch while the Swiftcast path itself failed on CanUse, and nobody was raised by either.
+	/// content, reads as "Swiftcast is ready" forever. With the setting on that would shut every hard cast
+	/// branch while the Swiftcast path itself fails on CanUse, and nobody would be raised by either.
 	/// Raise comes well before Swiftcast, so the gap is a real span of levels rather than a corner
 	/// case. At full level EnoughLevel is true and nothing changes. The same holds for a Swiftcast switched off (A1540).
 	/// </summary>
@@ -253,8 +258,9 @@ public partial class CustomRotation
 	};
 
 	/// <summary>
-	/// Whether a raise follows within a GCD, with a member to raise: Swiftcast runs and goes to it, Swiftcast is ready for
-	/// it, or it may be cast without, standing (concept 01, WHM, A1603). For what is spent ahead of the raise, as Thin Air.
+	/// Returns whether a raise can follow, for what is spent ahead of it, as Thin Air: Swiftcast runs and goes to it,
+	/// Swiftcast is ready for it, or it may be cast without, standing. Does not check that there is a member to raise;
+	/// the caller does.
 	/// </summary>
 	private protected bool RaiseFollows => HasSwift
 		? RunningSwiftGoesToRaise
@@ -287,8 +293,8 @@ public partial class CustomRotation
 		|| (HasSwift && StatusHelper.PlayerStatusTime(true, StatusHelper.SwiftcastStatus) < WeaponRemain + WeaponTotal);
 
 	/// <summary>
-	/// A heal over time on a party member whom an enemy's damage over time alone takes below the single-heal threshold
-	/// before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). Healers only, with the job's own heals over time
+	/// A heal over time on a party member whom an enemy's damage over time, with the announced hits of known size, takes below the
+	/// single-heal threshold before a heal over time laid now would run out (concept 08, "Schaden über Zeit: HoT gegen DoT", A432). Healers only, with the job's own heals over time
 	/// (<see cref="HotAgainstDotByJob"/>); who needs one, and the measurement behind it, is DotOnParty's.
 	/// </summary>
 	private bool HotAgainstDot(out IAction? act)
@@ -376,7 +382,7 @@ public partial class CustomRotation
 
 	// The decision over what DotOnParty sees coming: whom it takes below his single-heal threshold from above it - with
 	// the exclusions and the protected threshold of the single-heal decision; one already below is the heal thresholds'
-	// case, and "damage over time alone" is no longer what takes him there -, within reach, and not one whose damage over
+	// case: the damage over time is no longer what takes him there -, within reach, and not one whose damage over
 	// time Esuna is about to clear. Lowest first, into DataCenter.HotAgainstDotMembers for the target choice.
 	private static void NeedHotAgainstDot(float hotSeconds, float range)
 	{
@@ -430,5 +436,28 @@ public partial class CustomRotation
 		}
 
 		DefenseTrace.Line(text.ToString());
+	}
+
+	/// <summary>
+	/// Is anyone besides the player still standing who could take this raise?
+	///
+	/// This is what the "only healer" hard cast modes mean to ask: hard casting costs eight seconds
+	/// of GCD and is only worth it when nobody else can do it instead. Comparing the sizes of two
+	/// sets of party healers does not answer it: that counts healers rather than raisers and, with the
+	/// player in neither set, leaves a lone healer without a hard cast.
+	///
+	/// The reference set lives in <see cref="DataCenter.AnyLivingRaiser(bool, bool)"/>, shared with
+	/// the Phoenix Down decision, which asks the same question with the player counted.
+	///
+	/// Healers only, as the option texts bind: every one of these modes says "other <i>healers</i>
+	/// are dead" in its own option text, and the
+	/// wider raiser set would hold the hard cast back because a Summoner is alive - an assumption
+	/// about what a stranger is going to do with a corpse. In an eight-man party with one healer
+	/// down that is the difference between the dead player getting up now and waiting on somebody
+	/// else. The feather keeps the wide set; there the option text says raiser.
+	/// </summary>
+	private static bool AnyOtherLivingRaiser()
+	{
+		return DataCenter.AnyLivingRaiser(excludeSelf: true, healersOnly: true);
 	}
 }

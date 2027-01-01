@@ -184,7 +184,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 
 			// A1007 (concept 03, "Blickrichtung halten vor einem Zwangsmarsch"): close before a march order or throw runs out,
 			// and while the player marches, no target - the facing then is the direction of the march.
-			if (FacingHold.Holds(castTime, startsIn, keeps))
+			if (FacingHold.Holds(castTime, startsIn, keeps, !moves && FacingHold.Protects(action)))
 			{
 				validTargets.Clear();
 				return validTargets;
@@ -466,7 +466,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		if (DataCenter.Job == Job.BLU && DataCenter.IsInMaskedCarnivale)
 		{
 			if (Service.Config.BlockflatdamagedeathimmuneBlu && action.Setting.IsFlatDamageDeath
-			&& MaskedCarnivaleHelper.IsImmuneTo(battleChara, CarnivaleControl.FlatOrDeath))
+			&& MaskedCarnivaleHelper.IsImmuneTo(battleChara, MaskedCarnivaleHelper.LethalControlOf(action.ID)))
 			{
 				if (Service.Config.InDebug)
 				{
@@ -613,7 +613,7 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		// 01, "Gelernte Immunität", A507).
 		if (DataCenter.Job == Job.BLU
 			&& ((ActionTooltip.IgnoresHigherLevel(action.ID) && battleChara.Level > DataCenter.PlayerSyncedLevel())
-				|| (action.Setting.IsFlatDamageDeath && OwnHitWatch.FlatOrLethalDoesNothing(battleChara))))
+				|| (action.Setting.IsFlatDamageDeath && OwnHitWatch.FlatOrLethalDoesNothing(battleChara, action.ID))))
 		{
 			return false;
 		}
@@ -638,19 +638,15 @@ public partial struct ActionTargetInfo(IBaseAction action)
 					return false;
 				}
 			}
-			if (action.Info.HasAttackType(AttackType.Magic))
+			// By the kinds the spikes rule reads: most weaponskills carry no attack type in the sheet, only their job's (A1694).
+			var kinds = action.Info.AttackKinds;
+			if ((kinds & AttackKinds.Magic) != AttackKinds.None && Resists(battleChara, StatusHelper.MagicResistance))
 			{
-				if (Resists(battleChara, StatusHelper.MagicResistance))
-				{
-					return false;
-				}
+				return false;
 			}
-			if (action.Info.HasAttackType(AttackType.Physical) || action.Info.HasAttackType(AttackType.Slashing) || action.Info.HasAttackType(AttackType.Piercing) || action.Info.HasAttackType(AttackType.Blunt)) // Physical
+			if ((kinds & AttackKinds.Physical) != AttackKinds.None && Resists(battleChara, StatusHelper.PhysicalResistance))
 			{
-				if (Resists(battleChara, StatusHelper.PhysicalResistance))
-				{
-					return false;
-				}
+				return false;
 			}
 			if (range >= 20) // Range
 			{
@@ -715,12 +711,8 @@ public partial struct ActionTargetInfo(IBaseAction action)
 		// party member closest to dying would be the one dropped from the candidate list, which is
 		// exactly the one a heal is for.
 		//
-		// The condition is stated outright because the accident that used to cover it is gone. It
-		// once read right for the wrong reason: RecordedHP held hostiles only, so GetTTK returned
-		// NaN for every party member and the NaN branch let them through. Since A91 the history
-		// carries the party as well (TargetUpdater fills both), so GetTTK answers for members - and
-		// without this line the member closest to dying would be dropped from the heal candidates,
-		// which is precisely the one the heal is for.
+		// The NaN branch below does not cover it: the history carries the party as well (TargetUpdater
+		// fills both, A91), so GetTTK answers for members.
 		if (action.Setting.IsFriendly)
 		{
 			return true;

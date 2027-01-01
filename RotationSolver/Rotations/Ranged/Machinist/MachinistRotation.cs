@@ -255,11 +255,6 @@ public partial class MachinistRotation
 		setting.TargetStatusProvide = [StatusID.Wildfire];
 		setting.StatusProvide = [StatusID.Wildfire_1946];
 		setting.ActionCheck = () => Heat >= 50 || HasHypercharged || OverheatedStacks == 5;
-		// While Wildfire runs the button is Detonator, and StatusProvide lets the cast through in the
-		// status's last refresh GCDs - the cast would go out as Detonator and cut the stacks still to
-		// come. Detonator has its own action; Wildfire is only Wildfire.
-		var heatCheck = setting.ActionCheck;
-		setting.ActionCheck = () => !DetonatorPvEReady && heatCheck?.Invoke() == true;
 		setting.CreateConfig = () => new ActionConfig()
 		{
 			TimeToKill = 10,
@@ -269,6 +264,8 @@ public partial class MachinistRotation
 	static partial void ModifyDetonatorPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => DetonatorPvEReady;
+		setting.IsFriendly = true;
+		setting.TargetType = TargetType.Self;
 	}
 
 	static partial void ModifyRicochetPvE(ref ActionSetting setting)
@@ -355,7 +352,7 @@ public partial class MachinistRotation
 		setting.IsFriendly = false;
 		setting.CreateConfig = () => new ActionConfig()
 		{
-			AoeCount = 2,
+			AoeCount = 3,
 		};
 	}
 

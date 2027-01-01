@@ -3,12 +3,9 @@ namespace RotationSolver.Rotations.Melee.Monk;
 public sealed partial class MNK_Reborn
 {
 	/// <summary>
-	/// The next weaponskill of a Solar sequence under Perfect Balance: of the forms the sequence still lacks, the one
-	/// whose weaponskill deals the least potency, as its tooltip states it with its form's Fury (The Balance: "order
-	/// the three GCDs from weakest to strongest"). The strongest falls last, deeper into Riddle of Fire and
-	/// Brotherhood. Concept 01, "Perfect Balance und das Burstfenster" (A963). Leaping Opo's certain critical hit is
-	/// left out; it hangs on the player's stats. Without a stated potency a form keeps the place the former order gave
-	/// it: raptor, coeurl, opo-opo.
+	/// Picks the next weaponskill of a Solar sequence: of the forms it still lacks, the one of least stated potency
+	/// with its form's Fury, so the strongest falls last. A certain critical hit counts with the least critical factor, an
+	/// area weaponskill with every enemy it strikes. One without a stated potency counts as strongest; ties keep the order raptor, coeurl, opo-opo.
 	/// </summary>
 	private bool WeakestSolarStep(out IAction? act)
 	{
@@ -32,14 +29,20 @@ public sealed partial class MNK_Reborn
 		return act != null;
 	}
 
+	/// <summary>
+	/// Replaces act and least with the candidate when none is chosen yet or it deals less than least (<see cref="FormHit"/>, on every
+	/// enemy it strikes); a null candidate changes nothing, and one without a stated potency counts as float.MaxValue.
+	/// </summary>
 	private static void TakeIfWeaker(IAction? candidate, bool fury, ref IAction? act, ref float least)
 	{
-		if (candidate == null)
+		if (candidate is not IBaseAction weaponskill)
 		{
 			return;
 		}
 
-		var potency = ActionTooltip.TryHitPotency(candidate.AdjustedID, fury, out var stated) ? stated : float.MaxValue;
+		var potency = FormHit(weaponskill, fury, true, out var hit)
+			? hit * Math.Max(1, weaponskill.Target.AffectedTargets?.Length ?? 1)
+			: float.MaxValue;
 		if (act == null || potency < least)
 		{
 			act = candidate;

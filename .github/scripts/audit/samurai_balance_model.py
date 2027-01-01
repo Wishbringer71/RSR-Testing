@@ -11,8 +11,8 @@ window and cast Higanbana only without Meikyo stacks. Since A962 it takes The Ba
 damage of the Samurai's own, not only the alignment with other players' buffs, which count only as an assumption about other players?
 
 The GCD choice of SAM_Reborn is mirrored by hand from RotationSolver/Rotations/Melee/Samurai/SAM_Reborn.cs (GeneralGCD
-and the Meikyo Shisui branch of AttackAbility, as of A962); a change there needs the same change here (TODO,
-technical debt). Figures: job guide, patch 7.5 (na.finalfantasyxiv.com/jobguide/samurai, read 26.10.2026) - Higanbana
+and the Meikyo Shisui branch of AttackAbility, as of A962); check_model_mirrors.py reports
+a change there. Figures: job guide, patch 7.5 (na.finalfantasyxiv.com/jobguide/samurai, read 26.10.2026) - Higanbana
 200 and 50 every 3 s for 60 s, Meikyo Shisui 3 weaponskills in 20 s, recast 55 s, 2 charges, Tendo 30 s, Fugetsu and
 Fuka 40 s, Fuka 13 % faster GCD, Ikishoten 120 s with Ogi Namikiri Ready 30 s, Tsubame-gaeshi Ready 30 s.
 

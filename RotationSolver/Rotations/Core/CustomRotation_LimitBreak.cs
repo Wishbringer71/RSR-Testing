@@ -13,11 +13,10 @@ public partial class CustomRotation
 	private static (IBaseAction? Action, int Level, float Window, string Reason) _limitBreakChosen;
 
 	/// <summary>
-	/// The job's Limit Break of the full gauge - in the duty's last fight of the bars already full, when the next one will not fill
-	/// before the enemies fall (A1445) - with no other player in the party, when the player's role calls for it: a damage dealer
-	/// while no announced hit on him lands within its cast and lock; a tank against an announced hit on the party or on him; a
-	/// healer with more than one member about to die, or at level 3 with a member to raise. For every role BossMod must not need to
-	/// move him within the cast and lock, and the enemies must outlive it.
+	/// Offers the job's Limit Break at full gauge (or the last fight's full bars) with no other player in the party:
+	/// damage dealers without an announced hit or critical HP, tanks against one, a big pull or with no healer left,
+	/// healers with members about to die or, at level 3, dead. BossMod must let the player stand; the enemies must
+	/// outlive it.
 	/// </summary>
 	private unsafe bool LimitBreakWhenAlone(out IAction? act)
 	{
@@ -97,6 +96,10 @@ public partial class CustomRotation
 	// count as a gauge that stands still.
 	private static (int Bars, int First, int Last, DateTime FirstAt, DateTime LastAt) _limitBreakFill;
 
+	/// <summary>
+	/// Follows how fast the limit break gauge fills in this fight, by its first and latest rise. Starts over outside
+	/// combat, when the number of bars changes or when the gauge drops.
+	/// </summary>
 	private static unsafe void NoteLimitBreakFill(LimitBreakController* controller)
 	{
 		var (bars, first, last, firstAt, lastAt) = _limitBreakFill;
@@ -168,6 +171,11 @@ public partial class CustomRotation
 	// A tank's Limit Break lowers the damage of everyone within its range, the tank too, and has no cast: it answers the defence's
 	// own calls - an announced hit on the party, or one on him that his invulnerability does not cover - while its status still
 	// stands when the hit lands, or while the damage already streams (the pull rule, no healer alive).
+	/// <summary>
+	/// Returns why a tank's Limit Break goes now, null when it does not. It answers an announced hit on the party, or
+	/// on him if no invulnerability covers it, landing while the status stands, or damage already streaming (pull rule,
+	/// no healer alive). Null while he is in the critical class or a dodgeable hit lands within the window.
+	/// </summary>
 	private string? TankLimitBreakReason(IBattleChara player, IBaseAction limitBreak, float window)
 	{
 		// In danger his invulnerability and emergency defence come first; the lock would hold them back.
@@ -332,6 +340,9 @@ public partial class CustomRotation
 		}
 	}
 
+	/// <summary>
+	/// Returns whether the party holds a real player other than this one; NPC companions do not count.
+	/// </summary>
 	private static bool OtherPlayerInParty(IBattleChara player)
 	{
 		foreach (var member in DataCenter.PartyMembers)

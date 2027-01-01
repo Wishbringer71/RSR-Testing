@@ -18,17 +18,24 @@ internal static class DynamicRotation
 	private static readonly HashSet<(uint Action, uint Message)> _tracedServerRejections = [];
 	private static readonly HashSet<uint> _tracedEndlessLocks = [];
 
-	/// <summary>The server rejected <paramref name="actionId"/> after the client sent it, with log message <paramref name="message"/>.</summary>
-	internal static void ServerRejected(uint actionId, uint message)
+	/// <summary>
+	/// Writes a trace line, once per area for each action and message, that the server rejected actionId with log
+	/// message message after the client sent it. The action is not left out of the choice by it.
+	/// </summary>
+	internal static void ServerRejected(uint actionId, uint message, uint recastElapsed, uint recastTotal)
 	{
 		if (_tracedServerRejections.Add((actionId, message)))
 		{
 			var name = Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault(actionId)?.Name.ToString() ?? actionId.ToString();
-			DefenseTrace.Line($"the server rejected {name} ({actionId}) with log message {message}");
+			DefenseTrace.Line($"the server rejected {name} ({actionId}) with log message {message}, "
+				+ $"server's recast {recastElapsed / 100f:F2} of {recastTotal / 100f:F2} s");
 		}
 	}
 
-	/// <summary>A status without an end that sets LockActions holds every action of the player.</summary>
+	/// <summary>
+	/// Writes a trace line, once per area for each status, that a status without an end that sets LockActions holds
+	/// every action of the player. It holds nothing itself.
+	/// </summary>
 	internal static void HeldByEndlessStatus(uint statusId)
 	{
 		if (_tracedEndlessLocks.Add(statusId))
@@ -38,7 +45,11 @@ internal static class DynamicRotation
 		}
 	}
 
-	/// <summary>The game said no to <paramref name="action"/> pressed on its target.</summary>
+	/// <summary>
+	/// Asks the game why it refused action on its target: with a reason named, the action is left out for that target
+	/// until the game takes it; without one only a trace line is written. Does nothing for an action aimed at the
+	/// ground.
+	/// </summary>
 	internal static unsafe void PressFailed(IBaseAction action)
 	{
 		var manager = ActionManager.Instance();

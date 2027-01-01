@@ -61,9 +61,9 @@ internal static class RaiseProtection
 				return new("a BossModReborn raidwide", DataCenter.BMRNextRaidwideIn);
 			}
 
-			if (TankbusterHitsPlayer && DataCenter.BMRNextTankbusterIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
+			if (DataCenter.BMRTankbusterTakenOnPlayerIn is < float.MaxValue and var tankbuster && tankbuster <= remaining)
 			{
-				return new("a BossModReborn tankbuster", DataCenter.BMRNextTankbusterIn);
+				return new("a BossModReborn tankbuster", tankbuster);
 			}
 		}
 
@@ -71,9 +71,9 @@ internal static class RaiseProtection
 	}
 
 	/// <summary>
-	/// The first announced hit on the player that lands after <paramref name="remaining"/> seconds: a cast at him or
-	/// reaching him that ends later, or a BossModReborn raidwide or tankbuster on him predicted later but within the
-	/// window the caller reads for it. Null when none.
+	/// Returns an announced hit on the player that lands after remaining seconds: the first such cast in the casters'
+	/// order, else a BossModReborn raidwide, else its tankbuster, these two only within the window given. Not always
+	/// the earliest: a cast goes before a sooner raidwide. Null when none.
 	/// </summary>
 	internal static AnnouncedHitOnPlayer? FirstAfter(float remaining, float raidwideWindow, float tankbusterWindow)
 	{
@@ -90,8 +90,8 @@ internal static class RaiseProtection
 				return new("a BossModReborn raidwide", raidwide);
 			}
 
-			var tankbuster = DataCenter.BMRNextTankbusterIn;
-			if (TankbusterHitsPlayer && tankbuster > remaining && tankbuster <= remaining + tankbusterWindow)
+			var tankbuster = DataCenter.BMRTankbusterTakenOnPlayerIn;
+			if (tankbuster > remaining && tankbuster <= remaining + tankbusterWindow)
 			{
 				return new("a BossModReborn tankbuster", tankbuster);
 			}
@@ -119,32 +119,57 @@ internal static class RaiseProtection
 		return FirstCastWhere(remaining, static (h, player, left, remaining) => left <= remaining && h.CastTargetObjectId != player
 			&& (OtherConfiguration.HostileCastingArea.Contains(h.CastActionId)
 				? DataCenter.CastCertainlyDodgeable(h)
-				: DataCenter.CastReachesPlayer(h) && !(_survived.Contains(h.CastActionId) && DataCenter.CastCannotBeLeft(h, left))));
+				: DataCenter.CastReachesPlayer(h) && !(ReachesEvenIfHeMoves(h.CastActionId) && DataCenter.CastCannotBeLeft(h, left))));
 	}
 
 	// Actions that hit the player this session without killing him: for a cast the area list does not hold - recording off,
 	// fewer than four members, alone - the evidence the list gives elsewhere (concept 13, "Ungelistet und unausweichlich",
-	// A1377). A first cast still counts as avoidable: what only cover saves from has the same large shape.
-	private static readonly HashSet<uint> _survived = [];
+	// A1377). A first cast still counts as avoidable: what only cover saves from has the same large shape. Each with the time
+	// of its last hit.
+	private static readonly Dictionary<uint, DateTime> _survived = [];
+
+	// Of those, the ones that later missed him alive: he found a way out, so the cast is avoidable for the rest of the session.
+	private static readonly Dictionary<uint, DateTime> _missedSince = [];
+
+	// A landing in helpers' casts of their own, one per member, misses him with all but one: a hit and a miss within a
+	// global cooldown are one landing.
+	private static bool OneLanding(DateTime a, DateTime b) => Math.Abs((a - b).TotalSeconds) <= TankbusterTable.LeastSeriesWindow;
+
+	private static bool ReachesEvenIfHeMoves(uint actionId)
+		=> _survived.ContainsKey(actionId)
+			&& (!_missedSince.TryGetValue(actionId, out var missed) || OneLanding(DateTime.UtcNow, missed));
 
 	/// <summary>
-	/// Notes that <paramref name="actionId"/> hit the player for <paramref name="share"/> of his maximum HP. The share is what
-	/// the game reports, the part behind his barrier, so his HP alone tell whether he survived it (A1563).
+	/// Notes that a landing of <paramref name="actionId"/> missed the living player, when the action had hit him before. Taken
+	/// back when it hits him within a global cooldown: then the two belong to one landing.
+	/// </summary>
+	internal static void NoteMissOfPlayer(uint actionId)
+	{
+		if (_survived.TryGetValue(actionId, out var hit) && !OneLanding(DateTime.UtcNow, hit))
+		{
+			_ = _missedSince.TryAdd(actionId, DateTime.UtcNow);
+		}
+	}
+
+	/// <summary>
+	/// Notes that actionId hit the player for share of his maximum HP. The share is what the game reports, the part
+	/// behind his barrier, so his HP alone tell whether he survived it (A1563). A miss noted within a global cooldown
+	/// belongs to the same landing and is taken back.
 	/// </summary>
 	internal static void NoteHitOnPlayer(uint actionId, float share)
 	{
 		if (Player.Object is { IsDead: false } player && share * player.MaxHp < player.CurrentHp)
 		{
-			_ = _survived.Add(actionId);
+			_survived[actionId] = DateTime.UtcNow;
+			if (_missedSince.TryGetValue(actionId, out var missed) && OneLanding(DateTime.UtcNow, missed))
+			{
+				_ = _missedSince.Remove(actionId);
+			}
 		}
 	}
 
 	// Unless the prediction names whom it hits and leaves him out (A273).
 	private static bool RaidwideHitsPlayer => DataCenter.BMRRaidwideHitsPlayer ?? true;
-
-	// As everywhere a BossModReborn tankbuster is read for the player (A220).
-	private static bool TankbusterHitsPlayer => DataCenter.BMRTankbusterHitsPlayer
-		?? (DataCenter.Role == JobRole.Tank || DataCenter.PartyTank == null);
 
 	// A cast of an enemy aimed at the player, or one whose shape reaches him, listed or not. A cast that ends while the
 	// protection lasts counts as landing within it, although its effect comes a moment after the bar: acted on, the

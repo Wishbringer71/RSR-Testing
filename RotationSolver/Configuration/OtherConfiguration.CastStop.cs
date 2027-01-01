@@ -7,6 +7,9 @@ internal partial class OtherConfiguration
 
 	// A1001: entries learned before only shown statuses counted - a hidden mechanic status may have marked them - go on load;
 	// the next landing teaches them again.
+	/// <summary>
+	/// Removes the entries learned before only shown statuses counted from the passed table and returns how many went.
+	/// </summary>
 	private static int DropHarmfulCastsLearnedHidden(Dictionary<uint, int> table)
 	{
 		var dropped = 0;
@@ -23,6 +26,10 @@ internal partial class OtherConfiguration
 
 	internal static Task SaveHarmfulCastSightings() => SaveList(nameof(HarmfulCastSightings));
 
+	/// <summary>
+	/// Returns a deep copy of the sightings of harmful enemy casts, taken under their lock, for a save off the game
+	/// thread.
+	/// </summary>
 	private static Dictionary<uint, Sighting> CopyHarmfulCastSightings()
 	{
 		lock (HarmfulCastsGate)
@@ -31,6 +38,9 @@ internal partial class OtherConfiguration
 		}
 	}
 
+	/// <summary>
+	/// Returns a copy of the learned harmful enemy casts, taken under their lock, for a save off the game thread.
+	/// </summary>
 	private static Dictionary<uint, int> CopyHarmfulCasts()
 	{
 		lock (HarmfulCastsGate)

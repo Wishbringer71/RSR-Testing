@@ -1,6 +1,6 @@
 # SGE — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `SageRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Sage/SGE_Reborn.cs`
@@ -137,8 +137,6 @@ direkt: 41 · ungenutzt: 1 · über andere Aktion: 5
 | Krasis | Regel prüft | Pneuma |
 | Krasis | Regel prüft | Prognosis |
 | Panhaima | Regel prüft | Haima |
-| Panhaima | Regel sperrt vorher | Holos |
-| Panhaima | Regel sperrt vorher | Kerachole |
 | Pepsis | StatusNeed EukrasianPrognosis | Eukrasian Prognosis II |
 | Pepsis | StatusNeed EukrasianPrognosis | Eukrasian Prognosis |
 | Philosophia | Regel prüft | Diagnosis |

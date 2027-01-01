@@ -13,6 +13,92 @@ the public surface has nowhere to show up under Semantic Versioning's rules. Tha
 Entries below the unreleased section start with the first release that carries one; earlier releases
 are not reconstructed here.
 
+## 7.5.8.37+wsh1
+
+### Changed in RotationSolver: `BeastmasterRotation.HornReady`
+
+False for a battlehorn that is switched off, and with it `ReplacementHornReady`: RSR does not call with it, so no rule counts on its familiar.
+
+### Removed in RotationSolver: `PhantomDefault.SaveInvulnForStarfall`
+
+The game does not let the Phantom Oracle's Invulnerability take its caster. It now goes to a party member: the target of a tankbuster, or one about to fall.
+
+### New in RotationSolver: `CustomRotation.UseFeint`, `UseReprisal`, `SustainMitigationDebuff`, `RefreshBeforeHit`
+
+`UseFeint` and `UseReprisal` do for Feint and Reprisal what `UseAddle` does for Addle: laid ahead of predicted damage or
+held up on a pack, otherwise whenever the defense branch opened. `SustainMitigationDebuff` is the first half alone, for a
+rotation that holds the two back for different reasons. `RefreshBeforeHit` lays Troubadour, Tactician or Shield Samba
+again ahead of a predicted hit.
+
+### Changed in RotationSolver: eight protections on a member read the target's status from anyone
+
+`CanUse` of Divine Benison, Aquaveil, Exaltation, Haima, Krasis, The Blackest Night, Heart of Stone and Heart of Corundum now fails on a target that
+carries the same status from another player. Haima, Krasis and the two Hearts state it in `TargetStatusProvide` instead of `StatusProvide`.
+
+### New in RotationSolver: `BlueMageRotation.WhiteWindFillsEveryone`
+
+True while White Wind, which heals by the caster's current HP, fills every hurt member in its reach. `HealthAboveStatedCost` now asks for HP above
+the critical class after the cost, and `MoonFluteSafe` lets a predicted raidwide pass when one as large as the largest of this fight endangers nobody.
+
+### New in RotationSolver: `CustomRotation.FinishesComboFirst`
+
+`FinishesComboFirst(area, finisher)` is true while the last step of a begun single target combo brings more than the area attack that would break it.
+Ask it before the area attack and skip that one while it is true.
+
+### Changed in RotationSolver: `CustomRotation.CanStrikeNow` ignores the edge of BossMod's arena
+
+Standing outside the arena BossMod draws no longer makes it false by itself: a module may draw it smaller than the floor. A zone on your spot,
+a hit only a step avoids and a marker still do, within a GCD.
+
+### New in RotationSolver: `DefensiveValue.EnemyAgainst`
+
+`DefensiveValue.EnemyAgainst(attackType)` gives the share an attacker deals less of a hit of that type, as `SelfAgainst` does for the bearer.
+
+### Changed in RotationSolver: `BMRRaidwideIn` counts stacks, and the answers name everyone hit
+
+`CustomRotation.BMRRaidwideIn` and `BMRRaidwideWithin` count a stack on the party too, and with BossModReborn 7.5.8.40 or later a raidwide behind a single-target hit.
+`TankbusterOnMeWithin`, `NeedsHelpHimself` and the tank plan ask for the first tankbuster that names the player, however far ahead.
+`BMRDamageIn` and `BMRDamageType` are unchanged.
+
+### Changed in RotationSolver: `CustomRotation.GetCurrentMitigationPercent` counts an uncertain hit at the lower values
+
+Addle, Feint, Dark Missionary and Heart of Light count at their higher value only while the enemies cast an attack of that damage school alone. With
+nobody casting, both schools at once, or breath and sound, they count at the lower one, and effects against magic damage only do not count.
+Before, everything that was not magical counted as physical.
+
+### New in RotationSolver: `BlueMageRotation.ExuviationReachesDispelTarget`
+
+True while the member to cleanse stands within Exuviation's reach. Ask it before using Exuviation as a cleanse, with `targetOverride: TargetType.Self`:
+the spell takes no target, and without the member in reach it does nothing for him.
+
+### Changed in RotationSolver: `CanBeHealed` reads the longest protection
+
+`StatusHelper.CanBeHealed` and `StatusHelper.PlayerCanBeHealed` are false while any invulnerability lasts beyond two GCDs. Before, the one that ended first decided.
+
+### Changed in RotationSolver: the Viper gauge states exclude each other
+
+`ViperRotation.DreadActive`, `SwiftskinsCoilOnly`, `HuntersCoilOnly`, `PitActive`, `SwiftskinsDenOnly`, `HuntersDenOnly`, `DeathRattleReady`, `LastLashReady`,
+`FirstLegacyReady`, `SecondLegacyReady`, `ThirdLegacyReady` and `FourthLegacyReady` are each true for one gauge value only. `NODREADalt` follows them.
+`NoHone` is true only without Honed Steel and without Honed Reavers.
+
+### Changed in RotationSolver: `SwiftcastForDamage` on Red Mage and `DancePartnerNeedsChange`
+
+`RDM_Reborn.SwiftcastForDamage` is false while a raise would take Swiftcast. `DancerRotation.DancePartnerNeedsChange` returns to the named partner once he is available again.
+
+### Changed in RotationSolver: roles read Aetheric Mimicry in a list too
+
+`TargetFilter.GetJobCategory` and `TargetFilter.PlayerJobCategory` count a blue mage in the role of his Aetheric Mimicry, as `IsJobCategory` does.
+
+### Changed in RotationSolver: tethers are found
+
+`ObjectHelper.GetAllTethers`, `GetTethersFor`, `GetOutgoingTethers`, `GetIncomingTethers`, `IsTetheredToPlayer` and `IsTetheredToSpecificTarget` read the tethers
+from the game. Before, they looked for members the library does not have, so the lists were always empty and the checks always false.
+
+### Changed in RotationSolver: `IsAreaCastToStop` is gone, `FinisherReady` follows the gauge
+
+`SleepInterruptWatch.IsAreaCastToStop` had no reader left; ask `SleepInterruptWatch.IsCastToStop` before a sleep and `SleepInterruptWatch.IsCastWorthStopping`
+before any other stop. `BeastmasterRotation.FinisherReady` asks both gauges for what Brutal Rage costs, read from the game, instead of a fixed 100.
+
 ## 7.5.8.36+wsh1
 
 ### Changed in RotationSolver: every time the plugin hands out is universal time

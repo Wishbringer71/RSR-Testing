@@ -79,11 +79,10 @@ public partial class BeastmasterRotation
 	private static (int Position, bool Select, int Before, DateTime At)? _campsiteClick;
 
 	/// <summary>
-	/// K10: with the campsite window open, one click a time toward the pick: the number of familiars that brings them the
-	/// most HP while the player's HP after the rest still carry the heaviest way to the next campsite (A661) - full HP where
-	/// a fight on those ways was never measured -, and for it the standing, unfed familiars not at full HP with the smallest
-	/// share of their HP. Never presses rest. Called every frame from the update; <paramref name="pick"/> is the rotation's
-	/// setting.
+	/// Clicks toward the campsite pick, one at a time: as many familiars as gain most while your HP after the rest
+	/// carry the way to the next campsite; those the final fight needs first, then most gain, then least HP; fed ones
+	/// only where it pays. Picks none while the no-rest bonus stands and no rest is needed; stops once you change it.
+	/// Never rests.
 	/// </summary>
 	internal static unsafe void FollowCampsite(bool pick)
 	{
@@ -360,16 +359,7 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		ReadOnlySpan<int> sent = [1, target];
-		var values = stackalloc AtkValue[sent.Length];
-		for (var i = 0; i < sent.Length; i++)
-		{
-			values[i] = default;
-			values[i].Type = AtkValueType.Int;
-			values[i].Int = sent[i];
-		}
-
-		screen->FireCallback((uint)sent.Length, values, true);
+		GameWindow.Click(screen, [1, target]);
 		_campsiteClick = (target, add, selected.Count, now);
 
 		static void Hold(string why)
@@ -455,6 +445,10 @@ public partial class BeastmasterRotation
 		return SmallerNeed(CrucibleRoute.WorstAhead(from, true, true, LoadNow), CrucibleRoute.WorstNeedAhead(from, true, true, NeedNow));
 	}
 
+	/// <summary>
+	/// Returns the smaller of the raw damage load and the healed need plus the potion HP threshold, as a share of
+	/// maximum HP. Returns the raw load, null included, when either is unknown.
+	/// </summary>
 	private static float? SmallerNeed(float? raw, float? healed)
 	{
 		return raw is { } load && healed is { } need ? Math.Min(load, need + Service.Config.UseHpPotionsPercent) : raw;
@@ -478,6 +472,10 @@ public partial class BeastmasterRotation
 		return need is { } stretch && stretch < 1f ? after > stretch : after >= 1f;
 	}
 
+	/// <summary>
+	/// Returns the text for the HP the player leaves a campsite with: full, or the share reached against what the
+	/// heaviest way to the next rest asks for.
+	/// </summary>
 	private static Phrase Outcome(float after, float? need)
 	{
 		return after >= 1f
@@ -485,6 +483,10 @@ public partial class BeastmasterRotation
 			: Loc.Say($"you come out at {after:P0}, above the {need ?? 1f:P0} the heaviest way to the next rest asks for");
 	}
 
+	/// <summary>
+	/// Returns the text that says why resting with a familiar would not leave the player enough HP: below what the way
+	/// asks for, a fight there never measured, or a full bar needed.
+	/// </summary>
 	private static Phrase Shortfall(float self, float? need)
 	{
 		var one = Math.Min(1f, self + RestShare(1));
@@ -505,6 +507,10 @@ public partial class BeastmasterRotation
 		return Math.Min(1f, RestPool() / (1 + familiars));
 	}
 
+	/// <summary>
+	/// Returns the share of maximum HP the current campsite restores in all: the value read here this session, else the
+	/// one stored for the board, else a default constant.
+	/// </summary>
 	private static float RestPool()
 	{
 		var board = CrucibleRoute.LastBattle.Board;
@@ -524,6 +530,11 @@ public partial class BeastmasterRotation
 	// The rest prompt, while the campsite window is open: the share it offers for the familiars selected now, of which
 	// <paramref name="filling"/> a rest fills (A669: taken as not sharing the whole - the smaller whole). True while a prompt
 	// is open over the window.
+	/// <summary>
+	/// Returns whether a prompt is open over the campsite window. From a rest prompt it learns the campsite's whole
+	/// from the share offered for the familiars selected (those a rest fills taken as not sharing), stores the smallest
+	/// per board, and marks that a rest was offered, which ends the no-rest bonus.
+	/// </summary>
 	private static unsafe bool ReadOfferedShare(int familiars, int filling)
 	{
 		var prompt = (AddonSelectYesno*)Svc.GameGui.GetAddonByName("SelectYesno").Address;
@@ -639,6 +650,10 @@ public partial class BeastmasterRotation
 		CrucibleFeedTarget = item == 0 ? Loc.Say("Feeding: no feed read in the window") : FeedTargetText(item);
 	}
 
+	/// <summary>
+	/// Lists the familiars at the given team positions with current and maximum HP, comma-separated, for the campsite
+	/// texts.
+	/// </summary>
 	private static string DescribeResting(Span<AgentXBMPetParty.PartyEntry> pets, List<int> wanted, Span<uint> current, Span<uint> max)
 	{
 		var parts = new List<string>();

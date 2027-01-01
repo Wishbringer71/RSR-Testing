@@ -18,8 +18,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The automatic area heal abilities, the duty's before the job's, with the heal target order and the need filter.
-	/// The caller has set the heal path's target override.
+	/// Asks the automatic area heal abilities, the duty's before the job's, with the heal target order and the need
+	/// filter. The caller sets the heal path's target override; when it returns true the need filter (AutoHealCheck)
+	/// stays on, and the caller has to clear it.
 	/// </summary>
 	private bool AutoHealAreaAbility(IAction nextGCD, out IAction? act)
 	{
@@ -43,8 +44,9 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The automatic single heal abilities, the duty's before the job's, with the heal target order and the need
-	/// filter. The caller has set the heal path's target override.
+	/// Asks the automatic single heal abilities, the duty's before the job's, with the heal target order and the need
+	/// filter. The caller sets the heal path's target override; when it returns true the need filter (AutoHealCheck)
+	/// stays on, and the caller has to clear it.
 	/// </summary>
 	private bool AutoHealSingleAbility(IAction nextGCD, out IAction? act)
 	{

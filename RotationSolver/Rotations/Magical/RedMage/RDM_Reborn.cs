@@ -122,8 +122,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 
 		// Waiting for Embolden must not cost Manafication a use before the target dies - The Balance: "Align with Embolden
 		// only if you're sure you won't lose a use" (concept 01, "Manafication wartet auf Embolden nur, wo das
-		// keinen Einsatz kostet", A464).
-		if (!HasEmbolden && !IsInMeleeCombo && HoldCostsUse(ManaficationPvE, EmboldenPvE.Cooldown.RecastTimeRemainOneCharge)
+		// keinen Einsatz kostet", A464). Only a use whose melee combo still lands before that counts.
+		if (!HasEmbolden && !IsInMeleeCombo && HoldCostsFullUse(ManaficationPvE, EmboldenPvE.Cooldown.RecastTimeRemainOneCharge, ManaficationComboSeconds)
 			&& InCombat && HasHostilesInMaxRange && ManaficationPvE.CanUse(out act))
 		{
 			return true;
@@ -257,15 +257,14 @@ public sealed partial class RDM_Reborn : RedMageRotation
 	[RotationDesc(ActionID.VercurePvE)]
 	protected override bool HealSingleGCD(out IAction? act)
 	{
-		// Behind the deadline of a figure only healing defeats, the burst does not hold the heal (concept 07, A516).
-		if (PreventHeal && !HealToDefeat.CallsForNonHealer)
+		if (PreventHeal)
 		{
 			if (HasManafication || HasEmbolden || ManaStacks == 3 || CanMagickedSwordplay || CanGrandImpact
 				|| ScorchPvE.CanUse(out _) || ResolutionPvE.CanUse(out _)
 				|| IsLastComboAction(ActionID.RipostePvE, ActionID.EnchantedRipostePvE, ActionID.EnchantedRipostePvE_45960,
 					ActionID.ZwerchhauPvE, ActionID.EnchantedZwerchhauPvE, ActionID.EnchantedZwerchhauPvE_45961))
 			{
-				// The burst waits for the heal only while the healers hold the party (A283).
+				// The burst holds the heal only while the healers hold the party (A283), figures only healing defeats included (A516).
 				if (HoldPartyHeal(true, "Red Mage burst combo"))
 				{
 					return base.HealSingleGCD(out act);
@@ -305,7 +304,8 @@ public sealed partial class RDM_Reborn : RedMageRotation
 		// out. With no enemy to cast it on - between pulls, the boss untargetable - no spell did, and the raise waited for
 		// Swiftcast up to its whole recast. Vercure needs no enemy and brings Dualcast in one cast; on the player, who need
 		// not be hurt. The raise path offers it where it would offer a hard cast, so the hard cast setting still decides.
-		if (!HasDualcast && !HasSwift && !JoltPvE.CanUse(out _)
+		// Not below Verraise's own cost: Vercure then brings nobody back sooner and only takes its MP from the raise (A1790).
+		if (!HasDualcast && !HasSwift && CurrentMp >= VerraisePvE.Info.MPNeed && !JoltPvE.CanUse(out _)
 			&& VercurePvE.CanUse(out act, skipStatusProvideCheck: true, targetOverride: TargetType.Self))
 		{
 			return true;

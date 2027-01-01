@@ -27,7 +27,10 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 	/// <inheritdoc/>
 	public override ImmutableArray<DiagnosticDescriptor> SupportedDiagnostics { get; } = [Descriptor];
 
-	/// <inheritdoc/>
+	/// <summary>
+	/// Registers the check for every field and property start value, generated code included, and allows it to run in
+	/// parallel.
+	/// </summary>
 	public override void Initialize(AnalysisContext context)
 	{
 		context.ConfigureGeneratedCodeAnalysis(GeneratedCodeAnalysisFlags.Analyze | GeneratedCodeAnalysisFlags.ReportDiagnostics);
@@ -35,6 +38,11 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 		context.RegisterOperationAction(Check, OperationKind.FieldInitializer, OperationKind.PropertyInitializer);
 	}
 
+	/// <summary>
+	/// Reports RS010 for a static start value that reads, directly or through code it calls, a static member of the
+	/// same class whose own start value stands in another file or further down. Constants, instance members and the
+	/// member itself are left out.
+	/// </summary>
 	private static void Check(OperationAnalysisContext context)
 	{
 		var owners = context.Operation switch
@@ -70,6 +78,10 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 		}
 	}
 
+	/// <summary>
+	/// Returns the syntax of the start value a field or property is declared with, or null when it has none or is
+	/// declared in another assembly.
+	/// </summary>
 	private static SyntaxNode? StartValue(ISymbol member, CancellationToken cancel)
 	{
 		foreach (var reference in member.DeclaringSyntaxReferences)
@@ -102,6 +114,9 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 
 		public override void VisitNameOf(INameOfOperation operation) { }
 
+		/// <summary>
+		/// Notes a field the start value reads, unless it is a constant, and walks on into the operands.
+		/// </summary>
 		public override void VisitFieldReference(IFieldReferenceOperation operation)
 		{
 			if (!operation.Field.IsConst)
@@ -112,6 +127,10 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 			base.VisitFieldReference(operation);
 		}
 
+		/// <summary>
+		/// Notes a property the start value uses and follows the code of both its accessors, whether it is read or
+		/// written.
+		/// </summary>
 		public override void VisitPropertyReference(IPropertyReferenceOperation operation)
 		{
 			Note(operation.Property);
@@ -119,12 +138,17 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 			base.VisitPropertyReference(operation);
 		}
 
+		/// <summary>Follows the body of the called method, then walks on into its target and arguments.</summary>
 		public override void VisitInvocation(IInvocationOperation operation)
 		{
 			Enter(operation.TargetMethod);
 			base.VisitInvocation(operation);
 		}
 
+		/// <summary>
+		/// Follows the constructor and the start values of the created type's instance members, then walks on into the
+		/// arguments.
+		/// </summary>
 		public override void VisitObjectCreation(IObjectCreationOperation operation)
 		{
 			if (operation.Constructor is { } constructor)
@@ -136,6 +160,9 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 			base.VisitObjectCreation(operation);
 		}
 
+		/// <summary>
+		/// Adds the member to Read when it is static and belongs to the type being checked; ignores every other member.
+		/// </summary>
 		private void Note(ISymbol member)
 		{
 			if (member.IsStatic && SymbolEqualityComparer.Default.Equals(member.ContainingType.OriginalDefinition, type.OriginalDefinition))
@@ -162,6 +189,10 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 			}
 		}
 
+		/// <summary>
+		/// Follows the source of a called method, constructor, local function or property, once per member; does
+		/// nothing for code outside this project.
+		/// </summary>
 		private void Enter(ISymbol called)
 		{
 			called = called.OriginalDefinition;
@@ -193,6 +224,9 @@ public sealed class StaticStartOrderAnalyzer : DiagnosticAnalyzer
 			}
 		}
 
+		/// <summary>
+		/// Walks the operations of a piece of code; does nothing for null or for code of another compilation.
+		/// </summary>
 		private void Run(SyntaxNode? body)
 		{
 			if (body != null && compilation.ContainsSyntaxTree(body.SyntaxTree))

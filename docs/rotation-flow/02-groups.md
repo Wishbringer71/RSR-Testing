@@ -40,7 +40,7 @@ flowchart TD
 2. **Filler ist immer eine Level-Kette** (Glare/Malefic/Dosis/Broil).
 3. **`CanHealSingleSpell`/`CanHealAreaSpell`** lesen dieselbe Methode, `base && GcdHealsAllowed(GCDHeal)`: Mit
    „Use GCDs to heal" aus gehen GCD-Heilungen, wenn kein anderer Heiler lebt oder ein Mitglied in der kritischen Klasse
-   steht – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 18, „Sachstand“,
+   steht oder die Heiler hinter der Frist einer Figur liegen, die nur Heilung besiegt – die universelle Schicht, der jede strategische Rückhaltung weicht (Konzept 18, „Sachstand“,
    „Use GCDs to heal" weicht der Gefahr; A360). Paladin, Rotmagier und Beschwörer lesen sie ebenso, keiner trägt eine
    eigene Kopie (A360: die wortgleichen Kopien je Job ließen die Gefahrenausnahme aus).
 
@@ -49,7 +49,7 @@ flowchart TD
 | | WHM | AST | SGE | SCH |
 |---|---|---|---|---|
 | Kurzschlüsse | 1 (Raise mit Swiftcast) | 1 | 1 | 2 (dazu MP unter der Schwelle) |
-| Reihenfolge der Angriffe | AoE → DoT → Filler | AoE → DoT → Filler | AoE → DoT → Filler | DoT → Art of War → Filler |
+| Reihenfolge der Angriffe | AoE → DoT → Filler¹ | AoE → DoT → Filler¹ | AoE → DoT → Filler¹ | DoT → Art of War → Filler |
 | Sustain-Zweig in `GeneralGCD` | Regen | Aspected Benefic | **keiner** | **keiner** |
 | Pflege auf dem Tank im Pull (`TryPullUpkeepOnTank`) | Regen | Aspected Benefic | Eukr. Diagnosis | **keine** (verworfen) |
 | Untergrenze der Pflege (nur darüber) | `RegenHeal` 0.3 | `AspectedBeneficHeal` 0.4 | keine | – |
@@ -68,7 +68,8 @@ Zu den Zeilen:
   plus ihren Preis vorher auf; die Schwelle trägt nur noch, wenn sie aus ist. Allein greift er weiter an: Es gibt niemanden
   wiederzubeleben, und ohne Angriff stünde der Kampf.
 - *Reihenfolge der Angriffe:* Weißmagier, Astrologe und Weiser prüfen erst den Flächenangriff, dann den DoT, dann den
-  Filler. Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
+  Filler. ¹ Ein fälliger DoT, der mehr bringt als die Fläche auf alle Getroffenen, geht vor ihr (Konzept 03, „Fälliger DoT
+  vor dem Flächenzauber“). Der Gelehrte prüft je Stufe erst den DoT, und zwar nur, solange weniger Gegner nahe stehen, als Art of War
   braucht, um ihn aufzuwiegen (`GetAoWBreakevenTargets`, verschoben um „Number of fewer mobs required to favor AoW spam
   over Bio“); dann Art of War, dann den Filler. Im Kampf: Gegen ein Rudel unter dieser Zahl liegt Biolysis auf dem
   Ziel, bevor Art of War fällt; ab ihr fällt nur Art of War.
@@ -177,7 +178,8 @@ MP-Preis an.
   Flächenschaden, und der Pull dauert länger. Jede ganz aufgezehrte Barriere gibt dafür einen Addersting, und Toxikon II
   (380 am ersten Ziel, 190 an jedem weiteren) ersetzt ein Dyskrasia II: Bei drei Gegnern kostet die Erneuerung 510 und
   bringt 250 zurück, bei fünf 850 gegen 290, bei acht 1360 gegen 350 (Konzept 01, „Toxikon, wo es mehr bringt als der
-  Füllzauber“). Netto bleiben bei drei Gegnern 260 Potenz für eine Barriere von 540. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
+  Füllzauber“). Netto kostet die Barriere von 540 bei drei Gegnern 260 Potenz. Bricht sie jeden GCD, kommt Toxikon II während des Pulls nicht an die Reihe;
+  nach drei Brüchen ist der Vorrat voll, jeder weitere Addersting verfällt, und der Preis nähert sich den vollen 510. Die Barriere bricht nur, wenn der Tank ihren Wert an Schaden genommen
   hat: Die Erneuerung folgt gemessenem Schaden, nicht einer Annahme. Wie lange das geht, begrenzt die MP-Reserve für
   die Wiederbelebung.
 
@@ -292,8 +294,8 @@ flowchart TD
      *Optionen, Flächen-Combo ab zwei Gegnern*. Die Zahl stammt aus Upstreams Vorgänger (24.02.2024), ohne Begründung
      dort; sie bleibt aus den Gründen dieser Bilanz.
 4. **Kein Raise.** Die GCD-Heilung des Paladins steht unter „Wo die Gruppe auseinanderläuft“.
-5. **Reflexion in Flächen- und Einzelabwehr** nach der zentralen Regel für Gegner-Debuffs
-   (`ShouldSustainMitigationDebuff`), bei allen vier. Am Tankbuster wartet sie (`KeepsPartyHelpForRaidwide`, für jede Rolle), wenn
+5. **Reflexion in Flächen- und Einzelabwehr** über `UseReprisal`, die zentrale Regel für Gegner-Debuffs
+   (Konzept 03, „C2“), bei allen vier. Am Tankbuster wartet sie (`KeepsPartyHelpForRaidwide`, für jede Rolle), wenn
    jeder Getroffene gedeckt ist und ein Raidwide nach ihrem Ende und vor ihrer neuen Bereitschaft
    angesagt ist; sie weicht bei Gefährdungsklasse 1 (Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“; A244).
 6. **Abtausch (Arm’s Length) im Pull für seine Verlangsamung, nie auf einen Boss** (`ArmsLengthSlowsPull`, A194, A236):
@@ -301,7 +303,9 @@ flowchart TD
    auslöst; sein Wert ist die Verlangsamung der folgenden Angriffe eines Rudels, und an einem Boss-Tankbuster bringt er
    nichts (sein Hinweis vom 01.10.2026, Boss allein in der Arena). Ein Pull sind so viele Gegner in Reichweite wie die
    globale Zahl „Use tank mitigation when this many enemies target you" der Abwehr (Dunkelritter: seine Barrierenzahl,
-   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 33 Gegnern mit Bossrang, die in Abtausch schlugen, nahm in 27 Mitschnitten keiner Gemach an, von 223 Rudelgegnern der Dungeons 189 (A1483). Nicht, solange die Gruppe schon
+   dazu die Barrierenrückhaltung); Bosse zählen nicht (`SlowableHostilesInRange`): Von 33 Gegnern mit Bossrang, die in
+   Abtausch schlugen, nahm in 27 Mitschnitten keiner Gemach an, von 223 Rudelgegnern der Dungeons 189 (A1483). Nicht,
+   solange die Gruppe schon
    verlangsamt ist, und nicht, solange BossModReborn einen Rückstoß nach Wirkende (6 s, Wirktext) und vor Ende der
    Abklingzeit ankündigt (A212, A219); einen Rückstoß innerhalb der Wirkung deckt der Einsatz mit ab. Ohne Modul gibt es
    keine Ankündigung: Abtausch fällt im Pull, und ein Rückstoß in den folgenden 120 s (Abklingzeit, Wirktext) trifft
@@ -331,7 +335,9 @@ Sekunde des Countdowns und nur auf ein Ziel außerhalb der Nahkampfreichweite (A
 stünde der Boss schon vor dem Ende des Countdowns im Kampf, bevor die Zauber der Gruppe unterwegs sind; und in
 Reichweite kostete der Sprung eine Ladung und brächte nur etwas Feindseligkeit, die der erste GCD ohnehin setzt; Schaden macht er nicht.
 - *Grund* (seine Vorgabe, 20.11.2026, A954):
-  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
+  „warum werden bei tanks auch die anstürmeffekte im nahkampf als angriff genutzt? … gerade bei wall to wall pulls rennt
+  doch der tank zur nächsten gruppe und nutzt dafür das heranspringen. das ist durch den verbrauch im kampf weg … wenn
+  überhaupt, dann solche nutzungen im kampf als option, aber eben nicht per default an.“
   Seine Präzisierung desselben Tages:
   „bei kämpfen direkt beim endboss mag das manchmal klappen, da keine großen wege, aber nicht bei dungeon instanzen, ally-raid“.
   Bis zum Tod eines Bosses folgt kein Rudel, für das die Ladung fehlen könnte.
@@ -436,8 +442,9 @@ Einzelzielketten“, Tabelle). Es überwiegt (A), solange der Tank für andere h
 ### Allein und ohne Haltung: die Flächen-Combo nach ihrem Schaden
 
 **Was gilt (A1619):** Der Grund der Zwei ist die Feindseligkeit auf dem zweiten Gegner. Allein greift jeder Gegner den Tank
-ohnehin an; ohne Haltung hält er keinen, und zusätzliche Feindseligkeit nützt niemandem. In beiden Lagen beginnt die
-Flächen-Combo deshalb erst, wo sie je GCD mindestens so viel bringt wie die Einzelziel-Combo, gerechnet aus den
+ohnehin an; ohne Haltung hält er keinen, und zusätzliche Feindseligkeit nützt niemandem. Ebenso, wenn jeder weitere
+Gegner in Reichweite der Combo einen anderen lebenden Tank angreift, etwa den zweiten der Gruppe oder den einer anderen Gruppe der Allianz:
+Er soll ihn halten. In allen drei Lagen beginnt die Flächen-Combo deshalb erst, wo sie je GCD mindestens so viel bringt wie die Einzelziel-Combo, gerechnet aus den
 Wirktexten der eigenen Stufe über alle gelernten Schritte beider Combos, beim Paladin samt Atonement-Kette
 (`AreaComboPays`). Ab Stufe 94 sind das drei Gegner bei allen vier; unter 84 bleiben es zwei beim Dunkelritter, bei der
 Revolverklinge und beim Paladin. Eine begonnene Flächen-Combo läuft zu Ende: Ihr zweiter Schritt
@@ -543,10 +550,36 @@ abnehmen soll (`TakesEnemyFromCoTank`), bleibt Herausforderung vorbehalten. Die 
 2. Sonst der Fernangriff, in jedem Abstand. Der allgemeine Mindestabstand von 3 y (`MeleeRangedAttack`) hält ihn als
    Lückenfüller zurück, wo ein Nahkampf-GCD dasselbe Ziel träfe; hier gilt der Nahkampf-GCD einem anderen. Mit dem
    Mindestabstand blieb ein Gegner neben Paladin, Krieger und Revolverklinge beim Mitglied, sobald die Flächen-Combo nicht
-   ging: sie allein in 5 y neben einem Ziel weiter weg, oder nach zwei Flächen.
+   ging: sie allein in 5 y neben einem Ziel weiter weg, oder nach zwei Flächen. Auch die Provozieren-Ziele kennen deshalb
+   keinen Mindestabstand (A1775; „Herausforderung neben dem Tank“).
 3. Keines von beiden, sobald der Tank die Feindseligkeit des Gegners schon anführt (100 % in der Gegnerliste des Spiels) und
    der Gegner trotzdem das Mitglied angreift: Dann folgt er einer Mechanik, und kein Treffer dreht ihn. Unter 100 % bringt
    jeder Treffer ihn dem Wechsel näher, und der Fernangriff geht weiter. Die Spur nennt einen solchen Gegner nach einem GCD.
+
+*Herausforderung neben dem Tank (A1775):* Herausforderung nimmt einen Gegner auf einem Nicht-Tank in jedem Abstand, mit
+zwei Ausnahmen (`CustomRotation.ProvokeTurnsIt`):
+- *Die Fläche holt ihn.* Trifft der nächste GCD ihn mit einer Fläche, deren Radius bis zu seiner Mitte reicht, geht
+  Herausforderung nicht: Der GCD fällt ohnehin, trägt erhöhte Feindseligkeit, und die 30 s Abklingzeit bleiben für einen
+  Gegner außer Reichweite. Das gilt für höchstens zwei Flächen je Gegner und nur mit Haltung; danach geht Herausforderung.
+  Ein Einzelziel-GCD zählt nicht als Abholung.
+- *Der Tank führt schon.* Steht er bei 100 % der Feindseligkeit und schlägt der Gegner trotzdem das Mitglied, setzt
+  Herausforderung ihn nur dorthin, wo er schon steht.
+
+Auf deinen Befehl gilt keine der beiden: Dann geht sie sofort.
+
+*Grund:* Upstream ließ einen Gegner, dessen Mitte höchstens 5 y vom Tank entfernt ist, ganz aus den Provozieren-Zielen. Ein
+kleiner Boss oder ein einzelner Gegner, der nach einer Wiederbelebung des Tanks neben ihm den Heiler schlug, bekam weder
+Herausforderung noch den Fernangriff, obwohl beide bereitlagen; nur die Kombo trug Feindseligkeit nach. Der Text der
+Einstellung nennt keinen Abstand: „Provoke an enemy that is attacking a non-tank party member“.
+*Optionen:* (0) Abstand behalten: der Heiler trägt den Gegner, bis die Kombo ihn holt oder er fällt. (a) Nur den Fernangriff
+freigeben: kostet einen GCD, wo Herausforderung nichts kostet. (b) Den Abstand ersatzlos streichen: Im Rudel ginge
+Herausforderung auf den ersten, den die Fläche im selben GCD ohnehin holt, und fehlte danach 30 s. (c) Gewählt.
+*Bilanz:* Besser wird jeder nahe Gegner, den keine Fläche holt: Er dreht sich im nächsten Webplatz. Schlechter wird nichts,
+was heute dreht; im Rudel kommt Herausforderung nach zwei erfolglosen Flächen dazu, wo sie bisher ausblieb.
+*Gegenthesen:* (1) „Der nahe Gegner kommt von allein.“ Unter Haltung meist, aber erst, wenn die Kombo die Heilung überholt; so
+lange schlägt er den Heiler. (2) „Zwei Tanks zerren am Boss.“ Nein: Ein Gegner auf einem Tank ist kein solches Ziel, und mit
+zwei Tanks entscheidet „Provoke when there is another tank in the party“. (3) Ausgeliefert, und nichts ändert sich: im Rudel
+mit laufender Fläche.
 
 Die Prozentzahl steht je Gegner in `UIState.Hater` (FFXIVClientStructs); dass sie der Anteil an der höchsten Feindseligkeit
 ist und 100 die Spitze heißt, belegen zwei Werkzeugquellen: BossModReborn schreibt die Einträge der Liste mit „%“ aus, und
@@ -586,10 +619,11 @@ Gegners bis 30 s lang, in der Wahrscheinlichkeit, dass er angegriffen wird – d
 sie voraus: Erst die Haltung hebt die Feindschaft des Tanks über die der Heilung.
 - *Im Kampf ohne die Bedingung:* Ein zweiter Tank ohne Haltung warf bis zu zwölf GCDs auf den Gegner, während dieser den
   Heiler weiter schlug, und gab dafür seine Kombo oder seine Fläche auf.
-- *Wann das vorkommt:* Hat ein anderer Tank die Haltung oder ist „Use tank stance“ aus. Sonst nimmt RSR sie selbst an.
-- *Verworfen:* die Haltung für diesen Gegner annehmen. Mit zwei Haltungen wandert auch der Boss.
-- *Preis:* Hält kein anderer Tank den Gegner, bleibt er beim Heiler, bis Herausforderung zurück ist. Der Fernangriff ohne
-  Haltung änderte daran nach dieser Rechnung nichts [Schätzung: Die Höhe von „erhöhter Feindschaft“ nennt das Spiel nicht].
+- *Wie die Haltung kommt:* Steht ein Gegner unter den Provozieren-Zielen, nimmt RSR die Haltung im nächsten Webplatz an, vor
+  Herausforderung (`ProvokeForParty`), auch wenn ein anderer Tank seine trägt oder „Use tank stance“ aus ist; ohne sie
+  fiele der Gegner nach Herausforderung an den Heiler zurück. Der Fernangriff wartet also höchstens auf diesen Webplatz.
+- *Preis:* Zwei Tanks tragen danach die Haltung. Der Boss bleibt beim ersten, solange dessen Vorsprung hält: Beide bauen ab
+  jetzt gleich schnell auf, und der erste hat früher begonnen [Schätzung: nicht gemessen].
 
 *Zwei Tanks:* Der Fernangriff nimmt nur Gegner aus der Provozieren-Liste. Mit „Provoke when there is another tank in the
 party“ aus steht dort bei zwei Tanks kein Gegner, der einen Nicht-Tank angreift; die Option gilt also für Herausforderung
@@ -621,15 +655,17 @@ flowchart TD
 
 ### Identisch in allen sechs
 
-1. **Feint-Sustain** über `ShouldSustainMitigationDebuff(StatusID.Feint)` in `DefenseAreaAbility` **und**
-   `DefenseSingleAbility` bei jedem der sechs; beim Ninja in `NinjaRotation`, `DefenseAreaAbility` dort versiegelt.
+1. **Feint-Sustain** in `DefenseAreaAbility` **und** `DefenseSingleAbility` bei jedem der sechs; beim Ninja in
+   `NinjaRotation`, `DefenseAreaAbility` dort versiegelt. Dragoon, Mönch und Ninja fragen `UseFeint`. Schnitter, Samurai und Viper
+   halten das vorausschauende und das einfache Feint mit verschiedenen Sperren zurück (Konzept 08, „Die Abwehrsperren“) und
+   fragen deshalb `SustainMitigationDebuff` und Feint einzeln.
 2. **`HealSingleAbility`** (Second Wind/Bloodbath) bei allen sechs; beim Mönch trägt `HealAreaAbility` dazu Earth's Reply (Flächenheilung, Potenz 300, nur unter Earth's
    Rumination) und Mantra (+10 % empfangene Heilung für 15 s, heilt selbst nicht; xivapi 36944 und 65, 17.12.2026).
 
 ### Bloodbath nur, wo getroffen wird
 
 Bloodbath wandelt nur ausgeteilten körperlichen Schaden in LP („Converts a portion of physical damage dealt into HP“,
-20 s) und bringt ohne Gegner in Reichweite nichts; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
+20 s) und bringt ohne Gegner in Reichweite fast nichts: Nur ein körperlicher Fernangriff wie Piercing Talon heilte noch, ein schwacher Wurf je GCD; fällt es dort, fehlt es danach 90 s, und beim Samurai beendet es
 Meditate (Konzept 01, SAM, „Meditate in der Pause“). Deshalb fällt es bei jedem Nahkämpfer nur im Kampf, unter der
 Einzelheilschwelle und mit mindestens einem Gegner in Nahkampfreichweite (`CustomRotation.ModifyBloodbathPvE`,
 Bedingung `HasHostilesInRange`; Reichweite 3 Yalm, `DataCenter.JobRange`). Die Bedingung sitzt in der Aktion selbst und
@@ -657,7 +693,9 @@ Reichweite der ersten Waffenfertigkeit des Jobs aus dem Spiel (3 y), gemessen vo
 Anzeige des Spiels.
 
 - *Seine Angaben (25.10.2026):*
-  „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher sollte er im angriffsrange stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe Angriffe rauskommt, kann es Sinn machen." – Vorschlag, geprüft unter „Sein Vorschlag Wall-to-wall“.
+  „Ich spiele bislang keinen monk, also weiß ich es nicht. Monk ist nahkämpfer, daher sollte er im angriffsrange
+  stehen." – Hinweis. „Gerade wenn man Gegner explizit bei Wall-to-wall so anspringt, dass man mittig für aoe Angriffe
+  rauskommt, kann es Sinn machen." – Vorschlag, geprüft unter „Sein Vorschlag Wall-to-wall“.
 - *Quellen:* The Balance, Viper-Opener (Patch 7.55): Slither bei −0,5 s. Gunbreaker:
   „Trajectory can be used at -0.66s to replace Lightning Shot". Monk Basic Guide:
   „uptime should be your top priority … how physically close you are to an enemy". Dragoon Basic Guide: Winged Glide
@@ -911,11 +949,12 @@ Bewegungsmodul“). Seine Vorgabe dazu: minimale Bewegung in die richtige Stellu
   - Spur: „positional move: BossMod walks you to the <Seite> for <Aktion>“, „positional move: <Aktion> pressed <x>°
     inside its side, true north yes/no - hit/miss/unknown“, „positional move: off for <Aktion> - <Grund>“, „positional
     move: not now - <Grund>“ (einmal je Grund), „positional move: stopped for this target - <Grund>“ und „positional
-    move: stopped for this area - <Grund>, the second time“. Lehnt BossMod die Voreinstellung ab: „positional move:
-    BossMod refused the preset Name - its modules or options have other names now“ (Name: „RSR Positionals“). Hat BossMod keine
+    move: stopped for this area - <Grund>, the second time“. Lehnt BossMod die Voreinstellung ab, steht hinter dem Namen
+    der Bewegung „BossMod refused the preset Name - its modules or options have other names now“ (Name: „RSR Positionals“). Hat BossMod keine
     Preset-Schnittstelle (ältere Fassung), fragt RSR beim nächsten Fenster erneut.
 - *Absturz:* Bleibt „RSR Positionals“ aktiv, weil eine Sitzung ohne Schließen endete, schaltet RSR sie beim ersten Lauf
-  mit BossMod einmal ab (Spur: „positional move: Name was still active from an earlier session - switched off“, Name: „RSR Positionals“) – sonst wiche BossMod bis zum Abschalten von Hand selbständig aus.
+  mit BossMod einmal ab (Spur hinter dem Namen der Bewegung: „Name was still active from an earlier session - switched off“, Name:
+  „RSR Positionals“) – sonst wiche BossMod bis zum Abschalten von Hand selbständig aus.
 - *Lernregel (B3b):* urteilt nur über Drücke tief in einer Seite, nicht an der Grenze. Ein Urteil an der Grenze braucht
   die Bewegung nicht: Mit 0,5 y Puffer steht er nicht an der Kante, und ein Urteil nach dem kleinsten gelernten Bonus
   täuschte, wo ein Buff die Potenz ändert (Kazematoi).
@@ -1157,7 +1196,7 @@ flowchart TD
 ### Identisch in allen drei
 
 1. **Gruppen-Minderung** (Troubadour/Tactician/Shield Samba) —
-   dieselbe Rolle, dieselbe Dauer (15 s), dieselbe BMR-Auslösung (`BMRShouldRefreshBefore` vor Raidwide und
+   dieselbe Rolle, dieselbe Dauer (15 s), dieselbe BMR-Auslösung (`RefreshBeforeHit` vor Raidwide und
    Tankbuster). Die drei sind eine Familie: Die neue ersetzt die stehende, gleich von wem, und aufgefrischt wird nur,
    wenn keine der drei den angekündigten Treffer noch abdeckt (Konzept 08, „Eine fremde Minderung derselben Familie
    zählt wie die eigene", A592).
@@ -1198,7 +1237,7 @@ flowchart TD
 
 ### Identisch in allen vier
 
-1. **Addle-Sustain** über `UseAddle` (`ShouldSustainMitigationDebuff(StatusID.Addle)`, sonst Addle ohne Ziel-Status)
+1. **Addle-Sustain** über `UseAddle` (zentral, Konzept 03, „C2“)
    in beiden Defense-Slots; derselbe Helfer beim Blaumagier (A943).
 2. **Ein Zustandsautomat als Kern**, Filler nur als Rest.
 

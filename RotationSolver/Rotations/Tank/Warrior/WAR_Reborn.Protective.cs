@@ -21,15 +21,12 @@ public sealed partial class WAR_Reborn
 			}
 		}
 
-		if (!StatusHelper.PlayerHasStatus(true, StatusID.Holmgang_409))
+		// At Holmgang's floor the next hit takes the heal away again; in its last GCD the heal is what he stands on afterwards
+		// (concept 09, "Solange er nicht sterben kann, wartet die Minderung", A1779).
+		if (Player?.GetForecastHealthRatio(true) < EquilibriumHeal && !MitigationSparesNothing()
+			&& EquilibriumPvE.CanUse(out act))
 		{
-			if (Player?.GetForecastHealthRatio(true) < EquilibriumHeal)
-			{
-				if (EquilibriumPvE.CanUse(out act))
-				{
-					return true;
-				}
-			}
+			return true;
 		}
 
 		return base.ProtectiveAbility(nextGCD, out act);

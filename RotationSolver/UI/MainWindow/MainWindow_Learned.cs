@@ -8,9 +8,8 @@ using TerritoryType = Lumina.Excel.Sheets.TerritoryType;
 namespace RotationSolver.UI;
 
 /// <summary>
-/// The fork's learned tables in the list window, one tab per store: the value the readers see and its state under the
-/// game version (concept 13, "Stufe 5", rule 10). Read only (A173): a table is reset by deleting its file with
-/// the game closed.
+/// Is RSR's settings window. This file holds its read-only tabs of the learned tables, one per store, with the value
+/// the readers see and its state under the game version; the other tabs stand in the other files of the class.
 /// </summary>
 public partial class MainWindow
 {
@@ -27,6 +26,10 @@ public partial class MainWindow
 	private static readonly Dictionary<uint, string> _learnedStatusNames = [];
 	private static readonly Dictionary<uint, string> _learnedAreaNames = [];
 
+	/// <summary>
+	/// Draws the read-only learned tables, one tab each, with a search field, row counts and a button that copies the
+	/// shown rows. Rebuilds the table copies at most once a second, only while the section is drawn.
+	/// </summary>
 	private static void DrawListLearned()
 	{
 		// Rebuilt from copies of the stores at most once a second, and only while this section is drawn.
@@ -70,6 +73,10 @@ public partial class MainWindow
 		}
 	}
 
+	/// <summary>
+	/// Returns the rows whose first cell contains the search text, ignoring case; in tabs of enemy actions the enemy
+	/// and area cells are searched too. Returns the tab's own row list when the search is blank.
+	/// </summary>
 	private static List<string[]> FilterLearnedRows(LearnedTab tab)
 	{
 		if (string.IsNullOrWhiteSpace(_learnedSearching))
@@ -96,6 +103,7 @@ public partial class MainWindow
 		return filtered;
 	}
 
+	/// <summary>Joins the headers and rows into tab-separated text, one line each, for the clipboard.</summary>
 	private static string LearnedRowsAsText(string[] columns, List<string[]> rows)
 	{
 		var text = new System.Text.StringBuilder();
@@ -144,6 +152,10 @@ public partial class MainWindow
 		clipper.End();
 	}
 
+	/// <summary>
+	/// Builds all tabs of the learned tables window from the current stores, in display order, for the running game
+	/// version.
+	/// </summary>
 	private static List<LearnedTab> BuildLearnedTabs()
 	{
 		var game = OtherConfiguration.GameVersion;
@@ -174,9 +186,14 @@ public partial class MainWindow
 			DotTab(game),
 			PenaltyTab(game),
 			MarkerTab(game),
+			RefutedGazeTab(),
 		];
 	}
 
+	/// <summary>
+	/// Builds the tab of learned area hits: per enemy action its share of maximum HP in percent, whether that figure is
+	/// confirmed in this game version, and the readings behind it.
+	/// </summary>
 	private static LearnedTab AreaTab(string? game)
 	{
 		var (entries, _) = OtherConfiguration.AreaRevisionSnapshot();
@@ -192,6 +209,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Area hits"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Share of max HP"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of learned tankbusters: per action the share of maximum HP unmitigated and under a vulnerability
+	/// debuff, the span of a hit series in seconds, and its state, with a note when the action is also in the AoE list.
+	/// </summary>
 	private static LearnedTab TankbusterTab(string? game)
 	{
 		var (entries, _) = OtherConfiguration.TankbusterRevisionSnapshot();
@@ -223,6 +244,10 @@ public partial class MainWindow
 			[Loc.Text("Action"), .. SourceColumns, Loc.Text("Unmitigated"), Loc.Text("Under vulnerability"), Loc.Text("Series span"), Loc.Text("Aimed only"), Loc.Text("State"), Loc.Text("Readings in this version")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of learned hits aimed at players who are no tank: share of maximum HP unmitigated and under
+	/// vulnerability, series span in seconds, and the state of the figure in this game version.
+	/// </summary>
 	private static LearnedTab AimedHitTab(string? game)
 	{
 		var (entries, _) = OtherConfiguration.AimedHitRevisionSnapshot();
@@ -276,6 +301,10 @@ public partial class MainWindow
 		return state;
 	}
 
+	/// <summary>
+	/// Returns the readings of the running game version as text: how many were clean, how many there are and, from two
+	/// clean ones on, their range in percent. "-" when there are none or the version is unreadable.
+	/// </summary>
 	private static string RunningReadings<T>(RevisionEntry<T>? entry, string? game)
 	{
 		return entry?.Current is { } current && game != null && current.Game == game
@@ -283,6 +312,9 @@ public partial class MainWindow
 			: "-";
 	}
 
+	/// <summary>
+	/// Builds a tab of enemy actions with a single value column, each value turned into text by the given function.
+	/// </summary>
 	private static LearnedTab SimpleActionTab<T>(string name, string column, Dictionary<uint, T> store, Func<T, string> show)
 	{
 		var rows = new List<string[]>();
@@ -298,6 +330,10 @@ public partial class MainWindow
 	private static Dictionary<uint, float> CopyAreaSeriesSpan() => new(OtherConfiguration.AreaSeriesSpan);
 
 	// A732: the longest gap between two counted hits of a series, per action.
+	/// <summary>
+	/// Returns a copy, taken under the store's lock, of the longest gap in milliseconds between two counted hits of a
+	/// series on the player, per action.
+	/// </summary>
 	private static Dictionary<uint, int> CopyHitSeriesGaps()
 	{
 		lock (OtherConfiguration.HitSeriesGate)
@@ -328,6 +364,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Hit series"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Hits in a row"), Loc.Text("Damage of a whole series to you, unmitigated")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of what sleeps did to enemy casts: how often an action was stopped, how often it went off anyway,
+	/// and whether it counts as one that a sleep does not stop.
+	/// </summary>
 	private static LearnedTab SleepOutcomeTab(string? game)
 	{
 		var rows = new List<string[]>();
@@ -354,6 +394,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Sleep outcomes"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("Stopped"), Loc.Text("Went off"), Loc.Text("Lock")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of enemy kinds that resisted a sleep: how often, and whether the resulting lock holds, is carried
+	/// over from an earlier game version or was refuted by a sleep that landed.
+	/// </summary>
 	private static LearnedTab SleepKindTab(string? game)
 	{
 		var rows = new List<string[]>();
@@ -443,10 +487,18 @@ public partial class MainWindow
 	}
 
 	// A729: the column of the Crucible tables that names the runs a value comes from - all of them, or those at a rank.
+	/// <summary>
+	/// Returns the cell text for a value of the Crucible tables that comes from all runs; a value measured at one rank
+	/// is labelled by RankRuns instead.
+	/// </summary>
 	private static string AllRuns => Loc.Text("all runs");
 
 	private static string RankRuns(int rank, int runs) => runs == 1 ? Loc.Text("{0} (1 run)", rank) : Loc.Text("{0} ({1} runs)", rank, runs);
 
+	/// <summary>
+	/// Returns a label for a Crucible fight: its first enemy's name with the fight number, or only the number when the
+	/// fight is unknown.
+	/// </summary>
 	private static string CrucibleFightName(uint fight)
 	{
 		var enemies = CrucibleBoard.EnemiesOf(fight);
@@ -529,6 +581,11 @@ public partial class MainWindow
 
 	// K7 of the Crucible (concept 21, team size, A698): per board, the most HP the familiars lost together in one run; the team
 	// recommendation holds fewer familiars where the rest of them carry it.
+	/// <summary>
+	/// Builds the tab of the HP the familiars lost in the Crucible: per board the most in one run, per fight the most
+	/// in a single use, and per board each use by size, over all runs and per team rank. The team recommendation holds
+	/// fewer familiars where the rest carry it.
+	/// </summary>
 	private static LearnedTab CrucibleFamiliarLossTab()
 	{
 		var rows = new List<string[]>();
@@ -555,6 +612,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Crucible familiar loss"), [Loc.Text("Board or fight"), Loc.Text("Measure"), Loc.Text("Team rank"), Loc.Text("Most lost")], rows);
 	}
 
+	/// <summary>
+	/// Builds the row for one entry of the familiar HP loss store. The key decides what it is: the largest loss of a
+	/// single use in a fight, the total loss of a run on a board, or one use of a board by its size rank.
+	/// </summary>
 	private static string[] FamiliarLossRow(uint key, string runs, int loss)
 	{
 		return CrucibleBoard.IsUseLossKey(key, out var fight)
@@ -592,6 +653,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Crucible net loss"), [Loc.Text("Fight (first enemy)"), Loc.Text("Measure"), Loc.Text("Team rank"), Loc.Text("Most, of your HP without gear")], rows);
 	}
 
+	/// <summary>
+	/// Builds the row for one entry of the Crucible net loss store, in percent of the player's HP. Keys from the stride
+	/// upward are a fight's deepest dip, smaller ones its net loss.
+	/// </summary>
 	private static string[] FightNetRow(uint key, string runs, int percent)
 	{
 		var dip = key >= CrucibleBoard.FamiliarKeyStride;
@@ -707,6 +772,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Crucible HP points"), [Loc.Text("Board"), Loc.Text("Results kept"), Loc.Text("Points a HP at the end")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of how many sleeps an enemy kind takes in a fight before it resists: the stored limit, the one
+	/// that applies now (possibly borrowed from another kind) and the state of the lock.
+	/// </summary>
 	private static LearnedTab SleepLimitTab(string? game)
 	{
 		var rows = new List<string[]>();
@@ -754,6 +823,10 @@ public partial class MainWindow
 		return readings == 0 || game == null || learnedIn == game ? string.Empty : Loc.Text(" (earlier version)");
 	}
 
+	/// <summary>
+	/// Builds the tab of damage over time measured on the party, per area and status: ticks and their strength, seen
+	/// ends and the lifetime in seconds. Shows this game version's figures, or an earlier version's marked as such.
+	/// </summary>
 	private static LearnedTab DotTab(string? game)
 	{
 		var rows = new List<string[]>();
@@ -776,6 +849,10 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Damage over time"), [Loc.Text("Area"), Loc.Text("Status effect"), Loc.Text("Ticks"), Loc.Text("Per tick"), Loc.Text("Ends"), Loc.Text("Lifetime")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of enemy casts that lay a status punishing the player's actions: the status, whether spells are
+	/// held for it or that was refuted, and the landings seen with and without it.
+	/// </summary>
 	private static LearnedTab PenaltyTab(string? game)
 	{
 		var rows = new List<string[]>();
@@ -796,6 +873,10 @@ public partial class MainWindow
 			[Loc.Text("Action"), .. SourceColumns, Loc.Text("Status laid"), Loc.Text("State"), Loc.Text("Landings in this version"), Loc.Text("With the status before")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of head markers judged as tankbusters: per area and marker, whether a lock says it announces none
+	/// in this game version, and which hit followed it after how many seconds.
+	/// </summary>
 	private static LearnedTab MarkerTab(string? game)
 	{
 		var rows = new List<string[]>();
@@ -822,8 +903,29 @@ public partial class MainWindow
 		return new LearnedTab(Loc.Text("Tankbuster markers"), [Loc.Text("Area and marker"), Loc.Text("Lock"), Loc.Text("Hit after it")], rows);
 	}
 
+	/// <summary>
+	/// Builds the tab of the gazes whose own packet refuted how RSR reads them: per action whether RSR leaves it to the
+	/// player in this game version, or turns for it again after an update.
+	/// </summary>
+	private static LearnedTab RefutedGazeTab()
+	{
+		var rows = new List<string[]>();
+		foreach (var (id, refuted) in OtherConfiguration.RefutedGazes)
+		{
+			rows.Add([ActionLabel(id), .. SourceCells(id), OtherConfiguration.IsGazeRefuted(id, refuted.Inverted)
+				? Loc.Text("refuted: RSR leaves it to you") : Loc.Text("from an earlier version: RSR turns for it again")]);
+		}
+
+		Sort(rows);
+		return new LearnedTab(Loc.Text("Gazes left to you"), [Loc.Text("Action"), .. SourceColumns, Loc.Text("State")], rows);
+	}
+
 	private static void Sort(List<string[]> rows) => rows.Sort((a, b) => string.CompareOrdinal(a[0], b[0]));
 
+	/// <summary>
+	/// Returns an action as "name (id)" in the client's language, or "#id" when the sheet has no name. Names are
+	/// cached.
+	/// </summary>
 	private static string ActionLabel(uint id)
 	{
 		if (!_learnedActionNames.TryGetValue(id, out var name))
@@ -847,6 +949,9 @@ public partial class MainWindow
 		return [enemy.Length > 0 ? enemy : "-", $"{AreaName(source.Area)} ({source.Area})"];
 	}
 
+	/// <summary>
+	/// Returns a status as "name (id)" in the client's language, or "#id" when the sheet has no name. Names are cached.
+	/// </summary>
 	private static string StatusLabel(uint id)
 	{
 		if (!_learnedStatusNames.TryGetValue(id, out var name))
@@ -858,6 +963,9 @@ public partial class MainWindow
 		return name.Length > 0 ? $"{name} ({id})" : $"#{id}";
 	}
 
+	/// <summary>
+	/// Returns the place name of a territory id in the client's language, or "?" when there is none. Names are cached.
+	/// </summary>
 	private static string AreaName(uint id)
 	{
 		if (!_learnedAreaNames.TryGetValue(id, out var name))

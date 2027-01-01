@@ -136,6 +136,7 @@ public partial class WarriorRotation
 	static partial void ModifyStormsPathPvE(ref ActionSetting setting)
 	{
 		setting.ActionCheck = () => BeastGauge <= 80;
+		CapOnlyWhileSpent(ref setting, static () => BeastGaugeIsSpent);
 		setting.ComboIds = [ActionID.MaimPvE];
 	}
 
@@ -445,7 +446,7 @@ public partial class WarriorRotation
 	protected override bool EmergencyAbility(IAction nextGCD, out IAction? act)
 	{
 		return (HolmgangPvE.CanUse(out act)
-			&& Player?.GetHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
+			&& Player?.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks) || base.EmergencyAbility(nextGCD, out act);
 	}
 
 	/// <inheritdoc/>

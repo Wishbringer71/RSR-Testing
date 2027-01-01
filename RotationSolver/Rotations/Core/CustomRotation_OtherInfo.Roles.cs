@@ -30,31 +30,48 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> costs it a use before the hostile
-	/// target dies: fewer of its recasts fit into the target's corrected time to kill after the hold than without it -
+	/// Whether the last step of a begun single target combo goes before the area attack that would break it: both can go
+	/// now and the step is worth more than one GCD of the area on the enemies it hits. A rotation that asks its area
+	/// attacks before its combo skips them while this is true (concept 03, "Der letzte Schritt einer begonnenen
+	/// Kombination", A1736).
+	/// </summary>
+	/// <param name="area">The area attack or the first step of the area combo.</param>
+	/// <param name="finisher">The last step of the single target combo.</param>
+	/// <returns>True while the combo is to be finished first.</returns>
+	public static bool FinishesComboFirst(IBaseAction area, IBaseAction finisher)
+	{
+		return finisher.CanUse(out _) && area.CanUse(out _) && AreaCount.FinisherGoesFirst(area, finisher);
+	}
+
+	/// <summary>
+	/// How long there is still something to hit: the corrected time until the last enemy in combat falls
+	/// (<see cref="DataCenter.PackTimeToKillCorrected"/>); NaN while none has a measured fall.
+	/// </summary>
+	internal static float FightLeft => DataCenter.IsPackTimeToKillKnown ? DataCenter.PackTimeToKillCorrected : float.NaN;
+
+	/// <summary>
+	/// Whether holding <paramref name="action"/> for <paramref name="holdSeconds"/> costs it a use before the last enemy
+	/// in combat falls: fewer of its recasts fit into that time (<see cref="FightLeft"/>) after the hold than without it -
 	/// The Balance's test for aligning a cooldown with a buff ("Align with Embolden only if you're sure you won't lose a
-	/// use"). Asked only while the target is the last hostile in range, since otherwise the fight goes on after it; false
-	/// whenever no time to kill is measured, so the hold stays as it was (A464). The target is the enemy RSR attacks, not
-	/// the game's target: a healer's game target is often the member last healed, and a hold would then always count as
-	/// free (concept 03, "Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet").
+	/// use"). False whenever no time to kill is measured, so the hold stays as it was (A464, concept 03, "Eine Abklingzeit wartet auf einen Buff nur, wo das keinen Einsatz kostet").
 	/// </summary>
 	/// <param name="action">The cooldown that would wait.</param>
 	/// <param name="holdSeconds">How long from now it would wait.</param>
-	/// <returns>True when the hold loses a use before the target dies.</returns>
+	/// <returns>True when the hold loses a use before the last enemy falls.</returns>
 	public static bool HoldCostsUse(IBaseAction action, float holdSeconds) => HoldCostsFullUse(action, holdSeconds, 0f);
 
 	/// <summary>
 	/// <see cref="HoldCostsUse"/> for an effect that lasts <paramref name="effectSeconds"/>: only uses whose effect runs in
-	/// full before the target falls count, and a hold after which none does costs one (A1293).
+	/// full before the last enemy falls count, and a hold after which none does costs one (A1293).
 	/// </summary>
 	internal static bool HoldCostsFullUse(IBaseAction action, float holdSeconds, float effectSeconds)
 	{
-		if (action == null || holdSeconds <= 0f || NumberOfHostilesInRange > 1 || HostileTarget is not { } target)
+		if (action == null || holdSeconds <= 0f)
 		{
 			return false;
 		}
 
-		var ttk = target.GetCorrectedTTK();
+		var ttk = FightLeft;
 		var recast = action.Cooldown.RecastTimeOneChargeRaw;
 		if (float.IsNaN(ttk) || recast <= 0f)
 		{
@@ -73,31 +90,29 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether <paramref name="buff"/> comes back only after the current target dies: its recast ends at or after the
-	/// target's corrected time to kill. A resource held for that buff is then held for nothing. Asked, like
-	/// <see cref="HoldCostsUse"/>, only while the target is the last hostile in range; false whenever no time to kill is
+	/// Whether <paramref name="buff"/> comes back only after the last enemy in combat falls (<see cref="FightLeft"/>, as
+	/// <see cref="HoldCostsUse"/>). A resource held for that buff is then held for nothing. False whenever no time to kill is
 	/// measured. Concept 01, "Mana vor Embolden" (A966).
 	/// </summary>
 	/// <param name="buff">The buff a resource waits for.</param>
-	/// <returns>True when the buff returns only after the target dies.</returns>
+	/// <returns>True when the buff returns only after the last enemy falls.</returns>
 	public static bool BuffReturnsAfterDeath(IBaseAction buff)
 	{
-		if (buff == null || NumberOfHostilesInRange > 1 || HostileTarget is not { } target || buff.Cooldown.HasOneCharge)
+		if (buff == null || buff.Cooldown.HasOneCharge)
 		{
 			return false;
 		}
 
-		var ttk = target.GetCorrectedTTK();
+		var ttk = FightLeft;
 		return !float.IsNaN(ttk) && buff.Cooldown.RecastTimeRemainOneCharge >= ttk;
 	}
 
 	/// <summary>
-	/// Whether a gauge saved for <paramref name="window"/> is lost with the boss: no fight follows this one and the window
-	/// comes back only after the boss dies. Then the gauge goes at once. At any other boss it is kept, since it carries over
-	/// to the next pack. Concept 03, "K2 – Kampfende: Grundlagen" (A1304).
+	/// Whether a gauge saved for window is lost with the boss: no fight follows this one and the window comes back only
+	/// after the last enemy falls. Then the gauge goes at once. At any other boss it is kept, since it carries over to
+	/// the next pack. Concept 03, "K2 – Kampfende: Grundlagen" (A1304). True when saving on gains nothing.
 	/// </summary>
 	/// <param name="window">The action whose window the gauge is saved for.</param>
-	/// <returns>True when saving on gains nothing.</returns>
 	protected static bool SavedForNothing(IBaseAction window)
 	{
 		if (!IsLastBoss || !BuffReturnsAfterDeath(window))
@@ -109,7 +124,7 @@ public partial class CustomRotation
 		if (!_savedGaugeTraced.TryGetValue(window.ID, out var tracedAt) || fight < tracedAt)
 		{
 			_savedGaugeTraced[window.ID] = fight;
-			DefenseTrace.Line($"saved gauge: goes without {window.Name} - the boss falls in {HostileTarget?.GetCorrectedTTK():F1} s, "
+			DefenseTrace.Line($"saved gauge: goes without {window.Name} - the boss falls in {FightLeft:F1} s, "
 				+ $"the window comes back in {window.Cooldown.RecastTimeRemainOneCharge:F1} s");
 		}
 

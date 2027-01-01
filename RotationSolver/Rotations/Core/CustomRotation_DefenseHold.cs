@@ -93,6 +93,11 @@ public partial class CustomRotation
 	// The next weave opens after the coming GCD: its cast, where it has one, then the measured spacing of two presses, and
 	// that spacing once more for an ability that goes ahead of the defence there. Before the first measurement no later
 	// weave is counted on.
+	/// <summary>
+	/// True when the defence stays open longer than until the next weave: the rest of this GCD, the coming GCD's cast
+	/// and twice the measured spacing of two presses, once for an ability that goes ahead of it. Always true for
+	/// float.MaxValue; otherwise false before the first measurement.
+	/// </summary>
 	private static bool LaterWeaveWithin(float openFor)
 	{
 		if (openFor == float.MaxValue)
@@ -129,7 +134,8 @@ public partial class CustomRotation
 	/// critical class. A damage dealer's heal goes when it is needed
 	/// and the healers are dead or cannot keep up, for instance without mana - own damage is worth
 	/// nothing when others die and deal none. A healer short of mana shows here by its effect, a member
-	/// falling into the critical class, not by reading the mana itself.
+	/// falling into the critical class, not by reading the mana itself. Nor do they keep up when a figure only healing
+	/// defeats will not be full before its cast ends and this player is to help (<see cref="HealToDefeat.CallsForPlayer"/>).
 	/// </summary>
 	/// <param name="wanted">The job rule's own verdict that the heal should wait.</param>
 	/// <param name="rule">What the hold is, in a few words, for the diagnostics window.</param>
@@ -146,6 +152,11 @@ public partial class CustomRotation
 			return Record("party heal", rule, false, "no healer in the party is alive");
 		}
 
+		if (HealToDefeat.Behind && HealToDefeat.CallsForPlayer)
+		{
+			return Record("party heal", rule, false, "a figure only healing defeats runs out of time");
+		}
+
 		foreach (var member in PartyMembers)
 		{
 			if (member != null && !member.IsDead && member.MaxHp > 0 && member.IsInCriticalClass())
@@ -160,7 +171,7 @@ public partial class CustomRotation
 	/// <summary>
 	/// Whether a rotation's GCD heals may go while its "Use GCDs to heal" is off: when no other healer is alive - a
 	/// healer leaves them to the co-healer, a tank or damage dealer to the healers - or when those healers do not keep
-	/// up, a living member in the critical class (<see cref="HoldPartyHeal"/>). The rule for a heal that waits on the
+	/// up (<see cref="HoldPartyHeal"/>). The rule for a heal that waits on the
 	/// healers, and the universal layer every strategic hold yields to; until A360 the setting held
 	/// them even for a member about to fall while another healer lived. One definition for the seven rotations that
 	/// carried the check as their own copy.
@@ -273,7 +284,11 @@ public partial class CustomRotation
 		return false;
 	}
 
-	private static bool TriggerInEffect(IBaseAction trigger)
+	/// <summary>
+	/// Returns whether the player's use of this mitigation is still running: used within its stated effect duration,
+	/// with no charge back yet. False when its duration is unknown or the level is too low.
+	/// </summary>
+	private protected static bool TriggerInEffect(IBaseAction trigger)
 	{
 		var duration = DefensiveValues.DurationOf(trigger.ID);
 		if (duration <= 0f || !trigger.EnoughLevel)
@@ -342,7 +357,7 @@ public partial class CustomRotation
 
 	private static readonly Dictionary<uint, StatusID[]> _effectStatuses = [];
 
-	// The beneficial statuses bearing the action's own name, read once from the English sheets.
+	// The beneficial statuses bearing the action's own name, kept once the English sheets are read.
 	private static StatusID[] OwnEffectStatusesOf(uint actionId)
 	{
 		if (_effectStatuses.TryGetValue(actionId, out var known))
@@ -350,12 +365,16 @@ public partial class CustomRotation
 			return known;
 		}
 
-		List<StatusID> found = [];
-		var actions = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>(Dalamud.Game.ClientLanguage.English);
-		var statuses = ECommons.DalamudServices.Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Status>(Dalamud.Game.ClientLanguage.English);
-		if (actions.TryGetRow(actionId, out var action))
+		if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Action>(actionId, out var action)
+			|| !EnglishSheet.TrySheet<Lumina.Excel.Sheets.Status>(out var statuses))
 		{
-			var name = action.Name.ToString();
+			return [];
+		}
+
+		List<StatusID> found = [];
+		if (action is { } named)
+		{
+			var name = named.Name.ToString();
 			foreach (var row in statuses)
 			{
 				if (row.StatusCategory == (byte)StatusCategory.Beneficial && row.Name.ToString() == name)
@@ -401,20 +420,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether an area defense must not wait: the single-target danger below, any living member in
-	/// the heal chain's critical class (<see cref="ObjectHelper.IsInCriticalClass(IBattleChara)"/>,
-	/// concept 07), or the announced area cast, as measured, would put an unprotected living member
-	/// there.
+	/// Returns whether a hold of an area defence must yield: a living member stands in the heal chain's critical class,
+	/// or the announced area cast, as measured, would put an unprotected living member there; why names it. The size
+	/// counts under the mitigation standing now; a cast never measured answers only through the class test. Kept for
+	/// one frame.
 	/// </summary>
-	/// <remarks>
-	/// The measured share is the hardest the cast has been seen to land, after whatever mitigation
-	/// stood then, and only ever raised. The mitigation standing now is therefore not taken off it
-	/// again - that would count it twice. The estimate errs towards "dangerous", so the hold yields
-	/// rather too often than too late. A cast never measured answers only through the class test.
-	/// The answer is kept for one frame: several holds ask it back to back.
-	/// </remarks>
 	/// <param name="why">Who is in danger, or empty.</param>
-	/// <returns>True when a hold of an area defense must yield.</returns>
 	internal static bool AreaDefenseDanger(out string why)
 	{
 		(var danger, why) = _areaDanger.Value;
@@ -424,6 +435,10 @@ public partial class CustomRotation
 	private static readonly FrameCached<(bool Danger, string Why)> _areaDanger =
 		new(static () => (FindAreaDanger(out var why), why));
 
+	/// <summary>
+	/// Returns whether a living party member is in the critical health class, or the announced area hit would put an
+	/// unprotected one there. Gives the reason as text for the trace, empty when there is no danger.
+	/// </summary>
 	private static bool FindAreaDanger(out string why)
 	{
 		foreach (var member in PartyMembers)
@@ -475,6 +490,11 @@ public partial class CustomRotation
 	// The tankbuster the trace has named, so one cast writes one line; the next one without danger clears it.
 	private static uint _releasedForBuster;
 
+	/// <summary>
+	/// Returns whether the player or a tank in the party is in the critical health class, or a measured tankbuster
+	/// aimed at an unprotected tank would put them there. Gives the reason as text and writes one trace line per
+	/// tankbuster.
+	/// </summary>
 	private static bool FindSingleDanger(out string why)
 	{
 		foreach (var member in PartyMembers)
@@ -532,12 +552,6 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Whether the single-target defence stands open by the tank's pull rule alone: no tankbuster or listed cast aimed
-	/// at a tank, no BossModReborn tankbuster, and no command of the player's.
-	/// </summary>
-	private static bool PullDefenseOnly => DataCenter.TankPullOnPlayer && !DataCenter.TankbusterOpensDefence;
-
-	/// <summary>
 	/// No healer alive, with "Without a living healer, spend your defence to stay alive longer" on: nothing restores what
 	/// the player loses, so neither the pull hold below nor the fixed spacing of the big mitigation and Rampart keeps
 	/// anything - a tool goes once it is back before the next tankbuster on him is due (BaseAction,
@@ -567,8 +581,14 @@ public partial class CustomRotation
 	/// action's own duration.</param>
 	/// <returns>True while it waits.</returns>
 	protected static bool BigMitigationHeldInPull(IBaseAction mitigation, float lasts = 0f)
+		=> HeldInPull(mitigation, lasts, DataCenter.TankbusterOnPlayerOpensDefence);
+
+	// tankbusterOpens: a tankbuster this mitigation helps against, or the player's command, opens the defence too, not the
+	// pull rule alone.
+	private static bool HeldInPull(IBaseAction mitigation, float lasts, bool tankbusterOpens)
 	{
-		if (!Service.Config.HoldBigTankMitigationInPull || !PullDefenseOnly || Player == null || DefenceSpentWithoutHealer)
+		if (!Service.Config.HoldBigTankMitigationInPull || !DataCenter.TankPullOnPlayer || tankbusterOpens || Player == null
+			|| DefenceSpentWithoutHealer)
 		{
 			return false;
 		}
@@ -578,11 +598,12 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// The same hold for a debuff that lowers what the enemies deal, Reprisal. Asked in <c>CanUse</c>, not where a rotation
+	/// The same hold for a debuff that lowers what the enemies deal, Reprisal: a tankbuster on the other tank releases it
+	/// too, it weakens that hit. Asked in <c>CanUse</c>, not where a rotation
 	/// presses it, so that every rotation follows it.
 	/// </summary>
 	internal static bool EnemyDebuffHeldInPull(IBaseAction action)
-		=> OnlyLowersWhatEnemiesDeal(action) && BigMitigationHeldInPull(action);
+		=> OnlyLowersWhatEnemiesDeal(action) && HeldInPull(action, 0f, DataCenter.TankbusterOpensDefence);
 
 	/// <summary>
 	/// The tank's big mitigation - <paramref name="upgraded"/> once learned, else <paramref name="big"/> - and Rampart
@@ -628,13 +649,16 @@ public partial class CustomRotation
 	protected bool BigMitigationForTankbuster(IBaseAction big, StatusID bigStatus, IBaseAction upgraded, StatusID upgradedStatus, out IAction? act)
 	{
 		var (current, status) = upgraded.EnoughLevel ? (upgraded, upgradedStatus) : (big, bigStatus);
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(current.ID), true, null, status)
+		var predicted = DataCenter.BMRTankbusterTakenOnPlayerIn;
+		// One of the two per predicted tankbuster, whichever took it first (concept 09, A1830).
+		if (BMRShouldRefreshBefore(predicted, DefensiveValues.DurationOf(current.ID), true, null, status)
+			&& !CoversHitIn(predicted, RampartPvE, StatusID.Rampart)
 			&& current.CanUse(out act, skipStatusProvideCheck: true))
 		{
 			return true;
 		}
 
-		if (BMRShouldRefreshBefore(BMRTankbusterIn, DefensiveValues.DurationOf(RampartPvE.ID), true, null, StatusID.Rampart)
+		if (BMRShouldRefreshBefore(predicted, DefensiveValues.DurationOf(RampartPvE.ID), true, null, StatusID.Rampart)
 			&& RampartTakesPredictedTankbuster(current, status)
 			&& RampartPvE.CanUse(out act, skipStatusProvideCheck: true))
 		{
@@ -646,6 +670,13 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
+	/// Whether an own cooldown already lies over a hit in so many seconds: it was the last action pressed, before its status
+	/// shows, or its status outlasts the hit.
+	/// </summary>
+	private static bool CoversHitIn(float seconds, IBaseAction action, StatusID status)
+		=> IsLastAction(false, action) || (Player is { } player && !player.WillStatusEnd(seconds, true, status));
+
+	/// <summary>
 	/// Whether a mitigation on the tank would spare nothing now: Hallowed Ground or Superbolide keeps every hit off him, or
 	/// Holmgang, Walking Dead or Undead Rebirth keeps him above zero while he stands at the line his invulnerability goes at.
 	/// It ends one GCD before the protection does, so that the mitigation lies over the time after it (concept 09, "Solange
@@ -655,7 +686,7 @@ public partial class CustomRotation
 	{
 		return Player is { } player
 			&& (player.ImperviousThrough(DataCenter.DefaultGCDTotal)
-				|| (player.GetHealthRatio() <= Service.Config.HealthForDyingTanks
+				|| (player.GetActualHealthRatio() <= Service.Config.HealthForDyingTanks
 					&& !StatusHelper.PlayerHasStatus(true, StatusID.LivingDead)
 					&& player.InvulnerableThrough(DataCenter.DefaultGCDTotal)));
 	}

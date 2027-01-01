@@ -99,7 +99,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 		}
 
 		// you need to position yourself in the centre of the mobs if they are large, that range is only 3 yarms
-		if (AutoPB_AOE && NumberOfHostilesInRange >= 2)
+		if (AutoPB_AOE && NumberOfHostilesInRange > 1 && !DataCenter.BossInCombat && IsLastGCDOpo)
 		{
 			if (PerfectBalancePvE.CanUse(out act, usedUp: true))
 			{
@@ -183,13 +183,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 	[RotationDesc(ActionID.FeintPvE)]
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (FeintPvE.CanUse(out act))
+		if (UseFeint(out act))
 		{
 			return true;
 		}
@@ -236,13 +230,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 			return true;
 		}
 
-		if (ShouldSustainMitigationDebuff(StatusID.Feint)
-			&& FeintPvE.CanUse(out act, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (FeintPvE.CanUse(out act))
+		if (UseFeint(out act))
 		{
 			return true;
 		}
@@ -457,7 +445,7 @@ public sealed partial class MNK_Reborn : MonkRotation
 
 				break;
 
-				case MasterfulBlitzUse.RiddleOfFireUse when BlitzGetsRiddleOfFire:
+				case MasterfulBlitzUse.RiddleOfFireUse when BlitzGetsRiddleOfFire && BlitzLastsToRiddleOfFire:
 				if (!RiddleOfFirePvE.EnoughLevel || HasRiddleOfFire || RiddleOfFirePvE.Cooldown.JustUsedAfter(42))
 				{
 					// Both Nadi and 3 beasts

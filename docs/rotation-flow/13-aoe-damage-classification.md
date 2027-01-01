@@ -62,8 +62,8 @@ Mitglieder, die der Treffer unter die Heilschwelle drückt (zweite Stufe).
 > - *Wann sie zählt:* nur, wenn jeder bekannte Schildstatus des Mitglieds den letzten Treffer überdauert. Das Spiel nennt
 >   nur die Summe, nicht den Teil je Status.
 > - *Vortreffer:* Verbraucht ein früherer Treffer den Schild, rechnet die nächste Abfrage ohne ihn, denn sie läuft in jedem
->   Bild. Fällt der Vortreffer erst nach der letzten Druckfrist, fehlt die Minderung; die zweite Stufe hält dann jeden über
->   der Heilschwelle, gerechnet mit Schild. Das ist der Preis.
+>   Bild. Fällt der Vortreffer erst nach der letzten Druckfrist, fehlt die Minderung; die zweite Stufe rechnete mit
+>   demselben Schild, das Mitglied kann also um den verlorenen Schild tiefer landen. Das ist der Preis.
 > - *Optionen:* (0) nicht rechnen: Jede Gruppenminderung fällt auch auf einen Treffer, den die Schilde halten. (A) den
 >   Schild des Spielers für alle: falsch, wo einer ohne steht. (B) je Mitglied der Rest: gewählt.
 > - *Falsifikation:* *Kein Defekt?* Weniger Schaden ist nie falsch, aber die Abklingzeit fehlt dem nächsten Treffer.
@@ -91,7 +91,7 @@ Puffer. Dieselbe Größe, zwei Fragen, zwei Antworten — nachzulesen in `07-hea
 | Aufnahme einer Flächenaktion in die Liste | vorhanden, Upstream (`Watcher.ActionFromEnemy`) |
 | Messung: höchster Anteil an der Maximalgesundheit je Effektsatz, eine Serie je Mitglied summiert | umgesetzt (Serie: A349, A480) |
 | Messung ungemindert zurückgerechnet, Leser unter der beim Einschlag stehenden Minderung | umgesetzt (A441) |
-| Treffer über der ganzen Gesundheit samt Barriere nicht gemessen, Ablage höchstens die ganze Maximalgesundheit | umgesetzt (A298) |
+| Treffer über der ganzen Maximalgesundheit nicht gemessen, Ablage höchstens die ganze Maximalgesundheit | umgesetzt (A298) |
 | Ablage je Aktion (`HostileCastingAreaPotential`, Parallelspeicher) | umgesetzt |
 | Höchstwert-Fortschreibung, auch für bekannte Ids, mit gelockerter Bedingung | umgesetzt |
 | Entscheidung beim Verbrauch (`DataCenter.AreaCastIsWorthMitigating`) | umgesetzt, hinter `SkipMitigationForSmallAreaCasts`, Standard an |
@@ -140,7 +140,7 @@ einen abgeschalteten Baustein als unwirksamen gemeldet.
 | F10 | Seine Präzisierungen zur Tabelle: Das Zurücksetzen der Liste lässt die Erfahrungswerte stehen (A99); verworfen wird von Hand, ohne Knopf im Spiel (A173) | „Reset AOE List“ und „Reset all plugin settings“ lassen die Werte; kein Knopf im Spiel löscht eine gelernte Tabelle | „Die Werte und ihr Schutz“ | A99, A173 | `HostileCastingAreaPotential.json` vor und nach „Reset AOE List“ |
 
 Meine Ableitungen aus F1: die Serie als ein Angriff (A349, A480), die Grenze bei der ganzen Gesundheit
-(A298), der geschluckte Teil eines Treffers als Teil seines Werts (A1281), null ohne Barriere als Wert 0 (A366) und die Erkennung ohne Entscheidung (C72). Sie bestimmen, was als Anteil
+(A298), der geschluckte Teil eines Treffers als Teil seines Werts (A1281), null ohne Verlust als Wert 0 (A366) und die Erkennung ohne Entscheidung (C72). Sie bestimmen, was als Anteil
 abgelegt wird und wer ihn liest.
 
 Meine Ableitungen aus F9: die Serie eines Tankbusters als ein Treffer (A454), der Ausschluss von Treffern auf
@@ -176,9 +176,9 @@ Messung, ob ein Cast ihn erreichte (A205, A272). Sie bestimmen, wen ein Treffer 
   *Gemessen* (29 Mitschnitte bis 24.12.2026, je Mitglied, A1575): 82 Serien mehrerer angreifbarer Gegner, 25 davon gleichzeitig.
   Bis 2 s Dauer landete in keiner der 21 gestaffelten eine Heilung dazwischen; zwischen 2 und 3 s in 3 von 5, darüber in 8 von
   31. Die Heilung ersetzte in diesen 11 Serien zusammen ein Drittel des Schadens. Die Annahme gilt also bis 2 s streng und
-  darüber in drei von vier Fällen. Die Summe bleibt: Die Maximalgesundheit deckelt sie, und sie um Heilung zu kürzen, hieße
+  darüber in 25 von 36 Serien. Die Summe bleibt: Die Maximalgesundheit deckelt sie, und sie um Heilung zu kürzen, hieße
   im Voraus auf eine zu zählen, die erst noch gewirkt wird. *Vorhersage:* In künftigen Mitschnitten bleibt der Anteil der
-  Serien mit Heilung dazwischen unter der Hälfte.
+  Serien mit Heilung dazwischen unter einem Viertel (gemessen 11 von 82).
 - *Die Maske von BossModReborn nennt die Getroffenen* (A220, A273). Stimmt es nicht, fehlt bei „hits you False“ der
   Selbstschutz für einen Treffer, der ihn doch erreicht. *Vorhersage:* Auf eine Abwehrzeile mit „hits you False“ folgt
   kein gegnerischer Treffer auf ihn zum vorhergesagten Zeitpunkt; folgt einer, ist sie für dieses Modul widerlegt.
@@ -215,7 +215,8 @@ erreichen neue Einträge auch bestehende Konfigurationen.
   actions" erst, wenn er alle Mitglieder einer Gruppe ab vier traf, ein Tankbuster ohne Marker erst über die
   Tankbuster-Tabelle nach seinem ersten Wirken auf den Tank. Bis dahin öffnet nur eine Vorhersage von BossModReborn die
   Abwehr, und die fehlt, wo kein Modul läuft oder eines die Art nicht vorhersagt (seine Begründung der eigenen Liste,
-  Abschnitt „Antwort“). In Kreszentia, wo er meist ohne Gruppe spielt, kam so nie ein Cast in die Liste (A299).
+  Abschnitt „Antwort“). In Kreszentia, wo er meist ohne Gruppe spielt, kam bis zum 17.10.2026 kein Cast in die Liste
+  (A299); dass es an der Gruppengröße lag, ist eine Vermutung.
 - *Warum auch BossModReborn, das sie selbst vorhersagt:* Seine Vorhersage gibt es nur, wo sein Modul läuft: ein registrierter Kampf im richtigen
   Gebiet, das Plugin geladen, „Use BossModReborn's timeline for proactive mitigation“ an. Und sie sagt nur, dass etwas kommt, nicht, welcher Cast es ist. Was an der Liste hängt, bekommt der Cast
   sonst nirgends: seine gemessene Größe, das Zurückhalten von Limit Break und Kanälen bis zum Treffer, das Heilen vor einem großen Treffer und für einen Tankbuster
@@ -232,13 +233,18 @@ erreichen neue Einträge auch bestehende Konfigurationen.
   Werkzeugquelle, BSD-3-Clause; übernommen sind Aktions-Ids, kein Code. Stand 5fba58d03 (28.12.2026): 1.318 Raidwides, davon 594 in keiner der beiden anderen Listen,
   und 503 Tankbuster, davon 208. In Kreszentia (Süd und Nord) fehlten 25 von 39 Raidwides der Critical Encounters, 4 von 9 der FATEs und alle 7 des Magieturms, im
   Crucible alle 31.
+- *Was alle drei auslassen:* ein Kreis, den BossModReborns Modul als ausweichbar anlegt, der aber die Arena deckt. Bekannt ist einer, der Tödliche
+  Hieb der Schwertritter in Orbonne; RSR führt ihn selbst (`EncounterGuard.UnlistedAreaCasts`, Konzept 03 „Kloster von Orbonne, Agrias: Himmlischer
+  Schild und Himmlisches Schwert“).
 - *Was draußen bleibt:* ein Treffer auf ein Ziel, den der Hinweis des Moduls anders nennt als Tankbuster (Schaden auf den Heiler, auf ein zufälliges Ziel); ein Raidwide,
   der alle auf 1 LP setzt, weil keine Minderung daran etwas ändert; eine Id, die zwei Quellen verschieden einordnen (fünf); eine Id, die die Mehrheit der Module, die sie kennen,
   nicht so behandelt – Stone (970) ist in einem Modul ein Tankbuster und in sechs das Wirken von Kleinvieh, das sonst jede Tankabwehr öffnete.
-- *Gemessen an 29 ACT-Mitschnitten (31.12.2026):* 80 der neuen Raidwide-Ids kommen vor, mit 495 Wirken. In einer Gruppe trafen ihre 232 Landungen fast immer jedes Mitglied; 24 weitere trafen genau einen,
+- *Gemessen an 29 ACT-Mitschnitten (31.12.2026):* 80 der neuen Raidwide-Ids kommen vor, mit 495 Wirken. In einer Gruppe
+  trafen ihre 232 Landungen fast immer jedes Mitglied; 24 weitere trafen genau einen,
   den Spieler allein auf dem Brett oder einen Kampf, in dem die anderen ausgewichen oder gefallen waren. Von den neuen Tankbustern kommen 40 vor: 299 Landungen, jede auf einen bis drei Spieler,
   außerhalb des Crucible fast immer ein Tank darunter. Keine der gesehenen Ids ist falsch eingeordnet.
-- *Erzeugt, nicht geschrieben:* `.github/scripts/audit/cactbot_casts.py generate <cactbot>` und `bossmod_casts.py generate <BossmodReborn>` schreiben ihre Datei; für cactbot schreibt die Datei aus einem
+- *Erzeugt, nicht geschrieben:* `.github/scripts/audit/cactbot_casts.py generate <cactbot>` und
+  `bossmod_casts.py generate <BossmodReborn>` schreiben ihre Datei; für cactbot schreibt die Datei aus einem
   cactbot-Stand und nennt Commit und Datum im Kopf; die CI prüft mit `cactbot_casts.py --check`, dass jede Id eine Zeile
   des Action-Blatts ist und keine Spieleraktion (xivapi, übersprungen, wenn es nicht erreichbar ist), und der Selbsttest
   hält die Lesart der Trigger. Beide Prüfungen verlangen, dass die Datei aus dem Stand stammt, den `source_versions.json` als ausgewertet führt: Wer eine Quelle auswertet, erzeugt
@@ -262,7 +268,7 @@ erreichen neue Einträge auch bestehende Konfigurationen.
 
 **Zwei Fragen, zwei Leser (A218).** Die Flächenabwehr-Flagge öffnet Gruppenminderungen — Reflexion, Divine Veil, Sacred
 Soil, Addle, Feint, Troubadour, Tactician, Shield Samba — und bei Schadensausteilern zusätzlich die ganze Einzelabwehr
-sowie wenige Selbstschilde im Flächenpfad (Radiant Aegis, Tempera Coat, Tengentsu, Third Eye). Wonach gefragt wird,
+sowie wenige Selbstschutz-Aktionen im Flächenpfad (Radiant Aegis, Tempera Coat, Tengentsu, Third Eye). Wonach gefragt wird,
 folgt aus dem, was geöffnet wird:
 
 - **Die Flagge fragt nach der Gruppe:** Sie steht, wenn der gelistete Cast den Spieler erreicht oder mindestens zwei
@@ -289,7 +295,13 @@ folgt aus dem, was geöffnet wird:
 **Wen die Form erreicht, aus den Spieldaten** (`DataCenter.AreaCastReaches`, je Mitglied):
 
 - Einzelzielaktion mit Reichweite (`CastType` 1, `Range` > 0): nur das Ziel.
-- Effektreichweite 0 (außer der Einzelzielaktion davor): erreicht jedes Mitglied, gleich auf wen gewirkt. Sie ist die gescriptete gruppenweite Art. Dazu gehört der Wind-up der Art 1 ohne Reichweite, auf den Wirkenden selbst gewirkt (Head-splitting Roar 43578): Er öffnet die Flächenabwehr schon beim ersten Wirken, sodass ein Folgetreffer auf die Gruppe vorab gemindert ist. *Grund:* Ob ein Folgetreffer kommt, zeigt erst die Landung, und wo er unter anderem Namen kommt, bleibt er unverknüpft; landet der Wind-up ohne Schaden, lässt „Skip area defence for casts that missed you“ die Abwehr ab der zweiten Landung je Sitzung weg (Abschnitt „Als „trifft niemanden" gespeichert wird eine leere Landung nicht“). *Preis:* eine Abwehr je Sitzung und Wind-up ohne Folgetreffer.
+- Effektreichweite 0 (außer der Einzelzielaktion davor): erreicht jedes Mitglied, gleich auf wen gewirkt. Sie ist die
+  gescriptete gruppenweite Art. Dazu gehört der Wind-up der Art 1 ohne Reichweite, auf den Wirkenden selbst gewirkt
+  (Head-splitting Roar 43578): Er öffnet die Flächenabwehr schon beim ersten Wirken, sodass ein Folgetreffer auf die
+  Gruppe vorab gemindert ist. *Grund:* Ob ein Folgetreffer kommt, zeigt erst die Landung; landet der Wind-up ohne
+  Schaden und folgt keiner, lässt „Skip area defence for casts that missed you“ die Abwehr ab der zweiten Landung je
+  Sitzung weg (Abschnitt „Als „trifft niemanden" gespeichert wird eine leere Landung nicht“). *Preis:* eine Abwehr je
+  Sitzung und Wind-up ohne Folgetreffer.
 - Ein auf das Mitglied gewirkter Cast ohne Richtung (keine Linie mit Breite, kein Kegel und kein Ring mit Winkel aus dem Omen): erreicht es.
 - Kreis auf ein Ziel (`CastType` 2, `Range` > 0, nicht auf sich selbst, nicht auf den Boden): um das Ziel.
   BossModReborn beschreibt dieselben Aktionen als „Boss->players, range 6 circle, stack" (Pyric Blast 25742;
@@ -301,16 +313,29 @@ folgt aus dem, was geöffnet wird:
 - Kegel (Art 3 und 13): Winkel aus dem Omen der Aktion, Reichweite wie beim Kreis – Art 3 um den Trefferkreis des
   Wirkenden weiter, Art 13 nicht –, in Wirkrichtung (`Character.CastRotation`, A766). Ohne Winkel im Omen zählt der
   Kegel wie ein Kreis.
+- Kreuz (Art 11, mit Breite): zwei Rechtecke durch den Wirkenden, eines in Wirkrichtung, eines quer dazu, jedes nach
+  beiden Seiten so lang wie die Effektreichweite; `XAxisModifier` ist die volle Breite. BossModReborn beschreibt die Art
+  ebenso als „range … width … cross“ (`AbilityInfo.DescribeShape`, Werkzeugquelle). Gemessen (34 Mitschnitte vom Dezember
+  2026, Abstand der Mitte des Getroffenen): 33 Treffer aus sieben Aktionen, 32 davon in einem der beiden Balken oder
+  höchstens 0,3 Yalm daneben, einer 2,5 Yalm. *Im Kampf:* Wer in einem Viertel zwischen den Balken steht, gilt nicht als getroffen und wirkt weiter.
+- Ansturm (Art 8, mit Breite): Rechteck vom Wirkenden zu dem Ort, den das Spiel für das Wirken führt, sonst zum
+  genannten Ziel, fehlt beides, erreicht er jeden; in der vollen Breite `XAxisModifier` („width … rect charge“, dieselbe Quelle). Die Spieldaten nennen
+  dafür fast nie eine Effektreichweite. Gemessen (dieselben Mitschnitte, 282 Wirken, alle mit Ort): 23 Treffer aus sieben Aktionen, 22 davon
+  im Rechteck oder höchstens 0,2 Yalm daneben, einer 2,7 Yalm. *Im Kampf:* Ein Ansturm auf die andere Seite des Felds hält weder Limit Break
+  noch Kanal auf, und einer durch den Spieler hindurch gilt als Treffer, dem ein Schritt entgeht. *Verworfen:* „erreicht
+  jeden“, wie bei Effektreichweite 0 sonst: Funkenstrom (#33361, Ätherborn) allein wirkte 96-mal und traf zweimal.
 - Ring (Art 10): Außenradius die Effektreichweite, Innenradius aus dem Omen; wer ganz im Innenkreis steht, mit seinem
   Trefferkreis, bleibt unberührt (A731). Ein Ring mit Kegelwinkel im Omen zählt als Kegel ohne Innenkreis, ein Ring
   ohne Innenradius im Omen als Kreis.
 - Bodenkreise (`TargetArea`): um den Ort, den das Spiel für das Wirken führt (`CastInfo.TargetLocation`, A766). Fehlt
   er, gilt der Abstand zum Wirkenden mit beiden Trefferkreisen. Das ist nahe am Wirkenden zu weit und für einen Kreis,
-  der weit vom Wirkenden fällt, zu eng: Wer dort im Kreis steht, gilt als nicht getroffen und bekommt weder Selbstschutz
-  noch die Sperre beim Wirken. Wie oft das Spiel keinen Ort liefert, ist unbelegt.
+  der weit vom Wirkenden fällt, zu eng. Der Rückfall ist eine Absicherung ohne gemessenen Fall: In 34 Mitschnitten
+  vom Dezember 2026 trug jedes der 6.075 Bodenkreis-Wirken von Gegnern einen Ort.
 - Ein Kegel oder eine Linie gilt nicht schon deshalb als treffend, weil das Mitglied das genannte Ziel ist. Es zählt
   allein die Form in Wirkrichtung (A766). Ein Kreis oder Ring auf ein Ziel trifft sein Ziel.
-- Ansturm (`CastType` 8, Effektreichweite 0): erreicht jeden.
+- Jede übrige Art (6 und 7, sowie Kreuz und Ansturm ohne Breite): mit Effektreichweite ein Kreis um den Wirkenden oder
+  um den Ort des Wirkens, ohne sie „erreicht jeden“. BossModReborn führt Art 6 als ungeklärt; der Fehler liegt auf der
+  Seite des Schutzes.
 
 Der Trefferkreis des Mitglieds zählt überall zugunsten des Treffers.
 
@@ -329,8 +354,9 @@ und ließ ihn weiterwirken; die Sperre zum Ausweichen griff nicht.
   einen Zauberbeginn zurück, damit er hinausgehen kann. Selbstschutz und Flächenabwehr gehen wie bei jedem Treffer, der
   ihn erreicht.
 - *Preis:* Ohne Winkel im Omen zählt der Kegel als Kreis. Wer außerhalb der Linie in 10 Yalm um den Wirkenden steht,
-  seitlich, vorn oder hinter ihm, gilt ebenfalls als getroffen und verliert für bis zu 3 s einen Zauberbeginn. Gewichtet mit einem Treffer über
-  100 % der LP wiegt das wenig.
+  seitlich, vorn oder hinter ihm, gilt ebenfalls als getroffen und verliert für bis zu 3 s einen Zauberbeginn; zwei solche Mitglieder öffnen auch
+  die Flächenabwehr. Das wiegt weniger als ein ungesehener Treffer, weil die Größenregel eine gemessene kleine Fläche
+  auslässt.
 - *Gegenthese 1 (kein Defekt, er stand einfach falsch):* RSR bewegt ihn nicht. Aber die Sperre beim Wirken soll ihm
   den Schritt freihalten. Mit „reaches you False“ hielt sie nichts frei.
 - *Gegenthese 2 (falsche Option, alle Aktionen eines Gegners zusammenfassen):* Ein Gegner hat viele Aktionen mit
@@ -364,7 +390,7 @@ In beiden Fällen liest RSR keinen Winkel; der Kegel oder Ringsektor zählt dann
 Field steht der Selbstschutz bereit, und ein Zauberbeginn wartet, bis die Figur draußen ist. *Preis:* Wer neben dem Kegel
 steht, gilt auch als getroffen. Beim Ring belegt der Modulcode, wie die
 Zahlen gelten (BossModReborn 8d5ff8e21, 19.11.2026, A922): Von 120 Ringen mit Ziffern im Omen nennen 105 im Omen die
-Reichweite selbst, dann sind beide Lesarten gleich. In den zehn übrigen liegt der Außenrand auf der Reichweite, der
+Reichweite selbst, dann sind beide Lesarten gleich. Fünf weitere sind nicht vergleichbar. In den zehn übrigen liegt der Außenrand auf der Reichweite, der
 Innenradius achtmal als Anteil (Zahl mal Reichweite durch Pfadreichweite), zweimal als die Zahl selbst (Blazing Ring:
 Omen 4008, im Modul 8–25). Keine Lesart gilt allgemein. RSR nimmt den kleineren der beiden: Er zählt mehr Mitglieder als
 getroffen, der Fehler liegt auf der Seite des Schutzes. Ebenso zählt der größere Winkel bei `er_gl_fan…`.
@@ -440,17 +466,16 @@ Unterscheidung, gelesen an ihrer Maske der Getroffenen; die Regel, ihre Grenzen 
 stehen in Konzept 08, „Wann eine BossModReborn-Vorhersage ihn betrifft“.
 
 **Tankbuster und die Einzelabwehr der Schadensausteiler (A220):** Ein angekündigter BossModReborn-Tankbuster öffnet sie,
-wenn er ihn trifft. Ist der nächste vorhergesagte Treffer dieser Tankbuster, sagt BossModReborn das selbst: Die Maske
-des Eintrags nennt die Getroffenen, Bit 0 ist immer der Spieler (`PartyState.PlayerSlot = 0`, IPC
-`Hints.PredictedDamagePlayers`; die Liste ist nach Zeitpunkt sortiert, BossModReborn-Quelle 29.09.2026). Gehört die
-Maske zu einem anderen Ereignis, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
+wenn er ihn trifft. BossModReborn sagt das selbst: Jeder Eintrag seiner Trefferliste nennt die Getroffenen (Konzept 08, „Wann eine
+BossModReborn-Vorhersage ihn betrifft“, Absatz „Die ganze Trefferliste“). Kommt die Ansage nur aus der Zeitleiste, die
+niemanden nennt, gilt eine Näherung: Getroffen ist er, wenn in der Gruppe kein lebender Tank ist. Allein
 diese Näherung öffnete Radiant Aegis für einen Tankbuster auf einem Tank, den RSR nicht als Gruppenmitglied zählte — ein
 Duty-Support-Tank bei ausgeschaltetem „Heal and raise party NPCs". Die Rolle eines NPC in der
 Gruppe liest RSR aus zwei Quellen (A1380): zuerst aus dem Job, den die Figur selbst trägt (`ClassJob`), und wo sie keinen
 nennt, aus der Gruppenliste des Clients (`InfoProxyPartyMember`, FFXIVClientStructs 0db4247b, 08.12.2026), Zeile mit der
 Id der Figur.
 - *Im Kampf:* Wird der Tank im Duty Support nicht erkannt, gilt die Gruppe als ohne Tank. Dann öffnet jeder angesagte
-  Tankbuster mit fremder Maske die Einzelabwehr der Schadensausteiler, und Radiant Aegis fehlt beim nächsten Raidwide.
+  Tankbuster ohne genannten Getroffenen die Einzelabwehr der Schadensausteiler, und Radiant Aegis fehlt beim nächsten Raidwide.
   Ein Heiler heilt ihn außerdem nach den Schwellen eines Schadensausteilers.
 - *Belegt:* In 27 Mitschnitten tragen verbündete NPCs in Soloinstanzen und Geschichtsinhalten ihren Job an der Figur
   (Jullus, Alisaie, Soldaten; das Feld der Mitschnitte). Ein Duty Support kommt darin nicht vor; ob dessen Figuren ihn
@@ -458,6 +483,14 @@ Id der Figur.
 - *Warum beide:* Trägt die Figur den Job, ändert sich nichts. Trägt sie ihn nicht, entscheidet die Liste. Findet sich dort
   keine Zeile mit ihrer Id, bleibt sie ohne Rolle, wie ohne diese Regel.
 - *Messmittel:* `DefenseTrace.log` schreibt „party NPC … role read from the party list“ einmal je Figur und Gebiet.
+
+**Das Ziel, das eine Rotation selbst setzt (A1700):** Wählt eine Rotation ihr Ziel selbst und fragt die Aktion nur nach ihrer
+Bereitschaft – die Beiruta-Heiler über `BeirutaAccretion.TryUseOn`, das `CanUse` mit `TargetType.Self` ruft und danach das Ziel setzt –,
+urteilt jede zentrale Regel über das Ziel, das die Aktion bekommt, nicht über den Spieler (`IBaseAction.AimedAt`). *Ohne das im Kampf:* Bei
+einem Tankbuster auf den Tank hielt die Regel unten Excogitation, Protraction, Exaltation, Celestial Intersection, Divine Benison,
+Aquaveil, Haima, Taurochole und Krasis für Schutz des Heilers, den der Treffer verfehlt, und wies sie ab; ebenso wies der Durchlauf für ein Mitglied in der
+kritischen Klasse (`MissesTheCriticalMember`) jede Heilung auf genau dieses Mitglied ab. *Verworfen:* die Regeln für diesen Aufruf
+abzuschalten – dann ginge auch, was sie zu Recht halten; und die Rotationen umzustellen, die Upstream gehören.
 
 **Selbstschutz in jedem Abwehrpfad, zentral (A233):** Eine Aktion, die nur den Spieler schützt, fällt in der Flächen-
 und in der Einzelabwehr nur, wenn der Treffer, der den Pfad geöffnet hat, ihn erreicht. „Nur den Spieler" liest
@@ -489,15 +522,15 @@ Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro 
   unbekannt, entscheidet beim Tank die Lage (nächster Punkt), bei allen anderen zählt sie nur ohne lebenden Tank (A220).
   Beim Nicht-Tank zusätzlich ein gemessener Zauber, den ein Gegner gezielt auf ihn
   wirkt und der Minderung lohnt (A540, Absatz „Auf einen Nicht-Tank gezielt").
-- *Unbekannte Maske beim Tank* (A1373): Die Maske beschreibt das nächste Ereignis. Kommt kurz vor dem Tankbuster ein
-  Raidwide, gehört sie zu ihm, und wen der Tankbuster trifft, bleibt offen, bis der Raidwide gelandet ist. Zwölf Spuren:
-  Im Fenster der Einzelabwehr war sie in 70 von 569 Zeilen unbekannt. Er zählt dann als nicht getroffen, wenn ein anderer
+- *Unbekannte Maske beim Tank* (A1373): Wen der Tankbuster trifft, bleibt offen, wenn nur die Zeitleiste ihn ansagt, und bei einer Fassung von
+  BossModReborn vor 7.5.8.40 auch, solange davor ein Raidwide steht; ab dieser Fassung nennt die Trefferliste jeden Getroffenen (Konzept 08, Absatz „Die ganze
+  Trefferliste“). Zwölf Spuren mit älteren Fassungen: Im Fenster der Einzelabwehr war der Getroffene in 70 von 569 Zeilen unbekannt. Er zählt dann als nicht getroffen, wenn ein anderer
   lebender Tank in der Gruppe ist und die Lage auf diesen zeigt; sonst gilt der Treffer als seiner:
   1. Ein Tankbuster-Marker oder ein bekannter Tankbuster zielt auf ein anderes Mitglied, keiner auf ihn, und die Form
      keines solchen Wirkens erreicht ihn.
   2. Ohne solches Zeichen: Kein Gegner greift ihn an, und einer greift den anderen Tank an.
   - *Im Kampf:* Der Boss schlägt auf den anderen Tank, Raidwide in 2,6 s, Tankbuster in 2,9 s. Verdammnis und Schutzwall
-    bleiben für seinen eigenen Tankbuster. Landet der Raidwide, nennt die Maske den Getroffenen, und die Abwehr folgt ihr.
+    bleiben für seinen eigenen Tankbuster. Nennt BossModReborn den Getroffenen, folgt die Abwehr der Nennung.
   - *Selbstprüfung:* Trifft ihn ein Tankbuster, während die Regel ihn dem anderen Tank zuschrieb, gilt eine unbekannte
     Maske im selben Gebiet wieder als Treffer. Die Spur nennt Zuschreibung und Fehlschlag.
   - *Preis:* Ein Tankbuster auf den Zweiten der Feindesliste oder ein geteilter ohne Wirken, dicht hinter einem Raidwide,
@@ -517,15 +550,16 @@ Corundum auf das Tankbuster-Ziel, Nascent Flash. Ein Befehl des Spielers (Makro 
 **Anlass, seine Beobachtung zu Radiant Aegis (28.09.2026, erneut 29.09.2026):** Radiant Aegis fällt bei Tankbustern auf
 den Tank, auch wenn er weit weg steht. Welche Quelle in seinem Fall die Abwehr öffnete – die Form, ein Marker (Stack-
 und Spread-Marker ohne Abstand) oder BossModReborn (ein Modul, das einen Tankbuster als Raidwide meldet) –, lässt sich
-nicht mehr feststellen; der Fall kommt nicht mehr vor: In den Spuren vom 09. bis 22.12.2026 fiel Radiant Aegis 88-mal,
-davon 14-mal über die Einzelabwehr, und jedes Mal erreichte der Treffer ihn selbst – zwölfmal, weil kein Heiler mehr lebte
+nicht mehr feststellen. In den Spuren vom 09. bis 22.12.2026 kam der Fall nicht vor: Dort fiel Radiant Aegis 88-mal,
+davon 14-mal über die Einzelabwehr, und in diesen 14 Fällen erreichte der Treffer ihn selbst – zwölfmal, weil kein Heiler mehr lebte
 und ein Gegner ihn angriff, je einmal bei einem Tankbuster-Marker und einer Vorhersage auf ihn. Jede der drei Quellen prüft
 der Selbstschutz zentral; welche öffnete, schreibt `DefenseTrace.log` („Protokoll der Abwehrentscheidungen“) samt der Angabe, ob der
 Treffer ihn erreicht.
 
 **Selbst gemessen, ob ein gelisteter Cast den Spieler erreicht (A205, Option
 „Skip area defence for casts that missed you", ab Werk an):** Der Effekt-Handler hält je gelisteter Aktion fest, ob ihre
-letzte Landung dem lebenden Spieler einen Treffer brachte: Schaden jeder Höhe, auch geblockt, pariert oder von einer
+letzte Landung dem lebenden Spieler einen Treffer brachte (fällt sie, während er tot ist, bleibt der Vermerk, wie er
+war, denn sie sagt nichts über ihn): Schaden jeder Höhe, auch geblockt, pariert oder von einer
 Barriere geschluckt, oder einen Treffer, den Unverwundbarkeit, Ausweichen oder Widerstand abwies (Effektarten 1–3, 5–7
 und teilweise Unverwundbarkeit, nicht nur Art 3; A211). Dazu hält er fest, ob
 die Landung mindestens zwei andere Mitglieder traf. Mit der Option öffnet ein Cast, der ihn zuletzt verfehlte, seine
@@ -536,14 +570,14 @@ Abwehr liest es (`IsHostileCastingAOEForMyDefense`); Vorab-Heilung und Gefährdu
 *Warum die Landung und nicht nur die Form:* Trifft ein Frontalkegel Tank und zwei Nahkämpfer, der Gelehrte dahinter aber
 nie, brauchen die drei Sacred Soil oder Expedient von ihm. In zwölf Spuren vom Dezember 2026 verfehlten 278 von 2.095
 Landungen gelisteter Casts ihn; 18 davon trafen mindestens zwei andere (Schlangenpeitsche, Abyssalriss, Äthermodynamik,
-Hammerschlag und weitere), und bei der nächsten Landung derselben Aktion war es in neun von zehn Fällen wieder so. 255
-trafen niemanden, 142 von 148 danach wieder niemanden: Für sie bleibt die Abwehr geschlossen, wie die Option es will.
+Hammerschlag und weitere), und bei der nächsten Landung derselben Aktion war es in neun von zehn Fällen wieder so. Fünf trafen genau ein anderes Mitglied, 255
+niemanden, 142 von 148 danach wieder niemanden: Für sie bleibt die Abwehr geschlossen, wie die Option es will.
 Die Form allein sagt das nicht; sie nennt auch Wind-ups, die niemanden treffen, gruppenweit.
 
 *Selbstschutz bleibt zu:* Steht die Flagge für andere, obwohl der Cast ihn zuletzt verfehlte, gehen nur Aktionen, die die
 Gruppe schützen; Radiant Aegis, Tengentsu und die Einzelabwehr der Schadensausteiler fragen unter der Option auch, ob ein
 Cast ihn zuletzt traf (`DataCenter.AreaHitReachesPlayerForDefense`). *Verworfen:* die Option streichen – sie spart bei den
-255 leeren Landungen je eine Abklingzeit; die Gruppenfrage allein an der Form – sie öffnete die Abwehr bei jedem Wind-up
+255 leeren Landungen, abgesehen von der ersten je Aktion und Sitzung, eine Abklingzeit, wo eine bereit war; die Gruppenfrage allein an der Form – sie öffnete die Abwehr bei jedem Wind-up
 wieder. *Preis:* Wechselt eine Aktion ihr Ziel, fällt einmal eine Gruppenminderung ohne Treffer. Der Messwert gilt je Sitzung.
 
 **Eine Landung, die niemanden aus der Gruppe traf, trägt keinen Treffer** (A272). Zehn gelistete Aktionen landen in
@@ -558,19 +592,41 @@ Flächenabwehr, und der Cast wird bewertet; der Folgetreffer ist selbst ein Wirk
 des Wind-ups), die Regel für mehrteilige Angriffe, die nur gleichnamige Zeilen ohne Wirkzeit zählt, greift deshalb
 nicht; ein Wind-up ohne Folgetreffer bleibt ausgelassen. Verknüpft wird über den Namen, nicht über den Wirkenden, weil
 der Folgetreffer von einer anderen Figur kommt; eine Frist gibt es nicht, die nächste Landung und das Kampfende
-begrenzen die Zuordnung. Grenze: Ein Folgetreffer unter anderem Namen bleibt unverknüpft.
+begrenzen die Zuordnung.
+
+**Ein Folgetreffer unter anderem Namen zählt innerhalb eines GCDs.** Zeromus wirkt Heimweh (#35610); die Landung trifft
+niemanden, und 0,8 s später beginnt eine Reihe von Treffern namens Impakt (#35612 bis #35614) auf alle acht. Über den
+Namen allein stünde Heimweh ab der ersten Landung als „verfehlt“, und ab dem zweiten Wirken fehlte die Flächenabwehr vor
+einem Raidwide, den sonst nichts ankündigt.
+- *Regel:* Trifft nach einer leeren Landung eine Aktion der Gegnerseite ohne eigene Wirkzeit mindestens zwei
+  Gruppenmitglieder, bevor ein GCD vergangen ist, gilt sie wie ein gleichnamiger Folgetreffer. Hat die leere Landung schon
+  einen gleichnamigen, bleibt es bei dem. Folgen dem ersten solchen Treffer weitere seines Namens, je binnen eines GCDs,
+  gehören auch sie dazu: Impakt trifft mehrmals, und die Tabelle braucht die Summe.
+- *Warum so eng:* Eine Aktion mit eigener Wirkzeit kündigt sich selbst an. Ein Treffer auf ein Mitglied ist meist ein
+  Autoangriff. Je länger die Frist, desto eher hängt an der leeren Landung ein fremder Treffer.
+- *Gemessen* (34 Mitschnitte vom Dezember 2026): 373 leere Landungen aus 60 gelisteten Aktionen. Binnen drei Sekunden
+  folgte bei 21 ein gleichnamiger Gruppentreffer, bei Heimweh einer unter anderem Namen, und keine der übrigen bekäme
+  durch diese Regel einen falschen.
+- *Preis:* Trifft doch einmal ein fremder Treffer ohne Wirkzeit zwei Mitglieder in diesem GCD, bleibt die Abwehr vor einem
+  Wind-up offen, der nichts bringt: eine Abklingzeit je Wirken, bis eine leere Landung ohne Folgetreffer es wieder ändert.
+- *Falsifikation:* *Kein Defekt?* Heimweh widerlegt das. *Option falsch?* Den Vermerk bei jedem Wind-up offen zu lassen,
+  hielte die Abwehr auch vor den Wind-ups offen, denen nie etwas folgt. *Ausgeliefert, und nichts ändert sich?* Beim ersten
+  Wirken je Sitzung, denn da öffnet schon die Form.
 
 **Als „trifft niemanden" gespeichert wird eine leere Landung nicht** (A275; sein Hinweis vom 13.10.2026, die
 Tabelle decke solche Flächen ab). Die Tabelle führt nur Anteile über null, weil ein Treffer ohne Schaden sagt, dass
 etwas ihn aufhielt, nicht, dass er harmlos ist. Für die neun Wind-ups ohne Folgetreffer lässt „Skip area defence for
 casts that missed you" seine Flächenabwehr ab der zweiten Landung je Sitzung ohnehin weg. Gespeichert gewönne das
-eine Abwehr je Sitzung und Aktion; es kostete dauerhaft die Abwehr dort, wo der Folgetreffer unter anderem Namen
-kommt und unverknüpft bleibt.
+eine Abwehr je Sitzung und Aktion; es kostete diese Abwehr dort, wo der Folgetreffer später kommt als nach einem GCD und
+unverknüpft bleibt, und mit der Option aus jede.
 
 **Casts unsichtbarer Helfer zählen wie die sichtbarer Gegner** (A277). Viele Raidwides löst ein nicht anvisierbarer
 Helfer aus, oft mit einer anderen Id als der sichtbare Cast des Bosses (Akhmorning, „Raiding Fundamentals“, 02.10.2026:
-bei Zaubern, deren Wirkung später eintritt oder weiterläuft, sind „often invisible, untargetable entities responsible“;
-dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 27 Mitschnitten widerlegt, Konzept 08, „Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht anvisierbar. Die Flächenerkennung liest deshalb
+die Quelle einer Wirkung, die nach dem Zauber eintritt oder weiterläuft, ist wahrscheinlich eine unsichtbare, nicht
+anvisierbare Figur;
+dass ein Debuff auf dem Boss deren Schaden meist nicht mindere, ist an 27 Mitschnitten widerlegt, Konzept 08,
+„Gegner-Debuffs am Tankbuster und am Raidwide“). Ebenso wirkt ein Boss außerhalb des Felds seine Raidwides nicht
+anvisierbar. Die Flächenerkennung liest deshalb
 neben der Gegnerliste jede nicht anvisierbare Figur der Gegnerseite – Kämpfer (`BattleNpcSubKind.Combatant`), Teil eines
 Gegners (`BNpcPart`), Helfer (Unterart 11, in FFXIVClientStructs ohne Namen, bei BossModReborn `Helper`) oder ohne
 Unterart, und kein Gruppenmitglied (`ObjectHelper.IsEnemySideFigure`, A327, A334) –, solange sie eine Aktion der
@@ -603,7 +659,8 @@ Anteil einer Sphäre. Treffer, die je Helfer eine andere Id tragen, summiert die
 bannen“), außer Sicht oder weiter als 48 y steht oder auf der Liste „Don't target" steht: Er ist kein Ziel für
 Angriffe. Seine Casts treffen die Gruppe trotzdem. `AreaCasters` nimmt deshalb neben den nicht anvisierbaren Figuren
 jede anvisierbare Figur der Gegnerseite auf, die das Spiel als feindlich führt (`IsEnemy`), nicht in der Gegnerliste
-steht und eine gelistete Aktion wirkt; sie zählt nicht als Helfer (`AreaCastHelperIds`), und angegriffen wird sie
+steht und eine gelistete Aktion wirkt oder auf ihr eigenes Ziel wirkt – der Rückfall, der beim Tank auch ein ungelistetes Wirken
+als Schlag auf ihn liest (A1846) –; sie zählt nicht als Helfer (`AreaCastHelperIds`), und angegriffen wird sie
 weiterhin nicht. Ohne das öffnete ein Boss hinter einer Unverwundbarkeit, der einen gelisteten Flächenangriff oder
 Tankbuster wirkt, keine Abwehr und keine Vorausheilung. Belegt ist, dass ein Gegner unter Unverwundbarkeit gelistete
 Casts wirkt: sein Mitschnitt vom 26.10.2026 (Ultima-Waffe: Irdene Ewigkeit 32,7 s unter Unverwundbar, Klingenwind 27,7 s
@@ -631,8 +688,8 @@ wirkt, und jede andere wirkende Figur der Gegnerseite (`IsEnemySideFigure`), anv
 Beleg. Darüber lesen die Fragen, die nur die Form und den Zeitpunkt eines Casts brauchen: der Treffer, dem ein Schritt
 entgeht, vor Limit Break, Kanal und KI-Weg (`RaiseProtection.FirstDodgeableWithin`) und vor einem Zauberbeginn
 (`MovementLock.CertainDodgeableWithin`), und das Fenster um einen Treffer auf ihn (`RaiseProtection.FirstWithin`,
-`FirstAfter`), nicht nur über die Gegnerliste (A750). Die meisten Flächen eines Bosskampfs wirken aber Helfer, und
-ausweichbare kommen nie in die Liste, weil ihnen jemand ausweicht. Ohne Modul von BossMod blieben sie über die
+`FirstAfter`), nicht nur über die Gegnerliste (A750). Viele Flächen eines Bosskampfs wirken aber Helfer, und
+ausweichbare kommen selten in die Liste, weil ihnen meist jemand ausweicht. Ohne Modul von BossMod blieben sie über die
 Gegnerliste allein allen vier Fragen unsichtbar.
 - *Im Kampf:* Ein Heiler, der ohne Modul allein in der Kreisfläche eines Helfers steht, startet dort kein Limit Break.
   Mit „Lock movement while casting" hält RSR ihn dort nicht fest. Ein Zauber, den ein Schritt aus der Fläche bräche,
@@ -658,6 +715,8 @@ Gegnerliste allein allen vier Fragen unsichtbar.
   mehr auf, wenn zwei Bedingungen zusammen gelten:
   - *Er traf den Spieler in dieser Sitzung schon, ohne ihn zu töten:* Der gemeldete Betrag, der Teil hinter der Barriere, lag unter seinen LP. Das ersetzt den Beleg, den sonst die Liste gibt.
     Beim ersten Auftreten wird gewartet: Eine Fläche, vor der nur ein Sichtschutz rettet, hat dieselbe große Form.
+    Verfehlt ihn danach eine Landung, während er lebt, und trifft ihn binnen eines GCDs keine zweite derselben Aktion (Helfer treffen die Mitglieder oft mit je einem eigenen Wirken), hat er einen Ausweg gefunden: Die Aktion zählt für den Rest der
+    Sitzung als vermeidbar, auch nach einem weiteren Treffer.
   - *Niemand kommt mehr hinaus.* Die Form ist ein Kreis, und der Weg bis zu seinem Rand ist länger, als der Spieler in der
     Restzeit läuft (Geschwindigkeit wie in der Fallreihenfolge, von BossModReborn oder gemessen); oder das Blatt nennt
     keine Reichweite, dann trifft er alle. Kegel, Ringe und Linien haben einen nahen Rand und zählen weiter als ausweichbar.
@@ -666,16 +725,19 @@ Gegnerliste allein allen vier Fragen unsichtbar.
   - *Optionen:* (0) weiter warten: bei jedem Wirken ein verspäteter Limit Break. (A) „erreicht jedes lebende Mitglied“:
     Stehen alle dicht beisammen in einem kleinen Kreis, gälte er als unausweichlich, und das Limit Break hielte den Spieler
     darin fest; allein gibt es kein Mitglied zum Vergleich. (B) Treffer und Weg zum Rand: gewählt, trägt auch allein.
-  - *Preis:* Eine Fläche ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als
+  - *Preis:* Überlebt er eine Fläche, vor der nur ein Sichtschutz rettet, wartet das Limit Break beim nächsten Wirken
+    nicht auf seinen Weg dahin; steht er dann hinter der Deckung, ist der Irrtum für die Sitzung beendet. Eine Fläche
+    ohne Rand, deren Schaden mit dem Abstand sinkt, zählt nach dem ersten überlebten Treffer als
     unausweichlich, wie eine gelistete. Ohne bekannte Geschwindigkeit bleibt es beim Warten.
   - *Falsifikation:* *Kein Defekt?* Vier Mitspieler und die Aufzeichnung decken den Fall, allein deckt ihn nichts. *Option
-    falsch?* Der kleine Kreis scheitert am Weg, der Sichtschutz am ersten Auftreten und am tödlichen Treffer.
+    falsch?* Der kleine Kreis scheitert am Weg, der Sichtschutz am ersten Auftreten, am tödlichen Treffer und an der ersten
+    Landung, die ihn verfehlt.
     *Ausgeliefert, und nichts ändert sich?* In Gruppen ab vier mit Aufzeichnung, dort greift die Liste.
 - *Kosten:* Der Durchlauf über die Objekttabelle läuft ohnehin jedes Bild; hinzu kommt ein Eintrag je wirkender Figur.
   Die drei Sammlungen (`AreaCasters`, `AreaCastHelperIds`, `CastingEnemies`) werden je Bild geleert und wiederverwendet;
   der Durchlauf legt keine davon je Bild neu an (A750; Konzept 24, „Speicher“).
-- *Falsifikation:* Nullvariante ist die Gegnerliste allein. *Kein Defekt:* widerlegt – ohne Modul blieben Helferflächen,
-  die meisten Flächen eines Bosskampfs, allen vier Fragen unsichtbar, und ein Heiler startete in ihnen ein Limit Break.
+- *Falsifikation:* Nullvariante ist die Gegnerliste allein. *Kein Defekt:* widerlegt – ohne Modul blieben Helferflächen
+  allen vier Fragen unsichtbar, und ein Heiler startete in ihnen ein Limit Break.
   *Option falsch:* die Gegenthese des ungelisteten Raidwides; sie hält nur für sein erstes Auftreten. *Ausgeliefert, und nichts ändert sich:* bei einem Wirkenden, der weder in der Gegnerliste
   steht noch eine Figur der Gegnerseite ist; er bleibt allen vier Fragen unsichtbar.
 
@@ -691,7 +753,7 @@ keinen Innenradius nennt, ein auf ein Ziel gewirkter Zauber nur, wenn er auf ihn
     (#25322, Linie 6 × 40 y, er stand nicht darin) und Tornado bei Eald'narche (#44395, traf ihn nicht), beide über die
     Liste; einer in Windurst ohne gelisteten Zauber (Winde oder Zeitleiste – welcher Weg, sagt kein Protokoll).
 - *Optionen:* (a) Nullvariante: nur fragen, ob ein gelisteter Zauber im Landefenster gewirkt wird
-  (`IsAnyHostileCastingKnockback`, das Verhalten vor A701). (b) Die Reichweite wie bei der Flächenabwehr
+  (`IsAnyHostileCastingKnockback`). (b) Die Reichweite wie bei der Flächenabwehr
   (`AreaCastReaches`): Kreis und Linie genau, Kegel und Ring als voller Kreis, ein auf ein Ziel gewirkter Zauber nur,
   wenn er auf ihn zielt. (c) Aus dem letzten Ausgang lernen, ob der Zauber ihn erreichte (wie
   „Skip area defence for casts that missed you"). (d) Nur BossMods Zeitleiste.
@@ -701,11 +763,16 @@ keinen Innenradius nennt, ein auf ein Ziel gewirkter Zauber nur, wenn er auf ihn
   weiter, auf einen anderen nicht – ein Zug auf einen anderen bewegt ihn nicht. *Schwächen:* Kegel und Ring zählen als
   voller Kreis, soweit das Omen keinen Winkel und keinen Innenradius nennt (A731,
   „Wen die Form erreicht, aus den Spieldaten“). *Chancen:* dieselbe Prüfung, die die Flächenabwehr trägt (A218).
-  *Bedrohungen:* Er tritt erst nach der Prüfung in die Form; gefragt wird jedes Bild im Landefenster (letzter GCD vor
-  dem Treffer), tritt er später hinein, kommt Surecast zu spät – wie bei jedem Rückstoß, der erst spät angekündigt ist.
+  *Bedrohungen:* Er tritt erst nach der Prüfung in die Form; gefragt wird jedes Bild vom vorletzten GCD vor dem
+  Treffer an, solange ein Druck noch vor ihm ankommt (nächster Punkt); tritt er erst danach hinein, kommt Surecast zu spät.
   (c) gelernt aus einem Ausgang, der von seiner Position abhing – bei einer Linie, der er einmal auswich, bliebe
   Surecast beim nächsten Mal aus, auch wenn er darin steht: schlechter als (b). (d) ohne Modul nichts (Regel
   „BossModReborn", `code.md`).
+- *Fenster:* Ein gelisteter Rückstoß öffnet die Flagge ab zwei GCDs vor dem Treffer, bis ein Druck nicht mehr vor ihm
+  ankommt (`DataCenter.PressReachesBeforeSnapshot`), bei einem Wirken unter zwei GCDs von Beginn an; früher, wenn der nächste eigene Zauber erst nach dem letzten möglichen Druck endete (Konzept 18, Vorlaufzeiten der BossModReborn-Zeitleiste). Der Vorfilter der
+  Flächen, der einen GCD vor dem Treffer schließt, ist hier zu eng: Wer einen Zauber wirkt, dessen Wirkzeit den GCD
+  füllt, hat darin keinen Einschiebeplatz, und Surecast ist gerade die Aktion der Zauberer. Ein längeres Fenster kostet
+  nichts: Surecast und Arm's Length wirken 6 s, jede Rolle hat nur eine davon, und gedrückt ist gedrückt.
 - *Gewählt:* (b). Die Zeitleiste von BossMod bleibt daneben; sie nennt keine Getroffenen (nur die Schadensvorhersage
   führt eine Maske), und in seinen Mitschnitten traf jeder ihrer Rückstöße ihn. *Preis:* Ein Rückstoß der Zeitleiste,
   der ihn nicht erreicht, nimmt Surecast weiter.
@@ -759,8 +826,8 @@ Ein gelisteter Flächencast, den die Blickwache als Blick führt (Konzept 03, �
 drehen“), öffnet keine Gruppenminderung (A1266): Wer wegsieht, nimmt nichts, und den Spieler dreht RSR selbst weg.
 - *Schaden ohne die Regel:* Gegen Tachi: Gekko des Erzengels GK (#41082) gingen am 19.12.2026 zweimal Vollkommener
   Ablass und Linderung, sobald der Cast lief; der Blick traf keinen mit nennenswertem Schaden, und Linderung fehlte 120 s
-  für den nächsten Raidwide. Der gelernte Wert von 1 % half nicht, weil eine einzige Messung unter Minderung nicht als
-  bestätigt gilt.
+  für den nächsten Raidwide. Der gelernte Wert von 1 % half nicht, weil ihn die laufende Spielversion noch nicht bestätigt
+  hatte; ein unbestätigter Wert spart keine Minderung („Stufe 2“).
 - *Messung* (26 Mitschnitte bis 22.12.2026, zwölf Blicke): Zehn der zwölf richteten nie Schaden an, nur
   einen Status, den keine Minderung schwächt. Tachi: Gekko nahm höchstens rund 1 %. Allein Petrifaction der
   Medusa-Schwarmsängerin (#50102) schlägt zu, im Median 66 % der maximalen LP, höchstens 92 %, und nur bei 22 von 143 Treffern der
@@ -769,7 +836,8 @@ drehen“), öffnet keine Gruppenminderung (A1266): Wer wegsieht, nimmt nichts, 
   Heilung vor dem Treffer, die einem Mitglied unter 66 % hilft, das hinsieht. (C) Gemessenen Anteil mit der Trefferquote
   gewichten: braucht je Blick mehrere Auslösungen und kommt im Beispiel zum selben Ergebnis (15 % von 66 % sind 10 %).
 - *Bilanz:* Besser: Linderung, Reprisal, Addle und Feint bleiben für Treffer, denen niemand ausweichen kann. Schlechter:
-  Wer in Petrifaction blickt, nimmt 66 % statt rund 60 %; das entscheidet nur bei LP zwischen beiden Werten. Einen Blick,
+  Wer in Petrifaction blickt, nimmt im Median 66 % statt rund 60 %, höchstens 92 % statt 83 %; das entscheidet nur bei LP
+  zwischen beiden Werten. Einen Blick,
   den ein Paket in dieser Sitzung widerlegt hat, mindert RSR wie jede Fläche.
 - *Jeder Weg zur Gruppenminderung fragt sie:* der gelistete Cast, der große unterbrechbare
   (`DataCenter.LargeAreaToMitigate`) und BossModReborns Vorhersage, solange der Blick noch gewirkt wird
@@ -797,6 +865,10 @@ Erhoben am Code (16.12.2026): `AreaCastIsWorthMitigating` sitzt in `IsHostileCas
 | Flamethrower, Maschinist (`FlamethrowerFits`, A380) | `AreaHitAnnounced` | keine: Der Kanal von 10 s beginnt nicht, solange ein Flächenangriff angekündigt ist, gleich wie hart er trifft |
 | Heilung vor dem angekündigten Treffer (Konzept 08, „Heilung vor dem angekündigten Treffer“) | `IsHostileCastingAreaUnrated` oder `IsHostileCastingLargeArea` | keine: Sie urteilt an ihrer eigenen Linie |
 | Heilzielwahl, Gefährdungsklasse 3 (Konzept 07, „Gefährdungsklassen statt einer Kette von Kurzschlüssen“) | `AreaHitAnnounced` | keine: Sie ordnet nach Punkten, gleich wie groß der Treffer ist |
+| Apokalypsis des Blaumagiers (Konzept 01) | `AreaHitAnnounced` | keine: Der Kanal beginnt nicht, wie bei Flamethrower |
+| Heilung an der Obergrenze einer Ressource: Lilien, Druochole bei drei Addersgall (`HealForResourceWaitsForAreaHit`, A292) | `AreaHitAnnounced` | keine: Sie wartet auf jeden Treffer, der danach zu heilen ist |
+| Abbruch einer überflüssigen Flächenheilung (`CancelCastUpdater`, A1730) | `AreaHitAnnounced` oder `AreaHitPending` | keine: Steht ein Treffer an, läuft die Heilung zu Ende |
+| Kerachole aus überschüssiger Addersgall, Bedarf der Fee vor Dissipation (`AreaHitExpectedWithin`) | `AreaHitAnnounced`, eine laufende Serie oder ein vorhergesagter Raidwide | keine: Sie halten das Mittel für den Treffer zurück |
 | die teuerste Einzelheilung jedes Heilers im letzten Ausweg (Benediction, Excogitation, Taurochole, letzte Ladung Essential Dignity) | ihre eigene, mitgliedsgenaue Messung (`DataCenter.LastResortDeficit`, A1040; Konzept 07, „Der letzte Ausweg“) | keine |
 | Diagnosezeile der Gruppe, Feld `IsHostileCastingAOE` | das Urteil | keine, Anzeige |
 | Listenverwaltung, Spalte je Aktion | das Urteil | keine, Anzeige |
@@ -854,11 +926,14 @@ greift, steht in Konzept 08, „Die proaktive Schicht hängt fast vollständig a
 **Die Antwort ist ein zweiter, eigener Weg** (`DataCenter.IsHostileCastingLargeArea`, hinter
 `Mitigate a big area cast even when it is interruptible`, **Vorgabewert an**): Er fragt nicht nach
 Unterbrechbarkeit und nicht nach Mindestlänge, sondern nach dem **gemessenen** Anteil — mindestens
-das, was die größte Barriere des Spiels absorbiert — und nach dem letzten GCD vor dem Einschlag (Restzeit
+das, was die größte Barriere absorbiert, die sich auf ein anderes Mitglied legen lässt — und nach dem letzten GCD vor dem Einschlag (Restzeit
 bis ein GCD; der Vorfilter fragt eins bis zwei GCDs vorher). Ein Unterbrechen kann dort noch
 fallen, solange der Balken läuft; dann ist die Minderung umsonst ausgegeben. *Preis:* eine Minderung je spät
 unterbrochenem großem Cast. Er wiegt weniger als der ungeminderte große Treffer, wenn niemand unterbricht; auf einen
 bereiten Unterbrecher in der Gruppe zu warten, hielte die Minderung für einen Druck zurück, den keiner zusagt.
+Ein unterbrechbarer Cast unter diesem Maß öffnet nichts, auch wenn er ein Mitglied unter die Heilschwelle drückt, und ein
+nie gemessener ebenso wenig. Der Preis ist eine Heilung nach dem Treffer: Töten kann er nur, wer schon unter einem Viertel
+seiner Gesundheit steht, und den heilt der Baum ohnehin zuerst.
 
 **Warum das kein Rückbau der Entscheidung aus A9 ist.** A9 hat auf seine Meldung hin einen Rückfall entfernt, der die
 Verteidigung aus der **Gegnerzahl** heraus hob: kein Gefahrenbeleg, und er stand dauernd an. Dieser Weg verlangt das
@@ -871,25 +946,31 @@ Einzelabwehr.
 **Er setzt den Anteil je Aktion voraus,** den es beim Entfernen des Rückfalls nicht gab; deshalb ist dieselbe Frage mit
 der Messung anders zu beantworten als ohne sie.
 
-**Ein kurzer Cast bekommt ein Fenster von einem GCD** (A1399, `DataCenter.IsAreaCastInWindow`). Der Vorfilter antwortet, solange
+**Ein kurzer Cast bekommt ein Fenster von einem GCD** (A1399, A1787, `DataCenter.IsCastInAnswerWindow`). Der Vorfilter antwortet, solange
 der Balken noch einen bis zwei GCDs läuft. Ein Cast bis zu einem GCD Gesamtzeit öffnete ihn damit nie, einer von 2,7 s nur
-0,2 s lang – kürzer als der Weg zum nächsten Einschiebeplatz. Ein gelisteter, nicht unterbrechbarer Flächencast unter zwei
+0,2 s lang – kürzer als der Weg zum nächsten Einschiebeplatz. Ein gelisteter, nicht unterbrechbarer Flächencast und ein bekannter Tankbuster unter zwei
 GCDs Gesamtzeit antwortet deshalb vom Wirkbeginn an einen GCD lang, solange ein Druck noch vor dem Einschlag ankommt
 (`DataCenter.PressReachesBeforeSnapshot`). Was danach geschieht, entscheidet dieselbe Größenregel wie bei jedem anderen Cast:
 unbewertet mindern, klein auslassen.
-- *Warum ein GCD:* In einem GCD liegt mindestens ein Einschiebeplatz. Mehr braucht die Minderung nicht, und ein längeres
-  Fenster nähme sie einem Cast, dem sie schon einmal angeboten war.
+- *Warum ein GCD:* In einem GCD liegt ein Einschiebeplatz, außer hinter einem Zauber, dessen Wirkzeit den GCD füllt; dort schiebt die Minderung den nächsten GCD einmal
+  auf (Konzept 03, „Weben, Animationssperre und Latenz“, *Webregel*). Mehr braucht sie nicht, und ein längeres Fenster nähme sie einem Cast, dem sie schon
+  einmal angeboten war. Dasselbe gilt für das gewöhnliche Fenster von zwei GCDs bis einem vor dem Treffer: Die Flagge bleibt im letzten GCD geschlossen, weil das Aufschieben den Einschub im Fenster
+  selbst schafft; offen gehalten, fiele dort eine zweite Gruppenminderung für denselben Treffer.
 - *Gemessen* (27 Mitschnitte bis 22.12.2026, 1.217 Landungen gelisteter Casts auf mindestens zwei Mitglieder): 64 Landungen
   von 13 Aktionen kamen aus einem Cast bis 2,5 s, 43 von 17 Aktionen aus einem bis 3,2 s. Je 25 davon nahmen mindestens 25 %
   oder ließen ein Mitglied unter 65 %, darunter Tödliche Wiedergeburt (1,7 s, 68 bis 137 % der Gesundheit), Welt des Nichts
   (0,2 s) und Kosmospeicher (0,9 s, bis 82 %). Die gemessenen ab 25 % öffnet im letzten GCD schon der zweite Weg; ohne
-  dieses Fenster blieben der erste Einschlag jeder solchen Aktion und jeder zwischen 10 und 25 % auf eine verletzte Gruppe
+  dieses Fenster blieben der erste Einschlag jeder solchen Aktion und jeder unter 25 % auf eine verletzte Gruppe
   ohne Minderung.
-- *Umfang:* Minderung, der Schutz des Spielers und die Vorausheilung lesen dasselbe Fenster; Tankbuster und Rückstoß behalten
+- *Tankbuster:* Von 56 gemessenen Tankbuster-Aktionen ab 25 % der Gesundheit in 43 Mitschnitten haben 54 unter 5 s Wirkzeit, meist 3,7 oder 4,7 s (398 von 413 Wirken); unterbrechbar
+  ist nach dem Spielblatt keine der 117 in der gelernten Tabelle. Bei 3,7 s bliebe dem Vorfilter ein Fenster von 1,2 s, oft ohne Einschiebeplatz: Der andere Tank bekäme kein Urflackern, keine
+  Intervention und vom Heiler keinen Schild, obwohl RSR den Treffer kennt. Das Fenster gilt nur bekannten Aktionen – der Liste und der Messung. Ein unbekanntes Wirken auf das eigene Ziel des Gegners
+  behält den Vorfilter, weil so auch Trash auf den Tank eines Pulls wirkt.
+- *Umfang:* Minderung, der Schutz des Spielers, die Vorausheilung und die Hilfe gegen bekannte Tankbuster lesen dasselbe Fenster; der Rückstoß behält
   den Vorfilter. Vor einem Cast, vor dem kein Druck mehr ankommt, öffnet nichts: Welt des Nichts sagt nur BossModReborn an,
   wenn überhaupt.
 - *Verworfen:* Nullvariante – je neuer kurzer Aktion ein ungeminderter erster Treffer, und die mittleren nie. Den Vorfilter
-  für alle Leser lockern – er verschöbe Tankbuster und Rückstoß mit.
+  für alle Leser lockern – er verschöbe den Rückstoß und jedes unbekannte Wirken auf den Tank mit.
 - *Preis:* Bricht der Gegner den kurzen Cast ab oder verfehlt er die Gruppe, ist eine Minderung umsonst ausgegeben.
 - *Falsifikation:* „Kein Defekt“ widerlegen die 50 Landungen. „Falsche Option“: Eine Minderung im kurzen Cast kommt nicht zu
   spät, weil der Druck nur zählt, wenn er vor dem Einschlag ankommt. „Ausgeliefert, und nichts ändert sich“: Die gemessenen
@@ -910,7 +991,7 @@ eine Entscheidung über das Mindern und schaltet die Heilung nicht ab.
 | Gemessene Bagatelle (2 %), Gruppe gesund | volle Gruppenminderung, Abklingzeit weg | keine Minderung, Abklingzeit bleibt |
 | Dieselbe Bagatelle, ein Mitglied knapp über der Heilschwelle | volle Gruppenminderung | volle Gruppenminderung |
 | Gemessene Fläche ab 25 %, Gruppe gesund | volle Gruppenminderung | **unverändert** — die Obergrenze entscheidet ohne Blick auf die Gesundheit |
-| Gemessene Fläche zwischen 10 % und 25 %, Gruppe gesund | volle Gruppenminderung | keine Minderung, solange der Treffer niemanden unter die Heilschwelle drückt |
+| Gemessene Fläche unter 25 %, Gruppe gesund | volle Gruppenminderung | keine Minderung, solange der Treffer niemanden unter die Heilschwelle drückt |
 | Erste Landung unter drei Minderungen gemessen (A419: 25 %) | – | zurückgerechnet, rund 34–36 %: der nächste Cast gilt als groß |
 | Gemessene Fläche von 30 %, ein anderer Spieler hat schon 20 % Minderung gelegt, Gruppe gesund | volle Gruppenminderung | erwartet rund 24 %: keine weitere, solange der Treffer niemanden unter die Heilschwelle drückt |
 | Savage-Training, zweiter Versuch | jede Fläche gleich behandelt | die kleinen kosten nichts mehr |
@@ -928,7 +1009,7 @@ niemandem auf; in einem Savage-Kampf ist sie der Unterschied zwischen Durchkomme
 „es scheint, als ob addle immer zusammen mit schimmerschild gecasted wird beim beschwörer"): Beide stehen im selben
 Verteidigungspfad, erst Radiant Aegis, im nächsten Einschiebeplatz Addle; ausgelöst durch die Verteidigungsflagge, die
 für einen gelisteten Cast nur fällt, wenn er als „lohnt Minderung" gilt. Unbewertet heißt „lohnt" — ohne Messung ist
-also jeder gelistete Flächencast ein Anlass für beide. Radiant Aegis trägt zwei Ladungen je 60 s, Addle 90 s Abklingzeit
+also jeder gelistete Flächencast ein Anlass für beide. Radiant Aegis trägt ab Stufe 88 zwei Ladungen je 60 s, Addle 90 s Abklingzeit
 (Job-Guide): Nach dem ersten Paar lädt Radiant Aegis nach, Addle nicht. Ein eigener Defekt der Paarung liegt nicht vor —
 die beiden schützen Verschiedenes (Radiant Aegis nur den Beschwörer, 20 % seiner Maximalgesundheit; Addle die ganze
 Gruppe gegen diesen Gegner, 10 % magisch, 5 % physisch), und bei einem großen Treffer sind beide richtig. Mit laufender
@@ -959,7 +1040,10 @@ widerspricht ihr. In dieser Reihenfolge:
      `AID` im Namensraum des laufenden Moduls, den RSR je Modul einmal aus BossMods geladenem Programm liest. Listet das
      Modul sie, ohne sie zu zeichnen, ist auch das sein Urteil („BossModReborns Anzeige in der Welt“), und niemand
      zeichnet. Eine Aktion, die nicht in der Liste steht, zeichnet die nächste Quelle. Ist die Liste nicht lesbar,
-     überlässt RSR dem Modul jedes Wirken und sperrt bei Splatoon nichts.
+     überlässt RSR dem Modul jedes Wirken und sperrt bei Splatoon nichts. Ist die Anzeige in der Welt aus (BossMods
+     Voreinstellung), zeichnet niemand die Form des Moduls, und die nächste Quelle zeichnet nach dem Blatt. *Preis:* Bei
+     448 der 6.065 Wirken, die ein Modul kennt („BossModReborns Anzeige in der Welt“), steht dann eine Fläche, die meist
+     niemanden trifft; ohne diesen Rückfall blieben die übrigen 5.617 unsichtbar.
    - *Splatoon schweigt solange:* Zeichnet die Projection hier, trägt RSR eine Aktion ohne Omen, die das Modul kennt, für
      die Dauer ihres Wirkens in Splatoons Sperrliste ein – jede Form, auch Kegel und Ringe – und nimmt sie danach wieder
      heraus. Ein Eintrag, den er selbst gesetzt hat, bleibt. Beendet sich Splatoon mitten im Wirken, speichert es den
@@ -972,7 +1056,14 @@ widerspricht ihr. In dieser Reihenfolge:
    - Eine Aktion in Splatoons Sperrliste zeichnet RSR nie: Seine eine Liste gilt für beide.
    - Einen Kreis mit festem Mittelpunkt zeichnet RSR nur, wenn man ihm vor dem Treffer entkommen kann: Seine Tiefe am
      Platz des Spielers, Reichweite minus Abstand zum Mittelpunkt, ist kleiner als die Laufgeschwindigkeit
-     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit zeichnet er jeden. Geprüft wird einmal je Wirken, im ersten Bild, in dem RSR es sieht; ein gezeichneter Kreis bleibt bis zum Treffer (Splatoon-Element mit Ablauf zum Ende der Wirkzeit). Sonst verschwände er, sobald die Restzeit zu kurz wird, während der Spieler noch darin steht. *Preis:* Einen Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt RSR nicht, ebenso keinen, in dem er bei Wirkbeginn zu tief steht und dem er erst nach einer Bewegung aus anderem Grund entkommen könnte – ohne Anzeige hat er für diese Bewegung keinen Anlass. Einem Kreis, der dem Ziel folgt, entkommt man nicht; er zeigt
+     (`AI.PlayerSpeed` aus BossMod) mal die Restwirkzeit. Ohne Geschwindigkeit – also ohne BossMod – zeichnet er jeden,
+     auch einen Raidwide über die ganze Arena: Eine Fläche zu viel sieht der Spieler als solche, eine fehlende nicht.
+     Geprüft wird einmal je Wirken, im ersten Bild, in dem RSR es sieht; ein gezeichneter Kreis bleibt bis zum Treffer
+     (Splatoon-Element mit Ablauf zum Ende der Wirkzeit). Sonst verschwände er, sobald die Restzeit zu kurz wird,
+     während der Spieler noch darin steht. *Preis:* Einen Kreis, dem er nur mit Sprint oder einem Sprung entkäme, zeigt
+     RSR nicht, ebenso keinen, in dem er bei Wirkbeginn zu tief steht und dem er erst nach einer Bewegung aus anderem
+     Grund entkommen könnte – ohne Anzeige hat er für diese Bewegung keinen Anlass. Einem Kreis, der dem Ziel folgt,
+     entkommt man nicht; er zeigt
      den anderen, wo sie nicht stehen sollen, und wird immer gezeichnet.
 3. *Kegel und Ringe ohne Omen:* Ihren Winkel oder Innenkreis nennt das Blatt nicht; ein Modul kennt ihn, wo es die
    Aktion verwendet, und BossMods Anzeige in der Welt zeichnet ihn dann. Sonst kennt keine Quelle die Form. RSR zeichnet
@@ -1013,7 +1104,10 @@ stammen vom 19.11.2026 (A921, A922), an allen 19 Mitschnitten seiner Uploads bis
   Sperrliste ein (A1480), wenn die drei Zeichen nach „fan“ keine Zahl sind oder „fan“ fehlt – dieselbe Prüfung wie bei Splatoon.
   *Gegenthesen:* Die Hälfte könnte zufällig stimmen – dann nimmt die Sperre nur eine Doppelung weg. Splatoon könnte den Winkel
   später lesen – dann verbirgt der Eintrag eine richtige Doppelung; die Markierung des Spiels bleibt in jedem Fall.
-- *Ausgelassen:* Kreise ab 30 Yalm (`RaidwideSize`), Formarten 6, 7, 8 und 14.
+- *Ausgelassen:* Kreise ab 30 Yalm (`RaidwideSize`) und jede Formart außer 2, 3, 4, 5 und 10 bis 13. Ein Kreuz (Art 11)
+  zeichnet Splatoon als zwei Balken; ohne dessen Projektion zeichnet RSR dieselben zwei aus seiner Trefferprüfung. Einen Ansturm (Art 8)
+  zeichnen beide nicht: Ob sein Zielort bis zum Treffer stehen bleibt, ist unbelegt („Wen die Form erreicht, aus den
+  Spieldaten“).
 - *Steuerung:* Splatoon bietet keine Schnittstelle dafür (IPC nur `IsLoaded`, `Loaded`, `Unloaded`,
   `GetActiveDrawGeometryV1`, `GetRoleOf`). Abschalten oder Sperren geht nur über seine Einstellungen: `EnableProjection`
   (ab Werk aus), `ProjectionBlacklistedActions`, `ProjectionBlacklistedDuties`, Ebenen mit eigener Zeichnung. RSR
@@ -1040,8 +1134,9 @@ Boden, die niemanden trifft. 1.298 von 1.307 Modulen tragen ihre Aktionsliste im
   Splatoon richtig zeichnet, braucht keinen Ersatz.
 - (C) Fehler an der Quelle beheben (Meldung an Splatoon): hilft allen, aber außerhalb seines Repositorys und erst mit
   seiner Freigabe; ersetzt (A) nicht, bis eine behobene Fassung erscheint.
-- (D) wie A, die Sperre nur für die Dauer des Wirkens: dieselbe Reflection, mehr Code, und speichert Splatoon mitten im
-  Wirken, bleibt sie trotzdem.
+- (D) wie A, die Sperre nur für die Dauer des Wirkens, wie für die Wirken eines Moduls: Die falsche Fläche stünde in den
+  Bildern, bis RSR das Wirken sieht, und wieder ganz, sobald RSR aus ist. Der dauerhafte Eintrag wirkt ab dem ersten Bild
+  auch ohne RSR; sein Preis steht unter „Falsifikation“, Punkt 2.
 - Für BossMod und Splatoon gleich: RSR zeichnet immer (A920) – doppelt, bei abweichendem Modul widersprüchlich – oder
   weicht der Quelle, die zeichnet (gewählt).
 - Woran RSR erkennt, was ein Modul zeichnet (A1479): (a) Modul läuft, also alles – lässt die Wirken unsichtbar, die es nicht
@@ -1054,7 +1149,9 @@ Boden, die niemanden trifft. 1.298 von 1.307 Modulen tragen ihre Aktionsliste im
 bleibt, also verliert er keine Anzeige. (0) lässt sie stehen, bis er sie im Kampf erkennt. Das Weichen vor BossMod zeigt
 im Modulkampf die Form aus dem Mitschnitt statt der aus dem Blatt, und nur diese; ein Wirken, das das Modul nicht kennt
 (etwa Knuckle Sandwich, Tempestuous Temper, Kreise von 8 Yalm), zeigt die nächste Quelle. *Preis:* Listet ein Modul ein
-treffendes Wirken und zeichnet es versehentlich nicht, zeigt es niemand. Das Weichen vor Splatoon entfernt nur Doppelungen; die Sperrliste als gemeinsame Liste respektiert, was er
+treffendes Wirken und zeichnet es versehentlich nicht, zeigt es niemand. Das kann höchstens bei den 448 von 6.175 Wirken
+(7 %) geschehen, die ein Modul listet, ohne sie zu verwenden; ihre häufigsten sind zu Recht ohne Anzeige. Das Weichen
+vor Splatoon entfernt nur Doppelungen; die Sperrliste als gemeinsame Liste respektiert, was er
 nicht sehen will.
 
 **Falsifikation:**
@@ -1069,11 +1166,11 @@ nicht sehen will.
    Entladen, hat Splatoon nichts gespeichert.
 3. *Ausgeliefert, und nichts ändert sich:* Seine Projection ist aus (Splatoons Voreinstellung) – dann zeigt sie keine
    falschen Ringe, und RSR zeichnet wie bisher. Eine ältere BossMod-Fassung ohne `Configuration`: RSR nimmt die
-   3D-Anzeige als aus und zeichnet. Benennt BossMod seine Aktionslisten um, überlässt RSR
+   3D-Anzeige als aus und zeichnet, ebenso, wer sie nie einschaltet. Benennt BossMod seine Aktionslisten um, überlässt RSR
    dem laufenden Modul jedes Wirken, und die Spur nennt es. *Messweg:* die Spurzeilen „area display:“ (Quelle je Lage, Sperre je Aktion).
 
 **Ausgeschlossen:** Kegel und Ringe ohne Omen mit geratener Form zu zeichnen (so unbelegt wie Splatoons 180°);
-Wirkformen 6, 7, 8, 14; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die
+Wirkformen außer Kreis, Linie und Kreuz; eine eigene Zeichnung neben Splatoon (Projektion, Clipping, Kosten je Bild für eine Aufgabe, die
 Splatoon kann).
 
 ## Was gemessen wird, und was nicht
@@ -1104,7 +1201,7 @@ beim zweiten und dritten Wirken jeweils einen Treffer. Zwei Arten kommen in sein
   ihn zu hoch – Fehlerrichtung sicher.
 
 Verfluchter Blick steht mit 38 % in der Tabelle: zwei Blicke zu je 18 bis 19 % auf ein Mitglied, das sich nicht
-abwandte; die übrigen 66 von 78 Zielen traf er nicht. Die Verkettung der acht Augäpfel ist richtig, sie sind eine
+abwandte; 66 von 78 Zielen trafen die Blicke nicht. Die Verkettung der acht Augäpfel ist richtig, sie sind eine
 Mechanik (C142). Hoch ist der Wert, weil ein Mitglied die Mechanik verfehlte und überlebte
 („Ein verfehlter, aber überlebbarer Treffer bewertet den Cast zu hoch“); die Fehlerrichtung ist sicher.
 
@@ -1124,13 +1221,14 @@ weiterer Treffer desselben Wirkens und bleibt in der Serie.
   Teil der Türme wäre bewertet – die unsichere Richtung. Gemessen wird `IsTargetable` des Wirkenden bei der Landung; ein
   Boss, der vor ihr unanvisierbar wird, zählt als Mechanikobjekt, und die Serie läuft wie bisher.
 - *In seinen Mitschnitten* (sechs Mitschnitte, 25.10. bis 01.11.2026, 160 Serien, A480) landet kein Gegner zweimal in
-  derselben Serie; die Regel ändert dort nichts. Was sie teilt, schreibt eine Zeile ins `DefenseTrace.log`.
+  derselben Serie, ebenso in 34 Mitschnitten vom Dezember 2026 (21 Serien gelisteter Aktionen, neun davon mit einem
+  angreifbaren Gegner, die längste unter 4 s); die Regel ändert dort nichts. Was sie teilt, schreibt eine Zeile ins `DefenseTrace.log`.
 - *Fehlerrichtung zu kurz:* Ein anvisierbarer Gegner, dessen eines Wirken dieselbe Aktions-Id in größerem Abstand als
-  seiner Wirkzeit treffen lässt, während dazwischen andere landen, würde geteilt; kommt in seinen Mitschnitten nicht vor.
+  seiner Wirkzeit treffen lässt, während dazwischen andere landen, würde geteilt. Dann stünde nur ein Teil der Treffer in der Tabelle, bis eine Landung mit mehr Treffern ihn anhebt.
 - *Bestand:* Die Serie wird nicht gespeichert, nur ihre Summe; ein schon aufgelaufener Wert lässt sich nicht
   nachträglich zerlegen. Sein Upload vom 01.11.2026 zeigte keinen (A480): Die gelernten Serienspannen (sechs Einträge)
-  lagen außer bei Verfluchter Blick bei höchstens 1 s, und die längste Serie angreifbarer Gegner in seinen Mitschnitten
-  sind drei Landungen in 2,9 s. Einen älteren, unerkannten senkt erst die Revision über einen Spielpatch.
+  lagen außer bei Verfluchter Blick bei höchstens 1 s, und die längste Serie angreifbarer Gegner in den
+  Mitschnitten bis dahin sind drei Landungen in 2,9 s. Einen älteren, unerkannten senkt erst die Revision über einen Spielpatch.
 - *Verworfen:*
   - Je Wirkendem trennen und nur gleichzeitige Landungen zusammennehmen: zerlegte Ersticken des Fleisches, Chemiebombe
     und Verfluchter Blick in Einzeltreffer, und die Minderung fehlte gegen die ganze Mechanik.
@@ -1139,7 +1237,7 @@ weiterer Treffer desselben Wirkens und bleibt in der Serie.
 - *Gegenhypothesen:*
   - Kein Defekt: In seinen Mitschnitten läuft keine Serie auf. Der Höchstwert hält aber einen einzigen Lauf fest, und große
     Pulls gleicher Gegner gibt es in jedem Dungeon (Modell unter *Warum*).
-  - Ausgeliefert, und nichts ändert sich – warum? Weil die Lage in seinen Inhalten bisher fehlt (null von 160 Serien), und
+  - Ausgeliefert, und nichts ändert sich – warum? Weil die Lage in seinen Inhalten bisher fehlt (null von 181 Serien), und
     weil ein schon aufgelaufener Wert bleibt (Bestand).
 
 **Verschiedene Aktionen, die zusammen landen, zählen zusammen** (A1398, `DataCenter.AnnouncedShareOf`). Die Serie gilt je
@@ -1148,7 +1246,8 @@ nimmt beide. Der angekündigte Anteil eines Casts ist deshalb für jedes lebende
 Wert jeder anderen gelisteten, gemessenen Aktion, die dasselbe Mitglied erreicht und höchstens einen GCD davor oder danach
 landet; es gilt das Mitglied mit der größten Summe. Leser: Größenregel, große Fläche, Vorausheilung, „wen er tötet“, die
 Haltgründe und die Zurückhaltung bei kleinem Cast.
-- *Warum ein GCD:* So lange passt kein Heil-GCD zwischen die Treffer. Danach trifft der zweite eine wieder geheilte Gruppe.
+- *Warum ein GCD:* So lange passt kein Heil-GCD zwischen die Treffer. Landet der zweite später, fällt die Entscheidung
+  über ihn erst nach dem ersten, und die Größenregel liest die Gesundheit, die dann da ist.
 - *Jede Aktion einmal:* Wirken mehrere Gegner dieselbe Aktion, steht ihre Summe schon in der Tabelle („Eine Serie zählt als
   ein Angriff“). Das gilt auch für den letzten Ausweg der Heiler, der je Mitglied summiert.
 - *Nicht mitgezählt:* ein Blick (er verfehlt, wer wegschaut) und ein unterbrechbarer Cast vor seinem letzten GCD.
@@ -1234,14 +1333,18 @@ erreicht, ebenso Ausweichen und Widerstand (`Watcher.ReachedTarget`, A452). Sons
 während ein Tank unter Hallowed Ground oder Superbolide steht, bei dieser Landung nicht in die Liste – ein Tankbuster,
 den ein Patch zur Fläche machte, bekäme beim nächsten Cast noch einmal den Tankbuster-Plan (sein zweiter Prüffall).
 
-**Null ohne Verlust ist kein Schaden** (A366, A1281). Trägt jedes erreichte Mitglied einen Schadenseintrag von null und
+**Null ohne Verlust ist kein Schaden** (A366, A1281, A1772). Trägt jedes erreichte Mitglied einen Schadenseintrag von null und
 verliert beim Zufügen keines einen Teil seiner Barriere, macht die Aktion keinen Schaden. Eine gelistete, noch
 unbewertete Aktion bekommt dann den Wert 0 – ab zwei erreichten Mitgliedern, damit ein Einzelner nicht für die Gruppe
 spricht. Unverwundbarkeit, Ausweichen und Widerstand kommen als eigene Effektarten, nicht als Schadenseintrag. Bleibt
 offen, ob eine Barriere fiel, bleibt die Aktion unbewertet, also gemindert – die sichere Richtung. Anlass:
 Impakt (#36794, Eliminator in Alexandria) traf am 25.10.2026 alle vier mit null und blieb unbewertet;
 „unbewertet heißt mindern" gab bei jedem Cast Linderung aus. Mit 0 ist es ein kleiner Cast, den
-„Skip mitigation for small area casts" auslässt; trifft er später mit Schaden, hebt die Höchstwertregel den Wert wie
+„Skip mitigation for small area casts" auslässt. Kommt der Schaden erst als Folgetreffer, gilt die 0 nicht: Sie wird erst
+abgelegt, wenn ein GCD vergangen ist, ohne dass ein gleichnamiger Treffer oder einer ohne eigene Wirkzeit mindestens zwei
+Mitglieder traf („Ein Folgetreffer unter anderem Namen zählt innerhalb eines GCDs“). Endet der Kampf vor diesem GCD,
+bleibt die Aktion unbewertet: Ein Folgetreffer, der die Gruppe auslöscht, beendet den Kampf selbst, und mit 0 gespeichert
+fiele beim nächsten Versuch der Schutz gegen ihn aus. Trifft er später mit Schaden, hebt die Höchstwertregel den Wert wie
 jeden anderen. Die Leser unterscheiden „nicht bewertet“ (kein Eintrag) von 0.
 
 **Aufnahme und Fortschreibung haben verschiedene Bedingungen.** Aufgenommen wird nur, wenn **jedes** Gruppenmitglied im
@@ -1275,7 +1378,8 @@ Dragon's Voice" (#3344, `SimpleAOEs` 30) und zwei Blicke in einer FATE (#47148, 
 *Verworfen, ein Merkmal aus den Spieldaten bei der Aufnahme (`CastType`, `EffectRange`, Omen):* An diesen 63 Ids
 trennt es falsch herum. 18 haben ein Omen. 15 davon sind nach ihrem Modul Gruppentreffer: Abfall-Kreise, Rückstöße
 über die Fläche, Türme. Die drei ohne Modul tragen dieselben Omen (27 wie die Abfall-Kreise, 348 wie der Rückstoß
-„Leaping Cleave“); dass auch sie Gruppentreffer sind, ist daraus geschlossen und nicht belegt. Die kleinen Reichweiten (4 bis 8) sind Stacks und Türme. Ein Filter „Omen" oder „kleine Reichweite" hätte also
+„Leaping Cleave“); dass auch sie Gruppentreffer sind, ist daraus geschlossen und nicht belegt. Die kleinen Reichweiten
+(4 bis 8) sind Stacks und Türme. Ein Filter „Omen" oder „kleine Reichweite" hätte also
 rund 25 richtige Aufnahmen verworfen, mit ihnen die Gruppenminderung vor diesen Treffern. Die drei ausweichbaren Ids
 dagegen hat er nicht erkannt: Kreis 30 ohne Omen, Blicke Kreis 30 und 50 ohne Omen, alle der Art 2 wie die
 Raidwides. Was ein Blick ist, steht in keinem Feld der Aktion; BossModReborn erkennt ihn am Modul.
@@ -1293,11 +1397,11 @@ Treffer; die Quelle ist ein Gegner der Gegnerliste, eine nicht anvisierbare Figu
 Gegners, Helfer, ohne Unterart; kein Gruppenmitglied) oder eine anvisierbare Figur der Gegnerseite, deren Aktion ein
 Gruppenmitglied erreicht („Casts unsichtbarer Helfer zählen wie die sichtbarer Gegner“); eine Aktion mit Wirkzeit; eine
 reguläre Aktion der Kategorie Zauber, Waffenfertigkeit oder Fähigkeit; ihre Id in der Flächenliste; ein Betrag über null
-bei einem Gruppenmitglied, der die ganze Gesundheit samt Barriere nicht erreicht
+bei einem Gruppenmitglied, der dessen ganze Maximalgesundheit nicht erreicht
 („Gemessen wird nur ein Treffer, den das Mitglied überleben kann“); der Spieler nicht über der Synchronisationsstufe und
 nicht in einer Gruppe ohne Beschränkung („Ohne Stufensynchronisation: nicht abgelegt“). Ausnahme vom Betrag: Trägt jedes
-erreichte Mitglied, mindestens zwei, null und keines eine Barriere, bekommt eine unbewertete Aktion den Wert 0
-(„Null ohne Barriere ist kein Schaden“).
+erreichte Mitglied, mindestens zwei, null und verliert keines einen Teil seiner Barriere, bekommt eine unbewertete Aktion
+den Wert 0 („Null ohne Verlust ist kein Schaden“).
 
 **`Record enemy AoE actions` und die Gruppengröße gelten nur der Aufnahme in die Liste, nicht der Messung.** Die Option
 stammt von Upstream (2023) und entscheidet, ob neue Ids in die Liste kommen; wer sie ausschaltet, will die kuratierte
@@ -1416,10 +1520,11 @@ für niemanden sonst (A140).
 
 | Barriere | Angabe im Wirktext | verwendbar? |
 |---|---|---|
-| The Blackest Night (`ActionId.resx` 1234) | „absorbs damage totaling **25 % of target's maximum HP**" | **ja** — der Maßstab für „großer Schild" |
-| Manaward (157) | „nullifies damage totaling **up to 30 % of maximum HP**" | im Generator erfasst, **nicht** für die Obergrenze — nur die Schwarzmagierin selbst trägt ihn |
-| Shake It Off (`ActionId.resx` 1209), drei Duty-Aktionen (`DutyAction.resx` 1908, 4484, 6715) | 15 %, 10 %, 15 %, 10 % der Maximalgesundheit | **ja** — das untere Ende („Das untere Ende braucht keine eigene Konstante“) |
-| Divine Benison (1404) | „absorbs damage equivalent to a heal of **500 potency**" | nein — Potenz, ohne Heilattribut nicht umrechenbar |
+| The Blackest Night (#7393) | „absorbs damage totaling **25 % of target's maximum HP**" | **ja** — der Maßstab für „großer Schild" |
+| Manaward (#157) | „nullifies damage totaling **up to 30 % of maximum HP**" | im Generator erfasst, **nicht** für die Obergrenze — nur die Schwarzmagierin selbst trägt ihn |
+| Shake It Off (#7388), drei Duty-Aktionen (#12991, #20712, #23908) | 15 %, 10 %, 15 %, 10 % der Maximalgesundheit | **ja** — das untere Ende („Das untere Ende braucht keine eigene Konstante“) |
+| Magic Shell (#46590), Divine Veil (#3540) | 20 % und 10 % der Maximalgesundheit **des Wirkenden** | nein — der Anteil am Getroffenen hängt an zwei Gesundheitsvorräten |
+| Divine Benison (#7432) | „absorbs damage equivalent to a heal of **500 potency**" | nein — Potenz, ohne Heilattribut nicht umrechenbar |
 | Adloquium, Succor, Eukrasian Diagnosis/Prognosis | „nullifies damage equaling **% of the amount of HP restored**" | nein — der Prozentsatz fehlt im Text, der geheilte Betrag hängt am Heilattribut |
 
 **Das untere Ende braucht keine eigene Konstante.** „Was unterhalb eines geringen Schildes liegt,
@@ -1493,14 +1598,18 @@ die Tankbuster-Tabelle und jeden anderen Speicher auf diesem Weg.
 | Halb geschriebene Datei nach einem Absturz | Werte bleiben — geschrieben wird über eine temporäre Datei (Absatz „Geschrieben wird über eine temporäre Datei“) |
 | Messung zwischen letztem Speichern und Entladen | Werte bleiben — der Effekt-Handler wird vor dem letzten Speichern abgehängt, für alle Speicher; ohne das ginge diese eine Messung verloren |
 
-**Das Listenfenster führt das unter „Store:".** Das Laden meldet, ob es eine Datei fand, keine fand oder eine unlesbare beiseitelegte; jedes Speichern liest die Datei zurück und meldet Erfolg nur, wenn dort so viele Einträge stehen wie geschrieben wurden. Die Zahl „Damage potential recorded" darüber ist die Tabelle im Speicher — sie sieht gleich aus, ob die Werte die Platte erreicht haben oder nicht.
+**Das Listenfenster führt das unter „Store:".** Das Laden meldet, ob es eine Datei fand, keine fand oder eine unlesbare
+beiseitelegte; jedes Speichern liest die Datei zurück und meldet Erfolg nur, wenn dort so viele Einträge stehen wie
+geschrieben wurden. Die Zahl „Damage potential recorded" darüber ist die Tabelle im Speicher — sie sieht gleich aus, ob
+die Werte die Platte erreicht haben oder nicht.
 
-**Was eine Datei mit `{}` sagt, und was nicht.** Sie entsteht auf genau zwei Wegen: beim ersten Start ohne Datei (das
+**Was eine Datei mit `{}` sagt, und was nicht.** Sie entsteht auf drei Wegen: beim ersten Start ohne Datei (das
 Laden legt die leere Tabelle an) oder in der Sitzung nach einer unlesbaren Datei ohne lesbare Sicherung `.bak` (die
-unlesbare liegt dann als `.corrupt` daneben). Jedes andere Speichern schreibt mindestens einen Eintrag, weil die alte
+unlesbare liegt dann als `.corrupt` daneben), oder wenn die Datei nur Werte enthielt, die das Laden auslässt (über der ganzen
+Maximalgesundheit, negativ, nicht endlich). Jedes andere Speichern schreibt mindestens einen Eintrag, weil die alte
 Datei jeden gültigen Messwert behält, auch einen widerlegten (Abschnitt
 „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). Damit heißt `{}`: **seit dem Anlegen der Datei wurde in
-keiner Sitzung ein Wert gemessen.** Die Datei sagt nicht, warum — das sagt nur die Messstelle.
+keiner Sitzung ein gültiger Wert gemessen.** Die Datei sagt nicht, warum — das sagt nur die Messstelle.
 
 **Das Zurücksetzen der Liste lässt die Werte stehen** — Vorgabe des Auftraggebers: „es wäre schade,
 wenn dann auch die Erfahrungswerte weg wären." Die kuratierte Liste zurückzusetzen kostet nichts, die
@@ -1525,7 +1634,15 @@ Abfall“). Verworfen sind die beiden einfachen Formen – die erste neue Messun
 gleitendes Maximum über die letzten Messungen –: Eine kleinere erste oder letzte Messung setzte den Wert zu tief, und der
 nächste Treffer käme ohne Schutz an; die zweite braucht dazu eine feste Zahl.
 
-**Kein Speichern verliert, was die Datei hält (A172).** Die alte Datei wächst von selbst nur – sie behält jeden gültigen Messwert, auch einen von der Revision widerlegten –; also ist jeder ihrer Stände eine Untergrenze, und ein Speichern nimmt je Aktion das Höhere aus Speicher und Datei. Damit ist die Fehlerklasse geschlossen, nicht der Einzelfall: Gleich aus welchem Grund der Speicher leer oder unvollständig ist — Laden gescheitert, abgebrochen, ein künftiger Defekt —, die Datei behält ihren Stand. Dazu wird ein Speicher, dessen Laden in dieser Sitzung nicht zu Ende lief, gar nicht geschrieben: Das Entladen schreibt alle Listen, und ein abgebrochener Start hätte sie sonst alle geleert. Ausgenommen ist nur ein Wert, den die Messung selbst nicht ablegt – über der ganzen Maximalgesundheit (A298, Abschnitt „Was gemessen wird, und was nicht"), nicht endlich oder negativ –; die Revisionsdatei hält ihn in Quarantäne (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung").
+**Kein Speichern verliert, was die Datei hält (A172).** Die alte Datei wächst von selbst nur – sie behält jeden gültigen
+Messwert, auch einen von der Revision widerlegten –; also ist jeder ihrer Stände eine Untergrenze, und ein Speichern
+nimmt je Aktion das Höhere aus Speicher und Datei. Damit ist die Fehlerklasse geschlossen, nicht der Einzelfall: Gleich
+aus welchem Grund der Speicher leer oder unvollständig ist — Laden gescheitert, abgebrochen, ein künftiger Defekt —, die
+Datei behält ihren Stand. Dazu wird ein Speicher, dessen Laden in dieser Sitzung nicht zu Ende lief, gar nicht
+geschrieben: Das Entladen schreibt alle Listen, und ein abgebrochener Start hätte sie sonst alle geleert. Ausgenommen
+ist nur ein Wert, den die Messung selbst nicht ablegt – über der ganzen Maximalgesundheit (A298, Abschnitt „Was gemessen
+wird, und was nicht"), nicht endlich oder negativ –; die Revisionsdatei hält ihn in Quarantäne (Abschnitt „Stufe 1:
+Speicher, Übernahme, Sicherung").
 
 **Der schwerste Weg war keiner der erhobenen, sondern das Ausbleiben des Ladens** (A121). Der Speicher
 stand nur in `OtherConfiguration.Init()`, und die ruft niemand; gerufen wird `InitAsync`. Die Tabelle
@@ -1540,9 +1657,8 @@ Speicher, der geschrieben, aber nicht gelesen wird, ist gefährlicher als gar ke
 Bestand durch das Nichts, das er für richtig hält.
 
 **Geschrieben wird über eine temporäre Datei.** `File.WriteAllText` kürzt zuerst und füllt danach; ein
-Absturz dazwischen hinterlässt unlesbares JSON, und der Ladepfad beantwortet das damit, leer
-anzufangen — **ohne** neu herunterzuladen, weil die Datei existiert. Für die kuratierten Listen kostet
-das einen Knopfdruck, für die Erfahrungswerte alles. Und geschrieben wird dieser Speicher **im
+Absturz dazwischen hinterlässt unlesbares JSON. Das Laden legte die Datei dann als `.corrupt` beiseite und fiele auf die
+Sicherung `.bak` zurück; was seit ihr gemessen wurde, wäre weg. Und geschrieben wird dieser Speicher **im
 Kampf**, bei jedem neuen Höchstwert, also genau dann, wenn ein Absturz am wahrscheinlichsten ist.
 
 ## Die Tankbuster-Tabelle
@@ -1555,7 +1671,9 @@ Tankbuster tödlich ist. Eine öffentliche Quelle dafür gibt es nicht (A258).
 **Gebaut (A259, A454):** `OtherConfiguration.TankbusterPotential`, je Aktion zwei Werte als Anteil an den maximalen LP
 des Getroffenen: der ungeminderte Schaden ohne Verwundbarkeit und der unter Verwundbarkeit – jeweils, was ein Tank aus
 einem Cast zusammen nimmt, alle seine Treffer summiert –, dazu die Dauer dieser Serie vom ersten bis zum letzten Treffer
-in Sekunden (`TankbusterReading.Span`). Innerhalb einer Spielversion steigen alle drei nur; senken kann sie nur die Revision (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). Messung in `TankbusterTable`, Ablage über denselben
+in Sekunden (`TankbusterReading.Span`). Innerhalb einer Spielversion steigen alle drei nur; senken kann sie nur die
+Revision (Abschnitt „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“). Messung in `TankbusterTable`,
+Ablage über denselben
 gesicherten Weg wie die Flächentabelle.
 
 ### Was gemessen wird
@@ -1615,7 +1733,10 @@ gesicherten Weg wie die Flächentabelle.
     Knallregen für einen Mönch ab Stufe 76 (2,0 s durch Enhanced Greased Lightning III) in sechs Einzeltreffer, und spielt
     er danach Tank, rechnete der Plan mit einem Treffer statt mit der Summe von 85 %. Preis: Zwei Einsätze ohne Balken
     binnen 2,5 s verschmelzen für ihn öfter – mehr Abwehr, die sichere Richtung.
-    Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie.
+    Mit einem Tankwechsel zwischen den Treffern hat jeder Tank seine eigene Serie; abgelegt wird dann keine der beiden,
+    denn jede Summe wäre nur ein Teil dessen, was ein Tank ohne Wechsel nimmt (Bitter Whirlwind, drei Treffer in 6,4 s), und
+    der Plan hielte für sie die übrige Abwehr zurück. Als Wechsel zählt, wenn dasselbe Wirken einen zweiten Tank in einem späteren Bild trifft als den ersten; trifft es beide
+    zugleich, nimmt jeder seinen ganzen Treffer. Ohne Wert gibt der Plan die volle Abwehr aus.
   - *Ohne Cast:* Treffer, die kein Cast erklärt – ein Marker ohne Wirken –, bilden die Serie unter der Id ihres ersten
     Treffers, derselben, die der Marker lernt (Konzept 09, „Ein Marker ohne Wirken"); ihr Fenster ist die Wirkzeit
     dieser Zeile, mindestens ein GCD.
@@ -1624,7 +1745,8 @@ gesicherten Weg wie die Flächentabelle.
     zum Ende kann ein späterer Treffer die Serie noch unbrauchbar machen; je Treffer abgelegt, bliebe der Zwischenstand
     stehen, weil die Tabelle innerhalb einer Version nur steigt. Abgelegt werden die Summe der ungeminderten Anteile –
     jeder Treffer mit der Minderung zurückgerechnet, die bei ihm stand – und die Dauer vom ersten bis zum letzten
-    Treffer, beide als Höchstwert, die Dauer auch ohne höhere Summe. Ob unter Verwundbarkeit, entscheidet der erste
+    Treffer, beide als Höchstwert, die Dauer auch ohne höhere Summe. Brach der Tod des Tanks, der Tod des Wirkenden oder das
+    Kampfende die Serie ab, kann die Summe ein Teil sein: Sie hebt den Wert, gilt aber nicht als sauber. Ob unter Verwundbarkeit, entscheidet der erste
     Treffer: Eine Verwundbarkeit, die ein früherer Treffer derselben Serie legte (Crush Helm), gehört zum Tankbuster und
     kommt mit ihm wieder. Nicht abgelegt wird eine Serie mit einem Treffer ohne Schaden (Unverwundbarkeit, Ausweichen) –
     ihre Summe wäre nur eine Untergrenze, und der Plan hielte für sie die übrige Abwehr zurück –, eine mit einem Treffer
@@ -1649,8 +1771,8 @@ gesicherten Weg wie die Flächentabelle.
     sichtbaren Cast gleichen Namens, wenn der Boss einen wirkt, sonst bleibt er unter seiner eigenen Id. Endet das
     Plugin, bevor eine Serie endet, geht sie verloren.
   - *Falsifikation:* Nullvariante ist jeder Treffer einzeln unter seiner Id. *Kein Defekt:* widerlegt an Lead Hook,
-    Crush Helm, Void Meteor und Knallregen (*Warum*). *Option falsch:* zu kurz bei einem Beobachter mit kurzem GCD; das
-    steht offen mit Preis (*Die Serie*). *Ausgeliefert, und nichts ändert sich:* bei einem Tankbuster aus einem Treffer,
+    Crush Helm, Void Meteor und Knallregen (*Warum*). *Option falsch:* zu lang ohne Balken, wo zwei Einsätze binnen 2,5 s
+    verschmelzen; das ist mehr Abwehr, die sichere Richtung (*Die Serie*). *Ausgeliefert, und nichts ändert sich:* bei einem Tankbuster aus einem Treffer,
     und wo Folgetreffer anderen Namens weder Liste noch Marker nennen (*Grenzen*).
 - **Auch ohne Liste und Marker** (A452): der Treffer eines Casts, den RSR nur als Wirken eines Gegners auf sein eigenes
   Ziel für einen Tankbuster nimmt (`DataCenter.IsHostileCastingTank`, Rückfall) – ein anvisierbarer Gegner, kein Helfer,
@@ -1690,9 +1812,20 @@ gesicherten Weg wie die Flächentabelle.
     (#50722, 100 y); beide sind nach dem Aktionsblatt Raidwides, und die Flächenliste entscheidet dort richtig.
   - *Was bleibt:* Ein Tank-Kegel, in dem in einer Vierergruppe einmal alle vier standen, käme in die Liste („Record
     enemy AoE actions“ an). Ab dann bekäme der Tank gegen ihn die Abwehr eines unbewerteten Tankbusters statt des
-    Plans, bis der Eintrag in den Listen entfernt wird. Eine Regel, die ihn bei einem späteren Einzeltreffer selbst
-    entfernt, ist nicht gebaut: Der Fall kam in keinem Mitschnitt vor, und sie griffe in die Liste ein, an der die
-    Gruppenminderung hängt.
+    Plans, bis der Eintrag in den Listen entfernt wird. In der Liste bleibt er: Ein Einzeltreffer sagt nicht, ob der Angriff nur einen erreichen kann oder die übrigen
+    auswichen, und ein falsch entfernter Eintrag nähme der Gruppe die Minderung. Die Leser für den Tank aber nehmen eine
+    gelistete Aktion wieder als Tankbuster, sobald eine Landung nur Tanks traf, während ein anderes
+    lebendes, nicht unverwundbares Mitglied innerhalb ihrer Reichweite stand: Ein Raidwide träfe es auch. Gemessen wird die
+    Reichweite ohne Form und Richtung – vom Ziel aus, wo die Aktion eines nennt und nicht auf den Wirkenden selbst geht, sonst vom Wirkenden –, weil gerade der
+    Kegel, der an der Gruppe vorbeigeht, der Fall ist; ohne Wirkradius zählt ihre Zielreichweite. Trifft dieselbe Aktion binnen eines GCDs davor oder danach in einem
+    eigenen Paket einen Nicht-Tank (je Mitglied ein eigener Wirkender), war es kein Treffer nur auf den Tank. Das Kennzeichen
+    liegt beim gemessenen Wert der Tankbuster-Tabelle (`TankbusterReading.TankOnly`), in seiner Schicht der Spielversion: Es überlebt den Neustart und den Patch und fällt, wenn
+    die neue Version den alten Wert widerlegt. Werte ohne Kennzeichen – Feldgeschrei, Wehklagen – bleiben übergangen. Beides gilt
+    dann zugleich – Gruppenminderung nach der Liste, Bündel und Unverwundbarkeit nach dem gemessenen Wert. Das deckt auch
+    den Patch, der einen kleinen Raidwide zum tödlichen Schlag auf den Tank umbaut: Ohne die Regel übergingen die
+    Tank-Leser jeden gemessenen Wert, und der Tank stürbe bei jedem Cast wieder. *Preis:* Traf ein Kegel nur ihn und gilt
+    er deshalb als Tankbuster, bekommt er einen Plan auf einen Treffer, den auch die Gruppenminderung schwächt – Abwehr zu
+    viel, nicht zu wenig.
   - *Die Tankbuster-Liste vor die Flächenliste stellen* scheidet aus: Sie machte die beiden doppelt geführten Raidwides
     zu Tankbustern.
 - **Zurückgerechnet auf ungemindert:** Der gemessene Anteil wird durch die Minderung geteilt, die beim Einschlag
@@ -1750,6 +1883,7 @@ gesicherten Weg wie die Flächentabelle.
 - Ein Treffer eines unsichtbaren Helfers wird um die Debuffs des Gegners gleichen Namens zurückgerechnet (A1310). Trägt der
   Helfer keinen oder den Namen mehrerer, bleiben sie unberücksichtigt. Werte aus Fassungen davor sind bei solchen
   Treffern um bis zu 10 % je Debuff zu klein, bis der nächste Treffer sie anhebt.
+- Ein Treffer, dessen Schadensart das Spiel nicht nennt, wird nur um die Minderung zurückgerechnet, die für jede Art gilt.
 - Eine Messung bei gleicher Stufe ohne die Gegenstandsstufengrenze des Inhalts in einem Inhalt, der nicht über die
   Inhaltssuche kam: Der Anteil fällt kleiner aus und wird abgelegt. Erkannt werden eine Stufe über der des Inhalts und
   eine Gruppe ohne Beschränkung aus der Inhaltssuche (Abschnitt „Ohne Stufensynchronisation: nicht abgelegt“).
@@ -1825,16 +1959,24 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
   nächsten Raidwide, nimmt er dort mehr.
 - *Wer sie liest:* `DataCenter.AimedHitLeaves` für ein Mitglied, das kein Tank ist und auf das ein Gegner einen
   gemessenen Zauber wirkt: vorhergesagter Anteil = gelernter Wert (unter Verwundbarkeit, wenn er eine trägt und sie
-  gemessen ist; als solche zählt wie bei der Messung auch die Resistenzsenkung, die ein Tankbuster des Gebiets hinterließ) mal der jetzt stehenden Minderung, geteilt durch die Vergrößerung der Maximal-LP; was bleibt =
+  gemessen ist; als solche zählt wie bei der Messung auch die Resistenzsenkung, die ein Tankbuster des Gebiets
+  hinterließ) mal der jetzt stehenden Minderung, geteilt durch die Vergrößerung der Maximal-LP; was bleibt =
   vorhergesagte effektive LP minus Anteil. Mindern lohnt nach demselben Urteil wie die Hilfe für einen gemessenen
   Tankbuster (`TankbusterHelp.MeasuredHitCallsForNoHelp`): ab dem Anteil eines großen Schildes
   (`LargestStatedBarrierShare`), oder wenn er unter der Einzelheilungslinie (`HealthSingleSpell`) bliebe. Ein Wert, den
-  die laufende Spielversion noch nicht bestätigt hat, zählt als lohnend, wie dort. Im Landefenster des Flags
-  (`IsHostileCastingBase`):
+  die laufende Spielversion noch nicht bestätigt hat, zählt als lohnend, wie dort. Im Fenster eines bekannten Casts
+  („Ein kurzer Cast bekommt ein Fenster von einem GCD“):
   - Trifft er den Spieler selbst, öffnet sich seine Einzelabwehr, und „single hit reaches you" ist wahr; seine
     Selbstschutz-Aktionen gehen (A233).
   - Trifft er ein anderes Mitglied, öffnet sich die Einzelabwehr eines Heilers, und seine Hilfe geht an dieses Mitglied
     (`FindBeAttackedTarget`), nicht an den Tank, den der Boss angreift.
+  - *Trifft er mindestens zwei zugleich, ist es ein Gruppentreffer:* Zielen Wirken mit gemessenem Wert, die im selben GCD
+    landen, auf mindestens zwei lebende Mitglieder, die keine Tanks sind, und lohnt jedes für sich eine Minderung, öffnet sich auch die
+    Flächenabwehr (`TankbusterHelp.AimedHitsOnSeveral`). Ein Tankbuster neben einem gezielten Treffer zählt nicht: Ihn deckt sein eigener Plan. Zellexplosion nimmt allen acht zugleich 54 bis 71 %; eine Einzelhilfe des Heilers deckt davon einen.
+    „Lohnt“ verlangt hier den gemessenen Wert selbst; ein unbestätigter zählt nicht, sonst öffneten zwei Blitze eines
+    Rudels auf zwei Mitglieder die großen Abklingzeiten der Gruppe. Die Einzelhilfe geht weiter an den, dem am wenigsten
+    bliebe. *Preis:* Bei zwei Getroffenen gilt eine Gruppenminderung nur zweien, wie bei jeder Teilfläche („Die Flagge
+    fragt nach der Gruppe“).
 - *Bilanz im Kampf:* M4 (Konzept 11, „Nach der eigenen Wiederbelebung"): Um 18:34:00 landete Zellexplosion auf jedem der
   acht Spieler, auf vier Nicht-Tanks sauber mit je einem Ziel, 54 bis 71 % ihrer LP; ihn trafen zwei zugleich, das wird
   nicht gelernt. Die Serien enden 4,7 s später und gehen in die Tabelle, sobald RSR wieder Ziele aktualisiert – nach
@@ -1850,7 +1992,7 @@ rechnen für Tanks (A312). Form (`TankbusterReading`), Revision über Spielversi
 - *Grenzen:* Beim ersten Mal ist die Größe unbekannt, und nichts öffnet; ab der ersten sauberen Landung gilt sie, auch
   im selben Kampf. Die Tabelle hält je Aktion den höchsten Anteil über alle Nicht-Tanks. Die Jobs haben verschieden
   große LP-Vorräte (Modifikator der Maximal-LP im Jobblatt: Dragoon und Schnitter 115, Viper 111, Mönch 110, Samurai
-  109, Ninja 108, alle Fernkämpfer, Magier und Heiler 105). Derselbe Treffer ist deshalb für den
+  109, Ninja 108, Beastmaster 110, alle übrigen Fernkämpfer, Magier und Heiler 105). Derselbe Treffer ist deshalb für den
   Dragoon ein kleinerer Anteil als für den Magier: 23 % am Dragoon sind 25,2 % am Magier. Abgelegt wird der Anteil auf
   den Vorrat des Weißmagiers umgerechnet, gelesen auf den Vorrat des Mitglieds, das der nächste Cast trifft (A1378;
   Modifikatoren aus dem Jobblatt des Clients). So mindert der Magier den Treffer, den bisher nur ein Nahkämpfer nahm, und
@@ -1876,10 +2018,13 @@ gegen `ClassJobLevelSync` der `ContentFinderCondition` des Gebiets, gelesen mit 
 nennt das Gebiet keine, die, die es nennt – Konzept 03, „Inhalt eines Gebiets"), zeigt jeder Treffer weniger als im
 synchronisierten Lauf – wie viel, hängt vom Abstand der Stufen ab und ist nicht gemessen. Abgelegt, bewertete er eine
 noch unbewertete Aktion zu klein, und im nächsten synchronisierten Lauf sparte die Größenregel die Minderung oder der
-Plan das Bündel. Deshalb legt keiner der drei Speicher, die eine Größe lernen, eine solche Messung ab (A452, A466;
-`DataCenter.OutOfContentSync`): Tankbuster-Tabelle („not stored, above the level the content syncs to"), Flächentabelle
-samt der Bewertung mit 0 (A366) und der DoT-Speicher (Konzept 08, „Schaden über Zeit: HoT gegen DoT“). Ein Inhalt ohne Synchronisationsstufe – die offene
-Welt – gilt als synchron. Ebenso die Tiefen Gewölbe: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe
+Plan das Bündel. Deshalb legt keiner der Speicher, die eine Größe lernen, eine solche Messung ab (A452, A466;
+`DataCenter.OutOfSyncReason`): Tankbuster-Tabelle („not stored, above the level the content syncs to"), Flächentabelle
+samt der Bewertung mit 0 (A366), der Gesamtschaden einer Serie auf den Spieler (ihre Zahl und Pause hängen nicht an der Stufe und gelten) und der DoT-Speicher (Konzept 08, „Schaden über Zeit: HoT gegen DoT“). In der offenen
+Welt nennt nichts eine Synchronisationsstufe. Dort legt keiner von ihnen einen Treffer ab, wenn die Stufe des
+Spielers, wie sie gerade gilt, über der des Wirkenden liegt: In einer FATE ohne Stufenanpassung oder einem Gebiet unter
+seiner Stufe nimmt er weniger, als derselbe Angriff im angepassten Zustand macht. *Preis:* Die Aktion bleibt unbewertet und wird
+gemindert, bis er ihr auf ihrer Stufe begegnet. Die Tiefen Gewölbe gelten als synchron: Ihre `ContentFinderCondition` führt keine Synchronisationsstufe
 (`ClassJobLevelSync` 0 für Palast der Toten, Himmelssäule, Eureka Orthos und Pilgers Pfad, xivapi 06.11.2026), also
 lernt RSR dort, etwa die Tankbuster-Serie von Valfodr aus Pilgers Pfad (Absatz
 „Ein Tankbuster ist der Cast samt seiner Treffer“). Die Ausrüstungsstärke, die das Gewölbe selbst führt, macht dort
@@ -1929,7 +2074,9 @@ solche Messung setzt den Eintrag, auch eine, die den Wert nicht hebt (A446). Son
 unter 10 % fremder Minderung als 22,5 %, unter der Größe einer großen Barriere, und die Größenregel könnte die Minderung
 auslassen. Eine Minderung anderer Spieler, die beim Einschlag steht, macht den erwarteten Treffer kleiner, und die
 Größenregel spart dann die eigene, solange der Rest niemanden unter die Heilschwelle drückt und unter einem großen
-Schild bleibt; eine eigene, eben gelegte Minderung ebenso. Das ist die Frage der Einstellung „Skip mitigation for small area casts“ („a measured area cast that leaves everybody above the healing line raises no party mitigation“), am Treffer, wie er landet.
+Schild bleibt; eine eigene, eben gelegte Minderung ebenso. Das ist die Frage der Einstellung „Skip mitigation for small
+area casts“ („a measured area cast that leaves everybody above the healing line raises no party mitigation“), am
+Treffer, wie er landet.
 
 **Eine unterschätzte Aktion wird nicht gemindert, und in einem Savage-Kampf ist das ein Wipe.** Der ernsteste Einwand,
 und für synchronisierte Messungen trägt er kaum: Die bezifferte Minderung ist herausgerechnet (Absatz
@@ -1937,7 +2084,8 @@ und für synchronisierte Messungen trägt er kaum: Die bezifferte Minderung ist 
 („Gemessen wird nur ein Treffer, den das Mitglied überleben kann“, *Barriere*); was bleibt, ist eine unbezifferte
 Minderung. Unter die Schwelle der Größenregel – den Anteil eines großen Schildes, 25 % (The Blackest Night) – fiele ein
 Raidwide mit dem Anteil P erst, wenn die unbezifferte Minderung 1 − 25/P überstiege: bei 40 % mehr als 37,5 %, bei 30 %
-schon mehr als 16,7 %. Das verlangt mehrere unbezifferte Minderungen zugleich [Schätzung: selten]. Tritt es ein, landet
+schon mehr als 16,7 %. Knapp über der Schwelle genügt eine einzige: 10 % bei einem Raidwide bis 27,8 %, 20 % bis 31,3 %;
+darüber braucht es mehrere zugleich [Schätzung: selten]. Tritt es ein, landet
 der nächste Treffer ohne die eigene Gruppenminderung, sofern auch niemand unter die Heilschwelle fiele, und der erste
 Treffer unter weniger Minderung hebt den Wert. Für eine Messung über der Stufe des Inhalts hielte der Einwand; sie wird
 deshalb nicht abgelegt (A452), ebenso eine Messung in einer Gruppe ohne Beschränkung (A466).
@@ -1966,8 +2114,10 @@ nicht.
 **Treffer unter einer anderen Id als der Cast.** Viele Flächen landen in zwei Teilen: der Cast unter der gelisteten Id und
 kurz danach eine gleichnamige Aktion ohne Wirkzeit. RSR rechnet ihre Treffer dem gelisteten Cast zu, in zwei Lagen
 (`Watcher.RecordFollowUpOfEmptyLanding`):
-- *Der Cast landet leer:* Jeder gleichnamige Treffer danach ist seiner, bis er erneut landet oder der Kampf endet. In 27
-  Mitschnitten hatten alle 64 Fälle diese Form; der Cast landete stets zuerst (Henkersmahl, Neutronenring,
+- *Der Cast landet leer:* Ein gleichnamiger Treffer danach ist seiner, bis er erneut landet oder der Kampf endet, wenn er
+  mindestens zwei Gruppenmitglieder trifft, allein unterwegs den Spieler. Trifft er nur eines von mehreren, hat das meist eine Mechanik
+  verfehlt, wie bei Missachtung und Höherem Steinra in Windurst (je 1 von 24), und sein Schaden sagt nichts über die
+  Gruppe. In 27 Mitschnitten bis zum 22.12.2026 landete in allen 64 Fällen der Cast zuerst (Henkersmahl, Neutronenring,
   Venenriss, Gewitter des Urteils).
 - *Der Cast trifft selbst, und der zweite Teil trifft wieder* (A1383): Er zählt zur Serie des Casts, wenn er jedes noch
   lebende Gruppenmitglied erneut erreicht, das der Cast erreicht hat, mindestens zwei, und dem letzten Teil schneller
@@ -1987,8 +2137,8 @@ kurz danach eine gleichnamige Aktion ohne Wirkzeit. RSR rechnet ihre Treffer dem
   - *Verworfen – jeden gleichnamigen Treffer zählen:* Er höbe die Einzelfehler auf den Wert aller. *Verworfen – die
     zweite Id selbst in die Liste aufnehmen:* Sie hat keine Wirkzeit, also keinen Balken, vor dem jemand drücken könnte.
   - *Falsifikation:* Kein Defekt? Die gespeicherten Werte widerlegen das. Option falsch? Der Anteil steigt nur, wo alle
-    ein zweites Mal getroffen wurden. Ausgeliefert, und nichts ändert sich? Der Wert wächst mit der nächsten Landung; die
-    Zeile „follow-up of #…“ in `DefenseTrace.log` zeigt es.
+    ein zweites Mal getroffen wurden. Ausgeliefert, und nichts ändert sich? Der Wert wächst erst mit der nächsten
+    Landung eines solchen Angriffs; davor steht der alte.
 
 Steht der Cast nicht in der Liste, ist die Fläche allein über BossModReborn angekündigt. Was die Glocke des
 Weißmagiers aus solchen Treffern macht, zählt `HitSeries` getrennt (Konzept 08,
@@ -2006,7 +2156,9 @@ fällt nach dem Bauen sonst nicht mehr auf.
 
 **Er schließt die Lücke vor dem ersten Treffer, wo der Treffer angekündigt und gemessen ist.** Ein angekündigter Cast
 mit bekanntem Anteil **ist** die Vorausschau auf den ersten Treffer; eine Hochrechnung aus Statussätzen – eine gepflegte
-Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08, „Antwort“, führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, „Was ein Baustein mehrfach trägt“, Frage
+Tabelle mit genau der Alterung, die dieses Projekt sonst vermeidet – braucht es dafür nicht (Konzept 08, „Antwort“,
+führt sie als nicht nötig, A340). Ein unangekündigter Trash-Auftakt bleibt blind (Konzept 08, „Was ein Baustein mehrfach
+trägt“, Frage
 „Wie steht es vor dem ersten Treffer eines Pulls?“). Für Tankbuster trägt dasselbe die Tankbuster-Tabelle (Abschnitt
 „Die Tankbuster-Tabelle“).
 
@@ -2037,12 +2189,18 @@ Rückstoßliste öffnet nur den Rückstoßschutz (`AutoStatus.AntiKnockback`), d
 –, nicht auf den Schaden; ein Rückstoß verschiebt, ob er viel oder wenig Schaden macht. Keine Schadensabwehr liest die
 beiden Listen. Macht ein Rückstoß auch Schaden an der Gruppe, steht er auf der Flächenliste und wird dort gemessen.
 
-**Die Messgröße trägt die Wahl des Mittels nach der Treffergröße.** Seine Vorgabe:
+**Die Stoppliste liest jeden wirkenden Gegner, auch den nicht anwählbaren** (`AnyCasting`, A1833). Zwei ihrer vier Aktionen wirkt ein
+Helfer: Break IV der Wolke der Dunkelheit zeigt der Boss 5 s lang (40527), der Blick selbst kommt von einem Helfer mit 6 s (40528); beim Auge
+ebenso 3 s und 4 s (40529, 40530; Blatt Action, Urheber aus BossModReborns Modul). Läse die Regel nur anwählbare Gegner, griffe RSR in der letzten
+Sekunde vor dem Blick wieder an und drehte den Spieler zum Boss. Die Schadensart des laufenden Treffers (physisch oder magisch) liest
+dieselbe Menge: Wirkt ein Helfer den Treffer, zählt dessen Art.
+
+**Die Messgröße trägt die Wahl des Mittels nach der Treffergröße.** Sein Vorschlag:
 „man könnte es auch so anpassen, dass die geeignete schadensverringerung bzw. das geeignete schild bei dem eintreffenden schaden gewählt wird."
 Abgelegt wird der **höchste** Anteil im Effektsatz, bei gleichem absolutem Schaden der des Spielers mit der geringsten
-Maximalgesundheit — die Bezugsgröße, die seine Vorgabe zur Deckung nennt. Für Flächen gibt es keine Auswahl nach Größe:
-Minderungen kennen kein „zu groß", sie skalieren mit dem Treffer, und kein Job hält zwei Anteilsbarrieren zur Wahl
-(A118). Welches Mittel in welcher Reihenfolge antwortet, steht in `08-mitigation-synergy.md`, Vorgabe 5 und Abschnitt
+Maximalgesundheit — die Bezugsgröße, die seine Vorgabe zur Deckung („Antwort“) nennt. Für Flächen gibt es keine Auswahl nach Größe:
+Minderungen kennen kein „zu groß", sie skalieren mit dem Treffer, und außerhalb von Bozja hält kein Job zwei
+Barrieren für die Gruppe zur Wahl, die ihre Größe als Anteil nennen (A118). Welches Mittel in welcher Reihenfolge antwortet, steht in `08-mitigation-synergy.md`, Vorgabe 5 und Abschnitt
 „Die Antwort auf einen eingehenden Treffer"; es gilt für Flächen wie für Tankbuster, für die der Tankbuster-Plan das
 geringste Bündel wählt, das den gemessenen Treffer übersteht (Konzept 09,
 „Gemessener Tankbuster: das geringste Mittel“).
@@ -2050,7 +2208,21 @@ geringste Bündel wählt, das den gemessenen Treffer übersteht (Konzept 09,
 ## Gelernte Tabellen über Spielversionen: Revision, Absicherung, Anzeige
 
 **Seine Aufträge vom 28.10.2026.** Revision:
-„sobald ein neuer patch von ffxiv rauskommt, könnte sich der wert der listen aber ändern, weil sich mechaniken im spiel ändern. […] nach patch werden die bestehenden listen als gegeben angesehen, aber noch nicht als verifiziert. also solange anwendung der bisherigen erkenntnisse, bis durch neue erkenntnisse (also eine neue revision der liste) diese bestätigt werden oder eben falsifiziert werden und in der neuen liste als ungültig markiert bzw. in der alten gelöscht werden. das neue revisionssystem muss sicher aufgebaut sein, dass nicht irrtümlich erkenntnisse gelöscht werden, bzw. alte daten dauerhaft unwidersprochen und ungeprüft nach einem versionssprung des spiels beibehalten werden." Anzeige: „prüfen, ob es sinnvoll ist, die durch den fork selbst erstellten lernlisten […] auch in den settings anzeigbar und editierbar zu machen mit den dazugehörigen werten wie name, gegner, schaden, effekt etc." Seine Anforderung vom 29.10.2026 (A443): Das Überleben zählt, die Revision ist abgesichert und gehärtet (failsafe, hardening). Seine Prüffälle vom selben Tag: „ein vorher harmloser schlag wird zum tödlichen onehit umgebaut, der nur mit invul gegegnet werden kann. erkenntnis erst nach tod, bzw. einschlag" und „ein tödlicher onehit, der bislang invul benötigt hat, ist nun ein harmloser 10% aoe. auch erst bekannt nach einschlag. da ändert sich sogar die art und ein grppenschild ist fast nicht nötig"; dazu sein Hinweis: „manchmal ist etwas nach einschlag klar erkennbar." Entschieden: asymmetrisch (seine Entscheidung vom 29.10.2026, „asymmetrisch, wie empfohlen", Abschnitt „Seine Entscheidung: asymmetrisch"); die drei Defekte aus seinen Prüffällen sind sein Auftrag vom selben Tag (Regel 12, Punkt 0).
+„sobald ein neuer patch von ffxiv rauskommt, könnte sich der wert der listen aber ändern, weil sich mechaniken im spiel
+ändern. […] nach patch werden die bestehenden listen als gegeben angesehen, aber noch nicht als verifiziert. also
+solange anwendung der bisherigen erkenntnisse, bis durch neue erkenntnisse (also eine neue revision der liste) diese
+bestätigt werden oder eben falsifiziert werden und in der neuen liste als ungültig markiert bzw. in der alten gelöscht
+werden. das neue revisionssystem muss sicher aufgebaut sein, dass nicht irrtümlich erkenntnisse gelöscht werden, bzw.
+alte daten dauerhaft unwidersprochen und ungeprüft nach einem versionssprung des spiels beibehalten werden." Anzeige:
+„prüfen, ob es sinnvoll ist, die durch den fork selbst erstellten lernlisten […] auch in den settings anzeigbar und
+editierbar zu machen mit den dazugehörigen werten wie name, gegner, schaden, effekt etc." Seine Anforderung vom
+29.10.2026 (A443): Das Überleben zählt, die Revision ist abgesichert und gehärtet (failsafe, hardening). Seine Prüffälle
+vom selben Tag: „ein vorher harmloser schlag wird zum tödlichen onehit umgebaut, der nur mit invul gegegnet werden kann.
+erkenntnis erst nach tod, bzw. einschlag" und „ein tödlicher onehit, der bislang invul benötigt hat, ist nun ein
+harmloser 10% aoe. auch erst bekannt nach einschlag. da ändert sich sogar die art und ein grppenschild ist fast nicht
+nötig"; dazu sein Hinweis: „manchmal ist etwas nach einschlag klar erkennbar." Entschieden: asymmetrisch (seine
+Entscheidung vom 29.10.2026, „asymmetrisch, wie empfohlen", Abschnitt „Seine Entscheidung: asymmetrisch"); die drei
+Defekte aus seinen Prüffällen sind sein Auftrag vom selben Tag (Regel 12, Punkt 0).
 
 **Berührte Entscheidung:** seine Vorgabe A173 – Löschen der Datei von Hand,
 „dazu brauch ich keinen ingame-button. unnötige funktionen erzeugen auch unnötige fehlerursachen" (Abschnitt
@@ -2076,7 +2248,10 @@ Sicherheit vor Schaden, gewichtet mit der Wahrscheinlichkeit – gewichtet die b
 
 Daraus der tragende Grundsatz: **Ein Wert, den die laufende Spielversion und das laufende Messverfahren nicht bestätigt
 haben, darf Schutz auslösen, aber keinen einsparen.** Einsparend gelesen gilt er als unbewertet, und unbewertet heißt
-überall: schützen („unbewertet heißt mindern"; „Spend only the mitigation a measured tankbuster needs" gilt laut Text nur „against a measured tankbuster“; die Hilfe für den anderen Tank geht). Schützend gelesen gilt er
+für Fläche und Tankbuster: schützen; ein gezielter Treffer auf einen Nicht-Tank, dessen Wert übernommen ist, zählt als
+lohnend (nur nie gemessen öffnet er nichts), je Hotfix und Aktion eine Abwehr mehr („unbewertet heißt mindern"; „Spend
+only the mitigation a measured tankbuster needs" gilt laut Text nur „against a measured tankbuster“; die Hilfe für den
+anderen Tank geht). Schützend gelesen gilt er
 weiter – das ist „solange anwendung der bisherigen erkenntnisse" in der Richtung, in der ein Irrtum nur Schaden kostet.
 In der einsparenden Richtung weicht der Grundsatz vom Wortlaut seines Auftrags ab; so hat er es entschieden (Abschnitt
 „Seine Entscheidung: asymmetrisch"). Alles Übrige ist aus seinen Regeln entschieden und im Abschnitt „Die Regeln“
@@ -2089,19 +2264,20 @@ begründet.
 | R1 | „nicht irrtümlich erkenntnisse gelöscht" (28.10.2026) | Kein Speichern verliert einen Eintrag, eine Schicht oder eine Messung; ein widerlegter Wert bleibt auf seinem Platz | Regeln 2 und 7; „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, „Wohin der widerlegte Wert geht“ | Invarianten bei jedem Speichern, „SAVE INVARIANT" | `learned_store_model.py`, `revision_harness/run.sh` |
 | R2 | „alte daten [nicht] dauerhaft unwidersprochen und ungeprüft nach einem versionssprung" (28.10.2026) | Nach einem Versionssprung spart kein Eintrag Schutz, bis die laufende Version ihn sauber gemessen hat; ein abgeschwächter fester Treffer wird widerlegt | Regeln 4, 5, 5b und der gleichbleibende Abfall; „Stufe 2: Regel 4 für Fläche und Tankbuster“, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“ | `check_learned_readers.py`; Spurzeilen „not confirmed in this game version" und je Widerlegung | `learned_revision_model.py`, `learned_oldfile_model.py`, `DefenseTrace.log` |
 | R3 | Das Überleben zählt; die Revision abgesichert und gehärtet (29.10.2026, A443) | Jeder Fehler endet im schützenden Zustand | Regel 7 | Tabelle in Regel 7 | `learned_store_model.py` mit eingebauten Fehlern |
-| R4 | seine Prüffälle (29.10.2026) | Ein härter gewordener Treffer ist ab dem zweiten Cast geschützt; ein fester, abgeschwächter nach der ersten sauberen Landung widerlegt | „Seine Prüffälle: was vor dem Einschlag erkennbar ist und was danach“ | Beispiele 1 und 2 | `learned_revision_model.py`, zweiter Teil |
-| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher Wert und Zustand; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster, je Aktion mit Wirkendem und Gebiet | Ansicht im Spiel |
+| R4 | seine Prüffälle (29.10.2026) | Ein härter gewordener Treffer ist ab dem zweiten Cast geschützt, soweit eine Abwehr ihn übersteht und bereit ist; ein fester, abgeschwächter nach einer, zwei oder drei sauberen Landungen widerlegt, je nachdem, was die alte Schicht weiß | „Seine Prüffälle: was vor dem Einschlag erkennbar ist und was danach“ | Beispiele 1 und 2 | `learned_revision_model.py`, zweiter Teil |
+| R5 | Anzeige und Bearbeitung prüfen (28.10.2026) | Er sieht je Speicher den Wert und, wo der Speicher einen Zustand führt, auch diesen; bearbeiten kann er nichts | Regel 10; „Stufe 5: Anzeige (Regel 10)“ | Reiter im Listenfenster, je Aktion mit Wirkendem und Gebiet | Ansicht im Spiel |
 | R6 | „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" (Konzept 08, „Gespeichertes Wissen“) | Je Sperre und Spielversion höchstens ein Schlafversuch, nur auf einem GCD, den keine Heilung braucht | „Stufe 4: Sperren nach Regel 6“, 4b | Spurzeile je Versuch, Kopfzeile je Sperrart | `revision_harness/run.sh` (`LearnedLocks.cs` gegen ein Orakel), `DefenseTrace.log` |
 
 | Annahme | Wert | Herkunft | Wenn sie nicht stimmt |
 |---|---|---|---|
 | Schadenswurf | ±5 % auf jeden erlittenen Treffer, vor den Minderungen | Allagan Studies, „How to be a Math Wizard", Ausgabe Shadowbringers, Community-Quelle; für Dawntrail nicht eigens belegt | Streut der Wurf weiter, kann Regel 5b einen unveränderten festen Treffer senken; der nächste harte Treffer hebt ihn wieder, dieser eine ohne die Minderung, die die Größenregel ihm sonst gäbe. Streut er enger, senkt 5b einen geänderten Treffer später |
+| Ein fester Treffer streut nur im Wurf | gilt für saubere Messungen (Regel 2: ohne Block, Parade, Tank als einzigen Gemessenen, auf einen Vorrat umgerechnet) | Wirktexte und Allagan Studies | Eine weitere Streuquelle senkte einen unveränderten Treffer nach Regel 5b; der nächste harte hebt ihn wieder, dieser eine ohne Minderung |
 | Teilende eines Stacks | 8, 6 oder 4 | `learned_revision_model.py` | Die gerechneten Anteile unter Regel 5b gelten für diese Verteilung; für andere nicht gerechnet |
 | Abklingzeit der Unverwundbarkeit | zurück jeden vierten Cast | Beispiel 2 | Die Zahl „3 in 12 Casts“ gilt für diesen Takt; für andere nicht gerechnet |
 | Messung ohne Stufensynchronisation | bei der Hälfte der Landungen, ein Drittel kleiner | Regel 8 | Die 8,3 % falsch ausgelassener Schutz je Cast gelten für diese Lage; abgelegt wird eine solche Messung ohnehin nicht |
 | Schwelle der Größenregel | 25 % | `learned_revision_model.py` | Die gerechneten Anteile gelten für diese Schwelle; für andere nicht gerechnet |
 | Beobachtete Casts nach dem Versionssprung | 12 | `learned_revision_model.py` | ebenso |
-| Verzug vom Marker zum Treffer | fest an derselben Stelle eines Kampfes | [Schätzung: Marker und Wirken kommen aus demselben Ablauf des Kampfes] („Stufe 6: Senken der nur schützend gelesenen Speicher“, Falsifikation) | Drei späte Messungen in Folge ersetzen den Verzug; der nächste frühe Treffer kommt gegen einen Plan auf die späte Zeit und bestätigt sofort wieder den kürzeren |
+| Verzug vom Marker zum Treffer | fest (bis 0,14 s) bei 119 von 145 Paaren | gemessen („Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz des Verzugs*) | Wo er streut, ersetzt nichts den kürzesten; nur vor der ersten gesehenen Streuung kann ein früher Treffer gegen einen Plan auf die späte Zeit kommen |
 | Streuung des Markerverzugs | höchstens 0,2 s | gemessen („Stufe 6: Senken der nur schützend gelesenen Speicher“, *Toleranz des Verzugs*) | Rauschen allein ersetzt den Verzug, oder ein echter neuer Verzug ersetzt ihn nie |
 | Eine Landung legt einen Status, den das Mitglied schon trägt, neu | 2.264 von 2.344 Treffern | gemessen („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, *Schädliche Casts*) | Zwei Casts kurz nacheinander widerlegen eine Aktion, die ihren Status legt; bis zur nächsten Landung mit ihm wird sie nicht gestoppt |
 | Gegner legen einen Status selten nur mit einer Wahrscheinlichkeit | selten | [Schätzung] („Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“, Falsifikation) | Zwei Landungen ohne ihn widerlegen einen Eintrag aus der Zeit vor den Sichtungen beim ersten Kontakt |
@@ -2122,6 +2298,7 @@ begründet.
 | `SleepResistantKinds` | `SleepInterruptWatch.LocksOn` | – | kein Versuch auf die Art | Wirken landet; je Version einmal geprüft (Stufe 4) |
 | `SleepDiminishing` | ebenda | – | Versuche über der Grenze unterbleiben | Wirken landet |
 | `ActionPenaltyCasts` (A439) | `ActionPenaltyWatch` | kein Zauber in die Landung | – | fehlender oder falsch widerlegter Eintrag: Ein Zauber, den RSR kurz vor der Landung des Wirkens beginnt, endet unter Pyretisch und kann töten (Regel 6, „Pyretisch-Wirken“) |
+| `RefutedGazes` | `GazeWatch` | – | RSR dreht und hält bei diesem Blick nicht | Blick trifft, wer hinsieht; je Spielversion neu geprüft |
 | `TankbusterMarkerWithoutHit` | Tankbuster-Erkennung | – | Marker gilt nicht | Tankbuster ohne Abwehr (prüft sich je Auftreten nach, A340) |
 | `TankbusterMarkerHits` (Spielversion je Eintrag, Stufe 6) | Tankbuster-Plan ohne Cast | frühester Zeitpunkt | – | zu spät: Abwehr nach dem Treffer; zu früh: Plan und Erkennung enden vor dem Treffer |
 
@@ -2181,9 +2358,10 @@ mit 1000 %).**
   Flächentabelle; dass das Spiel den vollen Betrag eines tödlichen Treffers meldet, zeigt Megatod mit 941 % in seinem
   Protokoll (A298). Der Wert steigt sofort. Ab dem nächsten Cast nimmt die Vorhersage die Aktion als gelernt
   (`TankbusterForecast`), kein Bündel reicht für 1000 %, also geht die Unverwundbarkeit; mit zwei Tanks rechnet der
-  Tankwechsel mit dem Wert („eine Wiederholung bringt dich um"), wo Liste oder Marker die Aktion nennen. Gerechnet
-  danach kein Tod mehr. In der Revision
-  steht der Wert in der laufenden Schicht und gilt in beide Richtungen.
+  Tankwechsel mit dem Wert („eine Wiederholung bringt dich um"), wo Liste oder Marker die Aktion nennen. Danach
+  stirbt der Tank nur noch, wenn die Unverwundbarkeit abklingt (240 bis 420 s), unter ihrer Stufe (42 oder 50) oder ohne zweiten Tank. In der Revision
+  steht der Wert in der laufenden Schicht und schützt; sparen darf er erst nach einer sauberen Landung, denn ein Treffer, an dem
+  der Tank stirbt, gilt als abgeschnitten und damit als unsauber (`TankbusterTable.Store`).
 - *Ohne Liste und Marker:* Einen umgebauten Schlag ohne beides erkennt RSR nur als Wirken eines Gegners auf sein
   eigenes Ziel. Die Tabelle lernt ihn (A452; ungelernt tötete er bei jeder Wiederholung), mit dem
   Kennzeichen „nur als Wirken auf das Ziel", und der Plan nimmt ihn ab dem zweiten Cast – mit der Unverwundbarkeit, aber
@@ -2224,6 +2402,7 @@ mit 1000 %).**
 |---|---|---|---|
 | härter als bekannt | ein Treffer über dem Wert | sofort übernommen, auch über der ganzen Gesundheit | Höchstwert (mit und ohne Revision, Regel 5) |
 | eine neue Art: trifft alle | jedes Mitglied erreicht, auch unter Unverwundbarkeit | Flächenliste, der alte Tankbuster-Wert wird übergangen | Aufnahme (A452) |
+| eine gelistete Fläche trifft nur noch den Tank | ein anderes lebendes Mitglied stand in ihrer Reichweite und blieb unberührt | die Tank-Leser nehmen den gemessenen Wert, die Gruppenminderung nach der Liste bleibt | „Die Tankbuster-Tabelle“, *Was bleibt* |
 | viel schwächer als ein fester Wert | eine saubere Messung mehr als einen Schadenswurf unter alten, die selbst nicht mehr als einen Wurf streuen | alter Wert widerlegt | 5b |
 | schwächer als ein streuender Wert: *nicht* an einem Einschlag | ein Stack, den einmal nur vier teilten, sieht von acht geteilt klein aus | gesenkt erst nach so vielen sauberen Messungen wie die alten | 5 |
 
@@ -2241,13 +2420,41 @@ Wert Schutz einsparen.
 **2. Eintrag.** Je Eintrag zwei Schichten, die laufende und die übernommene, je mit: Revision, höchster Messung, Zahl
 der Messungen, Zahl der sauberen Messungen, niedrigster und höchster sauberer Messung. *Sauber* heißt: ohne Schadensplus
 am Gegner, ohne Verwundbarkeit auf dem Gemessenen – beides verfälscht nach oben und weitet sonst die Streuung, an der
-Regel 5 die Varianten einer Aktion erkennt –, und ohne einen geschluckten Teil, der offen blieb. Bei einer Fläche ist der
-Gemessene das am härtesten getroffene Mitglied ohne Verwundbarkeit, nicht die ganze Gruppe. Eine Messung ohne
+Regel 5 die Varianten einer Aktion erkennt –, ohne einen geschluckten Teil, der offen blieb, und weder geblockt noch
+pariert: Ein Paladin blockt nur einen Teil seiner Treffer, und derselbe Treffer fiele an ihm einmal um die Blockstärke
+kleiner aus als sonst (mindestens 10 %, Allagan Studies, Ausgabe Shadowbringers), also um mehr als einen Wurf. Bei einer Fläche ist der
+Gemessene das am härtesten getroffene Mitglied ohne Verwundbarkeit, nicht die ganze Gruppe. Sauber ist die Landung nur,
+wenn unter den Gemessenen ein Nicht-Tank war – ein Tank nimmt denselben Treffer als kleineren Anteil –, und der Anteil
+wird auf den Vorrat des Weißmagiers umgerechnet wie in der Tabelle gezielter Treffer: Sonst sähe derselbe Treffer in einer
+Gruppe aus Nahkämpfern um bis zu 9 % kleiner aus als in einer mit Magier. Was nicht sauber ist, hebt den Wert, senkt ihn
+aber nie. Eine Messung ohne
 Stufensynchronisation wird gar nicht abgelegt (Regel 8). Dazu ein dritter Platz für einen widerlegten Wert (gelöscht
 wird er nicht, nur nicht mehr gelesen) und der Name des Wirkenden (Blattzeile, für die Anzeige; für die Aktionsspeicher
 in einer eigenen Datei, Abschnitt „Stufe 5: Anzeige (Regel 10)“, *Wirkender und Gebiet*). Mehr Schichten entstehen nicht: Ein
-zweiter Versionssprung ohne neue Messung lässt die übernommene Schicht, wie sie ist. Jeder Platz kommt mit der Stufe,
-die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert mit Stufe 3 – jeweils
+zweiter Versionssprung ohne neue Messung lässt die übernommene Schicht, wie sie ist. Mit neuen Messungen gilt beim Sprung:
+Der höhere Wert bleibt. Die Zahl und die Spanne der sauberen Messungen, an denen die nächste Version gemessen wird, sind
+der *Beleg* des Werts, nicht die Summe aller; sonst wüchse die Hürde der Regel 5 mit jedem Hotfix, und ein abgeschwächter
+Stack fiele nie.
+- *Die endende Version bestätigt den Wert* (eine saubere Messung liegt höchstens einen Wurf darunter oder darüber): Hat sie
+  mindestens so viele saubere Messungen wie der Beleg und mindestens zwei, wird sie selbst der Beleg. Weiß sie weniger,
+  bleibt die Zahl des Belegs – aus zwei einzelnen Messungen werden zwei –, und seine Spanne wird um ihre Messungen weiter. Eine einzige Messung von 50 % machte sonst aus
+  einem Stack, der früher zwischen 25 und 50 % streute, einen festen Treffer, den zwei Landungen auf acht Spieler senkten.
+- *Alle ihre sauberen Messungen lagen mehr als einen Wurf darunter,* ohne den Wert zu widerlegen: Sie bleiben als
+  angefangener Beleg stehen, und die nächste Version zählt sie in den Regeln 5, 5b und dem gleichbleibenden Abfall mit ihren
+  eigenen zusammen; für sich allein prüft sie diese Regeln ebenso. Bestätigt eine spätere Version den Wert, entfällt der
+  angefangene Beleg. In die Spanne des Belegs geht er nicht ein; dort machte er einen festen Treffer zu einem streuenden,
+  den danach keine Regel mehr senkt. Nach einer Senkung gilt der höhere aus laufender Schicht und angefangenem Beleg, der
+  mit dem nächsten Sprung die übernommene Schicht wird.
+- *Gerechnet* (`learned_revision_model.py`, Abschnitt über mehrere Versionen; zwölf Hotfixe, je eine bis vier Landungen;
+  Stack: 70 % auf acht, 20 % auf sechs, 10 % auf vier): Die Summe aller Versionen hält einen Stack, den ein Patch von 60 auf
+  20 % senkte, in 97 % der Landungen auf dem alten Wert, der Beleg in 52 %. Bei einem unveränderten Stack unterbleibt Schutz
+  falsch in 1,79 % der Landungen mit der Summe, in 1,85 % mit dem Beleg und in 2,18 %, wenn immer die jüngste bestätigende
+  Version allein zählte; deren Gewinn beim gesenkten Stack wären zwei Punkte. Preis: Ein Treffer, den ein Patch erst hob und
+  ein späterer senkte, hält seinen alten Wert, bis eine Version so viel weiß wie der Beleg (57 statt 41 % der Landungen), die
+  sichere Richtung.
+
+Jeder Platz kommt mit der Stufe,
+die ihn liest (Regel 12): die beiden Schichten und die Quarantäne mit Stufe 1, der widerlegte Wert und der angefangene Beleg mit Stufe 3 – jeweils
 als zusätzliches Feld, das eine ältere Datei leer liest (Abschnitt „Stufe 1: Speicher, Übernahme, Sicherung").
 
 **3. Zustände.** *Übernommen:* Messungen nur aus einer früheren Revision. *Bestätigt:* mindestens eine saubere Messung in
@@ -2265,8 +2472,8 @@ widerlegt, wenn die laufende
 - ihre sauberen Messungen mindestens so stark streuen wie die übernommenen, bis auf einen Schadenswurf, und
 - ihr Höchstwert um mehr als einen Schadenswurf unter dem übernommenen liegt.
 
-Der Schadenswurf ist ±5 % auf jeden erlittenen Treffer, vor den Minderungen (Allagan Studies, „How to be a Math Wizard",
-Ausgabe Shadowbringers, Community-Quelle; für Dawntrail nicht eigens belegt). Was die Regel ausschließt: eine Senkung
+Der Schadenswurf ist ±5 % auf jeden erlittenen Treffer, vor den Minderungen (Quelle und was ein anderer Wurf änderte:
+Tabelle der Annahmen oben in diesem Abschnitt). Was die Regel ausschließt: eine Senkung
 nur um den Wurf; eine Senkung durch neue Messungen, die die Varianten der alten noch nicht getroffen haben (ein Stack,
 den einmal nur vier teilten); eine Senkung auf eine einzelne Messung einer streuenden Aktion. Ein Eintrag der alten Datei steht
 als eine Messung ohne Streuung in der übernommenen Schicht (Absatz „Übernahme der alten Datei“), wird aber nicht nach
@@ -2279,8 +2486,8 @@ ihn die Regeln 5 und 5b schon nach zwei neuen Messungen, die die harte Variante 
 vom 01.11.2026 (Prätorium, Nebeltrift) hätten sie vier von 16 neu gemessenen Einträgen gesenkt, ohne dass sich an diesen
 Aktionen etwas geändert haben muss: Donnerfunke (#45291) von 56 auf 44 %, Erdbeben (#43327) von 50 auf 41 %, Verstärkte
 Sprengung (#28477) von 46 auf 36 %, den Tankbuster Goldene Klauen (#45305) von 44 auf 6 %. Wie weit eine Aktion streut,
-zeigen dieselben Kämpfe: Donnerfunke traf das am härtesten getroffene Mitglied mit 4 und dann mit 40 % seiner
-Maximalgesundheit, Erdbeben mit 16 und mit 37 %.
+zeigen dieselben Kämpfe: Einzelne Landungen von Donnerfunke trafen das am härtesten getroffene Mitglied mit 4 und mit 40 % seiner
+Maximalgesundheit, solche von Erdbeben mit 16 und mit 37 %.
 - *Was gilt:* Eine übernommene Schicht aus der alten Datei (Verfahren 0) ist widerlegt, wenn die laufende Version
   mindestens drei saubere Messungen hat, alle innerhalb eines Schadenswurfs voneinander und alle um mehr als einen Wurf
   unter dem alten Wert; dann gilt ihr Höchstwert. Eine einzige saubere Messung außerhalb des Wurfs zeigt eine streuende
@@ -2289,8 +2496,9 @@ Maximalgesundheit, Erdbeben mit 16 und mit 37 %.
   unveränderten, streuenden Aktion lässt die Regel Schutz höchstens einen halben Punkt öfter falsch aus als nie zu senken;
   Regel 5 wie für gezählte Einträge bis 4,4 Punkte öfter, zwei Messungen statt drei bis 1,2 Punkte. Einen abgeschwächten
   festen Treffer gibt sie nach drei Landungen frei; nie zu senken bände seinen Schutz für immer.
-- *Warum drei:* die wenigsten, bei denen keine unveränderte Lage des Modells mehr als einen halben Punkt hinter „nie
-  senken" zurückfällt.
+- *Warum drei:* Zwei lassen Schutz bis 1,2 Punkte öfter falsch aus, drei einen halben; jede Messung mehr kostet dafür nur
+  eine weitere Landung mit einer Abklingzeit zu viel. Dass ein halber Punkt genügt – eine falsch ausgelassene Minderung je
+  zweihundert Casts –, ist gesetzt.
 - *Seine beiden Anforderungen* (28.10.2026): „nicht irrtümlich erkenntnisse gelöscht" – gesenkt wird nur bei
   gleichbleibendem Abfall, und gelöscht wird nichts (der widerlegte Wert bleibt auf seinem Platz, Regel 2); „alte daten
   [nicht] dauerhaft unwidersprochen" – ein fester Treffer wird nach drei Landungen widerlegt. Ein streuender bleibt, solange
@@ -2298,15 +2506,20 @@ Maximalgesundheit, Erdbeben mit 16 und mit 37 %.
 - *Preis:* Ein streuender Treffer, den ein Patch abschwächte, behält in dieser Version seinen alten Wert (gerechnet in 91
   bis 96 % der Casts Schutz, den er nicht mehr braucht). Ein falsch gesenkter Wert steigt mit dem ersten härteren Treffer
   wieder (Höchstwert); dieser eine kommt ohne die Minderung, die die Größenregel ihm sonst gäbe.
-- *Verworfen:* Regel 5 wie für gezählte Einträge; der klare Abfall aus Regel 5b mit zwei Messungen (gerechnet bis 2,5
+- *Verworfen:* Regel 5 wie für gezählte Einträge; der klare Abfall aus Regel 5b (gerechnet bis 2,5
   Punkte öfter als nie senken); nie senken (gegen „dauerhaft unwidersprochen").
 
 **5b. Senken nach klarem Abfall: sein „manchmal ist etwas nach einschlag klar erkennbar".** Die übernommene Schicht ist
-auch widerlegt, wenn ihre sauberen Messungen – mindestens zwei – nicht mehr als einen Schadenswurf auseinanderliegen und jede saubere Messung der laufenden Revision, also auch ihre höchste, um mehr als einen Wurf unter der niedrigsten von ihnen liegt. Liegt eine neue Messung nahe am alten Wert, ist der Treffer nicht erkennbar geändert, und eine spätere tiefere senkt nicht. Ein fester
+auch widerlegt, wenn ihre sauberen Messungen – mindestens zwei – nicht mehr als einen Schadenswurf auseinanderliegen und
+jede saubere Messung der laufenden Revision, also auch ihre höchste, um mehr als einen Wurf unter der niedrigsten von
+ihnen liegt. Liegt eine neue Messung nahe am alten Wert, ist der Treffer nicht erkennbar geändert, und eine spätere
+tiefere senkt nicht. Ein fester
 Treffer, der um mehr fällt, als der Wurf erklärt, ist geändert; mehr Messungen sagen darüber nichts Neues. Bei einer
-einzigen alten Messung ist nicht erkennbar, ob die Aktion streut: Dann braucht es zwei neue, die nicht mehr als einen Wurf auseinanderliegen und um mehr als einen Wurf unter ihr liegen; ohne saubere alte Messung unter dem übernommenen Wert.
+einzigen alten Messung ist nicht erkennbar, ob die Aktion streut: Dann braucht es zwei neue, die nicht mehr als einen
+Wurf auseinanderliegen und um mehr als einen Wurf unter ihr liegen. Hat die alte Schicht keine saubere Messung, liegen
+die zwei neuen ebenso weit unter ihrem Wert.
 
-Gerechnet (`learned_revision_model.py`, 20 000 Läufe je Fall, Schwelle 25 %, 12 Casts nach dem Wechsel; Annahmen dort
+Gerechnet für einen Versionssprung (`learned_revision_model.py`, 20 000 Läufe je Fall, Schwelle 25 %, 12 Casts nach dem Wechsel; Annahmen dort
 benannt): falsch ausgelassener Schutz je Cast
 
 | Lage | ohne Revision | erste Messung ersetzt | gleiche Zahl ersetzt | Regel 5 | Regeln 5 und 5b |
@@ -2346,9 +2559,9 @@ einer Erhöhung schützt der erste Cast.
 | Fehler | Zustand danach |
 |---|---|
 | Spielversion nicht lesbar (Feld verschoben, Client nicht bereit) | Kein Eintrag gilt einsparend als bestätigt; keine laufende Schicht wird verschoben, Messungen gehen in die übernommene – sie schützen und bestätigen nichts; Zeile im Protokoll und im Speicherstand; Versuch bei jeder Messung |
-| Spielversion nicht lesbar, Schlafsperre (Stufe 4, 4b) | Die übernommene Sperre hält, kein Versuch – die eine Ausnahme vom schützenden Zustand: Der Versuch je Spielversion, mit dem seine Vorgabe „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" gewahrt bleibt (Stufe 4b), lässt sich ohne Version nicht zählen; ein Versuch bei jeder Messung wäre ein Versuch je Kampf. Unlesbar ist die Version nur vor dem Login (A475), wo kein Kampf und kein Schlaf fällt |
-| Inhalt ohne Synchronisationsstufe im Blatt (offene Welt) | gilt als synchron, die Messung wird abgelegt; Stufe des Spielers und Blatt sind sonst immer lesbar |
-| Datei unlesbar | letzte rückgelesene Sicherung (`.bak`, geschrieben nach jedem bestätigten Speichern); erst wenn auch sie fehlt, leer – „nichts gelernt"; die unlesbare bleibt als `.corrupt`. Fehlt die Datei, gilt das: Er hat sie gelöscht, und die Sicherung bringt sie nicht zurück. Ist die Datei nicht zu öffnen oder nicht beiseitezulegen, bleibt sie, wie sie ist, und der Speicher wird in dieser Sitzung nicht geschrieben (Abschnitt „Die Werte und ihr Schutz“, Zeile „Datei beim Start vorhanden, aber nicht zu öffnen“) |
+| Spielversion nicht lesbar, Schlafsperre (Stufe 4, 4b) | Die übernommene Sperre hält, kein Versuch – die eine Ausnahme vom schützenden Zustand: Der Versuch je Spielversion, mit dem seine Vorgabe „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" gewahrt bleibt (Stufe 4b), lässt sich ohne Version nicht zählen; ein Versuch bei jeder Messung wäre ein Versuch je Kampf. Vor dem Login (A475) fällt kein Schlaf; hat ein Patch das Feld verschoben, bleibt der Versuch aus, bis RSR gegen die neuen Strukturen gebaut ist |
+| Inhalt ohne Synchronisationsstufe im Blatt (offene Welt) | abgelegt wird nur, wenn der Spieler nicht über der Stufe des Wirkenden steht; Stufe des Spielers und Blatt sind sonst immer lesbar |
+| Datei unlesbar | letzte rückgelesene Sicherung (`.bak`, geschrieben nach jedem bestätigten Speichern); erst wenn auch sie fehlt, leer – „nichts gelernt": bei Fläche und Tankbuster schützend, bei Pyretisch-Wirken, Serien, DoT und Markertreffern ohne den gelernten Schutz, den dann allein die Sicherung hält; die unlesbare bleibt als `.corrupt`. Fehlt die Datei, gilt das: Er hat sie gelöscht, und die Sicherung bringt sie nicht zurück. Ist die Datei nicht zu öffnen oder nicht beiseitezulegen, bleibt sie, wie sie ist, und der Speicher wird in dieser Sitzung nicht geschrieben (Abschnitt „Die Werte und ihr Schutz“, Zeile „Datei beim Start vorhanden, aber nicht zu öffnen“) |
 | Erster Start mit dem neuen Format | neues Format in neuer Datei; die alte schreibt RSR auf dem bisherigen Weg weiter, als Höchstwert aller gültigen Messungen; das neue Format wird beim ersten Speichern zurückgelesen; misslingt es, bleibt die alte vollständig |
 | Ältere RSR-Fassung nach der neuen | liest die alte Datei mit allem Gelernten; was sie dazulernt, übernimmt die neue beim nächsten Start nur als übernommene Schicht, also nur schützend |
 | Ungültiger Wert | Quarantäne: bleibt in der Datei, wird nicht gelesen, wird gezählt. Ungültig ist je Speicher, was er nicht ablegen kann: NaN, unendlich, negativ; in der Flächentabelle dazu über der ganzen Gesundheit (A298). Die Tankbuster-Tabelle behält Werte über der ganzen Gesundheit – dort sind sie die gesuchte Auskunft, und Beispiel 1 lebt von ihnen |
@@ -2361,8 +2574,8 @@ Lauf spart die Größenregel die Minderung oder der Plan das Bündel. Gerechnet 
 Synchronisation, ein Drittel kleiner (Annahme): 8,3 % falsch ausgelassener Schutz je Cast nach der ersten Messung einer
 neuen Aktion, ohne Ablage 0 %. Entschieden nach seiner Spielweise: Nicht abgelegt wird sie, nicht nur einsparend
 übergangen – ihr einziger Nutzen wäre ein Wert, den der erste synchronisierte Treffer ohnehin liefert, und eine
-Kennzeichnung je Messung kostete Format. Gebaut unabhängig von der Revision, in allen drei Speichern, die eine Größe
-lernen (Abschnitte „Die Tankbuster-Tabelle" und „Ohne Stufensynchronisation: nicht abgelegt“); ebenso eine Gruppe ohne
+Kennzeichnung je Messung kostete Format. Gebaut unabhängig von der Revision, in jedem Speicher, der eine Größe
+lernt – Fläche, Tankbuster, gezielte Treffer, Gesamtschaden der Serie, DoT – (Abschnitte „Die Tankbuster-Tabelle" und „Ohne Stufensynchronisation: nicht abgelegt“); ebenso eine Gruppe ohne
 Beschränkung bei gleicher Stufe, erkannt an der Inhaltssuche (A466).
 
 **9. Messmittel im Code.** Jeder Übergang – übernommen, bestätigt, gesenkt, Quarantäne, Versuch auf eine Sperre – eine
@@ -2472,12 +2685,13 @@ Ohne das bliebe nach einem Patch jede unveränderte Aktion übernommen, bis ein 
   Serie (A349) heben ihre laufenden Summen den Wert sofort, unsauber, und ihr Endstand geht als eine saubere Messung ein,
   wenn sie endet (A1401, „Stufe 3: Senken nach Regel 5, 5b und gleichbleibendem Abfall“, Lagen, *Flächenserien*).
 - *Tankbuster:* jede abgelegte Serie (A454) mit ihrer Summe, ihrer Dauer und „nur als Wirken auf das Ziel". Sauber, wenn
-  sie nicht unter einer Verwundbarkeit lag; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
+  sie nicht unter einer Verwundbarkeit lag, kein Treffer geblockt oder pariert war und weder Tod noch Kampfende sie abschnitt; eine unter Schadensplus wird gar nicht abgelegt. `Low` und `High` aus der
   Summe.
 
 **Übergang.** Trägt die laufende Schicht eines Eintrags eine andere Revision als die laufende, wird sie in die
-übernommene eingerechnet: der höhere Wert nach der Höchstwertregel des Speichers, die Zählungen addiert, `Low` das
-niedrigere, `High` das höhere; die übernommene trägt danach die jüngere Revision. Beim Laden für jeden Eintrag, sonst bei
+übernommene eingerechnet: der höhere Wert nach der Höchstwertregel des Speichers, die Zahl aller Messungen addiert (an ihr
+erkennt das Speichern einen Verlust); die Zahl der sauberen, `Low` und `High` nach Regel 2, dazu der angefangene
+Beleg in `Begun`, dessen Messungen die übernommene Schicht schon zählt. Die übernommene trägt danach die jüngere Revision. Beim Laden für jeden Eintrag, sonst bei
 jeder Berührung und vor jedem Speichern. Ein Versionssprung ohne Messung dazwischen ändert die übernommene Schicht nicht.
 
 **Spielversion nicht lesbar.** Was dann gilt, legt Regel 7 fest (Zeile „Spielversion nicht lesbar"): kein Übergang, jede
@@ -2496,7 +2710,7 @@ für jede Zahl des Werts. Ein ungültiger Wert – aus einer Datei oder einer Me
 (letzter Wert, Zählung), wird nicht gelesen und in der Kopfzeile gezählt. Die alte Datei lässt ihn aus (A298).
 
 **Was die Leser sehen.** Die Tabellen der Leser sind die einzige Leseschnittstelle; ihr Wert je Eintrag ist das Höhere
-aus laufender und übernommener Schicht, nach einer Senkung die laufende (Regel 4), also der Höchstwert aller gültigen,
+aus laufender und übernommener Schicht, nach einer Senkung aus der laufenden und dem angefangenen Beleg (Regeln 2 und 4), also der Höchstwert aller gültigen,
 nicht widerlegten Messungen. Kein Schreiber schreibt sie selbst: Jeder meldet seine Messung dem Speicher, und der setzt
 den Wert. Zwei Quellen, die auseinanderlaufen können, gibt es damit nicht; ein Prüfskript hält in der CI fest, dass
 keine Stelle außerhalb des Speichers in die beiden Tabellen schreibt, und ein Tankbuster-Wert lässt sich nach seinem
@@ -2516,7 +2730,7 @@ legt Regel 7 fest (Zeile „Datei unlesbar"). Danach die Übernahme der alten Da
 die Tabellen für die Leser. Für die alten Dateien aller `LearnedFile`-Speicher gilt dieselbe Regel für `.corrupt` und
 `.bak`.
 
-**Protokoll.** Die Kopfzeile des `DefenseTrace.log` nennt je Speicher mit Schichten die Spielversion, die Einträge mit
+**Protokoll.** Die Kopfzeile des `DefenseTrace.log` nennt je Speicher mit Schichten – Fläche, Tankbuster, gezielte Treffer, Serien, Crucible – die Spielversion, die Einträge mit
 laufender Schicht, die nur übernommenen, die in Quarantäne und den Ausgang des Ladens samt Übergängen. Eine Zeile je
 Eintrag, wenn er bestätigt wird (die erste saubere Messung der laufenden Revision bei vorhandener übernommener Schicht)
 und wenn ein Wert in Quarantäne geht; der Übergang beim Laden als Anzahl in der Kopfzeile, nicht je Eintrag – nach einem
@@ -2607,12 +2821,19 @@ Nicht-Tanks: A540):
 | angekündigter Anteil: Vorausheilung, Halt für den Treffer, wen er tötet (`AnnouncedAreaShare`) | schützt | gilt |
 | Tankbuster-Plan: Bündel, Unverwundbarkeit, „alles" (`TankbusterTable.PredictedShare`) | schützt | gilt |
 | Tankwechsel (`TankSwapWatch`), bekannter Tankbuster (`IsLearned`), Seriendauern | schützt | gilt |
+| letzter Ausweg (`DataCenter.LastResortDeficitNow`, A1778): Benediktion und ihre Gegenstücke bleiben aus, wo der gemessene Treffer das Mitglied über der Linie lässt | spart | wie ungemessen: die Vollheilung ist frei |
+| gezielte Hilfe: wem von mehreren Zielen zuerst (`DataCenter.TankbusterReserve`, A1778) | spart bei dem, der nach hinten rückt | zählt mindestens wie ungemessen, als ganze Gesundheit |
+| gedeckter Treffer, mehrere gezielte Treffer (`TankbusterHelp.TakesTankbusterCovered`, `AimedHitsOnSeveral`), Treffer nach Schadensart (`DataCenter.TryMeasuredHitOn`) und Rest einer Serie (`HitSeries.DamageLeft`) | spart | wie ungemessen |
 | Abwehr gegen einen gezielten Treffer auf einen Nicht-Tank (`TankbusterHelp.AimedHitCallsForDefence`, A540) | spart, wo der Wert klein ist | lohnend: die Abwehr öffnet |
 | Gefahr eines Gegners für die Zielwahl allein (`DataCenter.LearnedAreaShare`, `EnemyDanger`, A541) | ordnet: ein höherer Wert stellt den Wirker vor andere Gegner | gilt; Preis nach einem abschwächenden Patch: ein gefährlicherer Gegner fällt später, bis die Revision den Wert senkt |
 | Anzeige im Listenfenster (`MainWindow_Learned`, Stufe 5) | zeigt nur | als übernommen benannt |
 
-Ein schützender Leser ist mit einem kleinen übernommenen Wert nie weniger schützend als ohne Wert: Er reagiert erst ab
-einer Größe, und ohne Wert reagiert er gar nicht. Deshalb genügt es, die sparenden Leser auf „bestätigt" zu stellen.
+Ob ein Leser schützt oder spart, entscheidet, was er ohne Wert tut. Reagiert er ohne Wert gar nicht, ist er mit einem
+kleinen übernommenen Wert nie weniger schützend als ohne ihn und darf ihn lesen. Reagiert er ohne Wert voll, wie der letzte
+Ausweg, spart ihm jeder kleine Wert Schutz, auch wenn seine Aufgabe die Rettung ist; er fragt „bestätigt“. Nach einem Patch,
+der den Treffer verstärkt, bliebe sonst einem tief stehenden Mitglied beim ersten Cast die Vollheilung aus, die es bei einem
+ungemessenen Treffer bekäme. Preis: Steht ein Mitglied tief, geht Benediktion bis zur ersten sauberen Landung je Aktion und
+Spielversion auch vor einem Treffer hinaus, den es überlebt hätte.
 
 **Messmittel.** Lässt ein sparender Leser einen Wert aus, weil er unbestätigt ist, schreibt er eine Zeile ins
 `DefenseTrace.log`, einmal je Cast: Aktion, übernommener Wert, „not confirmed in this game version". Die Kopfzeile zählt
@@ -2728,11 +2949,13 @@ Einträge.
   alten Wert für immer.
   *Preis:* Eine bekannte Serie gilt in einer neuen Spielversion erst nach ihrem Ende als bestätigt, nicht schon nach ihrem
   ersten Treffer; bis dahin wird sie gemindert. Der erste Treffer einer noch unbekannten Serie ist eine saubere Messung und
-  weitet die Streuung ihrer ersten Schicht. Bricht der Tod des Gegners eine Serie ab, zählt ihr kleinerer Endstand mit; er
-  weitet die Streuung und hemmt die Senkung.
-  *Falsifikation:* „Kein Defekt“ widerlegen die zehn Einträge. „Option falsch“: Ein zu früh beendeter Endstand könnte falsch
-  senken – er allein nicht, weil der gleichbleibende Abfall drei Messungen innerhalb eines Wurfs verlangt und der nächste
-  volle Treffer wieder hebt. „Ausgeliefert, und nichts ändert sich“: So ist es, bis ein Patch eine Serie abschwächt; vorher
+  weitet die Streuung ihrer ersten Schicht. Bricht der Tod des Gegners eine Serie ab, ist ihr kleinerer Endstand unsauber: Er hebt, senkt aber
+  nicht. Als saubere Messung widerlegte er nach Regel 5b allein einen festen Wert, und die nächste volle Serie träfe eine
+  Gruppe ohne Minderung.
+  *Falsifikation:* „Kein Defekt“ widerlegen die zehn Einträge. „Option falsch“: Ein zu früh beendeter Endstand senkte falsch;
+  stirbt der Wirkende oder endet der Kampf in der Serie, zählt er deshalb nicht als sauber. Unerkannt bleibt eine Serie,
+  die der Gegner lebend abbricht (Phasenwechsel ohne Tod): Sie kostet eine Serie mit zu wenig Minderung, ihre erste volle
+  hebt den Wert wieder. „Ausgeliefert, und nichts ändert sich“: So ist es, bis ein Patch eine Serie abschwächt; vorher
   zeigt sich nur, dass eine saubere Messung je Serie dazukommt.
 
 **Preis.** Der Preis der Senkregeln steht im Abschnitt „Die Regeln“: für Einträge der alten Datei unter
@@ -2761,7 +2984,9 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
 **4a – Marker ohne Treffer** (A493).
 - *Im Kampf:* Ein Marker, dem in einer früheren Spielversion kein Treffer folgte, zählt nach einem Patch wieder als
   Tankbuster. Das gilt, bis er in der laufenden Version erneut ohne Treffer bleibt; erst dann ist er wieder gesperrt.
-  Folgt ihm ein Treffer, verschwindet die Sperre.
+  Folgt ihm ein Treffer, verschwindet die Sperre. Gezählt wird ein Ausbleiben nur, wenn jeder Gegner, der beim Erscheinen
+  lebte, am Ende noch steht, auch einer, den RSR gerade nicht angreifen darf: Stirbt er vor dem Hieb, sagt das Ausbleiben
+  nichts über den Marker (A1870).
 - *Woran:* Ein Nebenspeicher hält je gesperrtem Marker die Spielversion der letzten Beobachtung ohne Treffer
   (`TankbusterMarkerWithoutHitGame`). Ist die Spielversion nicht lesbar, gilt keine Sperre als laufend (Regel 7), und
   jeder Marker zählt.
@@ -2783,7 +3008,7 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
   Sperre. Ebenso die Schlafgrenze (ein Schlaf über die gelernte Zahl hinaus) und eine Aktion, deren Wirken ein Schlaf
   nicht stoppte (ein Schlaf auf ihr Wirken).
 - *Nur auf einem GCD, den keine Heilung braucht:* Kein Heilzauber ist fällig (Einzel- oder Flächenheilung), und niemand
-  steht in Gefährdungsklasse 1. Für Heiler, Rotmagier (Vercure) und Beschwörer (Physick), weil sie mit dem GCD heilen
+  steht in Gefährdungsklasse 1. Für Heiler, Rotmagier (Vercure), Beschwörer (Physick) und Blaumagier, weil sie mit dem GCD heilen
   und der Schlaf in der GCD-Folge vor der Heilung steht; Schwarzmagier und Piktomant heilen nicht, für sie gilt dieselbe
   Bedingung, und ihr Versuch kommt dann später, die sichere Richtung. Sonst hält die übernommene Sperre, und das Protokoll nennt den Grund.
 - *Seine Vorgabe* „wo Schlaf nicht wirkt, soll er nicht immer wieder versucht werden" (Konzept 08, „Gespeichertes
@@ -2827,9 +3052,9 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
   - Die Datei selbst senken: Das Zusammenlegen mit der Datei holte den alten Wert beim nächsten Speichern zurück.
 
 **4c – Pyretisch-Wirken** (A494).
-- *Im Kampf:* Ein gelerntes Wirken hält weiter Zauber zurück, auch nach einem Patch. Landet es in der laufenden Version
-  mindestens zweimal auf seinem Ziel, ohne den Status zu legen, öfter, als es ihn in früheren Versionen legte, und legt
-  es ihn in dieser Version nie, hält es keine Zauber mehr zurück. Legt es ihn danach wieder, gilt es sofort wieder.
+- *Im Kampf:* Ein gelerntes Wirken hält weiter Zauber zurück, auch nach einem Patch. Landet es seit
+  der letzten Version, die es mit dem Status sah, mindestens zweimal auf seinem Ziel, ohne ihn zu legen, und öfter, als es
+  ihn in jener legte, hält es keine Zauber mehr zurück. Legt es ihn danach wieder, gilt es sofort wieder.
 - *Was zählt:*
   - Mit dem Status: Die Landung legt einem Mitglied der Gruppe einen Status, der jede Aktion bestraft (der Lernweg,
     A439).
@@ -2838,20 +3063,29 @@ aus der Zeit vor Stufe 4 und gilt als übernommen.
     Eintrag der Landung auf dem Ziel zeigt Widerstand, Unverwundbarkeit oder einen Status ohne Wirkung. Nur das Ziel
     zählt, weil ein Wirken den Status auch nur seinem Ziel legen kann: Eine Landung ohne ihn auf einem anderen Mitglied
     sagt dann nichts.
-  - Ein Wirken ohne Ziel in der Gruppe – eine Fläche um den Wirkenden – zählt nie und bleibt gesperrt.
-  - Früher gesehen: die Landungen mit Status aller früheren Versionen; für ein Wirken von vor Stufe 4, dessen Zahl nicht
+  - Bei einem Wirken auf den Wirkenden selbst – einer Fläche um ihn, wie Absolutes Feuga (Blattradius 70 Yalm) – steht
+    jedes Mitglied, das die Landung mit Schaden trifft, für das Ziel: Bekommt es keiner von ihnen, zählt sie als Landung
+    ohne. Sonst hielte eines der beiden gelernten Wirken nach jedem Patch für immer Zauber zurück. Zielt ein Wirken auf
+    jemanden außerhalb der Gruppe, zählt es nicht.
+  - Bekommt irgendein Getroffener den Status, auch einer außerhalb der Gruppe (Allianz, Kreszentia, offene Welt), ist die
+    Landung keine ohne: Die Aktion legt ihn noch.
+  - Früher gesehen: die Landungen mit Status in der jüngsten Version, die es mit ihm sah. Die Landungen ohne zählen über
+    die Versionen danach weiter; die aus einer Version, die es auch mit ihm sah, zählen nicht, weil sie dort zum
+    unveränderten Wirken gehören. Beides je Version neu zu beginnen und das Frühere zu summieren ließe die
+    nötige Zahl mit jedem Hotfix wachsen, und bei einer oder zwei Landungen zwischen zwei Hotfixes fiele ein Eintrag nie. Für ein Wirken von vor Stufe 4, dessen Zahl nicht
     geführt wurde, eine.
-- *Woran:* Nebenspeicher `ActionPenaltySightings` je Aktion: Spielversion, Landungen mit und ohne Status in ihr, die
-  früheren mit Status, widerlegt. Ohne lesbare Spielversion zählt nichts, also widerlegt nichts; eine Landung mit Status
+- *Woran:* Nebenspeicher `ActionPenaltySightings` je Aktion: Spielversion, Landungen mit Status in ihr, Landungen ohne
+  seit der jüngsten Version mit ihm, die mit Status in jener, widerlegt. Ohne lesbare Spielversion zählt nichts, also widerlegt nichts; eine Landung mit Status
   hebt eine Widerlegung auch dann auf.
 - *Restrisiko:* Legt ein Wirken den Status nur unter einer Bedingung, die seine Landung nicht zeigt (etwa nur, wer in
   etwas steht), sehen zwei Landungen ohne ihn wie eine Änderung aus, und die nächste mit ihm trifft einen laufenden
   Zauber: Pyretisch bestraft ihn, wie am 26.10.2026, als Heißes Herz ihn so tötete (A427, Regel 6); die Landung lernt
   das Wirken sofort wieder. Begrenzt dadurch, dass die laufende Version es nie mit dem Status sah, dass mehr Landungen
-  ohne ihn nötig sind, als früher mit ihm gezählt wurden, und dass die Ankündigung von BossModReborn (Sondermodus
+  ohne ihn nötig sind, als in der jüngsten Version mit ihm gezählt wurden, und dass die Ankündigung von BossModReborn (Sondermodus
   Pyretic) unabhängig davon hält. Wie oft ein Status so gelegt wird, ist unbelegt. Gelernt sind in seinen Uploads Heißes
   Herz (43322) und Absolutes Feuga (20239), beide mit Pyretisch (960; Stand 25.11.2026, A973).
-- *Preis:* Ein entschärftes Wirken hält bis zur Widerlegung Zauber zurück, mindestens zwei Landungen lang.
+- *Preis:* Ein entschärftes Wirken hält bis zur Widerlegung Zauber zurück, mindestens zwei Landungen lang und eine länger,
+  als es zuletzt in einer Version mit dem Status gesehen wurde.
 - *Nullvariante* (ein gelerntes Wirken hält für immer): Jeder entschärfte Eintrag hielte vor jeder seiner Landungen
   Zauber zurück, über jede Version – der Fall „dauerhaft unwidersprochen“ seines Auftrags. *Verworfen:* alle Einträge
   bei einem Versionssprung löschen – der erste Treffer nach dem Patch fände wieder einen laufenden Zauber (Regel 6, der
@@ -2924,6 +3158,7 @@ dessen Aktionen gelernt hat.
 | Damage over time | `DotOnParty` | Gebiet (Client-Name), Status (Client-Name), Ticks, Betrag je Tick, Enden, Laufzeit |
 | Penalty casts | `ActionPenaltyCasts` mit `ActionPenaltySightings` | Aktion, Status, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
 | Harmful casts | `HarmfulEnemyCasts` mit `HarmfulCastSightings` (Stufe 7) | Aktion, schädlicher Status auf einem Mitglied, Gegner gestärkt oder geheilt, Zustand, Landungen mit und ohne in dieser Version, mit vorher |
+| Gazes left to you | `RefutedGazes` mit Spielversion (Konzept 03, „Blickangriffe: nicht in einen Blick drehen“) | Aktion, Zustand: widerlegt und dir überlassen, oder aus einer früheren Spielversion und wieder geprüft |
 | Tankbuster markers | `TankbusterMarkerWithoutHit` mit Spielversion, `TankbusterMarkerHits` | Gebiet, Pfad, Sperre „kein Tankbuster" mit Zustand, Treffer nach dem Marker (Aktion, Verzug) |
 
 Weitere Reiter stehen in den Konzepten ihrer Speicher: „Aimed hits on non-tanks“ (`AimedHitPotential`, Abschnitt „Die
@@ -2943,7 +3178,8 @@ einmal je Sekunde und nur, solange der Abschnitt offen ist; Aktions-, Status- un
 zwischengespeichert. Gezeichnet werden nur die sichtbaren Zeilen (ImGui-Clipper). Geschrieben wird nichts.
 
 **Prüfmittel:** `check_learned_display.py` (in der CI): Jeder gelernte Speicher in `OtherConfiguration.Files` hat
-einen Reiter, und jede Zeile, die mit einer Aktion beginnt, trägt Wirkenden und Gebiet; ein neuer Speicher ohne Reiter
+einen Reiter – außer `AreaPotentialUnmitigated` (Maß der Flächenwerte), der Klickzählung und den Elementarschwächen aus Kreszentia, die das
+Debug-Fenster als Tabelle zeigt –, und jede Zeile, die mit einer Aktion beginnt, trägt Wirkenden und Gebiet; ein neuer Speicher ohne Reiter
 und ein Aktionsreiter ohne die beiden Spalten sind Befunde. Selbsttest gegen beide.
 
 **Verworfen:**
@@ -2966,7 +3202,9 @@ das Protokoll die Quelle.
 „asymmetrisch“ regelt nur die einsparende Richtung; schützend gilt ein übernommener Wert „wie bisher“, also bis zu
 seiner Widerlegung. Ohne Stufe 6 stiegen die nur schützend gelesenen Speicher der Klasse unten nur und fielen nie.
 
-**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als `LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster, Zieltreffer mit Revision (Stufen 1 bis 3) und der Gesamtschaden einer Serie an ihm
+**Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, ob als `LearnedFile` mit Zusammenführung oder als
+`LocalFile` ohne; nicht dazu gehört `RotationSolverRecord`, das nichts aus dem Kampf lernt): Fläche, Tankbuster,
+Zieltreffer mit Revision (Stufen 1 bis 3) und der Gesamtschaden einer Serie an ihm
 (`HitSeriesShareOnPlayer`), den die Rückhaltung der großen Gruppenheilungen nur einsparend und nur bestätigt liest wie die
 Größenregel den Flächenanteil (Konzept 08, *Die Menge der Serie*); DoT mit eigener
 Schicht je Version (Konzept 08, „Aufbau von H1 mit Lernen“, Punkt *Spielversion*); die Sperren mit Spielversion je
@@ -2980,25 +3218,27 @@ Umfang). Stufe 6 trägt:
   Anteil sinkt. Einsparend wirkt das über die Größenregel erst, wenn der Flächenanteil in der laufenden Version
   bestätigt ist; die Serie, deren Landung ihn bestätigt, hebt eine zu kurze Dauer schon mit ihrem Anstieg (*Steigen
   sofort*).
-- `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester Verzug), gelesen vom Tankplan ohne Cast: zu kurz enden
-  Plan und Erkennung vor dem Treffer, und eine geplante Unverwundbarkeit kommt nicht; zu lang kommt sie nach dem Treffer.
+- `TankbusterMarkerHits` (Treffer nach einem Marker, kürzester und längster Verzug), gelesen vom Tankplan ohne Cast: Ist
+  der kürzeste zu kurz, steht die Abwehr zu früh und kann vor dem Treffer enden; ist er zu lang, kommt sie nach ihm. Ist
+  der längste zu kurz, schließt der Plan vor dem ersten Treffer, den ein Patch dahinter legt.
 - Die gelernten Listen außerhalb der Schadenstabellen (`HarmfulEnemyCasts`, `InterruptibleCasterKinds`,
   `DangerousAreas`, die Crucible-Speicher) trägt „Stufe 7: Gelernte Listen außerhalb der Schadenstabellen“.
 
 **Gilt** (A1047, A1048). Serie, Pause und Dauer der Flächenserie laufen über die Revision der Stufen 1 bis 3
-(`RevisedStore`; Regeln 4, 5 und 5b, für Einträge der alten Datei der gleichbleibende Abfall): Eine saubere Messung ist
-eine ganze Serie mit ihrem Endstand – nicht eine, die der Tod des Spielers (bei der Flächenserie der Tod der ganzen Gruppe) oder das
-Kampfende abbrach (A1548) –; ein Teilstand, der den gezeigten Wert übersteigt, hebt ihn sofort als unsaubere
+(`RevisedStore`; Regeln 4 und 5 und der gleichbleibende Abfall, nicht 5b; ebenso der Gesamtschaden der Serie, der wie ihre Trefferzahl kleiner ausfällt, wenn er aus ihr herausläuft): Eine saubere Messung ist
+eine ganze Serie mit ihrem Endstand – nicht eine, die der Tod des Spielers (bei der Flächenserie der Tod der ganzen Gruppe), der Tod des
+Wirkenden oder das Kampfende abbrach (A1548) –; ein Teilstand, der den gezeigten Wert übersteigt, hebt ihn sofort als unsaubere
 Messung. Der Markertreffer trägt die Spielversion am Eintrag und wird nur nach dem gleichbleibenden Abfall ersetzt:
-Kommen in einer anderen Version drei Messungen derselben Aktion in Folge später als der Verzug mal Toleranz und liegen
-sie untereinander innerhalb der Toleranz, ersetzt ihr kürzester den Verzug. Herleitung, Preis und Prüfung unter
+Kommen in einer anderen Version drei Messungen derselben Aktion in Folge um mehr als 0,2 s später als der Verzug und liegen
+sie untereinander innerhalb von 0,2 s, ersetzt ihr kürzester den Verzug. Herleitung, Preis und Prüfung unter
 „Entscheidung“.
 
 **Ohne Senkung (Nullvariante (0)).** Ein veralteter Wert dieser Speicher läge stets auf der hohen (beim Verzug der
 kurzen) Seite, weil nur der Höchstwert bliebe. Bei Serie, Pause und Dauer kostete er Abklingzeit – eine Glocke zur
-falschen Zeit, eine Minderung mehr –, aber keinen Schutz; gefährlich würde erst ein Senken auf zu wenig. Beim
-Markertreffer kostete auch der kurze Verzug Schutz: Plan und Erkennung endeten mit ihm, vor dem späteren Treffer
-(„Markertreffer“ unter „Entscheidung“).
+falschen Zeit, eine Minderung mehr –; gefährlich würde erst ein Senken auf zu wenig. Beim
+Markertreffer kostete auch der kurze Verzug Schutz: Die Abwehr stünde um den verlegten Abstand zu früh und könnte vor dem
+Treffer enden („Markertreffer“ unter „Entscheidung“). Erster Ordnung kostet keiner der übrigen Leben; die falsch
+ausgegebene Glocke fehlt aber 180 s lang der nächsten Serie.
 
 **Optionen.** (0) Nullvariante: nur steigend. (a) Wie beim DoT: Die erste Messung einer neuen Version beginnt den
 laufenden Wert. (b) Die Revision der Stufen 1 bis 3 (`RevisedStore`) mit ihren Regeln 5, 5b und dem gleichbleibenden
@@ -3011,8 +3251,10 @@ Abfall, je Serie eine saubere Messung am Ende. (c) Abklingen mit der Zeit. (d) N
   der vollen Serie, zählt eine zu kurze Minderung, kommt die Abwehr spät. Beim DoT kostet ein zu niedriger Wert nur den
   Vorlauf bis zum ersten Tick (A1043); hier kostet er Schutz.
 - (b): Gesenkt wird erst, wenn die neue Version so viele saubere Messungen hat wie die alte und so stark streut (Regel 5),
-  oder wenn ein fester alter Wert um mehr als die Toleranz unterschritten ist (5b, gleichbleibender Abfall). Eine
-  abgebrochene Serie weitet nur die Streuung, sie senkt nicht. Dieselbe Bauart wie Fläche und Tankbuster, mit Modell und
+  oder wenn drei neue Messungen zusammenpassen und um mehr als die Toleranz unter dem alten Wert liegen (gleichbleibender
+  Abfall). Regel 5b gilt hier nicht: Sie senkt nach einer Messung, weil ein fester Treffer ohne Änderung nicht tiefer
+  landet; eine Trefferzahl, eine Pause und eine Dauer fallen aber schon kleiner aus, wenn er aus der Serie herausläuft
+  – der Grund, aus dem (a) ausscheidet. Dieselbe Bauart wie Fläche und Tankbuster, mit Modell und
   Prüfrahmen geprüft; neu ist nur die Messung je Speicher.
 - (c) senkt auch ohne Patch, also auch einen richtigen Wert; (d) vergisst jede Serie mit jedem Start und lernt sie im
   ersten Kampf neu – eine Glocke weniger je Sitzung.
@@ -3021,44 +3263,56 @@ Abfall, je Serie eine saubere Messung am Ende. (c) Abklingen mit der Zeit. (d) N
 gleichbleibender Abfall für die Markertreffer.
 - *Was eine saubere Messung ist:* eine ganze Serie. Endet sie (die Glocke: ihr Fenster ist abgelaufen; die Fläche: seit der
   letzten Landung ist mehr als ihre Wirkzeit vergangen), geht ihr Endstand ein – die Zahl der Treffer, die längste Pause, die Dauer.
-  Teilstände als saubere Messungen senkten nie: Sie weiten die Streuung so, dass 5b und der gleichbleibende Abfall nie
-  greifen, und die Werte aus der alten Datei blieben für immer.
+  Teilstände als saubere Messungen senkten nie: Sie weiten die Streuung so, dass der gleichbleibende Abfall nie
+  greift, und die Werte aus der alten Datei blieben für immer.
 - *Steigen sofort:* Übersteigt ein Teilstand mitten in der Serie den gezeigten Wert, hebt er ihn sofort, als unsaubere
   Messung – sie zählt nicht zur Streuung und nicht für eine Widerlegung, hebt aber den Wert.
-- *Toleranz:* das Verhältnis eines Schadenswurfs (1,05 / 0,95, rund 10,5 %) wie in Stufe 3. Für Zahlen der Treffer heißt
+- *Toleranz:* das Verhältnis eines Schadenswurfs (1,05 / 0,95, rund 10,5 %) wie in Stufe 3, damit alle Speicher dieselbe
+  Klasse nutzen. Für Zahlen der Treffer heißt
   das: Bis zu einem alten Wert von 10 liegt jede kleinere ganze Zahl darunter; darüber widerlegt erst ein Abfall um mehr
   als 2/21, rund 9,5 % des alten Werts (12 auf 10, nicht 12 auf 11; 31 auf 28 schon). Preis: Kürzt ein Patch eine Serie
-  von 12 auf 11 Treffer, erwartet die Glocke einen Auslöser mehr – Abklingzeit wie ohne Senkung, kein Schutz weniger.
+  von 12 auf 11 Treffer, erwartet die Glocke einen Auslöser mehr; sie trägt höchstens fünf, und ab elf erwarteten
+  entscheidet einer mehr nichts.
   Für Dauern muss die Toleranz über dem Rauschen liegen: Wiederholte Serien mit gleicher Trefferzahl streuten in seinem
   Mitschnitt vom 09.12.2026 im Median um 2,8 % (69 Arten; grobe Trennung der Serien an Lücken über 5 s, [Schätzung:
-  Netzverzögerung und Takt]); größere Unterschiede (90. Perzentil 40 %) sind verschiedene Serien oder abgebrochene, und
+  Netzverzögerung und Takt]); größere Unterschiede (90. Perzentil 40 %) sind verschiedene oder abgebrochene Serien [Schätzung], und
   die zählen über die Streuung, nicht über die Toleranz.
 - *Markertreffer:* der gleichbleibende Abfall aus (b), am Eintrag selbst statt über `RevisedStore`. Ihr Schlüssel ist
-  Gebiet und Pfad (Text), ein Eintrag hält einen Wert, und ein Treffer einer anderen Aktion ersetzt ihn (Konzept 09,
+  Gebiet, Pfad und Boss (Text), ein Eintrag hält einen Wert, und ein Treffer einer anderen Aktion ersetzt ihn (Konzept 09,
   „Ein Marker ohne Wirken“, Punkt „Gelernt“); die Zusammenführung der Revision nimmt je Eintrag das Höhere zweier Werte
-  ohne Reihenfolge, und eine Ersetzung ist keine Höhe. Ein Schlüssel aus Gebiet, Pfad und Aktion trüge mehrere Aktionen
+  ohne Reihenfolge, und eine Ersetzung ist keine Höhe. Ein Schlüssel, der auch die Aktion führte, trüge mehrere Aktionen
   je Marker, und der Leser müsste je Bild unter ihnen wählen – mehr Bau, ohne dass die Widerlegung besser würde.
-  - *Gefahr in beiden Richtungen* (Konzept 09, „Ein Marker ohne Wirken“, Punkt „Genutzt“): Zu kurz – endet der Plan mit
-    der gelernten Zeit, endet er vor dem Treffer; eine geplante Unverwundbarkeit, die noch aussteht, kommt nicht, es bleibt
-    die Abwehr des Markers. Zu lang – der Plan hält die Staffelung unter einer Unverwundbarkeit zurück, die zu spät kommt.
+  - *Gefahr in beiden Richtungen* (Konzept 09, „Ein Marker ohne Wirken“, Punkt „Genutzt“): Zu kurz – die Abwehr steht ab
+    der gelernten Zeit und kann vor einem späteren Treffer ablaufen. Zu lang – der Plan hält die Staffelung unter einer Unverwundbarkeit zurück, die zu spät kommt.
   - *Regel:* Der Eintrag trägt die Spielversion, in der sein Verzug zuletzt bestätigt wurde. Eine Messung derselben
     Aktion, die nicht um mehr als 0,2 s später kommt (*Toleranz des Verzugs*), bestätigt ihn: Die laufende Version wird seine, der kürzere
     Verzug bleibt, und gesammelte spätere Messungen verfallen. Kommen in einer anderen Version drei Messungen in Folge
     um mehr als 0,2 s später als der Verzug und untereinander innerhalb von 0,2 s (der gleichbleibende Abfall der Stufe 3
     im Kehrwert: kürzer ist höher), ersetzt ihr kürzester den Verzug, mit der Zeile „tankbuster marker …: … refuted …“.
+    Lagen zwei Messungen einer Spielversion je um mehr als 0,2 s auseinander, streut der Eintrag, und nichts ersetzt den
+    kürzesten: Der Marker steht vor mehreren Treffern, und drei späte in Folge sind dort Zufall. Gemessen in einer
+    Version, weil der längste Verzug schon mit der ersten späten Messung einer neuen steigt; der Abstand zu ihm allein
+    sperrte jede Ersetzung. Ein Eintrag von vor dieser Kennzeichnung streut, wenn sein längster Verzug um mehr als 0,2 s über dem
+    kürzesten liegt und keine spätere Messung einer neuen Version wartet.
     Ein späterer Treffer in der bestätigten Version ändert den kürzesten Verzug nicht. Die gesammelten Messungen stehen in der Datei, weil
     drei Kämpfe mit dem Marker selten in eine Sitzung fallen.
   - *Nicht eine Messung allein* (wie (a)): Zu lang kostet Schutz (*Gefahr in beiden Richtungen*), und eine einzelne Messung kann zufällig spät
     sein [Schätzung: Netzverzögerung, die auf Seite des Clients gemessen wird]. Ohne lesbare Spielversion widerlegt
     nichts; ein Eintrag einer alten Datei ohne Version gilt als aus einer früheren.
   - *Preis:* Legt ein Patch einen Treffer später, braucht die neue Version drei Kämpfe mit dem Marker; bis dahin gilt
-    der Treffer ab dem alten Verzug als jeden Augenblick fällig, und die Abwehr fällt so viel früher, wie er später liegt. Streuen drei neue Messungen in Folge um mehr als 0,2 s, bleibt der alte
-    Verzug, bis drei zusammenpassen. Der kürzere Verzug wäre allein die
+    der Treffer ab dem alten Verzug als jeden Augenblick fällig, und die Abwehr fällt so viel früher, wie er später liegt. Streuen neue Messungen um mehr als 0,2 s, bleibt der alte
+    Verzug, bis dem Marker eine andere Aktion folgt. Der kürzere Verzug wäre allein die
     gefährliche Seite der Erkennung: Er schlösse Plan und Erkennung vor einem später kommenden Treffer (*Gefahr in beiden
     Richtungen*). Deshalb trägt der Eintrag zwei Zeiten (A1321): Der kürzeste Verzug sagt, wann die Abwehr stehen muss, der
     längste gemessene derselben Aktion, wie lange der Plan offen bleibt. Ein späterer Treffer hebt den längsten sofort, in
     jeder Version; gesenkt wird er nur mit dem Wechsel der Aktion. *Preis:* Folgt dem Marker diesmal kein Treffer, bleibt
     der Plan um den Unterschied der beiden Zeiten länger offen – bei 119 von 145 gemessenen Paaren höchstens 0,14 s.
+    Bei den übrigen 26 liegen kürzester und längster Verzug 0,3 bis 11 s auseinander: Die Abwehr steht ab dem kürzesten.
+    Eine Unverwundbarkeit (10 s) deckt davon alles bis 10 s; ein kürzeres Mittel kann vor einem späten Treffer enden,
+    deshalb zählt der Plan dort nur Mittel, die bis zum längsten Verzug stehen, und nimmt ohne ein solches die
+    Unverwundbarkeit; die übrigen gehen daneben in Folge aus der gewöhnlichen Abwehr, die neben einem gelernten Treffer
+    nichts zurückhält. Dasselbe gilt, solange spätere Messungen einer neuen Version warten. Sonst zählt nur der kürzeste:
+    Der längste sinkt nicht, und nach einem Patch, der den Treffer früher legt, verlangte er für immer zu lange Mittel.
   - *Toleranz des Verzugs* (A1262): 0,2 s, nicht ein Anteil. Gemessen an 26 Mitschnitten bis zum 22.12.2026 (je Marker
     auf einem Mitglied der erste Treffer eines Gegners, 145 Paare aus Marker und Aktion mit mindestens drei Messungen und
     einem mittleren Verzug über 1 s): Bei 119 Paaren streut der Verzug um höchstens 0,14 s, im Median um 0,02 s, bei 5 s
@@ -3080,27 +3334,26 @@ gleichbleibender Abfall für die Markertreffer.
     fällt nach einem entschärfenden Patch praktisch nie; diese Werte stehen auf Rangstufen, über die seine Begleiter
     hinausgewachsen sind (Rangstufen bis 21, gemessen wird inzwischen bis 32).
 - *Im Kampf:* Schwächt ein Patch eine Serie von sechs auf vier Treffer, erwartet die Glocke nach der Senkung nicht mehr
-  sechs; gesenkt wird nach so vielen sauberen Serien, wie Regel 5 oder 5b verlangt (Abschnitt „Die Regeln“), bei einem
-  Wert aus der alten Datei nach dem gleichbleibenden Abfall (Absatz
-  „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“). Bis dahin gilt der höhere.
+  sechs; gesenkt wird nach drei zusammenpassenden sauberen Serien (gleichbleibender Abfall, Absatz
+  „Für die Einträge aus der alten Datei gilt nur der gleichbleibende Abfall“) oder nach so vielen, wie Regel 5 verlangt. Bis dahin gilt der höhere.
 - *Die letzte Serie:* Die Glockenserie schließt mit dem Ablauf ihres Fensters und geht dann als saubere Messung ein, auch
-  die letzte einer Sitzung, wenn ihr Fenster vor dem Ende der Sitzung abläuft. Die Flächenserie schließt erst, wenn
-  dieselbe Aktion nach einer Wirkzeit wieder landet, auch in einem späteren Kampf derselben Sitzung; ihre letzte je
-  Sitzung geht deshalb nicht als saubere Messung ein, ihr Anstieg ist als unsaubere schon drin. Preis: eine saubere
-  Messung je Aktion und Sitzung – die Widerlegung der Dauer kommt eine Serie später.
+  die letzte einer Sitzung, wenn ihr Fenster vor dem Ende der Sitzung abläuft. Die Flächenserie schließt ebenso nach der
+  Uhr: sobald seit ihrer letzten Landung mehr als ihre Wirkzeit vergangen ist, geprüft im Kampf und beim Kampfende. Wartete
+  sie auf die nächste Landung derselben Aktion, hätte eine Serie, die in einem Dungeon einmal je Besuch kommt, nie eine
+  saubere Messung: Sie bliebe in jeder Version unbestätigt und bekäme jedes Mal eine Gruppenminderung.
 
 **Falsifikation.** *Kein Defekt:* Ein zu hoher Wert kostet nur Abklingzeit – aber ohne Ende, über jede Version, und sein
 Auftrag schließt genau das aus. *Option falsch:* Eine Serie, die er in der neuen Version stets zum Teil ausweicht, senkt
-nach so vielen Serien wie vorher; dann nimmt er sie in dieser Version wirklich kürzer, und die Glocke rechnet mit dem, was
+nach drei gleich langen Serien; dann nimmt er sie in dieser Version wirklich kürzer, und die Glocke rechnet mit dem, was
 sie auslöst. *Ausgeliefert, und nichts ändert sich – warum?* Ohne lesbare Spielversion geht jede Messung in die
 übernommene Schicht, und nichts senkt; ohne Patch senkt nichts, weil die neue Version nie unter der alten liegt. Die
 Kopfzeile des `DefenseTrace.log` zählt je Speicher die Widerlegungen. Beim Markertreffer: *Option falsch,* wenn derselbe Marker in einer neuen
 Version (oder in der Version einer alten Datei ohne Versionsangabe) vor Treffern derselben Aktion zu verschiedenen Zeiten
 steht. Jeder frühe bestätigt den alten Verzug und verwirft die gesammelten späten; kommen aber drei späte in Folge,
-ersetzen sie ihn, und der nächste frühe Treffer kommt gegen einen Plan auf die späte Zeit – eine Unverwundbarkeit
-womöglich zu spät, einmal: Er bestätigt sofort wieder den kürzeren Verzug. Nicht widerlegt, weil die Zeit vom Marker zum
-Treffer an derselben Stelle eines Kampfes fest ist [Schätzung: Marker und Wirken kommen aus demselben Ablauf des
-Kampfes]. Preis, falls doch: ein Treffer gegen den späten Plan je drei späte in Folge. *Option falsch, zweite Lage:*
+ersetzten sie ihn, und der nächste frühe Treffer käme gegen einen Plan auf die späte Zeit, eine Unverwundbarkeit
+womöglich zu spät. Bei 119 von 145 Paaren ist der Verzug fest; bei den streuenden sperrt die in einer
+Version gemessene Streuung die Ersetzung. Übrig bleibt ein Marker, dessen Streuung noch nie gesehen wurde: ein Treffer gegen
+den späten Plan, danach steht der Abstand fest. *Option falsch, zweite Lage:*
 Zwei Bosse eines Gebiets zeigen denselben Marker-Pfad. Dagegen gehört der Gegner zum Schlüssel (Konzept 09, „Ein Marker
 ohne Wirken“, *Der Boss gehört zum Schlüssel*, A1388): Jeder Boss behält Aktion, Verzug und Zählung für sich. Eine Widerlegung zeigt die Zeile
 „tankbuster marker …: … refuted …“.
@@ -3117,10 +3370,11 @@ Treffern, Speichern und Laden), mit eingesetzten Defekten im Selbsttest.
 
 **Anforderung.** Dieselbe wie in Stufe 6: Sein Auftrag vom 28.10.2026 nennt „die listen“ allgemein, nicht nur die dieses
 Konzepts – jede gelernte Liste des Forks wird nach einem Versionssprung bestätigt oder widerlegt, nicht „dauerhaft
-unwidersprochen“ behalten.
+unwidersprochen“ behalten. Ausgenommen sind, als meine Ableitung, Speicher, deren Beobachtung nichts widerlegen kann und
+deren veralteter Wert keinen Schutz kostet; je Speicher steht der Grund unter „Entscheidung je Bauart“.
 
 **Klasse** (alle gelernten Speicher in `OtherConfiguration.Files`, die keine der Stufen 1 bis 6 trägt, je eine Zeile der
-Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellungen sind keine gelernten Listen):
+Tabelle; ohne Zeile sind `RefutedGazes`, je Spielversion neu geprüft nach Konzept 03, und `LearnedActionSources`, das nur die Anzeige der Stufe 5 liest; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellungen sind keine gelernten Listen):
 
 | Speicher | Leser, Richtung | Bauart | Ein veralteter Wert im Kampf |
 |---|---|---|---|
@@ -3131,9 +3385,8 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
 | `CrucibleHpPoints`, `CrucibleCampPools` | Punkte, Lager | letzte Messung überschreibt | Die erste Messung der neuen Version ersetzt den Wert. |
 | `CrucibleFamiliarRuns` (Konzept 21, „K7 – Kader vor dem Brett“; Z29, A1062) | Kadergröße unter Score (Chance je Lauf) und Safe win (gemessene Größe); Score nimmt Risiko, Safe win schützend | Ring der letzten fünf Läufe je Brett, der neue ersetzt den ältesten; die Datei behält beim Zusammenführen den Stand im Speicher | Nach einem Patch zählen Läufe der alten Version mit, bis fünf neue sie verdrängt haben; ein verlorener Lauf in kleiner Größe schaltet die Wiedergaben dieser Größe sofort ab, ein Sturz senkt ihre Punkte. Keine Schicht nötig: Der Ring altert selbst. |
 | `CrucibleFamiliarRank` | Rangstufe des Laufs | Fortschritt seiner Begleiter | Keine Spieldaten: Ränge ändert kein Patch. |
-| `DangerousAreas` (Konzept 01, „BST“; A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst. |
-| `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords` (Konzept 03, „Gelernte Elementarschwächen“) | Reihenfolge der Elementaraktionen der Phantomjobs, Schaden | gesehene Schwächen je Gegner, nur steigend | Eine Elementaraktion geht vor der anderen, obwohl der Gegner die Schwäche nicht mehr hat: 45 bis 90 Potenz je Einsatz. |
-| `RotationSolverRecord` | nur Zähler | – | Kein Leser im Kampf. |
+| `DangerousAreas` (Konzept 01, „BST“; A638) | ein heilender Begleiter mehr ab dem ersten Pull, schützend | höchste Stufe der Gefahr je Gebiet | Ein Begleiter, der heilt oder schützt, wo keiner nötig wäre, bis du das Gebiet überstufst; auf Stufe 50 und unter Stufensynchronisation auf Dauer. |
+| `NorthHornWeaknessRecords`, `SouthHornWeaknessRecords` (Konzept 03, „Gelernte Elementarschwächen“) | Reihenfolge der Elementaraktionen der Phantomjobs, Schaden | gesehene Schwächen je Gegner, nur steigend | Eine Elementaraktion geht vor der anderen, obwohl der Gegner jetzt eine andere Schwäche hat: höchstens 45 bis 90 Potenz je Einsatz; hat er keine mehr, kostet die Reihenfolge nichts. |
 
 **Gilt** (A1049, A1050): je Bauart wie unter „Entscheidung je Bauart“; gelöscht wird nichts.
 
@@ -3144,17 +3397,23 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
   sind ein Befund, kein Zufall. Ein Fehlurteil kostet einen Status, den ein Stopp verhindert hätte, bis zur nächsten
   Landung mit ihm, die die Widerlegung aufhebt. Anders als bei 4c ist nur, was als Beobachtung zählt:
   - *Schädliche Casts:* Beobachtung ist eine Landung der gelernten Aktion, die ein Mitglied, eines deiner Objekte oder
-    einen Gegner erreichte. Mit: Sie legte einem Mitglied einen schädlichen Status oder stärkte oder heilte einen Gegner
+    einen Gegner erreichte. Zielte ihr Wirkbalken auf einen Spieler, zählt sie für einen Status auf Mitgliedern nur, wenn
+    dieses Ziel ein Mitglied war und selbst Schaden nahm, wie bei 4c: Ein Wirken kann den Status allein seinem Ziel legen,
+    und in Kreszentia oder der offenen Welt ist das Ziel oft jemand außerhalb der Gruppe, neben dem er nur Schaden
+    nimmt. Mit: Sie legte einem Mitglied einen schädlichen Status oder stärkte oder heilte einen Gegner
     (die gelernten Merkmale). Ohne: Sie erreichte jeden Ort, an dem sich ein gelerntes Merkmal zeigt, und tat nichts
-    davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen eines Gegners
-    irgendein Ziel, weil ein Status auf dem Wirkenden mit dem Eintrag jedes Ziels kommt. Eine Landung, die nur einen
+    davon – für einen schädlichen Status ein Mitglied oder eines deiner Objekte, für Stärken oder Heilen des Wirkenden
+    irgendein Ziel, weil ein Status auf ihm mit dem Eintrag jedes Ziels kommt; für Stärken oder Heilen eines anderen
+    Gegners einen anderen Gegner. Ob es den Wirkenden oder einen anderen stärkte, hält deshalb ein eigenes Merkmal fest;
+    ein Eintrag von vor diesem Merkmal gilt wie der auf den Wirkenden, bis die nächste solche Landung es setzt. Ein
+    schädlicher Status auf einem Spieler außerhalb der Gruppe macht die Landung zu keiner ohne, wie bei 4c. Eine Landung, die nur einen
     Gegner erreicht, widerlegt also keinen Status auf Mitgliedern; ein Wirken, das nur einen Gegner stärkt, lässt sich
     widerlegen. Ein Mitglied, das den gelernten Status beim Eintreffen schon trug, zählt als erreicht, anders als bei 4c
     („das Ziel trug den gelernten nicht schon“): Das Spiel meldet einen schon liegenden Status bei der nächsten Landung
     erneut. In 27 Mitschnitten bis 22.12.2026 stand er in 2.264 von 2.344 Treffern von Gegnern, deren Ziel ihn schon trug,
     wieder in der Wirkung (A1403); 62 der 80 ohne ihn kamen von zwei Aktionen. Zwei Casts kurz nacheinander zeigen den
     Status also beide. Verworfen: ein solches Mitglied nicht als erreicht zu zählen – eine Aktion, die nur Mitglieder mit
-    dem Status trifft, ließe sich dann nicht widerlegen, gegen einen Fall, den die Messung nicht zeigt. Ein Mitglied gilt
+    dem Status trifft, ließe sich dann nicht widerlegen, gegen einen seltenen Fall (80 von 2.344). Ein Mitglied gilt
     nur als erreicht, wo der Treffer Schaden
     machte: Hielt eine Unverwundbarkeit, ein Ausweichen oder ein Widerstand ihn ab, kann das auch den Status abgehalten
     haben. Preis: Eine Aktion ohne Schaden, die nur einen Status auf Mitglieder legt, lässt sich so nicht widerlegen.
@@ -3168,8 +3427,16 @@ Tabelle; die festen Listen von Upstream mit eingebautem Inhalt und die Einstellu
   Spielversionen*.
 - *Summen, Häufigkeiten und Überschriebenes:* ohne Spielversion. Eine Summe widerspricht sich selbst: Jede Messung der
   neuen Version verschiebt sie, nach so vielen Messungen wie vorher zählt die neue Version zur Hälfte. Preis: Nach einem
-  Patch, der den Schaden eines Begleiters oder die Beute ändert, liegt der Wert eine Weile zwischen alt und neu.
+  Patch, der den Schaden eines Begleiters oder die Beute ändert, liegt der Wert eine Weile zwischen alt und neu, und die
+  Kaderwahl stellt so lange einen nun schwächeren Begleiter auf – Punkte, kein Schutz. Eine Summe je Version begänne
+  nach jedem Hotfix ohne Daten.
   Überschriebenes folgt der ersten Messung.
+- *Schwächen je Gegner* (`NorthHornWeaknessRecords`, `SouthHornWeaknessRecords`): ohne Widerlegung. Das Fehlen des Status
+  sagt nichts – er liegt nur nach dem passenden Treffer –, und der Preis ist höchstens die Potenz einer Aktion, kein
+  Schutz. Ein Gegner kann zwei Schwächen zugleich tragen (mehrere der in Nordhorn eingetragenen). Zeigt er eine, die nicht
+  vermerkt ist, gilt für die Reihenfolge, was er in diesem Augenblick trägt: Die neue kommt dazu, und eine vermerkte, die
+  er dabei nicht trägt, fällt weg. Eine vermerkte, die nur fehlt, bleibt stehen, weil die Status nacheinander auslaufen
+  können. Eingetragene Schwächen ändert das nicht.
 - *Gefahrgebiete des Beastmasters* (`DangerousAreas`): ohne Widerlegung, weil der zusätzliche Begleiter die ruhigen
   Kämpfe selbst macht, die eine Widerlegung bräuchte; Grund und Preis in Konzept 01,
   „Die Gefahr eines Gebiets über die Sitzung hinaus“.
@@ -3191,7 +3458,10 @@ Wahrscheinlichkeit legt [Schätzung: bei Gegnern selten]: Zwei Landungen ohne ih
 eines Eintrags aus der Zeit vor den Sichtungen (früher mit: eins); jede Version, die ihn zeigt, erhöht die Zahl
 „früher mit“ und damit die Landungen ohne, die es braucht. *Ausgeliefert, und nichts ändert sich – warum?* Ohne lesbare
 Spielversion zählt keine Beobachtung ohne; ohne Patch widerlegt nichts, weil jede Version, die das Merkmal zeigt, es
-bestätigt.
+bestätigt. Und wo der Stopp jedes Mal gelingt, landet nichts, das den Eintrag widerlegen könnte: Das hält. *Preis:* je
+Cast eines entschärften Wirkens ein Schlaf oder eine Unterbrechung, bis einer ausfällt – Abklingzeit, ein Job ohne
+Stopper, zu kurze Zeit. Verworfen, je Version einen Stopp auszulassen: Er kostete bei jedem unveränderten Wirken einmal
+den Status, gegen einen GCD bei den wenigen geänderten.
 
 ### Seine Entscheidung: asymmetrisch
 
@@ -3204,7 +3474,8 @@ bestätigt werden oder eben falsifiziert". Seine Spielweise sagt: Sicherheit vor
 Wahrscheinlichkeit. In der einsparenden Richtung widersprechen sich beide, wenn ein Patch eine Aktion verstärkt.
 *Betroffene Stellen:* `DataCenter.AreaCastIsWorthMitigating` (Größenregel),
 `BmrRaidwideIsSmallListedCast`, der Tankbuster-Plan unter „Spend only the mitigation a measured tankbuster needs",
-`TankbusterHelp.MeasuredHitCallsForNoHelp`, `SleepInterruptWatch.IsUnstoppable`.
+`TankbusterHelp.MeasuredHitCallsForNoHelp`, `SleepInterruptWatch.IsUnstoppable`, dazu jeder Leser der Spalte
+„einsparend gelesen“ unter „Bestand“.
 
 **Mechanismus.** *Wörtlich:* Ein übernommener Wert gilt bis zur Bestätigung in beiden Richtungen. *Asymmetrisch
 (Empfehlung):* Er gilt schützend; einsparend gilt er bis zur ersten sauberen Messung der neuen Version als unbewertet,
@@ -3231,22 +3502,26 @@ darin, ob der alte Wert in dieser Zeit Schutz auslassen darf.
   dem Hotfix einmal eine Gruppenminderung, danach spart RSR wieder.
 
 **Konsequenzen.** Besser asymmetrisch: Kein Patch, der eine Aktion verstärkt, nimmt ihrem ersten Treffer den Schutz,
-den RSR einem unbekannten Treffer gibt. Schlechter asymmetrisch: je Version und kleiner Aktion eine Abklingzeit mehr,
-beim ersten Auftreten. Es überwiegt nach seiner Spielweise das Überleben: Der Preis ist sicher, aber klein; der Schaden
-des wörtlichen Wegs ist selten (wie oft ein Patch alte Aktionen verstärkt, ist unbelegt), aber im Tankbuster-Fall
+den RSR einem unbekannten Treffer gibt. Schlechter asymmetrisch: je Version und kleiner Aktion eine Abklingzeit mehr bis zur ersten sauberen Landung – meist eine, bei Schadensplus oder ohne
+Stufensynchronisation jedes Mal –, bei einer Schlafsperre ein GCD. Mit „Spend only …“ und „Skip mitigation for small area
+casts“ aus sind beide Wege gleich. Es überwiegt nach seiner Spielweise das Überleben: Der Preis ist sicher, aber klein; der Schaden
+des wörtlichen Wegs ist selten [Schätzung: Patches verstärken alte Aktionen selten], aber im Tankbuster-Fall
 tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
 
 **Drei Antithesen gegen die Empfehlung, und was von ihnen bleibt.**
 1. *„Sein Auftrag sagt es anders."* Hält – der Wortlaut sagt es anders; seine Entscheidung „asymmetrisch“ legt es fest.
    Der Zweck des Wortlauts, gelernte Werte über einen Patch hinweg nicht zu verlieren, bleibt gewahrt: Gelöscht wird
    nichts, schützend gilt alles weiter, und einsparend gilt der Wert nach einer sauberen Messung wieder.
-2. *„Mitigationspläne verteilen die starken Mittel auf die schweren Treffer zuerst: ‚Do not start at the top of the fight and spend chronologically; you will run out of good tools before the hard part.' (Guild Order, ‚writing a mit plan')."*
+2. *„Mitigationspläne verteilen die starken Mittel auf die schweren Treffer zuerst: ‚Do not start at the top of the
+   fight and spend chronologically; you will run out of good tools before the hard part.' (Guild Order, ‚writing a mit
+   plan')."*
    Trifft den Preis: Eine Abklingzeit auf einem kleinen Treffer kann einem großen danach fehlen. Bleibt begrenzt: nur
    beim ersten Auftreten je Version, nur für Treffer, die die Größenregel klein nennt; die Streckung (Konzept 08,
    „Die Stufen“, Zeile „Streckungsbaustein“: Nach einer Auslöseraktion ruht die übrige eigene Abwehr, bis ihre Wirkung
    laut Wirktext ausläuft) und die Reprisal-Rückhaltung für einen angekündigten Raidwide gelten weiter.
 3. *„Unbewertet heißt beim Tank die alte Abwehr – die kann Unverwundbarkeit oder Living Dead ziehen."* Widerlegt am
-   Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („An unmeasured cast or a first-seen marker gets nothing“); die alte Abwehr nimmt Minderungen.
+   Optionstext: Die Unverwundbarkeit gegen einen gemessenen Tankbuster gibt einer ungemessenen Aktion nichts („An
+   unmeasured cast or a first-seen marker gets nothing“); die alte Abwehr nimmt Minderungen.
 
 ### Verworfen
 
@@ -3283,14 +3558,16 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
   stärker macht: gerechnet 8,3 % falsch ausgelassener Schutz ohne Regel 4, 0 % mit ihr. Die Antithese hält für den
   Schaden, nicht für das Überleben.
 - *„Kein Verfahren rettet den Tank in Beispiel 1."* Zutreffend für den ersten Cast; die Regeln sagen nichts anderes. Er
-  sorgt dafür, dass es bei einem Tod bleibt, auch ohne Liste und Marker, solange der Wirkende selbst trifft (A452).
+  sorgt dafür, dass es bei einem Tod bleibt, auch ohne Liste und Marker, solange der Wirkende selbst trifft oder sein Helfer den Namen des Casts trägt (A452, A454).
 - *„Regel 5b senkt einen Stack, der nur zufällig fest aussah."* Zutreffend; gerechnet 3,0 % statt 2,4 % falsch
   ausgelassener Schutz je Cast nach einer Abschwächung, unter den 5,5 %, die RSR jeder neuen Aktion zumutet.
 - *„Ein übernommener hoher Tankbusterwert zieht die Unverwundbarkeit ohne Not."* Beim ersten Cast, unvermeidbar
   (Beispiel 2); danach beenden es die Aufnahme oder, ohne sie, Regel 5b mit Landungen, die nicht unter Hallowed Ground
   oder Superbolide liegen (Abschnitt „Die Regeln“; bei einem Eintrag aus der alten Datei der gleichbleibende Abfall).
-- *„Die Spielversion ist eine Werkzeugquelle; verschiebt ein Patch das Feld, liest RSR Unsinn."* Eine leere oder
-  unveränderliche Zeichenkette ist kein Sprung (Regel 7, nicht lesbar: schützend); eine zufällig wechselnde wäre ein
+- *„Die Spielversion ist eine Werkzeugquelle; verschiebt ein Patch das Feld, liest RSR Unsinn."* Eine leere oder nicht
+  wohlgeformte Zeichenkette gilt als nicht lesbar (Regel 7: schützend); eine wohlgeformte, die sich über einen Patch nicht
+  ändert, wäre nicht erkennbar, und alte Werte sparten weiter [Schätzung: unwahrscheinlich, weil das Feld die Version der
+  Spieldateien trägt]; eine zufällig wechselnde wäre ein
   Sprung je Start und hält alles im Zustand übernommen – schützend, und im Protokoll sichtbar. Im Spiel belegt (A475):
   Vor dem Login ist das Feld nicht lesbar, und die Tabellen laden ohne Version; jede Messung liest sie neu, nach dem
   Login ist sie lesbar, und Messungen gibt es erst im Spiel.
@@ -3304,15 +3581,17 @@ tödlich, und dort, wo eine Minderung ihn abgefangen hätte.
 
 **Gegenhypothesen.** *Kein Defekt:* widerlegt. Die Sperren verhindern ihre eigene Prüfung (Abschnitt „Bestand“). Ein
 Messverfahren, das die Werte nicht führen, schadet: Werte, die vor A441 unter Minderung gemessen waren, las RSR ein
-zweites Mal gemindert – Seelenüberfluss, gespeichert mit 25 %, unter 10 % fremder Minderung als 22,5 %; die Größenregel
-ließ bei gesunder Gruppe die eigene Minderung aus, und der Treffer kam mit rund 32 % an (A446). Seine Prüffälle legten
+zweites Mal gemindert – Seelenüberfluss, gespeichert mit 25 %, unter 10 % fremder Minderung als 22,5 %; gerechnet ließe
+die Größenregel bei gesunder Gruppe die eigene Minderung aus, und der Treffer käme mit rund 32 % an (A446). Seine Prüffälle legten
 drei Defekte des damaligen Codes frei: Ein ungelisteter Tankbuster ohne Marker wurde nie gemessen, eine Fläche unter
 Unverwundbarkeit nicht aufgenommen, und eine Messung ohne Stufensynchronisation wurde abgelegt (A452). *Option falsch:*
-geprüft an den Alternativen unter „Verworfen“, gerechnet am Modell; keine verworfene Regel ist in einer Lage besser für
-das Überleben. *Ausgeliefert, und nichts ändert sich:* hält für den ersten Treffer jeder umgebauten Aktion (Beispiel 1),
+geprüft an den Alternativen unter „Verworfen“, gerechnet am Modell. In einer Lage sind zwei verworfene Regeln für das
+Überleben besser: Nach der Abschwächung eines Stacks lässt „nie senken“ nichts und Regel 5 allein 2,4 % statt 3,0 % Schutz
+falsch aus. Dagegen steht, was sie binden: in Beispiel 2 drei Unverwundbarkeiten ohne Not statt einer, die dem nächsten
+tödlichen Treffer fehlen, und „nie senken“ hält den alten Wert für immer. *Ausgeliefert, und nichts ändert sich:* hält für den ersten Treffer jeder umgebauten Aktion (Beispiel 1),
 für Änderungen am Server ohne neue Clientversion und für Einträge, die nie wieder gespielt werden; alle drei wirken nur,
 wo gespielt wird, und dort misst RSR. Für einen ungelisteten Tankbuster ohne Marker hält sie noch, wo ein unsichtbarer
-Helfer den Treffer bringt.
+Helfer den Treffer unter anderem Namen als dem des Casts bringt.
 
 ### Am Code geprüft
 
@@ -3323,23 +3602,25 @@ Aussage für Aussage, statisch (Selbstprüfung, kein unabhängiges Audit):
   über `SleepInterruptWatch`, DoT über `DotOnParty.Learned`, Serie über `HitSeries`, Pyretisch über `ActionPenaltyWatch`.
 - „Unbewertet schützt" je einsparendem Leser: Größenregel (`AreaCastIsWorthMitigating`: ohne Wert `true`),
   BossModReborn-Raidwide (`BmrRaidwideIsSmallListedCast`: ohne Wert nicht gehalten), angekündigter Treffer klein (ohne
-  Wert `false`), Tankbuster-Plan (Text von „Spend only …“: „against a measured tankbuster“; die Unverwundbarkeit ebenso: „An unmeasured cast or a first-seen marker gets nothing“), Hilfe für den anderen Tank
+  Wert `false`), Tankbuster-Plan (Text von „Spend only …“: „against a measured tankbuster“; die Unverwundbarkeit ebenso:
+  „An unmeasured cast or a first-seen marker gets nothing“), Hilfe für den anderen Tank
   (`MeasuredHitCallsForNoHelp` nur über `AimedTankbusterLeaves` mit Messwert).
-- Beispiel 1: `TankbusterTable.Record` prüft weder die ganze Gesundheit noch, ob der Getroffene lebt; der Wert steigt
-  nur (`raised`). `TankbusterForecast` nimmt einen Cast, der gelistet oder gelernt ist (`IsLearned`), auch einen, der
+- Beispiel 1: `TankbusterTable.Record` legt auch einen Treffer über der ganzen Gesundheit und einen tödlichen ab; der tödliche zählt als
+  unsauber und bestätigt nichts. Der Wert fällt nur über eine Widerlegung (Stufe 3). `TankbusterForecast` nimmt einen Cast, der gelistet oder gelernt ist (`IsLearned`), auch einen, der
   nur als Wirken auf das Ziel gelernt ist (`TankbusterReading.AimedOnly`, A452), dann ohne Zurückhalten (`Announced`).
 - Beispiel 2: Aufnahme bei `RecordCastingArea` und mindestens vier Mitgliedern, wenn jedes erreicht ist
   (`reachedMembers == partyMemberCount`, auch unter Unverwundbarkeit über `ReachedTarget`, A452). Gemessen wird in
   derselben Landung (`Contains` nach `Add`). `PredictedShare` und `IsLearned` geben für eine Aktion der Flächenliste 0
-  und `false` zurück.
-- Stufensynchronisation: `DataCenter.OutOfContentSync` (über der Stufe des Inhalts oder Gruppe ohne Beschränkung) an
+  und `false` zurück, außer sie traf zuletzt nur Tanks (`TankbusterReading.TankOnly`).
+- Stufensynchronisation: `DataCenter.OutOfSyncReason` (über der Stufe des Inhalts, in der offenen Welt über der des Wirkenden, oder Gruppe ohne Beschränkung) an
   allen Messstellen, die eine Größe ablegen (A452, A466).
 - Sauberkeit: Schadensplus am Gegner (`CarriesDamageUp`) und Verwundbarkeit (`CarriesVulnerabilityUp`) an beiden
-  Messstellen lesbar; die Barriere (`GetObjectShield`) braucht sie nicht, die Grenze aus A298 liest sie.
+  Messstellen lesbar; die Barriere (`GetObjectShield`) braucht weder sie noch die Grenze aus A298, die den Treffer gegen die
+  Maximalgesundheit hält (`Watcher.NoteAreaHit`).
 - Schlaf vor Heilung in der GCD-Folge (`CustomRotation_GCD`: Notfall, Unterbrechung, `StopEnemyCast`, dann Heilung).
 - Stufe 1 (A456): `OtherConfiguration.RevisedStore` – Laden mit `.bak`, Übernahme, Übergang, Messung,
   Zusammenführung, Invarianten, Schreiben mit Rücklesen; `LearnedFile` mit Revision und `.bak` für alle gelernten
-  Speicher; die Schreiber über `MeasureAreaShare` (drei Stellen in `Watcher`) und `MeasureTankbuster`
+  Speicher; die Schreiber über `MeasureAreaShare` (in `Watcher`) und `MeasureTankbuster`
   (`TankbusterTable.Store`); `check_learned_writes.py` hält fest, dass niemand sonst die beiden Tabellen schreibt.
   Zählungen gibt es bei Fläche und Tankbuster ab Stufe 1, bei Serie und Pyretisch mit ihren Stufen; alte Einträge
   zählen als eine Messung.

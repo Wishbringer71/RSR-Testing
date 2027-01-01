@@ -38,6 +38,11 @@ public static class SleepInterruptWatch
 	/// nothing about the kind outside that moment.</param>
 	internal readonly record struct Observation(ulong Target, bool Applied, bool StatusResisted, bool Unaffected);
 
+	/// <summary>
+	/// The enemy cast the player's sleep is meant to stop: enemy, its kind, the action, when it ends and whether it can
+	/// be interrupted; plus whether the sleep's cast has begun and which locks of an earlier game version it puts to
+	/// the test.
+	/// </summary>
 	private sealed record Aim(ulong EnemyId, string EnemyName, uint BaseId, uint ActionId, string ActionName, DateTime CastEnd,
 		bool Interruptible)
 	{
@@ -48,6 +53,10 @@ public static class SleepInterruptWatch
 		public IReadOnlyList<SleepLockKey> Tries { get; init; } = [];
 	}
 
+	/// <summary>
+	/// A sleep that landed on an aimed enemy, followed to see whether it stops the cast: when it landed, how much of
+	/// the cast was left, the expected end, and how early and under what the cast bar vanished.
+	/// </summary>
 	private sealed class Watch
 	{
 		public required Aim Aim;
@@ -249,7 +258,11 @@ public static class SleepInterruptWatch
 		}
 	}
 
-	/// <summary>The sleep locks in the trace's head line: per type, how many hold, how many are taken over, how many are refuted.</summary>
+	/// <summary>
+	/// Returns the sleep locks for the trace's head line: for resistant kinds and sleep limits how many hold, are taken
+	/// over and are refuted; for actions a sleep did not stop only how many hold and are taken over; plus the game
+	/// version.
+	/// </summary>
 	internal static string LockSummary()
 	{
 		var game = OtherConfiguration.GameVersion;
@@ -308,8 +321,9 @@ public static class SleepInterruptWatch
 	}
 
 	/// <summary>
-	/// Counts the sleeps that landed on each target of a sleep from any source - the player's or another player's.
-	/// Called by the effect handler for every set of Sleep or Repose, on the game thread.
+	/// Counts the sleeps that landed on each target of a sleep from any source - the player's or another player's - and
+	/// refutes and saves a stored lock that said the sleep would not land. Called by the effect handler for every set
+	/// of Sleep or Repose, on the game thread.
 	/// </summary>
 	/// <param name="targets">Its targets.</param>
 	internal static void CountApplications(IReadOnlyList<Observation> targets)
@@ -362,41 +376,18 @@ public static class SleepInterruptWatch
 	}
 
 	/// <summary>
-	/// Whether <paramref name="enemy"/> is casting an area attack that reaches the party - the player or two living
-	/// members, by the shape of the action - and that is not known to go on under a sleep.
+	/// Returns whether an enemy's cast is worth stopping by any means: an area attack that reaches the party, from any
+	/// enemy and even if sleeps failed on it; or, from an enemy in the fight, a cast marked interruptible, a
+	/// single-target cast a sleep stopped before, one known to harm beyond the hit, or one BossModReborn's module says to
+	/// stun. Remaining time is not checked.
 	/// </summary>
 	/// <param name="enemy">The enemy.</param>
-	/// <returns>True for such a cast.</returns>
-	public static bool IsAreaCastToStop(IBattleChara enemy)
-	{
-		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0 && !IsUnstoppable(enemy.CastActionId)
-			&& enemy.CastAreaReachesParty();
-	}
-
-	/// <summary>
-	/// Whether <paramref name="enemy"/>'s cast is worth stopping by any means: an area attack that reaches the party
-	/// (<see cref="IsAreaCastToStop"/>), where each sleep goes on testing whether it stops it; any cast the game marks
-	/// interruptible; a cast on a single target that a sleep has stopped before; or a cast seen to harm beyond the hit
-	/// (<see cref="IsKnownHarmful"/>). The stop is the healers' and casters' counterpart to the melee interrupt: it
-	/// goes on interruptible casts too while the time is enough, and on every cast known to be stoppable, not only on
-	/// area attacks (concept 08, "Ein gegnerisches Wirken stoppen").
-	/// </summary>
-	/// <remarks>
-	/// The interruptible cast is taken as the game marks it, without the interrupt's setting "Interrupt enemy casts", which
-	/// casters never see (ObjectHelper.CanInterrupt); the decision checks the time. Whether sleeps have failed on
-	/// the action is not read here: a stun stops what a sleep may not.
-	/// The interruptible and the known stoppable cast count only from an enemy in the fight, as for the melee interrupt
-	/// (concept 03, "Unterbrechen, Betäuben, Provozieren: welcher Gegner", A612): an idle enemy aims its cast at nobody, and
-	/// a stop would only pull it. An area attack that reaches the party counts from any enemy.
-	/// </remarks>
-	/// <param name="enemy">The enemy.</param>
-	/// <returns>True for such a cast.</returns>
 	public static bool IsCastWorthStopping(IBattleChara enemy)
 	{
 		return enemy != null && enemy.IsCasting && enemy.CastActionId != 0
 			&& (enemy.CastAreaReachesParty()
 				|| (enemy.IsEngaged() && (enemy.IsCastInterruptible || IsKnownStoppedOnOne(enemy.CastActionId)
-					|| IsKnownHarmful(enemy.CastActionId))));
+					|| IsKnownHarmful(enemy.CastActionId) || BossModOrder.ShouldBeStunned(enemy))));
 	}
 
 	// An action on a single target: an area cast counts only while it reaches the party, and stopping one that reaches
@@ -428,6 +419,7 @@ public static class SleepInterruptWatch
 	/// <returns>True for such a cast.</returns>
 	internal static bool IsProvenStoppable(IBattleChara enemy) => HasStopped(enemy.CastActionId);
 
+	/// <summary>True when a sleep has stopped this enemy action at least once, in this or an earlier session.</summary>
 	private static bool HasStopped(uint actionId)
 	{
 		lock (OtherConfiguration.SleepStoreGate)
@@ -535,7 +527,11 @@ public static class SleepInterruptWatch
 			+ (tries.Count > 0 ? $"; tries locks from an earlier game version: {Describe(tries)}" : string.Empty));
 	}
 
-	/// <summary>The player pressed a sleep: the start of the time to its effect. Called from <c>BaseAction.Use</c>.</summary>
+	/// <summary>
+	/// Notes that the player pressed a sleep, the start of the time to its effect, and spends the one try in this game
+	/// version on each taken-over lock the current aim tries, saving the marks. Does nothing for other actions. Called
+	/// from BaseAction.Use.
+	/// </summary>
 	/// <param name="actionId">The action pressed.</param>
 	/// <param name="castTime">Its cast time at the press, zero when instant.</param>
 	internal static void RecordPress(uint actionId, float castTime)
@@ -648,6 +644,10 @@ public static class SleepInterruptWatch
 	// A sleep that did not take on an enemy: resisted after earlier sleeps in this fight is the halving running out, which
 	// says how many it takes, not that the kind cannot be slept; resisted at the first is an immunity of the kind, stored;
 	// invulnerable says nothing about the kind outside that moment and holds for the session.
+	/// <summary>
+	/// Learns from a sleep that did not take. Resisted after earlier sleeps of the fight: stores the kind's sleep
+	/// limit; resisted at the first: stores the kind as immune; otherwise the kind is not tried again this session.
+	/// </summary>
 	private static void LearnRefusal(ulong enemyId, string enemyName, uint baseId, Observation hit)
 	{
 		var slept = _sleptThisFight.GetValueOrDefault(enemyId);

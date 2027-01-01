@@ -13,6 +13,10 @@ public partial class CustomRotation
 	private static ulong _crossMember;
 	private static readonly Func<IBattleChara, bool> IsCrossMember = static member => member.GameObjectId == _crossMember;
 
+	/// <summary>
+	/// Returns a version of this action that is aimed at party members instead of enemies. It is created once per
+	/// action and reused.
+	/// </summary>
 	private protected static IBaseAction OnMembers(IBaseAction limitBreak)
 	{
 		if (!_limitBreakOnMembers.TryGetValue(limitBreak.ID, out var onMembers))
@@ -127,6 +131,7 @@ public partial class CustomRotation
 		return rise >= Player.MaxHp;
 	}
 
+	/// <summary>Returns an action's cast range in yalms from the game's sheet; 0 when the row is missing.</summary>
 	private static float ReachOf(uint row)
 	{
 		var sheet = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Action>();

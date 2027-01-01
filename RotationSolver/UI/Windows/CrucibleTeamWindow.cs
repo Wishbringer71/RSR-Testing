@@ -5,11 +5,16 @@ using RebornMaterial;
 namespace RotationSolver.UI.Windows;
 
 /// <summary>
-/// K7 of the Crucible (concept 21, A563): while the team screen of a board is open and the beastmaster rotation runs, the
-/// team RSR recommends, why, and a button that makes the team that. Nothing changes without the click (decision C, A533).
+/// Shows, while a Crucible board's team screen is open and the beastmaster rotation runs, the goal of the runs to
+/// choose, the recommended team with reasons, and a button that applies it, or Start once the team matches, which
+/// starts the board. Nothing changes without a click.
 /// </summary>
 internal sealed class CrucibleTeamWindow : RecommendationWindow
 {
+	/// <summary>
+	/// Creates the Crucible team window under its fixed title; it opens and closes with DrawConditions, asked by
+	/// RecommendationWindow.
+	/// </summary>
 	public CrucibleTeamWindow() : base("RSR - Crucible team")
 	{
 	}
@@ -26,7 +31,7 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 	private static readonly PerLanguage<M3Segment[]> _goalsPerLanguage = new(static () => [
 		new(Loc.Text("Level"), Tooltip: Loc.Text("Every familiar up to the board's cap, the lowest first; above it only while the team is endangered. With none here, the next board that levels them.")),
 		new(Loc.Text("Safe win"), Tooltip: Loc.Text("The full team, the lowest as long as passing is safe; stronger ones while it is endangered or unmeasured.")),
-		new(Loc.Text("Score"), Tooltip: Loc.Text("The strongest, as few as are not endangered; a team of one kin where it scores more.")),
+		new(Loc.Text("Score"), Tooltip: Loc.Text("The strongest, as few as the runs measured on the board carry, for the most points.")),
 	]);
 
 	// A821: the segments of the goals offered on this board, rebuilt only when the offer changes.
@@ -35,6 +40,11 @@ internal sealed class CrucibleTeamWindow : RecommendationWindow
 	private readonly List<CrucibleGoal> _shownGoals = [];
 	private M3Segment[] _shownArray = [];
 
+	/// <summary>
+	/// Draws the Crucible team window: the goals offered on this board, the recommended team with who stays, joins or
+	/// leaves and why, and one button. Picking a goal saves the settings. The button applies the team, or starts the
+	/// board once the team matches and the board can start; no request is sent without a click.
+	/// </summary>
 	protected override void DrawContent()
 	{
 		using (Section("crucible_goal", Loc.Text("Goal of the runs"), FontAwesomeIcon.Flag, Loc.Text("Kept until you change it; the team follows it, the board always plays safe, then for points")))

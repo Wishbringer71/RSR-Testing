@@ -176,7 +176,7 @@ Information des Jobs.** `BLM_Reborn` zeigt es: Seine Helfer heißen `TryEnterSta
 der Taxonomie wie IceRecovery, und eine erzwungene Taxonomie würde die Datei verschlechtern. Beides in einen Bezeichner
 zu zwingen wäre der Fehler; die Reihenfolge ist gemeinsam, der Name gehört dem Job.
 
-Fork-eigener Code folgt der Konvention — `ShouldSustainMitigationDebuff`, `TrySustain…OnTank`, `UseAddle`,
+Fork-eigener Code folgt der Konvention — `SustainMitigationDebuff`, `TrySustain…OnTank`, `UseAddle`,
 `SwiftRaisePending` sind genau solche benannten Stufen mit Domänennamen.
 
 ## B · Gruppenebene
@@ -254,7 +254,9 @@ die hier fehlenden Spieldateien liest. Unabhängig davon leistet eine Rolleneben
 nichts, was ein rollenbenannter Helfer auf `CustomRotation` nicht auch leistet.
 
 **A1 — ein `SustainGCD`-Slot im Dispatch.** Weißmagier und Astrologe halten ihre Heilung über Zeit auf dem Tank
-aufrecht (Regen, Aspected Benefic), jeder aus drei Methoden; Weiser und Gelehrter haben keinen solchen Zweig (Konzept 02, „Ähnlich, aber abweichend“). Ausgeschlossen, weil die drei Aufrufstellen **keine Duplikate** sind. Die *Bedingung* liegt seit `6b40600` in genau
+aufrecht (Regen, Aspected Benefic), jeder aus drei Methoden; Weiser und Gelehrter haben keinen solchen Zweig (Konzept
+02, „Ähnlich, aber abweichend“). Ausgeschlossen, weil die drei Aufrufstellen **keine Duplikate** sind. Die *Bedingung*
+liegt seit `6b40600` in genau
 einem Helfer je Job; was dreifach dasteht, ist die **Position**, und die ist bewusst
 verschieden:
 

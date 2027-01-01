@@ -5,51 +5,10 @@ namespace RotationSolver.Rotations.Healer.WhiteMage;
 public sealed partial class WHM_Reborn : WhiteMageRotation
 {
 	/// <summary>
-	/// Whether Holy has to wait because a stronger mitigation is already carrying the pull, so the
-	/// stun is worth less now than later.
+	/// Returns whether Holy waits because a slow already thins the pull: more than half the enemies in its radius, and
+	/// at least the set minimum, still carry it when the stun would land and outlive it. Released once none can be
+	/// stunned, a member is falling or the optional output cap is passed; false with the option off.
 	/// </summary>
-	/// <remarks>
-	/// The third of the three timings in concept 08: a non-Holy GCD is inserted when it has value of
-	/// its own and the stun is not lost by it - because it still runs, because it no longer works,
-	/// or because a stronger mitigation is carrying right now. The first two were implemented, this
-	/// one was not, while the same document listed the hold as done.
-	///
-	/// Arm's Length applies Slow +20% to every physical attacker for 15s, and the slow raises
-	/// auto-attack delay, which is where trash damage comes from - the same order as Rampart. While
-	/// that runs, the stream is already thinned, and spending one of the pull's three stun
-	/// applications on it burns a budget that is gone for good: 4s, then 2s, then 1s, then immunity.
-	///
-	/// The measure is a head count over Holy's own radius, in two halves:
-	/// **more than half** the enemies in radius carry the slow, and at least
-	/// <see cref="HoldHolyMinSlowedHostiles"/> of them do. The share says the stream as a whole is
-	/// thinned rather than one straggler being clipped; the floor keeps a two-enemy remnant from
-	/// satisfying the share by arithmetic alone.
-	///
-	/// The measure this replaced was total enemy output against AoeCount * 100 - the area rule
-	/// restated in the unit mitigations are expressed in. It measured output instead of the stream,
-	/// and in play it did nothing: its own documentation noted that it "only ever bites at exactly AoeCount
-	/// enemies", because one body beyond that carries at least 80 on its own and clears the
-	/// threshold however many are slowed. A wall-to-wall pull always holds more enemies than the
-	/// cast needs, so the hold never fired there - which is exactly what play showed, Holy
-	/// going out into a slow that had caught almost every enemy. Five enemies with four slowed came
-	/// to 432 against a threshold of 300.
-	///
-	/// What that shows is not a wrong number but a wrong question. Output asks "is this pull still
-	/// worth an area cast", and the answer is yes almost always; the rule has to ask "is the stream
-	/// already being handled", and that is a share, not a sum.
-	///
-	/// Its earlier forms measured the wrong set rather than the wrong quantity: the first borrowed
-	/// DRK_Reborn.PackSlowed's share rule, which weighs the stream reaching the tank over job range
-	/// instead of what this cast would hit; the next asked for a bare majority with no floor; the
-	/// next counted the enemies the slow had not reached.
-	///
-	/// Held for as long as the condition stands, and no longer. A held GCD falls
-	/// through to the DoTs while any enemy lacks one and to Glare after that. This rule used to carry
-	/// the stun-stretch rule's replacement guarantee as well, releasing Holy as soon as no DoT was
-	/// left to place. That guarantee belongs to the stretch, which needs exactly one inserted GCD; a
-	/// slow lasts many. Carried over, it ended every hold after one DoT per enemy while the pack was
-	/// still slowed - observed: held after Arm's Length, then Holy again (A178).
-	/// </remarks>
 	private bool ShouldHoldHolyWhilePackSlowed()
 	{
 		if (!HoldHolyWhilePackSlowed)
@@ -144,8 +103,8 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	private bool _secondPressWaits;
 
-	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay the
-	// session has measured between the hit and the stun.
+	// The time until a Holy begun with the next GCD has its stun on the enemies: the GCD, the cast, and the delay between
+	// the hit and the stun - as this session measured it, before its first stun the one known from recordings.
 	private static float HolyStunLandsIn(IBaseAction holy) => holy.Info.NeededStatusMargin + StunWatch.LandingDelay(holy.ID);
 
 	// Asked every frame; the trace gets a line when a hold begins, when it ends and why, and when something other than the
@@ -233,6 +192,10 @@ public sealed partial class WHM_Reborn : WhiteMageRotation
 
 	private bool _holdsForBarrier;
 
+	/// <summary>
+	/// True when a tank's full-absorb barrier will still stand when the next Holy's stun lands, with at least the
+	/// configured number of enemies in Holy's radius, one of them still stunnable. Always false in a boss fight.
+	/// </summary>
 	private bool BarrierOutlastsHolyStun()
 	{
 		// Group pulls only: in a boss fight the rule does not apply.

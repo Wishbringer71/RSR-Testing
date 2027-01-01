@@ -37,6 +37,11 @@ DAMAGE_BUFFS = {  # damage dealt / taken, from the effect texts
 }
 CRIT_BUFFS = {'Battle Litany': 0.10, 'Chain Stratagem': 0.10}
 
+BUFF_SECONDS = 20.0      # every party buff above
+TINCTURE_SECONDS = 30.0  # a tincture's own window
+# Where the tinctures of ten minutes may lie (reuse 270 s in high quality).
+TINCTURE_PLANS = {'0:00 and 6:00': (0.0, 360.0), '2:00 and 8:00': (120.0, 480.0), '0:00, 4:30 and 9:00': (0.0, 270.0, 540.0)}
+
 
 def normal_hit(crit_mult, crit_rate, dh_rate, dmg=0.0, crit_buff=0.0, dh_buff=0.0):
     """Expected damage of an unreassembled 660 hit under the given buffs."""
@@ -77,14 +82,14 @@ def ranking(crit_mult, crit_rate, dh_rate):
 # countdown on the opening Air Anchor. Game data: Air Anchor 40 s, Chain Saw 60 s (grants Excavator
 # Ready), Drill 20 s with two charges.
 
-def simulate(policy, windows, fight=600.0, gcd=2.5):
-    """Return (reassembles, reassembles inside a window). policy: 'O0', 'O5' or 'O1'."""
+def simulate(policy, windows, fight=600.0, gcd=2.5, span=BUFF_SECONDS):
+    """Return (reassembles, reassembles inside a window of span seconds). policy: 'O0', 'O5' or 'O1'."""
     ready = {'AA': 0.0, 'CS': 0.0}
     drill_charges, drill_progress = 2, 0.0
     excavator = False
     charges, progress = 1, 4.75          # one Reassemble spent in the countdown
     used = inside = 0
-    in_window = lambda t: any(a <= t < a + 20 for a in windows)
+    in_window = lambda t: any(a <= t < a + span for a in windows)
     next_window = lambda t: min((a for a in windows if a > t), default=None)
     t = 0.0
     while t < fight:
@@ -147,6 +152,11 @@ def timeline_report():
         row = '  '.join(f'{pol} {u}/{i}' for pol, (u, i) in ((p, simulate(p, windows)) for p in ('O0', 'O5', 'O1')))
         print(f'  {label:<46} {row}')
 
+    print('\nTimeline, 10 minutes, Reassembles used / inside a tincture (30 s):')
+    for label, windows in TINCTURE_PLANS.items():
+        row = '  '.join(f'{pol} {u}/{i}' for pol, (u, i) in ((p, simulate(p, windows, span=TINCTURE_SECONDS)) for p in ('O0', 'O5', 'O1')))
+        print(f'  {label:<46} {row}')
+
 
 def self_test():
     # Hand-computed: crit mult 1.6, crit 25 %, dh 40 %.
@@ -186,6 +196,10 @@ def self_test():
             assert u5 >= u0 and i5 >= i0, (offset, length, u0, i0, u5, i5)
             more += i5 - i0
     assert more > 0, more
+    # The tincture's window is longer than a buff's: the cases concept 17 decides on, and one the shorter window counts otherwise.
+    inside = {name: [simulate(p, w, span=TINCTURE_SECONDS)[1] for p in ('O0', 'O5', 'O1')] for name, w in TINCTURE_PLANS.items()}
+    assert inside == {'0:00 and 6:00': [2, 3, 3], '2:00 and 8:00': [1, 2, 3], '0:00, 4:30 and 9:00': [3, 3, 5]}, inside
+    assert any(simulate(p, w)[1] != simulate(p, w, span=TINCTURE_SECONDS)[1] for w in TINCTURE_PLANS.values() for p in ('O0', 'O5', 'O1'))
     print('self-test ok: hit formulas, pure damage buff, no-buff case, order stable across stats, holding loses no charge\n')
 
 

@@ -22,9 +22,13 @@ A member is the fork's when its declaration line stands in neither the merge bas
 upstream/main's version of the file - no diff alignment involved. Third-party rotations (layout.is_third_party) and
 the `Configs` files (every setting in one class, upstream's pattern, read by the source generator) are left out.
 
+It also holds the line endings of upstream's files (concept 24, *Zeilenenden*, A1845): a line of upstream's kept with
+another ending counts as changed, and upstream's next change beside it conflicts.
+
     python3 .github/scripts/audit/check_fork_placement.py                    # check
     python3 .github/scripts/audit/check_fork_placement.py --write-baseline   # list what stands there now
 """
+import difflib
 import json
 import re
 import subprocess
@@ -179,6 +183,30 @@ def check(current, baseline):
     return found
 
 
+def turned(upstream, ours):
+    """How many lines of upstream's file ours keeps with another line ending. Bytes in; the last line, which may end without
+    a break, is no line ending."""
+    before, now = upstream.split(b'\n'), ours.split(b'\n')
+    blocks = difflib.SequenceMatcher(None, [l.rstrip(b'\r') for l in before], [l.rstrip(b'\r') for l in now], autojunk=False)
+    return sum(before[a + k] != now[b + k] for a, b, size in blocks.get_matching_blocks() for k in range(size)
+               if a + k < len(before) - 1 and b + k < len(now) - 1)
+
+
+def line_endings(base):
+    """A finding per text file of the merge base that keeps lines with another line ending than upstream gave them. Only the
+    files whose diff changes when line endings are ignored are read."""
+    def numstat(*options):
+        return set((run('git', 'diff', '--numstat', '--no-renames', '--diff-filter=M', *options, base) or '').splitlines())
+    found = []
+    for line in sorted(numstat() - numstat('--ignore-cr-at-eol')):
+        path = line.split('\t')[2]
+        upstream = subprocess.run(['git', 'show', f'{base}:{path}'], cwd=ROOT, capture_output=True, check=True).stdout
+        count = turned(upstream, (ROOT / path).read_bytes())
+        if count:
+            found.append(f'{path}: {count} line(s) with another line ending than upstream - give them upstream\'s back')
+    return found
+
+
 def self_test():
     upstream = 'namespace A;\n\ninternal static class Foo\n{\n\tpublic static int Old() => 1;\n\n\tprivate static int _x;\n}\n'
     added_method = upstream.replace('\tprivate static int _x;\n',
@@ -232,6 +260,10 @@ def self_test():
     assert check({'Foo.cs': ['internal static bool New(int a)']}, {('Foo.cs', 'internal static bool New(int a)')}) == []
     stale = check({}, {('Foo.cs', 'gone()')})
     assert stale and 'no longer there' in stale[0], stale
+    assert turned(b'a\nb\nc\n', b'a\r\nb\r\nc\r\n') == 3, 'a file turned over is found'
+    assert turned(b'a\nb\nc\n', b'a\nb\r\nc\n') == 1, 'one stray line ending alone is found'
+    assert turned(b'a\r\nb\r\n', b'a\nx\r\nb\r\n') == 1, 'upstream\'s CRLF lost beside a new line is found'
+    assert turned(b'a\nb\n', b'a\nx\nb\n') == 0 and turned(b'a\nb', b'a\nb\n') == 0, 'a new line and a break at the end are none'
     print('self-test ok: a new member in upstream\'s file is found, in a block namespace and as a nested type too; a '
           'change inside upstream\'s member, its signature or its attribute, a setting, an initializer and a region line are left alone; a listed member '
           'passes, a stale entry is reported')
@@ -277,6 +309,10 @@ def main(argv):
         print(line)
     if found:
         print(f'{len(found)} finding(s): a fork member goes into a partial file of its class (code.md, "Struktur und Kosten").')
+    endings = line_endings(base)
+    for line in endings:
+        print(line)
+    if found or endings:
         return 1
     print(f'{len(baseline)} listed fork member(s) in files of upstream, no new one.')
     return 0

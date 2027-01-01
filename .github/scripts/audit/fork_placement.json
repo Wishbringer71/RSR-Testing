@@ -2,10 +2,6 @@
  "comment": "Fork members that stood in files of upstream when check_fork_placement.py came in (A742). A new member goes into a partial file Name.Topic.cs; the list shrinks as members move and grows only when the check reaches files it did not read (A878).",
  "entries": [
   {
-   "file": "RotationSolver.GameData/Program.cs",
-   "member": "private static string? ResolveSqpackPath(string[] args)"
-  },
-  {
    "file": "RotationSolver/Engine/Actions/ActionSetting.cs",
    "member": "public bool IsTransformationAction { get; set; }"
   },
@@ -36,10 +32,6 @@
   {
    "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
    "member": "internal static bool IsForwardMovingSpecialType(SpecialActionType type)"
-  },
-  {
-   "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
-   "member": "internal readonly (bool Safe, string Reason, bool Measured) MovementSafety(Vector3 destination, IBattleChara? target = null)"
   },
   {
    "file": "RotationSolver/Engine/Actions/ActionTargetInfo.Result.cs",
@@ -266,10 +258,6 @@
    "member": "internal static float CastSeconds(this Action action) => action.Cast100ms / CastUnitsPerSecond;"
   },
   {
-   "file": "RotationSolver/Engine/Helpers/IActionHelper.cs",
-   "member": "internal static bool LastActionMovedForward()"
-  },
-  {
    "file": "RotationSolver/Engine/Helpers/MaskedCarnivaleHelper.cs",
    "member": "public static MobResistance ResistanceTo(IBattleChara? target, IBaseAction? action)"
   },
@@ -378,10 +366,6 @@
    "member": "internal void InvokeServices()"
   },
   {
-   "file": "RotationSolver/Rotations/Core/CustomRotation_GCD.cs",
-   "member": "private static bool AnyOtherLivingRaiser()"
-  },
-  {
    "file": "RotationSolver/Rotations/Core/CustomRotation_Items.cs",
    "member": "private string DescribeHpPotionsHeld()"
   },
@@ -404,10 +388,6 @@
   {
    "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
    "member": "private bool UseUtility(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
-   "member": "private bool UseNecromancer(out IAction? act)"
   },
   {
    "file": "RotationSolver/Rotations/Duties/PhantomDefault.cs",
@@ -456,18 +436,6 @@
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
    "member": "private void NoteSummonHold(string reason)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private bool TryRekindle(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private bool TryLuxSolaris(bool manual, out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
-   "member": "private bool LuxSolarisDecision(bool manual, out string why)"
   },
   {
    "file": "RotationSolver/Rotations/Magical/Summoner/SMN_Reborn.cs",
@@ -603,10 +571,6 @@
   },
   {
    "file": "RotationSolver/Updaters/StateUpdater.cs",
-   "member": "private static bool EnemyAttacksPlayer()"
-  },
-  {
-   "file": "RotationSolver/Updaters/StateUpdater.cs",
    "member": "private static string? AntiKnockbackReason()"
   },
   {
@@ -624,374 +588,6 @@
   {
    "file": "RotationSolver/Engine/Watcher.cs",
    "member": "private static void TraceHitFromUnreadSource(ActionEffectSet set, IBattleChara player)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _familiarLargestHit;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static ulong _familiarWatched;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _snarlForArrival;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _familiarLargestHitOnBoard;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _familiarLastHp;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _familiarHeldLoss;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static float _familiarHeldSeconds;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _playerHeldLoss;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static float _playerHeldSeconds;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _playerLastHp;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _useStartHp;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _useLastHp;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool _useFell;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _largestLossPerUse;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint _petSeenArea;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static void FollowFamiliarHits(bool leaving)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static unsafe void CloseFamiliarUse()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static unsafe uint? AgentHealth(BeastmasterPet pet)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool FamiliarLeaving"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static (uint Fight, BeastmasterPet Pet) _sparedForFinal;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool PlayerHeldByEnemies()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static float HoldingRate(uint loss, float seconds)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "protected override bool InterruptAbility(IAction nextGCD, out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool CompassAxe(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool Finisher(bool skipStatusNeed, out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static int Reached(IBaseAction action)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private List<HornOrder> ConfiguredHornOrder()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void AddHorn(HornOrder horn)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool WaitsForNature(OneWithNatureOrder nature)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool TemperedReleaseNow(out IAction? act)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private OneWithNatureOrder EffectiveNature(HornOrder horn)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool TrickHealsOnHorn(HornOrder horn)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _healerHoldTraced;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool HealerFamiliarHolds()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static float SecondsToFallUnhealed(out float rate)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornOrder? HealingHornWhileFalling(out float fallsIn)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool SafeHornReadyWithin(float seconds)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornOrder? FirstPackStopperReadyHorn()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornOrder? FirstSafeReadyHorn()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornOrder? FirstHornForEnemiesThatCame()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static float _leaveSeconds;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool _wasLeaving;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void FollowRelief()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool ReliefCanFollow()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static void TraceHorn(string line)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool _coverHoldTraced;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static ulong _captureTracedId;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private readonly record struct BeastmasterState(BeastmasterPet First, BeastmasterPet Second, BeastmasterPet Third,"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static BeastmasterState? _lastState;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void TraceState()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "protected override void UpdateInfo()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "protected override void UpdateServices()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private uint _area;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _fighting;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private int _fightPeak;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private int _lastPeak;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private int _waitingPeak;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _dangerInArea;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _dangerRecorded;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _dangerKnownChecked;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _heldByHand;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private byte[]? _hornsBeforeBoard;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _wasInCrucible;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornPlanKey? _planKey;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private readonly record struct HornPlanKey(uint Area, int Level, bool Boss, int Required, int Pack,"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private readonly record struct HornOption(BeastmasterPet Pet, bool Safe, bool Fitting, float Damage, bool TrickHeals,"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private readonly record struct HornPlanScore(int Required, int Fitting, float Damage, int SafeAfterDanger, int Kept,"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void RecordFight()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private DateTime _lastUseSeen;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private DateTime _lastCount;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private float _chargeIdle;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _counting;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void CountFight()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void WatchHand()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool HornAvailable(HornOrder horn) => horn switch"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private void AssignBetweenFights()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool OpenToStop(FamiliarProfile familiar, CrucibleBoard.Enemy[]? battle) => OpenTo(battle, StopOf(familiar));"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static bool OpenTo(CrucibleBoard.Enemy[]? battle, CrucibleBoard.Ailment ailment)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _hornScreenHeldByHand;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private int _hornScreenClicks;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private DateTime _hornScreenClickAt;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _hornScreenOpen;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool _hornScreenReady;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private unsafe void SetHornsOnHornScreen()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private unsafe List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> BoardCandidates("
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private bool PlanFinal(uint board, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates, HornOption none)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private int _finalPlanKey;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private unsafe void RefreshFinalPlan()"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornOption[] BestPlan(List<HornOption>[] options, BeastmasterPet[] currentPets, int required, HornOption none)"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private static uint LossPerUse(uint battle) => CrucibleBoard.UseLossIn(battle) ?? _largestLossPerUse;"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HashSet<BeastmasterPet> HeldForFinal(uint board, List<(BeastmasterPet Pet, int Position, uint Hp, uint Full, int Rank)> candidates,"
-  },
-  {
-   "file": "RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs",
-   "member": "private HornPlanScore Score(HornOption a, HornOption b, HornOption c, BeastmasterPet[] current, int required)"
   },
   {
    "file": "RotationSolver/Rotations/Limited/BlueMage/BLU_Reborn.cs",

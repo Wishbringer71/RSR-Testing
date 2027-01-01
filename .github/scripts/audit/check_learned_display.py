@@ -44,8 +44,10 @@ INDIRECT = {
 EXEMPT = {
     # How an area figure was measured (unmitigated since A441), not what the game does; the area tab shows the figure.
     'AreaPotentialUnmitigated',
-    # Counts of clicks and uses, and the weaknesses recorded for the Occult Crescent: no rule of the fork reads them.
-    'RotationSolverRecord', 'NorthHornWeaknessRecords', 'SouthHornWeaknessRecords',
+    # Counts of clicks and uses: no rule reads them.
+    'RotationSolverRecord',
+    # The weaknesses recorded in the Occult Crescent: the debug window shows both as a table.
+    'NorthHornWeaknessRecords', 'SouthHornWeaknessRecords',
 }
 
 

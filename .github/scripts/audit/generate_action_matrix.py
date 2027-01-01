@@ -583,7 +583,8 @@ def rule_edges(code):
     spans = method_spans(code)
     for m in CANUSE.finditer(code):
         user, pos = m.group(1), m.start()
-        method = next(((a, b) for a, b in spans if a <= pos < b), (0, len(code)))
+        # A member with an expression body has no earlier if of its own: nothing before it in the file guards it.
+        method = next(((a, b) for a, b in spans if a <= pos < b), (pos, pos) if spans else (0, len(code)))
         for open_at, cond_end, body_end, reads, guard in ifs:
             if open_at <= pos < cond_end or cond_end <= pos < body_end:
                 for r in reads - {user}:
@@ -731,6 +732,23 @@ def central_helpers(code):
         if not re.search(rf"\b{name}\s*\(", outside):
             found[name] = ((m.start(), end), casts_in(code[start:end]))
     return found
+
+
+PARAMETER_HELPER = re.compile(r"\bbool\s+(\w+)\s*\(\s*IBaseAction\s+(\w+)\s*,[^(){}]*\bout\s+IAction\?\s+act\b[^(){}]*\)\s*\{")
+
+
+def expand_helpers(code, central):
+    """The rotation's code with each call of a central helper that casts one action written as that cast, so a condition
+    around the call stays readable: `UseFeint(out act)` and `SustainMitigationDebuff(FeintPvE, out act)` both read as
+    `FeintPvE.CanUse(out act)` (A1806). A helper that casts several actions, or only asks its parameter, stays."""
+    for name, (_span, casts) in central_helpers(central).items():
+        if len(casts) == 1:
+            code = re.sub(rf"(?<![\w.])(?:base\.)?{name}\s*\(\s*(?=out\s)", f"{next(iter(casts))}.CanUse(", code)
+    for m in PARAMETER_HELPER.finditer(central):
+        name, action = m.groups()
+        if re.search(rf"\b{action}\s*\.\s*CanUse\s*\(\s*out\s+act\b", central[m.end():block_end(central, m.end() - 1)]):
+            code = re.sub(rf"(?<![\w.]){name}\s*\(\s*(\w+PvE(?:_\d+)?)\s*,[^()]*?(?=\bout\s)", r"\1.CanUse(", code)
+    return code
 
 
 def central_uses(code):
@@ -892,7 +910,7 @@ def analyse(job, actions, job_actions, traits, general_actions, central, central
         for r in set(settings["reads"]):
             if r != ident and r in nodes:
                 edges.append((ident, r, "ActionCheck liest", "RSR"))
-    for user, read, kind in sorted(rule_edges(rotation_code)):
+    for user, read, kind in sorted(rule_edges(expand_helpers(rotation_code, central_src))):
         if user in nodes and read in nodes and user != read:
             edges.append((user, read, kind, "RSR"))
 
@@ -1443,6 +1461,36 @@ def self_test():
         return f"a helper only rotations call, or a probe, counted as central dispatch: {sorted(used)}"
     if central_helpers(central).get("UseAddle", (None, set()))[1] != {"AddlePvE"}:
         return "a central helper's casts were not read"
+    # A1806: the condition around a helper that casts one action is that action's rule; one that only asks its
+    # parameter, or casts two, stays as it is.
+    shared = central + strip_code('''
+        protected static bool Sustain(IBaseAction debuff, out IAction? act, bool skip = false)
+        {
+            act = null;
+            return Due(debuff) && debuff.CanUse(out act, skipAoeCheck: skip);
+        }
+        protected static bool Asks(IBaseAction other, out IAction? act) { act = null; return other.CanUse(out _); }
+        protected bool UseTwo(out IAction? act) { return FeintPvE.CanUse(out act) || AddlePvE.CanUse(out act); }
+    ''')
+    caller = strip_code('''
+        protected override bool Defense(IAction nextGCD, out IAction? act)
+        {
+            if (IsLastAction(false, StardiverPvE)) { return false; }
+            if (UseAddle(out act)) { return true; }
+            if (!NebulaPvE.Cooldown.IsCoolingDown && Sustain(ReprisalPvE, out act, skip: true)) { return true; }
+            return Asks(RampartPvE, out act) || UseTwo(out act);
+        }
+    ''')
+    got = rule_edges(expand_helpers(caller, shared))
+    if got != {("AddlePvE", "StardiverPvE", "Regel sperrt vorher"), ("ReprisalPvE", "StardiverPvE", "Regel sperrt vorher"),
+               ("ReprisalPvE", "NebulaPvE", "Regel prüft")}:
+        return f"rules around a central helper read as {sorted(got)}"
+    arrow = strip_code('''
+        private bool First(out IAction? act) { if (IsLastAction(false, StardiverPvE)) { return false; } return true; }
+        private bool Second(out IAction? act) => AddlePvE.CanUse(out act);
+    ''')
+    if rule_edges(arrow):
+        return f"a guard of another method read over an expression body: {sorted(rule_edges(arrow))}"
     reused = strip_code('''
         private bool A(out IAction? act) { var stop = FootGrazePvE; return stop.CanUse(out _); }
         private bool B(out IAction? act) { var stop = SleepPvE; return stop.CanUse(out act); }

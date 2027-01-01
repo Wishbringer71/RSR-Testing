@@ -19,7 +19,8 @@ value:
 - It names every branch of origin that origin/main holds in full, or says there is none, so a statement about
   them rests on a measurement, not on an earlier claim (A1082).
 
-Exit code 1 when HEAD is behind upstream/main, because that is the precondition for changing code.
+Exit code 1 when HEAD is behind upstream/main or that could not be measured, because being level with it is the
+precondition for changing code.
 Stale and orphaned branches are printed but do not fail the run; the script surfaces them and does not
 act. A local branch whose remote is gone is deleted by Claude and reported, without approval
 (CLAUDE.md, "Grenzen und Löschungen"). What the script tells apart is whether
@@ -36,6 +37,8 @@ Usage: python3 .github/scripts/audit/check_sync_state.py [--no-fetch]
 import subprocess
 import os
 import sys
+
+UPSTREAM_URL = 'https://github.com/FFXIV-CombatReborn/RotationSolverReborn.git'
 
 
 def git(*args, check=True):
@@ -194,6 +197,12 @@ def measure(do_fetch=True):
         print('\nHEAD is behind upstream. Syncing is the precondition for changing code.')
         return 1
 
+    # After the last section, where the session brief still shows it: a clone without the remote measured nothing.
+    if 'upstream' not in present:
+        print('\nNOT MEASURED against upstream: this clone has no upstream remote. Add it before changing code:\n'
+              '  git remote add upstream %s' % UPSTREAM_URL)
+        return 1
+
     print('\nHEAD is up to date with upstream/main.')
     return 0
 
@@ -316,6 +325,8 @@ def self_test():
         run('clone', '-q', origin, tracking)
         os.chdir(tracking)
         code, text = verdict()
+        if code != 1 or 'up to date with upstream' in text or 'NOT MEASURED' not in text.split('remote branches')[-1]:
+            raise AssertionError('a clone without an upstream remote passed as synced:\n' + text)
         if 'fully held by origin/main' not in text or '\n  none' not in text:
             raise AssertionError('with no merged branch the report did not say none:\n' + text)
         os.chdir(origin)
@@ -340,7 +351,7 @@ def self_test():
             raise AssertionError('a branch with a change of its own was named as merged:\n' + text)
 
         print('self-test ok: synced, behind, a gone remote with every change held, with one held nowhere and with '
-              'one held as the same patch, a failed fetch and a shallow clone each get their verdict; merged branches '
+              'one held as the same patch, a failed fetch, a clone without upstream and a shallow clone each get their verdict; merged branches '
               'of origin are named, one with its own change is not, one without any is named apart\n')
     finally:
         os.chdir(original)

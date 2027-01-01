@@ -11,6 +11,9 @@ not how much less the instant is worth. Compared, in seconds of a spell's worth 
             (`MoveForecast.StartCostsMore`)
   longest   begin only before the longest lead measured
 
+He does not leave every hit: one he stands through breaks no spell. STAYS compares the expected loss over his leads alone
+with the one that counts such a hit as a lead that never comes (A1844).
+
 Usage: python3 .github/scripts/audit/cast_start_model.py [--self-test]
 """
 import math
@@ -21,6 +24,8 @@ GCD = 2.5
 HALF = 0.5
 MEDIAN_LEAD = 1.8
 DRAWS = 6000
+STAYS = (0.0, 0.25, 0.5, 0.75)
+NEVER = -math.inf              # the lead of a hit he stands through
 
 
 def median(samples):
@@ -60,6 +65,24 @@ def loss(rule, instant_loss, cast, spread, measured, seed=7):
     return total / DRAWS
 
 
+def loss_with_stays(counted, stays, cast, measured, instant_loss=HALF, spread=0.45, seed=11):
+    """The mean loss per decision when he stands through a share of the hits, those counted among the leads or not."""
+    rng = random.Random(seed)
+    total = 0.0
+    for _ in range(DRAWS):
+        leads = [NEVER if rng.random() < stays else MEDIAN_LEAD * math.exp(rng.gauss(0, spread)) for _ in range(measured)]
+        known = leads if counted else [x for x in leads if x != NEVER]
+        landing = rng.uniform(0.5, cast + 5)
+        lead = NEVER if rng.random() < stays else MEDIAN_LEAD * math.exp(rng.gauss(0, spread))
+        if cast >= landing or lead >= landing:
+            continue
+        if known and not expected_start(known, landing, cast):
+            total += instant_loss * GCD
+        elif lead > landing - cast:
+            total += landing - lead + instant_loss * GCD
+    return total / DRAWS
+
+
 def self_test():
     # One lead of 2 s, a hit in 4 s: a spell of 1.5 s ends before he leaves, one of 2.5 s does not.
     assert expected_start([2.0], 4.0, 1.5)
@@ -69,6 +92,10 @@ def self_test():
     # A long spell broken in one case of four after 6 s: 0.25 * 7.25 = 1.81 against 1.25, where the median lets it begin.
     assert not expected_start([3.0, 0.5, 0.5, 0.5], 9.0, 8.0)
     assert RULES['median']([3.0, 0.5, 0.5, 0.5], 9.0, 8.0)
+    # He stood through every second hit: 0.5 * (1 + 1.25) = 1.13 against 1.25, where his leads alone hold the spell back.
+    assert expected_start([3.0, NEVER], 4.0, 2.5) and not expected_start([3.0], 4.0, 2.5)
+    # Once he has passed every lead, the hits he stood through say he stays.
+    assert expected_start([3.0, NEVER], 2.8, 2.5) and not expected_start([3.0], 2.8, 2.5)
     # With the instant as good as the spell, holding back costs nothing.
     assert not expected_start([3.0, 0.5], 4.0, 2.5, instant_loss=0.0)
     print('self-test ok: kept and broken spells, a rare break, a long spell the median lets begin')
@@ -85,6 +112,12 @@ def main():
                 row = [' '.join(f'{loss(rule, r, cast, spread, measured):.3f}' for r in (0.1, 0.5, 0.9))
                        for rule in RULES.values()]
                 print(f'{cast:4} {spread:6} {measured:5} | ' + ' | '.join(row))
+    print('stays cast leads | leads alone, hits stood through counted')
+    for stays in STAYS:
+        for cast in (1.5, 2.5, 8.0):
+            for measured in (5, 20):
+                alone, counted = (loss_with_stays(c, stays, cast, measured) for c in (False, True))
+                print(f'{stays:5} {cast:4} {measured:5} | {alone:.3f} {counted:.3f}')
     return 0
 
 

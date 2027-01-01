@@ -80,15 +80,16 @@ public partial class MainWindow
 
 	private static string GetDynamicHintText(int index)
 	{
-		if (_supporters != null && _supporters.Length > 0 && index % 5 == 0)
+		if (_supporters != null && _supporters.Length > 0 && index % ThanksEvery == 0)
 		{
 			var supporterIndex = _hintRng.Next(_supporters.Length);
 			var supporter = _supporters[supporterIndex];
 			return Loc.Text("Special thanks to supporter: {0}!", supporter);
 		}
-		if (index >= 0 && index < _baseUsageHints.Length)
+		var hint = HintsBefore(index);
+		if (hint >= 0 && hint < _baseUsageHints.Length)
 		{
-			return _baseUsageHints[index].GetDescription();
+			return _baseUsageHints[hint].GetDescription();
 		}
 
 		return Loc.Text("Thank you for using Rotation Solver Reborn!");
@@ -172,7 +173,7 @@ public partial class MainWindow
 			{
 				_lastHintSwitch = now;
 				_hintIndex++;
-				if (_hintIndex >= hints.Length)
+				if (HintsBefore(_hintIndex) >= hints.Length)
 				{
 					_hintIndex = 0;
 				}

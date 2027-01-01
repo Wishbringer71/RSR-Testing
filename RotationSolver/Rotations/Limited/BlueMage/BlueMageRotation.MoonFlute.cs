@@ -12,7 +12,8 @@ public partial class BlueMageRotation
 	/// <param name="Ready">Seconds until it is ready.</param>
 	/// <param name="Recast">Seconds from one use to the next.</param>
 	/// <param name="OverTime">Whether its potency falls over its recast, so a dying enemy takes only a share.</param>
-	private readonly record struct WindowSpell(int Group, float Potency, int Gcds, float Ready, float Recast, bool OverTime)
+	/// <param name="Bleeds">Whether it lays Bleeding, which the next such spell replaces: a window takes one of them.</param>
+	private readonly record struct WindowSpell(int Group, float Potency, int Gcds, float Ready, float Recast, bool OverTime, bool Bleeds)
 	{
 		public float Rate => Potency / Recast;
 
@@ -67,7 +68,7 @@ public partial class BlueMageRotation
 		}
 
 		var left = float.PositiveInfinity;
-		if (NumberOfHostilesInRange <= 1 && HostileTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk) && ttk > 0f)
+		if (NumberOfHostilesInRange <= 1 && HostileTarget is { } target && target.GetCorrectedTTK() is var ttk && !float.IsNaN(ttk))
 		{
 			left = ttk;
 		}
@@ -101,13 +102,24 @@ public partial class BlueMageRotation
 	}
 
 	// What falls into a Waxing that begins at start, and what the spells held for it or barred in Waning cost.
+	/// <summary>
+	/// What falls into a Waxing that begins at start, and what the spells held for it or barred in Waning cost. Of the
+	/// spells that lay Bleeding only the first that fits counts.
+	/// </summary>
 	private float WindowBurst(float start, float gainSpan, float lossSpan, float left, float gcd, float raise, out int taken, out float held)
 	{
 		var burst = 0f;
 		taken = 0;
 		held = 0f;
+		var bleeds = false;
 		foreach (var spell in _windowSpells)
 		{
+			// Nightbloom comes first, as an ability; Song of Torment beside it would only lose its ticks (concept 01, "Bluten").
+			if (spell.Bleeds && bleeds)
+			{
+				continue;
+			}
+
 			var share = spell.OverTime ? Math.Min(1f, left / spell.Recast) : 1f;
 			var ready = Math.Max(0f, spell.Ready);
 			if (ready < start)
@@ -127,6 +139,7 @@ public partial class BlueMageRotation
 			{
 				burst += spell.Potency * share;
 				taken += spell.Gcds;
+				bleeds |= spell.Bleeds;
 			}
 			else if (ready < start + gainSpan + lossSpan)
 			{
@@ -137,6 +150,10 @@ public partial class BlueMageRotation
 		return burst;
 	}
 
+	/// <summary>
+	/// Fills the list of spells worth casting in a Moon Flute window: ready time, recast, casts needed and potency
+	/// beyond the filler, best per GCD first. Covers slotted damage spells on longer recasts and damage over time.
+	/// </summary>
 	private void CollectWindowSpells(float filler)
 	{
 		_windowSpells.Clear();
@@ -157,20 +174,24 @@ public partial class BlueMageRotation
 				: action.Cooldown.HasOneCharge ? 0f : action.Cooldown.RecastTimeRemainOneChargeRaw;
 			var recast = action.Cooldown.RecastTimeOneChargeRaw * charges;
 			cycle = Math.Max(cycle, recast);
-			AddWindowSpell(new(action.Cooldown.CoolDownGroup, potency, gcds, ready, recast, false));
+			AddWindowSpell(new(action.Cooldown.CoolDownGroup, potency, gcds, ready, recast, false, LaysBleeding(action)));
 		}
 
 		AddOverTime(BreathOfMagicPvE, StatusID.BreathOfMagic, filler);
 		AddOverTime(SongOfTormentPvE, StatusID.None, filler);
 		if (MortalFlamePvE.Info.IsOnSlot && Presses(MortalFlamePvE) && cycle > 0f && OwnBearer(StatusID.MortalFlame_3643) == null
-			&& !AnotherPlayerBurns(StatusID.MortalFlame_3643) && ActionTooltip.TryStatedPotency(MortalFlamePvE.ID, out var tick))
+			&& !LeftToAnotherBlueMage(StatusID.MortalFlame_3643) && ActionTooltip.TryStatedPotency(MortalFlamePvE.ID, out var tick))
 		{
-			AddWindowSpell(Boosted(-(int)MortalFlamePvE.ID, tick * TicksIn(cycle), 0f, cycle, filler));
+			AddWindowSpell(Boosted(-(int)MortalFlamePvE.ID, tick * TicksIn(cycle), 0f, cycle, filler, false));
 		}
 
 		_windowSpells.Sort(static (a, b) => b.PerGcd.CompareTo(a.PerGcd));
 	}
 
+	/// <summary>
+	/// Adds a spell to the Moon Flute window list; of several in the same recast group only the one with the highest
+	/// potency stays.
+	/// </summary>
 	private void AddWindowSpell(WindowSpell spell)
 	{
 		for (var i = 0; i < _windowSpells.Count; i++)
@@ -194,7 +215,7 @@ public partial class BlueMageRotation
 	private void AddOverTime(IBaseAction spell, StatusID single, float filler)
 	{
 		if (!spell.Info.IsOnSlot || !Presses(spell) || !ActionTooltip.TryStatedDuration(spell.ID, out var lasts) || lasts <= 0f
-			|| (single != StatusID.None && AnotherPlayerBurns(single)))
+			|| (single != StatusID.None && LeftToAnotherBlueMage(single)))
 		{
 			return;
 		}
@@ -202,14 +223,17 @@ public partial class BlueMageRotation
 		var bearer = single == StatusID.None ? AttackTarget : OwnBearer(single);
 		var statuses = spell.Setting.TargetStatusProvide ?? [];
 		var ready = bearer != null && bearer.HasStatus(true, statuses) ? bearer.StatusTime(true, statuses) : 0f;
-		AddWindowSpell(Boosted(-(int)spell.ID, PotencyOverTime(spell, lasts), ready, lasts, filler));
+		AddWindowSpell(Boosted(-(int)spell.ID, PotencyOverTime(spell, lasts), ready, lasts, filler, LaysBleeding(spell)));
 	}
 
+	private static bool LaysBleeding(IBaseAction spell)
+		=> spell.Setting.TargetStatusProvide is { } statuses && Array.IndexOf(statuses, StatusID.Bleeding_1714) >= 0;
+
 	// Bristle before the spell, where its raise is worth more than the filler in its GCD.
-	private WindowSpell Boosted(int group, float potency, float ready, float recast, float filler)
+	private WindowSpell Boosted(int group, float potency, float ready, float recast, float filler, bool bleeds)
 	{
 		var pays = BristleGain(potency) > filler;
-		return new(group, pays ? potency + BristleGain(potency) : potency, pays ? 1 + 1 : 1, ready, recast, true);
+		return new(group, pays ? potency + BristleGain(potency) : potency, pays ? 1 + 1 : 1, ready, recast, true, bleeds);
 	}
 
 	/// <summary>What Bristle adds to a spell of that potency; 0 without Bristle in the set or a figure in its text.</summary>
@@ -326,9 +350,13 @@ public partial class BlueMageRotation
 			var id = manager == null ? (byte)0 : manager->GetCurrentWeather();
 			if (id != _weatherId)
 			{
+				if (!EnglishSheet.TryRow<Lumina.Excel.Sheets.Weather>(id, out var row))
+				{
+					return string.Empty;
+				}
+
 				_weatherId = id;
-				_weatherName = Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.Weather>(Dalamud.Game.ClientLanguage.English)
-					.TryGetRow(id, out var row) ? row.Name.ToString() : string.Empty;
+				_weatherName = row?.Name.ToString() ?? string.Empty;
 			}
 
 			return _weatherName;
@@ -338,7 +366,8 @@ public partial class BlueMageRotation
 	/// <summary>The living enemy that carries the player's own <paramref name="status"/>, null when none does.</summary>
 	private protected static IBattleChara? OwnBearer(StatusID status)
 	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		// One RSR may not attack for a phase burns on, and the effect comes back with it (A1850).
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile is { IsDead: false } && hostile.HasStatus(true, status))
 			{
@@ -355,9 +384,37 @@ public partial class BlueMageRotation
 	/// </summary>
 	private protected static bool AnotherPlayerBurns(StatusID status)
 	{
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile is { IsDead: false } && hostile.HasStatus(false, status) && !hostile.HasStatus(true, status))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/// <summary>
+	/// Whether RSR leaves a damage over time only one of which runs to another Blue Mage: his already burns, or the player
+	/// would lay it under Mighty Guard, whose 40% less damage it keeps for its whole time, while another Blue Mage of the party
+	/// lives. Basic Instinct lifts that penalty (concept 01, "Ewige Flammen", A1751).
+	/// </summary>
+	private protected static bool LeftToAnotherBlueMage(StatusID status)
+	{
+		if (AnotherPlayerBurns(status))
+		{
+			return true;
+		}
+
+		if (HasBasicInstinct || !StatusHelper.PlayerHasStatus(true, StatusID.MightyGuard))
+		{
+			return false;
+		}
+
+		foreach (var member in PartyMembers)
+		{
+			if (!member.IsDead && member.EntityId != Player?.EntityId && member.ClassJob.RowId == (uint)ECommons.ExcelServices.Job.BLU)
 			{
 				return true;
 			}

@@ -1,6 +1,6 @@
 # GNB — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `GunbreakerRotation`
 - Rotation: `RotationSolver/Rotations/Tank/Gunbreaker/GNB_Reborn.cs`
@@ -103,8 +103,6 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Abdomen Tear | StatusNeed ReadyToTear | Status ReadyToTear |
 | Arm's Length | Regel sperrt vorher | Gnashing Fang |
 | Arm's Length | Regel sperrt vorher | No Mercy |
-| Aurora | Regel sperrt vorher | Gnashing Fang |
-| Aurora | Regel sperrt vorher | No Mercy |
 | Blasting Zone | Regel prüft | Bloodfest |
 | Blasting Zone | Regel sperrt vorher | Bloodfest |
 | Blasting Zone | Regel sperrt vorher | Brutal Shell |
@@ -198,6 +196,7 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Fated Circle | Regel sperrt vorher | Gnashing Fang |
 | Fated Circle | Regel sperrt vorher | Keen Edge |
 | Fated Circle | Regel sperrt vorher | No Mercy |
+| Fated Circle | Regel prüft | Sonic Break |
 | Gnashing Fang | Regel sperrt vorher | Bloodfest |
 | Gnashing Fang | Regel sperrt vorher | No Mercy |
 | Heart of Corundum | Regel sperrt vorher | Gnashing Fang |
@@ -255,6 +254,7 @@ direkt: 42 · nur gelesen: 3 · ungenutzt: 1
 | Solid Barrel | Regel sperrt vorher | Keen Edge |
 | Solid Barrel | Regel sperrt vorher | No Mercy |
 | Sonic Break | Regel sperrt vorher | Bloodfest |
+| Sonic Break | Regel prüft | Fated Circle |
 | Sonic Break | Regel sperrt vorher | No Mercy |
 | Wicked Talon | Regel sperrt vorher | Bloodfest |
 | Wicked Talon | Regel sperrt vorher | No Mercy |

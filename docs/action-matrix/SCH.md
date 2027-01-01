@@ -1,6 +1,6 @@
 # SCH — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `ScholarRotation`
 - Rotation: `RotationSolver/Rotations/Healer/Scholar/SCH_Reborn.cs`
@@ -107,12 +107,6 @@ direkt: 46 · ungenutzt: 3 · über andere Aktion: 2
 | Biolysis | Regel prüft | Broil IV |
 | Broil II | Regel prüft | Broil III |
 | Broil III | Regel prüft | Broil IV |
-| Chain Stratagem | Regel sperrt vorher | Excogitation |
-| Chain Stratagem | Regel sperrt vorher | Expedient |
-| Chain Stratagem | Regel sperrt vorher | Fey Illumination |
-| Chain Stratagem | Regel sperrt vorher | Indomitability |
-| Chain Stratagem | Regel sperrt vorher | Recitation |
-| Chain Stratagem | Regel sperrt vorher | Sacred Soil |
 | Deployment Tactics | Regel prüft | Recitation |
 | Emergency Tactics | Regel prüft | Accession |
 | Emergency Tactics | Regel prüft | Concitation |
@@ -164,6 +158,7 @@ keine im Wirktext
 
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
+- Accession: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Baneful Impaction: 1 Aufruf(e), mit Rückfall vor Ablauf
 - Excogitation: 4 Aufruf(e), mit Rückfall vor Ablauf
 

@@ -1,0 +1,80 @@
+{"k":"DRG_DefaultPvP","c":"dd4eaa65f274","s":"2026-12-31T18:00Z"}
+{"k":"DRG_DefaultPvP.AttackAbility(IAction, out IAction?)","c":"898b116e742d","s":"2026-12-31T20:24Z"}
+{"k":"DRG_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"5e3204d9e9f0","s":"2026-12-31T20:24Z"}
+{"k":"DRG_DefaultPvP.GeneralGCD(out IAction?)","c":"c6d140515d4e","s":"2026-12-31T20:24Z"}
+{"k":"DRG_Reborn","c":"04219c31270f","s":"2026-12-31T18:00Z"}
+{"k":"DRG_Reborn.AttackAbility(IAction, out IAction?)","c":"74c24d51958d","s":"2027-01-01T15:00Z"}
+{"k":"DRG_Reborn.BurstMedicineWindow","c":"bc7ee32f7968","s":"2026-12-31T18:00Z"}
+{"k":"DRG_Reborn.CountDownAction(float)","c":"296896cd387b","t":"f88b90c1c9e6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DRG_Reborn.DefenseAreaAbility(IAction, out IAction?)","c":"5881d0498494","s":"2027-01-01T09:19Z"}
+{"k":"DRG_Reborn.DefenseSingleAbility(IAction, out IAction?)","c":"21b629b6a5aa","s":"2027-01-01T09:19Z"}
+{"k":"DRG_Reborn.EmergencyAbility(IAction, out IAction?)","c":"52eba0ac8523","s":"2026-12-31T20:24Z"}
+{"k":"DRG_Reborn.GeneralGCD(out IAction?)","c":"5c50497acf3c","s":"2026-12-31T20:24Z"}
+{"k":"DRG_Reborn.HealSingleAbility(IAction, out IAction?)","c":"aa685a1253ba","s":"2026-12-31T20:24Z"}
+{"k":"DRG_Reborn.MoveBackAbility(IAction, out IAction?)","c":"724d7c573daa","s":"2026-12-31T20:24Z"}
+{"k":"DRG_Reborn.MoveForwardAbility(IAction, out IAction?)","c":"de1cde31d4fc","s":"2026-12-31T20:24Z"}
+{"k":"DragoonRotation","c":"099968c47348","t":"a871665b9d23","x":"Provides the Dragoon base for rotations: gauge values, statuses, replaced-action checks and the settings of its PvE and PvP actions.","why":"Text describes only the PvP partial, not the class, DragoonRotation.cs:5","w":"reader-13-2026-12-31","s":"2026-12-31T19:01Z","v":[]}
+{"k":"DragoonRotation.DisplayBaseStatus()","c":"708ef6fde49d","x":"Draws the Dragoon's eye and focus count, Life of the Dragon time and which combo button replacements are active as ImGui text.","w":"writer-08-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"DragoonRotation.DraconianFuryPvEReady","c":"c61e4233381c","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.DrakesbanePvEFangReady","c":"65cb7f4a11bb","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.DrakesbanePvEWheelingReady","c":"2ddafdf28310","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.EyeCount","c":"d75fabe9b709","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.FocusCount","c":"914b775defc1","t":"5d87c8b0b107","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DragoonRotation.HasBattleLitany","c":"136915e9d92e","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.HasDraconianFire","c":"05d958955809","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.HasLanceCharge","c":"1bdc662dc5e0","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.HasPowerSurge","c":"b5e6731d403e","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.HorridRoarPays()","c":"dfcac2a3f5a8","t":"c9e754f3f0ff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DragoonRotation.LOTDEndAfter(float)","c":"8994649fa97d","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.LOTDEndAfterGCD(uint, float)","c":"1cc97ad4166d","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.LOTDTime","c":"bee4193f9ab3","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.LOTDTimeRaw","c":"e79431605790","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.MedicineType","c":"06bbc22a714f","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyBattleLitanyPvE(ref ActionSetting)","c":"eb8c36dd1e1a","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyChaosThrustPvE(ref ActionSetting)","c":"3167e82df969","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyChaoticSpringPvE(ref ActionSetting)","c":"7a8cffe9f191","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyChaoticSpringPvP(ref ActionSetting)","c":"c1ce77720074","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyCoerthanTormentPvE(ref ActionSetting)","c":"68476989fd99","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyDisembowelPvE(ref ActionSetting)","c":"ad0e0a0096c3","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyDoomSpikePvE(ref ActionSetting)","c":"cac0ebc878ea","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyDraconianFuryPvE(ref ActionSetting)","c":"089c80bf6061","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyDragonfireDivePvE(ref ActionSetting)","c":"66b6ba35f8c7","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyDrakesbanePvE(ref ActionSetting)","c":"5dddb6f23689","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyDrakesbanePvP(ref ActionSetting)","c":"c95e837438fd","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyElusiveJumpPvE(ref ActionSetting)","c":"89b8e41c1a44","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyElusiveJumpPvP(ref ActionSetting)","c":"4b64ebf02d1b","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyFangAndClawPvE(ref ActionSetting)","c":"f2bf0e6c2094","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyFangAndClawPvP(ref ActionSetting)","c":"d19bc65ded68","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyFullThrustPvE(ref ActionSetting)","c":"c39850bd816a","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyGeirskogulPvE(ref ActionSetting)","c":"f9beb8b27366","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyGeirskogulPvP(ref ActionSetting)","c":"10544e3a78a5","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyHeavensThrustPvE(ref ActionSetting)","c":"bf9c22408cf8","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyHeavensThrustPvP(ref ActionSetting)","c":"adef0231a1d2","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyHighJumpPvE(ref ActionSetting)","c":"cb17a438623f","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyHighJumpPvP(ref ActionSetting)","c":"9be1b6ab3706","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyHorridRoarPvP(ref ActionSetting)","c":"62060ead2ab3","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyJumpPvE(ref ActionSetting)","c":"5fccbcb17df5","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyLanceBarragePvE(ref ActionSetting)","c":"62e9c6ae66bd","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyLanceChargePvE(ref ActionSetting)","c":"342d90405b62","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyLifeSurgePvE(ref ActionSetting)","c":"ea6362a87c17","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyMirageDivePvE(ref ActionSetting)","c":"925a4c32acc4","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyNastrondPvE(ref ActionSetting)","c":"ce6a8f4772a5","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyNastrondPvP(ref ActionSetting)","c":"e36a0c5d2d8a","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyPiercingTalonPvE(ref ActionSetting)","c":"7934cadc68fb","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyRaidenThrustPvE(ref ActionSetting)","c":"4e6748c8660b","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyRaidenThrustPvP(ref ActionSetting)","c":"244514577b31","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyRiseOfTheDragonPvE(ref ActionSetting)","c":"c616ebabc675","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifySonicThrustPvE(ref ActionSetting)","c":"cb36487334db","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifySpiralBlowPvE(ref ActionSetting)","c":"50b5f7c7d8a1","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyStarcrossPvE(ref ActionSetting)","c":"a343fd3e7522","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyStarcrossPvP(ref ActionSetting)","c":"6da5e14ef180","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyStardiverPvE(ref ActionSetting)","c":"2acf3d06d5d6","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyTrueThrustPvE(ref ActionSetting)","c":"494e31903e0e","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyVorpalThrustPvE(ref ActionSetting)","c":"072861cce315","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyWheelingThrustPvE(ref ActionSetting)","c":"0f3b7f03e617","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyWheelingThrustPvP(ref ActionSetting)","c":"6123fd68f17c","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyWingedGlidePvE(ref ActionSetting)","c":"47e1851e62f7","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyWyrmwindThrustPvE(ref ActionSetting)","c":"a3d34ee8f135","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.ModifyWyrmwindThrustPvP(ref ActionSetting)","c":"bfe440673483","s":"2026-12-31T18:00Z"}
+{"k":"DragoonRotation.NastrondPays()","c":"412f5f94535c","t":"3d1a6323c2b6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-13-2026-12-31","2026-12-31T19:01Z"]]}
+{"k":"DragoonRotation.RaidenThrustPvEReady","c":"426617777d92","s":"2026-12-31T18:00Z"}

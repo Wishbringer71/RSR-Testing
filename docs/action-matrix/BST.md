@@ -1,6 +1,6 @@
 # BST — Abhängigkeitsmatrix
 
-Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2026-12-31; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
+Erzeugt von `.github/scripts/audit/generate_action_matrix.py` am 2027-01-01; nicht von Hand bearbeiten. Methode und Grenzen: `docs/rotation-flow/14-action-dependency-matrix.md`.
 
 - Basisrotation: `BeastmasterRotation`
 - Rotation: `RotationSolver/Rotations/Limited/Beastmaster/BST_Reborn.cs`
@@ -153,8 +153,6 @@ direkt: 33 · nur gelesen: 1 · ungenutzt: 6 · über andere Aktion: 8
 | Cloud Skim | StatusNeed CloudKinship_4646 | Status CloudKinship_4646 |
 | Cloud Skim | StatusNeed CloudKinship | Status CloudKinship |
 | Cloud Skim | StatusNeed CloudKinship_4646 | Status CloudKinship_4646 |
-| First Battlehorn | Regel prüft | Second Battlehorn |
-| First Battlehorn | Regel prüft | Third Battlehorn |
 | Gale Axe | StatusNeed EldritchHeart | Spinning Axe |
 | Hawkish Talons | StatusNeed Sunstrider | Brutal Rage |
 | Hawkish Talons | StatusNeed Sunstrider | Risen Fall |
@@ -169,8 +167,6 @@ direkt: 33 · nur gelesen: 1 · ungenutzt: 6 · über andere Aktion: 8
 | Scaleskin | StatusNeed ScaleKinship_4649 | Status ScaleKinship_4649 |
 | Scouring Ash | StatusNeed AshKinship | Status AshKinship |
 | Scouring Ash | StatusNeed AshKinship_4651 | Status AshKinship_4651 |
-| Second Battlehorn | Regel prüft | First Battlehorn |
-| Second Battlehorn | Regel prüft | Third Battlehorn |
 | Seedsower | StatusNeed SeedKinship | Status SeedKinship |
 | Seedsower | StatusNeed SeedKinship_4647 | Status SeedKinship_4647 |
 | Snarl | StatusNeed UnnamedStatus_2552 | Status UnnamedStatus_2552 |
@@ -181,8 +177,6 @@ direkt: 33 · nur gelesen: 1 · ungenutzt: 6 · über andere Aktion: 8
 | Tempered Release | StatusNeed OneWithNature | Status OneWithNature |
 | Tempered Release | ActionCheck liest | Tempered Release |
 | Tempered Release | Regel prüft | Tempered Release |
-| Third Battlehorn | Regel prüft | First Battlehorn |
-| Third Battlehorn | Regel prüft | Second Battlehorn |
 | Trick | StatusNeed RampantHeart | Avalanche Axe |
 | Trick | StatusNeed VolantHeart | Gale Axe |
 | Trick | StatusNeed DurantHeart | Mistral Axe |
@@ -221,14 +215,14 @@ keine im Wirktext
 Jeder Aufruf der Aktion trägt eine eigene Bedingung; hält sie an, verfällt das Fenster (Konzept 14, „Werden die Fenster genutzt"). Kandidaten, von Hand bewertet.
 
 - Avalanche Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Beastskin: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Beastskin: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Borrow: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Brutal Rage: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Gale Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Mistral Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Risen Fall: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Scaleskin: 3 Aufruf(e), **ohne Rückfall vor Ablauf**
-- Seedsower: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
+- Seedsower: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Spinning Axe: 2 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempered Release: 1 Aufruf(e), **ohne Rückfall vor Ablauf**
 - Tempered Release: 1 Aufruf(e), **ohne Rückfall vor Ablauf**

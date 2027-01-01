@@ -319,7 +319,8 @@ public readonly partial struct ActionCooldownInfo : ICooldown
 				return RefuseCooldown("Cooldown:AnimationLock");
 			}
 
-			if (!HasOneCharge)
+			// A ground target goes out past the game's queue (ChargeReturned); until then the weave slot is another ability's.
+			if (_action.TargetInfo.IsTargetArea ? !ChargeReturned : !HasOneCharge)
 			{
 				return RefuseCooldown("Cooldown:NoCharge");
 			}

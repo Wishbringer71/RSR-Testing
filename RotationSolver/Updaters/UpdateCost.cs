@@ -81,6 +81,9 @@ internal static class UpdateCost
 		_phaseStart = now;
 	}
 
+	/// <summary>
+	/// Adds the time since the running step began, in ms, to that step's sum for the cycle; nothing when no step runs.
+	/// </summary>
 	private static void CloseStep(long now)
 	{
 		if (_phase == null)

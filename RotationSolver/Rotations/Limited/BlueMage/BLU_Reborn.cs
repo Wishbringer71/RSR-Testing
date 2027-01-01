@@ -29,9 +29,9 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 		Tooltip = "In a fight: Wild Rage hits a pack at the HP cost its effect text states. Skipped as tank or healer, and while a hit is announced.")]
 	public bool UseWildRage { get; set; } = false;
 
-	[RotationConfig(CombatType.PvE, Name = "Moon Flute only when it is safe: not as tank or healer, no member in danger, no raidwide or tankbuster on you announced within its window",
-		Tooltip = "In a fight: Moon Flute also waits under tank or healer mimicry, while a member is or would be "
-			+ "in danger, and before an announced raidwide or tankbuster.\nOff: only its damage value decides.")]
+	[RotationConfig(CombatType.PvE, Name = "Moon Flute only when it is safe: not as tank or healer in a party, no member in danger, no dangerous raidwide or tankbuster on you within its window",
+		Tooltip = "In a fight: Moon Flute also waits as tank or healer of a party, while a member is or would be in danger, and before an announced tankbuster.\n"
+			+ "Before a predicted raidwide when one as large as the largest of this fight would endanger a member, or none was seen yet.\nOff: only its damage value decides.")]
 	public bool MoonFluteOnlyWhenSafe { get; set; } = true;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Apokalypsis where it deals more than what it holds back",
@@ -202,7 +202,7 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			return true;
 		}
 
-		if (!WaitsForFlute(NightbloomPvE) && NightbloomPvE.CanUse(out act))
+		if (!WaitsForFlute(NightbloomPvE) && NightbloomPvE.CanUse(out act, skipStatusProvideCheck: HasWaxingNocturne))
 		{
 			return true;
 		}
@@ -260,12 +260,9 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 			return true;
 		}
 
-		if (UseMightyGuard && (IsTank || HasBasicInstinct))
+		if (UseMightyGuard && SwitchMightyGuard(out act))
 		{
-			if (MightyGuardPvE.CanUse(out act))
-			{
-				return true;
-			}
+			return true;
 		}
 
 		if (UseBasicInstinct && BasicInstinctPvE.CanUse(out act))
@@ -348,7 +345,7 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 
 	protected override bool DispelGCD(out IAction? act)
 	{
-		if (ExuviationPvE.CanUse(out act))
+		if (ExuviationReachesDispelTarget && ExuviationPvE.CanUse(out act, targetOverride: TargetType.Self))
 		{
 			return true;
 		}
@@ -391,12 +388,17 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 
 	protected override bool HealAreaGCD(out IAction? act)
 	{
-		if (Player?.GetEffectiveHpPercent() > 50 && WhiteWindPvE.CanUse(out act))
+		if (WhiteWindFillsEveryone && WhiteWindPvE.CanUse(out act))
 		{
 			return true;
 		}
 
 		if (AngelsSnackPvE.CanUse(out act, skipStatusProvideCheck: !IsHealer))
+		{
+			return true;
+		}
+
+		if (WhiteWindPvE.CanUse(out act))
 		{
 			return true;
 		}
@@ -479,11 +481,6 @@ public sealed partial class BLU_Reborn : BlueMageRotation
 		}
 
 		if (GobskinPvE.CanUse(out act))
-		{
-			return true;
-		}
-
-		if (ColdFogPvE.CanUse(out act))
 		{
 			return true;
 		}

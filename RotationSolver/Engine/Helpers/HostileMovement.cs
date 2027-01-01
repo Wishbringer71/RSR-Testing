@@ -53,7 +53,7 @@ internal static class HostileMovement
 	/// How far a tank's area attack reaches around him: the effect range of the four tanks' first area attack, from the
 	/// action sheet (5 y each in 7.5). Kept once read; a sheet not ready yet is asked again.
 	/// </summary>
-	private static float TankReach => _tankReach > 0f ? _tankReach : _tankReach = LongestEffectRange(
+	private static float TankReach => ActionHelper.Longest(ref _tankReach, static row => row.EffectRange,
 		ActionID.TotalEclipsePvE, ActionID.OverpowerPvE, ActionID.UnleashPvE, ActionID.DemonSlicePvE);
 
 	// Where a tank stands at an enemy he is about to pull with his area attack: in a duty, not in the open world or a
@@ -183,12 +183,10 @@ internal static class HostileMovement
 	}
 
 	/// <summary>
-	/// Seconds until the first enemy not fighting yet that hitting would pull (<see cref="DataCenter.PullsIfHit"/>, as an
-	/// action that also heals with <paramref name="healsToo"/>) reaches the edge of the area of <paramref name="radius"/>
-	/// around <paramref name="centre"/>, at the rate it has closed in on it over the last GCD; <see cref="float.MaxValue"/>
-	/// when none outside is closing in. <paramref name="inside"/>: one such enemy is inside the area now, its hitbox within
-	/// the radius as the game's area check has it. <paramref name="gap"/>: how far the first one still is from the edge.
-	/// Keeps the figures' track for one more GCD (concept 03, "Flächen, die Gegner treffen, und Gegner, die noch nicht kämpfen", A1055).
+	/// Returns seconds until the first enemy not fighting yet that a hit would pull reaches the area's edge, at its
+	/// pace over the last GCD; float.MaxValue when none closes in. inside: one stands in the area; gap: how far the
+	/// first is from the edge. Keeps tracking for a GCD: a first ask after a longer pause finds no track and reports
+	/// none, inside included.
 	/// </summary>
 	internal static float IdleArrival(Vector3 centre, float radius, bool healsToo, out bool inside, out float gap)
 	{
@@ -394,6 +392,11 @@ internal static class HostileMovement
 		}
 	}
 
+	/// <summary>
+	/// Adds the time since the last look to the player's laid area, as held while an enemy is in it or as left while
+	/// those it was laid on live outside it, and reports it when it ends. After a gap longer than a GCD the area is
+	/// dropped ungraded.
+	/// </summary>
 	private static void Grade(List<IBattleChara> hostiles, DateTime now)
 	{
 		lock (_gradeGate)
@@ -448,6 +451,10 @@ internal static class HostileMovement
 	}
 
 	// Under _gradeGate.
+	/// <summary>
+	/// Ends the watch on the laid area and traces how many seconds enemies were in it and how many they were alive
+	/// outside it; does nothing without one.
+	/// </summary>
 	private static void Finish()
 	{
 		if (_laid is not { } laid)
@@ -482,6 +489,9 @@ internal static class HostileMovement
 		}
 	}
 
+	/// <summary>
+	/// True when the position, with the enemy's hitbox radius, is within reach of a living tank of the party.
+	/// </summary>
 	private static bool NearTank(Vector3 pos, float hitbox)
 	{
 		var reach = TankReach;
@@ -497,24 +507,13 @@ internal static class HostileMovement
 		return false;
 	}
 
-	private static float LongestEffectRange(params ActionID[] actions)
-	{
-		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
-		float longest = 0;
-		foreach (var action in actions)
-		{
-			if (sheet.TryGetRow((uint)action, out var row))
-			{
-				longest = Math.Max(longest, row.EffectRange);
-			}
-		}
-
-		return longest;
-	}
-
 	private static bool Inside(Vector3 pos, Vector3 centre, float radius, float hitbox)
 		=> Vector3.Distance(centre, pos) - hitbox <= radius;
 
+	/// <summary>
+	/// A damage area the player laid, with its place, size and duration, the enemies it was laid on and the seconds
+	/// measured so far with enemies in it and with those enemies outside it.
+	/// </summary>
 	private sealed class LaidArea(string name, Vector3 centre, float radius, float duration, DateTime at)
 	{
 		public string Name { get; } = name;

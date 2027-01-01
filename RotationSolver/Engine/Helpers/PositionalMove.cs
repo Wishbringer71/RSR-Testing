@@ -35,9 +35,13 @@ internal static class PositionalMove
 	// ends.
 	private const float EdgeReach = 1f;
 
-	private static bool _created, _refused, _active, _leftoverChecked;
+	private static readonly BossModPreset _preset = new(PresetName, PresetJson, "positional move");
+	private static bool _active;
 
-	/// <summary>RSR's preset walks the player into a positional's side now.</summary>
+	/// <summary>
+	/// True while BossMod walks the player into a positional's side for RSR: by RSR's own preset, or in a BossMod
+	/// without presets by its AI, lent for the window.
+	/// </summary>
 	internal static bool Active => _active;
 	private static uint _windowAction;
 	private static ulong _windowTarget;
@@ -70,18 +74,13 @@ internal static class PositionalMove
 	private static bool _failedInArea, _offInArea;
 	private static string? _tracedWhyNot;
 
+	/// <summary>
+	/// Runs the walk into a positional each frame: turns RSR's own BossMod preset off if an earlier session left it on,
+	/// measures the time after a closed window, then opens the window the next GCD needs or closes the open one.
+	/// </summary>
 	internal static void Update()
 	{
-		// RSR's own preset left active by a session that ended without closing it (a crash) is switched off once.
-		if (!_leftoverChecked && BMRInfo_IPCSubscriber.IsEnabled)
-		{
-			_leftoverChecked = true;
-			if (!_active && BossModIpc.HasPresets && BMRInfo_IPCSubscriber.PresetsGetActive?.Invoke() == PresetName)
-			{
-				BossModMove.Clear(PresetName, "positional move");
-				DefenseTrace.Line($"positional move: {PresetName} was still active from an earlier session - switched off");
-			}
-		}
+		_preset.SwitchOffLeftover(_active);
 
 		MeasureAfterWindow();
 
@@ -95,7 +94,11 @@ internal static class PositionalMove
 		}
 	}
 
-	/// <summary>The game judged a positional press: on the side by <paramref name="margin"/> radians, hit or missed.</summary>
+	/// <summary>
+	/// Takes the game's verdict on a positional press, margin radians inside its side (negative outside): only for the
+	/// press that ended a walk it traces the verdict, and a miss on the side, without True North and from a reported
+	/// place, stops the walk for that target, a second failure for the area.
+	/// </summary>
 	internal static void Judged(uint actionId, ulong targetId, float margin, bool hit, bool miss, bool trueNorth, bool reported)
 	{
 		if (actionId != _judgeAction || targetId != _judgeTarget || _judgeAction == 0)
@@ -162,6 +165,10 @@ internal static class PositionalMove
 
 	private static float Flat(Vector3 way) => new Vector2(way.X, way.Z).Length();
 
+	/// <summary>
+	/// Ends a running positional walk and clears everything learned for the area: enemies it was stopped for, their
+	/// first facings, the failure count and the pending judgement.
+	/// </summary>
 	internal static void AreaChanged()
 	{
 		Close("area changed");
@@ -175,8 +182,16 @@ internal static class PositionalMove
 
 	internal static void Dispose() => Close("RSR unloads");
 
+	/// <summary>
+	/// One occasion for a positional walk: the GCD, its target, the side it needs and the action's name.
+	/// </summary>
 	private readonly record struct Window(uint Action, ulong Target, EnemyPositional Side, string Name);
 
+	/// <summary>
+	/// Returns the positional walk the next GCD calls for, or null with the reason in why. Needs MoveIntoPositionals, a
+	/// melee job in PvE combat, BossMod free to walk and a side near enough to reach in time; an open window stays
+	/// while its GCD and side hold.
+	/// </summary>
 	private static Window? Wanted(out string why)
 	{
 		why = string.Empty;
@@ -212,7 +227,7 @@ internal static class PositionalMove
 			: _stoppedTargets.Contains(target.GameObjectId) ? "a failure at this target"
 			: TurnsWithPlayer(target, player) ? "the target turns with you"
 			: !BMRInfo_IPCSubscriber.IsEnabled ? "BossMod is not running"
-			: _refused ? "BossMod refused the preset"
+			: _preset.Refused ? BossModPreset.RefusedReason
 			: DeathCounterMove.Active ? "a death counter runs"
 			: BossModMove.AiWalks() ? "BossMod's AI walks you in this fight"
 			: GazeWatch.AnyPending() ? "a gaze is due"
@@ -263,24 +278,17 @@ internal static class PositionalMove
 			&& _firstFacing.TryGetValue(target.GameObjectId, out var first) && target.Rotation != first;
 	}
 
+	/// <summary>
+	/// Starts the walk for this window: creates RSR's BossMod preset on first use and hands BossMod the side to go to.
+	/// Does nothing when the window is open already; a refusal is traced and, without preset support, blocks the target
+	/// for this area.
+	/// </summary>
 	private static void Open(Window window)
 	{
-		if (BossModIpc.HasPresets && !_created)
+		if (!_preset.Ready(out var why))
 		{
-			// Without BossMod's preset interface (an older BossMod) nothing is decided; it is asked again next time.
-			if (BMRInfo_IPCSubscriber.PresetsCreate?.Invoke(PresetJson, true) is not { } created)
-			{
-				TraceWhyNot("BossMod has no preset interface");
-				return;
-			}
-
-			_created = true;
-			_refused = !created;
-			if (_refused)
-			{
-				DefenseTrace.Line($"positional move: BossMod refused the preset {PresetName} - its modules or options have other names now");
-				return;
-			}
+			TraceWhyNot(why);
+			return;
 		}
 
 		if (_active && window.Action == _windowAction && window.Target == _windowTarget && window.Side == _windowSide)
@@ -314,6 +322,11 @@ internal static class PositionalMove
 	}
 
 	// Without presets the AI walks in the mode that only goes to the side: no dodging, no following, no target of its own.
+	/// <summary>
+	/// Hands BossMod the side to go to and returns whether it accepted: through RSR's preset, switched on if it is not
+	/// yet; without presets by taking BossMod's AI in the mode that only goes to the side: no dodging, no following, no
+	/// target of its own.
+	/// </summary>
 	private static bool Walks(EnemyPositional side)
 	{
 		if (!BossModIpc.HasPresets)
@@ -326,6 +339,10 @@ internal static class PositionalMove
 			&& (_active || BMRInfo_IPCSubscriber.PresetsSetActive?.Invoke(PresetName) == true);
 	}
 
+	/// <summary>
+	/// Ends the open positional walk, takes RSR's preset off BossMod, measures how far the player came and, when the
+	/// GCD was pressed, marks it for judgement. Does nothing when no walk is open.
+	/// </summary>
 	private static void Close(string why)
 	{
 		if (!_active)
@@ -367,6 +384,9 @@ internal static class PositionalMove
 		}
 	}
 
+	/// <summary>
+	/// Ends the walk after a failure and blocks it for this target; the second failure blocks it for the whole area.
+	/// </summary>
 	private static void Fail(ulong targetId, string why)
 	{
 		Close(why);
@@ -378,6 +398,9 @@ internal static class PositionalMove
 			: $"positional move: stopped for this target - {why}");
 	}
 
+	/// <summary>
+	/// Writes why no positional walk starts to the trace, only when the reason differs from the last one written.
+	/// </summary>
 	private static void TraceWhyNot(string why)
 	{
 		if (_tracedWhyNot != why)

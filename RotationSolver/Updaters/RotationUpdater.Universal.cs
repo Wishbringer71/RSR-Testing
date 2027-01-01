@@ -5,6 +5,10 @@ namespace RotationSolver.Updaters;
 
 internal static partial class RotationUpdater
 {
+	// A duty rotation whose constructor failed, until the duty or the choice changes: built again every cycle it would fail
+	// and warn every cycle (A1694).
+	private static Type? _failedDutyRotation;
+
 	/// <summary>
 	/// Reads the stored options into the rotations that run now. A rotation keeps them in its own properties and takes them over
 	/// when it is chosen, so settings replaced as a whole acted on it only after a change of job (A1562).
@@ -72,6 +76,10 @@ internal static partial class RotationUpdater
 		return owner == rotation.GetType();
 	}
 
+	/// <summary>
+	/// Returns the first registered rotation type of the job for this combat type that is neither disabled, nor of a
+	/// type not allowed for the job, nor an extra rotation; null if there is none. Creates no rotation.
+	/// </summary>
 	private static Type? UnchosenOwner(Job job, CombatType combatType)
 	{
 		foreach (var group in CustomRotations)
@@ -174,6 +182,10 @@ internal static partial class RotationUpdater
 		private readonly TimeSpan _jit = System.Runtime.JitInfo.GetCompilationTime(currentThread: true);
 		private readonly long _methods = System.Runtime.JitInfo.GetCompiledMethodCount(currentThread: true);
 
+		/// <summary>
+		/// Writes one line to DefenseTrace.log: how many rotations the build created, how many fit the combat type, its
+		/// time in ms, the share spent compiling and whether they were compiled ahead.
+		/// </summary>
 		public void Report(int forCombatType)
 		{
 			var built = 0;

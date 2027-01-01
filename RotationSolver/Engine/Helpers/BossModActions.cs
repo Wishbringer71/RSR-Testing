@@ -33,6 +33,11 @@ internal static class BossModActions
 		return _known?.Contains(actionId);
 	}
 
+	/// <summary>
+	/// Returns the action ids of the AID enum in the given BossMod module type's namespace, taken from the loaded
+	/// assembly last in order that has the type; null when the type or a uint enum of that name is missing or reading
+	/// throws.
+	/// </summary>
 	private static HashSet<uint>? Read(string module)
 	{
 		try

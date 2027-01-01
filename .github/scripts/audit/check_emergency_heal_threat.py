@@ -34,6 +34,7 @@ from pathlib import Path
 WHM = Path('RotationSolver/Rotations/Healer/WhiteMage/WHM_Reborn.cs')
 HELPER = Path('RotationSolver/Engine/Helpers/ObjectHelper.cs')
 LAST_RESORT = Path('RotationSolver/Engine/Helpers/LastResortHeal.cs')
+TABLE = Path('RotationSolver/Engine/Helpers/TankbusterTable.cs')
 UPDATER = Path('RotationSolver/Updaters/TargetUpdater.cs')
 CENTER = Path('RotationSolver/Engine/State/DataCenter.cs')
 CONFIGS = Path('RotationSolver/Configuration/Configs.CombatAndTarget.cs')
@@ -105,7 +106,8 @@ THREAT_METHOD = re.compile(r'bool\s+LastResortDeficitNow\s*\(')
 THREAT_ARMS = (
     ('the reach of a heal GCD', re.compile(r'DefaultGCDRemain\s*\+\s*DefaultGCDTotal')),
     ('the measured size of an area hit', re.compile(r'AreaShareNow\(id,\s*h,\s*out\s+share\)')),
-    ('the measured size of an aimed hit', re.compile(r'TankbusterTable\.PredictedAimedShare\(')),
+    ('the measured size of an aimed hit', re.compile(
+        r'share\s*=\s*TankbusterTable\.PredictedShareOf\(id,\s*member,\s*h,\s*landsIn\)\)\s*>\s*0f')),
     ('the fallback for an unmeasured hit', re.compile(
         r'!measured\s*\|\|[^{]*\{\s*(?:castLandsIn\s*=\s*landsIn;\s*)?deficit\s*=\s*1f;\s*return\s+true;')),
     ('the raise window', re.compile(r'landsIn\s*<=\s*raiseWindowLeft')),
@@ -126,6 +128,11 @@ THREAT_ARMS = (
     ('the landing of an unmeasured hit', re.compile(
         r'!measured\s*\|\|[^{]*\{\s*castLandsIn\s*=\s*landsIn;\s*deficit\s*=\s*1f;')),
 )
+# The reader of the measured size of an aimed hit: a tank by the tankbuster table, everyone else by the aimed-hit table
+# (A1815); the other way round every aimed hit would count as unmeasured and free the last resort.
+SHARE_OF = re.compile(r'float\s+PredictedShareOf\([^)]*\)\s*=>\s*target\.IsJobCategory\(JobRole\.Tank\)'
+                      r'\s*\?\s*PredictedShare\(actionId,\s*target,\s*attacker,\s*horizon\)'
+                      r'\s*:\s*PredictedAimedShare\(actionId,\s*target,\s*attacker,\s*horizon\);')
 # A1077: what the defences' casters filter would bring back - a helper's unlisted cast left out.
 THREAT_ABSENT = (
     ('the filter on the defences\' casters', re.compile(r'IsAreaCastEnemy\s*\(')),
@@ -284,11 +291,10 @@ SET_SOURCES = (
 # fire for as long as the party stays out of combat.
 SET_CLEAR = re.compile(r'DataCenter\.TargetedPartyMembers\.Clear\(\)')
 
-# The other rule in this file that used to decide on an invented number. The bound on the
-# Sanctus hold is that the incoming damage must stay manageable; that was a made-up enemy-output
-# figure and is now the measured question "does anyone actually fall inside the GCD this costs".
-# Losing the call puts the invented number back in charge, and the optional ceiling must stay off by
-# default or it decides again on a figure nobody measured.
+# The other rule in this file that must not decide on an invented number. The bound on the
+# Sanctus hold is that the incoming damage must stay manageable: the measured question "does anyone
+# actually fall inside the GCD this costs". Without that call only a set enemy-output figure decides,
+# and the optional ceiling must stay off by default for the same reason.
 
 # Third decision of the same kind, in DataCenter: whether an incoming area cast is worth its
 # mitigation cooldown. It hangs on a measured share rather than on a set figure, and its fallback for
@@ -491,6 +497,12 @@ def check_threat(text):
     else:
         problems += ['OnlyAidsEnemy no longer reads %s' % name for name, pattern in AID_PARTS if pattern.search(aid) is None]
     return problems
+
+
+def check_share_of(text):
+    """The one reader of an aimed hit's measured size asks the table of what the target is."""
+    return [] if SHARE_OF.search(text) else [
+        'TankbusterTable.PredictedShareOf no longer asks the tankbuster table for a tank and the aimed-hit table for everyone else']
 
 
 def check_decision(text):
@@ -1023,7 +1035,7 @@ def self_test():
                     deficit = 1f;
                     return true;
                 }
-                var measured = listed ? AreaShareNow(id, h, out share) : TankbusterTable.PredictedAimedShare(id, member, h) > 0f;
+                var measured = listed ? AreaShareNow(id, h, out share) : (share = TankbusterTable.PredictedShareOf(id, member, h, landsIn)) > 0f;
                 if (!measured || LastResortHeal.IsUnderestimated(id))
                 {
                     castLandsIn = landsIn;
@@ -1042,7 +1054,9 @@ def self_test():
     for name, old, new in (
             ('the reach of a heal GCD', 'var reach = DefaultGCDRemain + DefaultGCDTotal;', 'var reach = DefaultGCDTotal;'),
             ('the measured size of an area hit', 'AreaShareNow(id, h, out share)', 'false'),
-            ('the measured size of an aimed hit', 'TankbusterTable.PredictedAimedShare(id, member, h) > 0f', 'false'),
+            ('the measured size of an aimed hit', '(share = TankbusterTable.PredictedShareOf(id, member, h, landsIn)) > 0f', 'false'),
+            # A reader of the aimed-hit table alone: a tank's measured tankbuster counts as unmeasured.
+            ('the measured size of an aimed hit', 'PredictedShareOf(id, member, h, landsIn)', 'PredictedAimedShare(id, member, h, landsIn)'),
             ('the fallback for an unmeasured hit', 'castLandsIn = landsIn;\n                    deficit = 1f;\n                    return true;\n                }\n                total',
              'return false;\n                }\n                total'),
             ('the raise window', 'landsIn <= raiseWindowLeft || ', ''),
@@ -1076,6 +1090,19 @@ def self_test():
             raise AssertionError('the self-test case for %s changed nothing' % name)
         if not any(name in p for p in check_threat(broken)):
             raise AssertionError('a last-resort question missing %s went unnoticed' % name)
+    good_share = '''
+        public static float PredictedShareOf(uint actionId, IBattleChara target, IBattleChara? attacker, float horizon)
+            => target.IsJobCategory(JobRole.Tank)
+                ? PredictedShare(actionId, target, attacker, horizon)
+                : PredictedAimedShare(actionId, target, attacker, horizon);
+    '''
+    if check_share_of(good_share):
+        raise AssertionError('the intact reader of an aimed hit was rejected')
+    for old, new in (('? PredictedShare(', '? PredictedAimedShare('), (': PredictedAimedShare(', ': PredictedShare('),
+                     ('target.IsJobCategory', '!target.IsJobCategory'), ('attacker, horizon)\n', 'attacker)\n')):
+        broken = good_share.replace(old, new)
+        if broken == good_share or not check_share_of(broken):
+            raise AssertionError('a reader of an aimed hit with "%s" went unnoticed' % new.strip())
     for name, old, new in (
             ('the filter on the defences\' casters', 'if (landsIn <= raiseWindowLeft', 'if (!IsAreaCastEnemy(h) || landsIn <= raiseWindowLeft'),
             ('the defences\' casters', 'for (var i = 0; i < casters.Count; i++)',
@@ -1462,7 +1489,7 @@ def main():
     self_test()
 
     problems = []
-    for path, checker in ((WHM, check_branch), (WHM, check_hold_bound), (CENTER, check_threat),
+    for path, checker in ((WHM, check_branch), (WHM, check_hold_bound), (CENTER, check_threat), (TABLE, check_share_of),
                           (HELPER, check_decision), (HELPER, check_cover), (HELPER, check_verdict), (LAST_RESORT, check_learning), (UPDATER, check_learning_update),
                           (UPDATER, check_targets), (HOT_CARRY, check_hot), (STATE, check_hot_readers),
                           (TARGET_INFO, check_hot_targets), (WATCHER, check_hot_hit), (PLUGIN, check_hot_area),

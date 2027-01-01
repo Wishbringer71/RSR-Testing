@@ -1,4 +1,3 @@
-using Dalamud.Game;
 using ECommons.DalamudServices;
 using ECommons.GameHelpers;
 using FFXIVClientStructs.FFXIV.Client.Game.Event;
@@ -59,6 +58,8 @@ internal static class DeepDungeonStones
 	private static bool _barkbalmUsed;
 	// The kind in use and how many of it lay there before: a used stone moves the others up, so the slot may show an equal one at once.
 	private static (byte Value, int Copies, DateTime At, string Name) _pending;
+	// The moments above as they stood before the use in flight: a stone the game did not take leaves them open for another kind (A1867).
+	private static (bool RescueArmed, bool AllyCalled, bool BossKillerUsed, bool BarkbalmUsed) _beforeUse;
 
 	/// <summary>Called every frame RSR runs, after the pomanders had none to use. Uses at most one stone.</summary>
 	internal static unsafe void Use()
@@ -77,6 +78,7 @@ internal static class DeepDungeonStones
 		if ((_fought && !DataCenter.InCombat) || dungeon->Floor != _floor)
 		{
 			_refused.Clear();
+			_pending = default;
 			_allyCalled = false;
 			_bossKillerUsed = false;
 		}
@@ -103,21 +105,22 @@ internal static class DeepDungeonStones
 
 		TraceFloor(dungeon, names, sources);
 
-		// A use is pending until fewer stones of its kind lie there, at most one GCD; a kind the game did not take is not
-		// tried again in this fight (A1544).
+		// A use is pending until fewer stones of its kind lie there, at most one GCD and the lock it set (A1875); a kind the
+		// game did not take is not tried again in this fight (A1544).
 		if (_pending.Value != 0)
 		{
 			if (Copies(dungeon, _pending.Value) < _pending.Copies)
 			{
 				_pending = default;
 			}
-			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal)
+			else if ((DateTime.UtcNow - _pending.At).TotalSeconds < DataCenter.DefaultGCDTotal || !DeepDungeonPomanders.Free(player))
 			{
 				return;
 			}
 			else
 			{
 				_ = _refused.Add(_pending.Value);
+				(_rescueArmed, _allyCalled, _bossKillerUsed, _barkbalmUsed) = _beforeUse;
 				DefenseTrace.Line($"deep dungeon: {_pending.Name} not taken by the game, still {_pending.Copies} of it "
 					+ "- not tried again in this fight");
 				_pending = default;
@@ -140,7 +143,8 @@ internal static class DeepDungeonStones
 			var wanted = Kinds[kind].For switch
 			{
 				Purpose.Rescue => critical && _rescueArmed,
-				Purpose.RescueOffBossFloor => critical && _rescueArmed && !boss,
+				// A boss RSR may not strike right now still lives: the stone would not save from it (A1868).
+				Purpose.RescueOffBossFloor => critical && _rescueArmed && !DataCenter.BossInFight,
 				// Reached only when no rescue stone went: death ends a run alone, a boss without it is only harder.
 				Purpose.KillBoss => (bossFighting && !_bossKillerUsed)
 					|| (critical && _rescueArmed && !DeepDungeonPomanders.RaisingStands(dungeon, definition.Value)),
@@ -164,6 +168,7 @@ internal static class DeepDungeonStones
 				var copies = Copies(dungeon, value);
 				dungeon->UseStone((uint)slot);
 				DeepDungeonPomanders.NoteUse();
+				_beforeUse = (_rescueArmed, _allyCalled, _bossKillerUsed, _barkbalmUsed);
 				switch (Kinds[kind].For)
 				{
 					case Purpose.Rescue or Purpose.RescueOffBossFloor:
@@ -195,6 +200,7 @@ internal static class DeepDungeonStones
 		}
 	}
 
+	/// <summary>Counts the stone slots that hold this slot value, which names a kind of stone.</summary>
 	private static unsafe int Copies(InstanceContentDeepDungeon* dungeon, byte value)
 	{
 		var copies = 0;
@@ -251,14 +257,18 @@ internal static class DeepDungeonStones
 		source = $"list entry {index}, row {row}";
 		return SheetOf(definition, index) switch
 		{
-			StoneSheet.MagicStone => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonMagicStone>(ClientLanguage.English)?
-				.GetRowOrDefault(row)?.Name.ToString() ?? string.Empty,
-			StoneSheet.Demiclone => Svc.Data.GetExcelSheet<Lumina.Excel.Sheets.DeepDungeonDemiclone>(ClientLanguage.English)?
-				.GetRowOrDefault(row)?.TitleCase.ToString() ?? string.Empty,
+			StoneSheet.MagicStone => EnglishSheet.TryRow<Lumina.Excel.Sheets.DeepDungeonMagicStone>(row, out var stone)
+				? stone?.Name.ToString() ?? string.Empty : string.Empty,
+			StoneSheet.Demiclone => EnglishSheet.TryRow<Lumina.Excel.Sheets.DeepDungeonDemiclone>(row, out var demiclone)
+				? demiclone?.TitleCase.ToString() ?? string.Empty : string.Empty,
 			_ => string.Empty,
 		};
 	}
 
+	/// <summary>
+	/// Returns the index of the first stone kind whose name occurs in the given English stone name, ignoring case; -1
+	/// when none does, as for an empty slot.
+	/// </summary>
 	private static int KindOf(string name)
 	{
 		for (var kind = 0; kind < Kinds.Length; kind++)
@@ -273,6 +283,10 @@ internal static class DeepDungeonStones
 	}
 
 	// Once per floor: the slot values, the agent's entries and the reading per slot - an upload settles the mapping.
+	/// <summary>
+	/// Writes one trace line per floor: each slot's value, the stone name read for it and the entry and row of the
+	/// dungeon's list it was read from - an upload settles the mapping.
+	/// </summary>
 	private static unsafe void TraceFloor(InstanceContentDeepDungeon* dungeon, string[] names, string[] sources)
 	{
 		if (dungeon->Floor == _tracedFloor)

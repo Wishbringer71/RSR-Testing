@@ -21,9 +21,9 @@ public partial class BaseAction : IBaseAction
 	internal static uint OwnQueuedPress { get; set; }
 
 	/// <summary>
-	/// The press's bookkeeping, from the moment it leaves: the tankbuster plan counts its own press before the server
-	/// confirms it (concept 09, "Die Zustände je Wirken"); its round trip is measured on the request itself
-	/// (ActionManagerEx).
+	/// Records an own press when it leaves: remembers it as RSR's queued press when the game queued it, and tells the
+	/// tankbuster plan (which counts it before the server confirms), the sleep watch and the deep dungeon crowd watch.
+	/// Its round trip is measured on the request itself in ActionManagerEx.
 	/// </summary>
 	private unsafe void RecordOwnPress(uint adjustId, ulong targetId)
 	{
@@ -40,7 +40,7 @@ public partial class BaseAction : IBaseAction
 	}
 
 	/// <summary>
-	/// Runs the emergency heal ability now (concept 07, "Hinter dem eingereihten GCD", A1036). UseAction would queue it
+	/// Runs the emergency heal ability, or the mitigation in the last gap before a hit, now (concept 07, "Hinter dem eingereihten GCD", A1036). UseAction would queue it
 	/// or meet the GCD RSR has already given the game's queue; UseActionLocation executes it at once if the game allows
 	/// and leaves the queue as it is, so the queued GCD follows after this ability's animation lock. Each outcome is
 	/// written with the queue before and after, which measures the one assumption the source does not state.
@@ -79,16 +79,17 @@ public partial class BaseAction : IBaseAction
 			location = targetObject.Position;
 		}
 
+		var kind = CustomRotation.IsEmergencyHealAhead(this) ? "emergency heal" : "defence";
 		var gcdLeft = DataCenter.DefaultGCDRemain;
 
-		// A1058: CanUse lets an ability through whose charge returns within the GCD left, for the queue to hold until then;
-		// UseActionLocation holds nothing, and the server refused such a press as "Not yet ready." (582). It waits for the
-		// charge here and is asked again next frame, leaving the queued GCD as it is.
-		if (!Cooldown.HasOneCharge)
+		// A1058, A1717: CanUse lets an ability through half a second before its charge is back, for the queue to hold until
+		// then; UseActionLocation holds nothing, and the server refused such a press as "Not yet ready." (582). It waits for
+		// the charge here and is asked again next frame, leaving the queued GCD as it is.
+		if (!Cooldown.ChargeReturned)
 		{
 			if (_aheadTracedId != adjustId || !_aheadWaitTraced)
 			{
-				DefenseTrace.Line($"emergency heal ahead of the queue: {Name} #{adjustId} waits for its charge, back in "
+				DefenseTrace.Line($"{kind} ahead of the queue: {Name} #{adjustId} waits for its charge, back in "
 					+ $"{Cooldown.RecastTimeRemainOneChargeRaw:F2} s, GCD left {gcdLeft:F2} s");
 			}
 
@@ -109,7 +110,7 @@ public partial class BaseAction : IBaseAction
 
 		if (used || _aheadTracedId != adjustId || _aheadTracedUsed)
 		{
-			DefenseTrace.Line($"emergency heal ahead of the queue: {Name} #{adjustId} {(used ? "executed" : "refused")}, "
+			DefenseTrace.Line($"{kind} ahead of the queue: {Name} #{adjustId} {(used ? "executed" : "refused")}, "
 				+ $"GCD left {gcdLeft:F2} s, game queue {DescribeQueued(queuedBefore)} -> {DescribeQueued(queuedAfter)}");
 		}
 
@@ -123,12 +124,9 @@ public partial class BaseAction : IBaseAction
 	private ActionConfig? _defaultConfig;
 
 	/// <summary>
-	/// The rotation's own defaults for this action, built once. <see cref="Config"/> compares against
-	/// them on every read to carry default changes over into stored user configs, and it is read
-	/// several times per <see cref="CanUse"/> for every action the rotation evaluates each frame -
-	/// rebuilding them per read allocated an <see cref="ActionConfig"/> that was thrown away again.
-	/// Safe to keep: every <c>CreateConfig</c> in this repository returns literal values, and
-	/// <see cref="Setting"/> is assigned once during construction.
+	/// Returns the rotation's own defaults for this action, built once and kept, as every CreateConfig here returns
+	/// literal values. Config compares a stored user config with them on its first read and after a reset, to carry
+	/// default changes over, not on every read; the time-to-kill checks read them too.
 	/// </summary>
 	private ActionConfig DefaultConfig => _defaultConfig ??= BuildDefaultConfig();
 

@@ -12,6 +12,10 @@ namespace RotationSolver.Rotations;
 
 public partial class CustomRotation
 {
+	/// <summary>Whether RSR wants a heal now, by ability or spell, on one member or on the party.</summary>
+	private protected static bool HealWanted => (DataCenter.MergedStatus
+		& (AutoStatus.HealAreaAbility | AutoStatus.HealAreaSpell | AutoStatus.HealSingleAbility | AutoStatus.HealSingleSpell)) != 0;
+
 	/// <summary>
 	/// How many more hits of a learned series on the party the player would still take - a series running, or one an enemy
 	/// cast announces within the next GCD; 0 when none. Counted the way Liturgy of the Bell counts its triggers
@@ -19,6 +23,51 @@ public partial class CustomRotation
 	/// healer whose big tool gains from each hit of a series (concept 08, "Glockenspiel", A468).
 	/// </summary>
 	public static int HitSeriesHitsLeft => HitSeries.TriggersLeft();
+
+	/// <summary>
+	/// Whether the party is to take an area hit within <paramref name="seconds"/>: one is announced, a learned series still
+	/// hits, or BossModReborn predicts a raidwide. Without its module only what is already on screen is known. Detection
+	/// only; the consumer decides what it keeps for the hit.
+	/// </summary>
+	/// <param name="seconds">How far ahead a prediction counts.</param>
+	private protected static bool AreaHitExpectedWithin(float seconds)
+		=> DataCenter.AreaHitAnnounced || HitSeriesHitsLeft > 0 || BMRRaidwideWithin(seconds);
+
+	/// <summary>How many living enemies within the player's job range attack this member, those RSR may not attack included.</summary>
+	/// <param name="member">The member.</param>
+	private protected static int EnemiesAttacking(IBattleChara member)
+	{
+		var striking = 0;
+		foreach (var hostile in DataCenter.LivingEnemies)
+		{
+			if (hostile != null && hostile.TargetObjectId == member.GameObjectId && hostile.DistanceToPlayer() <= DataCenter.JobRange)
+			{
+				striking++;
+			}
+		}
+
+		return striking;
+	}
+
+	/// <summary>
+	/// Whether one of the party's burst buffs on the player or debuffs on the target (<see cref="Buffs"/>) runs now and is
+	/// gone by the end of <paramref name="gcdCount"/> further GCDs. What does not run does not count.
+	/// </summary>
+	/// <param name="gcdCount">The GCDs after the running one.</param>
+	private protected static bool PartyBuffEndsWithinGcd(uint gcdCount)
+	{
+		StatusList();
+		foreach (var buff in Buffs)
+		{
+			var bearer = buff.Type == StatusType.Buff ? Player : HostileTarget;
+			if (bearer != null && bearer.HasStatus(false, buff.Ids) && bearer.WillStatusEndGCD(gcdCount, 0, false, buff.Ids))
+			{
+				return true;
+			}
+		}
+
+		return false;
+	}
 
 	/// <summary>
 	/// Whether a tool limited to multihit party stacks may go now: a multihit stack marker, or - each under its own switch -
@@ -34,9 +83,9 @@ public partial class CustomRotation
 			|| (alsoDanger && AreaHitOnMe && AreaDefenseDanger(out _));
 
 	/// <summary>
-	/// True when a status will expire before a predicted BMR event lands, so it should be refreshed
-	/// now rather than on cooldown. The 0.6s floor matches StateUpdater's own guards. Always false
-	/// when BMR is inactive or UseBmrTimeline is off.
+	/// True when a status ends before a predicted BossModReborn event no further away than its duration, and a press
+	/// now still arrives in time: refresh it now. False while a small listed cast is the predicted raidwide and the
+	/// reserve would be spent (noted). Always false when BossModReborn is inactive or UseBmrTimeline is off.
 	/// </summary>
 	/// <param name="predictedIn">One of the BMR*In values: seconds until the predicted event.</param>
 	/// <param name="statusDuration">The status's own duration, in seconds.</param>
@@ -130,9 +179,8 @@ public partial class CustomRotation
 	/// <remarks>
 	/// The Enhanced traits extend the three debuffs and change nothing else - not the reduction, which stays at each
 	/// debuff's base figure whatever the level (action 7535 states 10% for Reprisal and leaves only the duration blank,
-	/// which is how the game data marks a trait-modified figure; an end-game Reprisal priced at 15% was wrong). The duration used to be written in here as 10 s, 15 s from level 98 - the
-	/// same task <see cref="DefensiveValues.DurationOf"/> answers from the trait and the tooltip at the synced level
-	/// (A338).
+	/// which is how the game data marks a trait-modified figure). The duration comes from
+	/// <see cref="DefensiveValues.DurationOf"/>, which reads the trait and the tooltip at the synced level (A338).
 	/// </remarks>
 	protected static float MitigationDebuffDuration => MitigationDebuffDurationOf(StatusHelper.ReprisalStatus);
 
@@ -163,7 +211,11 @@ public partial class CustomRotation
 		return 0f;
 	}
 
-	private static float EffectDurationOfAction(uint actionId)
+	/// <summary>
+	/// Returns how many seconds an action's defensive effect lasts, by the action itself or else by its trait; 0 when
+	/// neither is known.
+	/// </summary>
+	private protected static float EffectDurationOfAction(uint actionId)
 	{
 		var seconds = DefensiveValues.DurationOf(actionId);
 		return seconds > 0f
@@ -194,14 +246,58 @@ public partial class CustomRotation
 	protected static bool DashDamageTarget => HostileTarget is { } target && target.IsBossFromIcon();
 
 	/// <summary>
+	/// Lays the enemy mitigation debuff ahead of predicted damage or holds it up on a pack
+	/// (<see cref="ShouldSustainMitigationDebuff"/>, which counts the target's debuff from any source), by the statuses
+	/// the action itself declares. False otherwise; the plain use is the caller's next question, because a rotation may
+	/// hold the two back for different reasons (concept 03, "C2").
+	/// </summary>
+	/// <param name="debuff">Addle, Feint or Reprisal.</param>
+	protected static bool SustainMitigationDebuff(IBaseAction debuff, out IAction? act, bool skipAoeCheck = false)
+	{
+		act = null;
+		return debuff.Setting.TargetStatusProvide is { Length: > 0 } statuses
+			&& ShouldSustainMitigationDebuff(statuses)
+			&& debuff.CanUse(out act, skipStatusProvideCheck: true, skipAoeCheck: skipAoeCheck);
+	}
+
+	/// <summary>
 	/// Addle for every job that has it, in the defense branches (concept 02, "Identisch in allen vier"; the Blue Mage too,
-	/// concept 01, A943): refreshed ahead of predicted damage or held up on a pack (<see cref="ShouldSustainMitigationDebuff"/>,
-	/// which counts the target's Addle from any source), otherwise whenever the branch opened and the target lacks it.
+	/// concept 01, A943): ahead of predicted damage or held up on a pack (<see cref="SustainMitigationDebuff"/>),
+	/// otherwise whenever the branch opened and the target lacks it.
 	/// </summary>
 	protected bool UseAddle(out IAction? act)
 	{
-		return (ShouldSustainMitigationDebuff(StatusID.Addle) && AddlePvE.CanUse(out act, skipStatusProvideCheck: true))
-			|| AddlePvE.CanUse(out act);
+		return SustainMitigationDebuff(AddlePvE, out act) || AddlePvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Feint for the melee jobs, in the defense branches (concept 02, "Identisch in allen sechs"), as
+	/// <see cref="UseAddle"/>.
+	/// </summary>
+	protected bool UseFeint(out IAction? act)
+	{
+		return SustainMitigationDebuff(FeintPvE, out act) || FeintPvE.CanUse(out act);
+	}
+
+	/// <summary>
+	/// Reprisal for the tanks, in the defense branches (concept 02, "Identisch in allen vier"), as
+	/// <see cref="UseAddle"/>; on a single enemy as well.
+	/// </summary>
+	protected bool UseReprisal(out IAction? act)
+	{
+		return SustainMitigationDebuff(ReprisalPvE, out act, skipAoeCheck: true) || ReprisalPvE.CanUse(out act, skipAoeCheck: true);
+	}
+
+	/// <summary>
+	/// Lays a mitigation on the party again ahead of a predicted hit that outlasts the standing one
+	/// (<see cref="BMRShouldRefreshBefore(float, IBaseAction)"/>): Troubadour, Tactician, Shield Samba (concept 02,
+	/// "Identisch in allen drei"). False otherwise; the plain use is the caller's next question.
+	/// </summary>
+	/// <param name="hitIn">Seconds until the predicted hit, one of the BMR*In values.</param>
+	protected static bool RefreshBeforeHit(IBaseAction mitigation, float hitIn, out IAction? act)
+	{
+		act = null;
+		return BMRShouldRefreshBefore(hitIn, mitigation) && mitigation.CanUse(out act, skipStatusProvideCheck: true);
 	}
 
 	/// <summary>

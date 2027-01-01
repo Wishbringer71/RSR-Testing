@@ -132,19 +132,29 @@ public static partial class ObjectHelper
 	/// Concept 03, "Gegner, die keine Fläche treffen darf" (A572, A588): an enemy no attack may hit, not even an area one -
 	/// a stop marker while "Never attack targets with stop markers" is on, a guarded zu egg, an enemy a kill rule holds where
 	/// its fall would harm, a sleeping enemy in a deep dungeon (concept 23, A834). Spikes depend on the action's kind and are
-	/// asked per action (<see cref="CountersAttacks"/>, A1335).
+	/// asked per action (<see cref="CountersAttacks"/>, A1335). An enemy BossModReborn's module forbids (A1702) as well.
 	/// </summary>
 	internal static bool MustNotBeHit(this IBattleChara battleChara, ICollection<long> stopTargets)
 	{
-		return battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara)
+		return battleChara.IsGuardedZuEgg() || KillOrder.MustNotBeHit(battleChara) || BossModOrder.IsForbidden(battleChara)
 			|| DeepDungeonCrowd.IsHeldAsleep(battleChara)
 			|| (Service.Config.FilterStopMark2 && stopTargets.Contains((long)battleChara.GameObjectId));
 	}
 
 	/// <summary>
-	/// Concept 03, "Gegner mit Stacheln" (A571, A588): whether this enemy carries a status that turns the player's attacks
-	/// back on him - spikes, a counter or a reflection of the kind of attack his job makes - while "Do not attack enemies
-	/// whose spikes damage their attackers" is on: no target of an attack, only of an action that removes the status.
+	/// Whether a rule of the fight keeps this enemy from being a target now: a guarded zu egg, one a kill rule holds, one
+	/// BossModReborn's module forbids (concept 03, "Tötungsregeln").
+	/// </summary>
+	internal static bool IsHeldBack(this IBattleChara battleChara)
+	{
+		return battleChara.IsGuardedZuEgg() || KillOrder.IsHeld(battleChara) || BossModOrder.IsForbidden(battleChara);
+	}
+
+	/// <summary>
+	/// Whether this enemy carries a status that turns the player's attacks back on him - spikes, a counter or a
+	/// reflection of the kind of attack his job makes - while "Do not attack enemies whose spikes damage their
+	/// attackers" is on: a target only of an action that removes it. Always false in PvP, where each action weighs the
+	/// counter.
 	/// </summary>
 	internal static bool HasSpikes(this IBattleChara battleChara)
 	{
@@ -186,19 +196,37 @@ public static partial class ObjectHelper
 			}
 
 			var guarded = (ParrySide)status.Param & AllParrySides;
-			var facing = enemy.GetFaceVector();
-			var toPlayer = player.Position - enemy.Position;
-			facing.Y = 0;
-			toPlayer.Y = 0;
-			var along = Vector3.Dot(facing, toPlayer);
-			var toLeft = (toPlayer.X * facing.Z) - (toPlayer.Z * facing.X);
-			var side = MathF.Abs(along) >= MathF.Abs(toLeft)
-				? along >= 0f ? ParrySide.Front : ParrySide.Back
-				: toLeft > 0f ? ParrySide.Left : ParrySide.Right;
-			return (guarded & side) != ParrySide.None;
+			return (guarded & SideOf(enemy, player)) != ParrySide.None;
 		}
 
 		return false;
+	}
+
+	/// <summary>The quarter around the enemy's facing the character stands in, split at the diagonals.</summary>
+	private static ParrySide SideOf(IBattleChara enemy, IGameObject character)
+	{
+		var facing = enemy.GetFaceVector();
+		var toCharacter = character.Position - enemy.Position;
+		facing.Y = 0;
+		toCharacter.Y = 0;
+		var along = Vector3.Dot(facing, toCharacter);
+		var toLeft = (toCharacter.X * facing.Z) - (toCharacter.Z * facing.X);
+		return MathF.Abs(along) >= MathF.Abs(toLeft)
+			? along >= 0f ? ParrySide.Front : ParrySide.Back
+			: toLeft > 0f ? ParrySide.Left : ParrySide.Right;
+	}
+
+	/// <summary>
+	/// Which attacks of the player this status of the enemy turns back from where he stands: as its text says
+	/// (<see cref="StatusHelper.CounteredAttacks"/>), and none from the front where it guards only the sides and rear
+	/// (concept 03, "Gegner mit Stacheln", A1746).
+	/// </summary>
+	internal static AttackKinds CountersPlayer(this IBattleChara enemy, uint statusId)
+	{
+		var kinds = StatusHelper.CounteredAttacks(statusId);
+		return kinds != AttackKinds.None && StatusHelper.CountersFromBehindOnly(statusId)
+			&& Player.Object is { } player && SideOf(enemy, player) == ParrySide.Front
+			? AttackKinds.None : kinds;
 	}
 
 	/// <summary>
@@ -211,20 +239,33 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// A1335: whether this enemy carries a status that turns any kind of attack back on its attacker, while the spikes setting
-	/// is on; each action asks whether its own kind is among them (<see cref="Actions.ActionTargetInfo"/>).
+	/// Whether this enemy carries a status that turns any kind of attack back on its attacker from where the player
+	/// stands, while the spikes setting is on; each action asks whether its own kind is among them
+	/// (Actions.ActionTargetInfo).
 	/// </summary>
 	internal static bool CountersAttacks(this IBattleChara battleChara)
 	{
-		return Service.Config.AvoidSpikedEnemies
-			&& StatusHelper.Carries(battleChara, static id => StatusHelper.CounteredAttacks(id) != AttackKinds.None);
+		if (!Service.Config.AvoidSpikedEnemies)
+		{
+			return false;
+		}
+
+		foreach (ref readonly var status in battleChara.GetStatuses())
+		{
+			if (status.StatusId != 0 && battleChara.CountersPlayer(status.StatusId) != AttackKinds.None)
+			{
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/// <summary>How many enemies have <paramref name="battleChara"/> as their target, itself left out.</summary>
 	internal static int EnemiesOn(this IBattleChara battleChara)
 	{
 		var count = 0;
-		foreach (var enemy in DataCenter.AllHostileTargets)
+		foreach (var enemy in DataCenter.LivingEnemies)
 		{
 			if (enemy.TargetObjectId == battleChara.GameObjectId && enemy.GameObjectId != battleChara.GameObjectId)
 			{
@@ -246,7 +287,7 @@ public static partial class ObjectHelper
 		var mine = PlayerAttackKinds;
 		foreach (ref readonly var status in battleChara.GetStatuses())
 		{
-			if (status.StatusId != 0 && (StatusHelper.CounteredAttacks(status.StatusId) & mine) != AttackKinds.None)
+			if (status.StatusId != 0 && (battleChara.CountersPlayer(status.StatusId) & mine) != AttackKinds.None)
 			{
 				return status;
 			}
@@ -300,6 +341,13 @@ public static partial class ObjectHelper
 			return _attackKinds;
 		}
 	}
+
+	/// <summary>
+	/// True for a job whose every physical attack is a shot - a disciple of war in the ranged role; false for the red and
+	/// blue mage, whose physical attacks include melee hits.
+	/// </summary>
+	internal static bool PlayerShootsOnly => (PlayerAttackKinds & AttackKinds.Ranged) != AttackKinds.None
+		&& (PlayerAttackKinds & AttackKinds.Magic) == AttackKinds.None;
 
 	/// <summary>The kinds of a physical attack by the player's job: from range too in the ranged role.</summary>
 	internal static AttackKinds PlayerPhysicalKinds
@@ -407,6 +455,11 @@ public static partial class ObjectHelper
 		_ttkCache.Clear();
 	}
 
+	/// <summary>
+	/// Returns the seconds a full health bar would last at a party member's rate of loss since he last stood this high,
+	/// and in remaining the seconds left from now. Both NaN while the loss is too recent or there is none. Walks the
+	/// whole recorded history.
+	/// </summary>
 	private static float ComputeTTK(IBattleChara battleChara, out float remaining)
 	{
 		remaining = float.NaN;
@@ -454,7 +507,7 @@ public static partial class ObjectHelper
 			return float.NaN;
 		}
 
-		var currentHealthRatio = battleChara.GetHealthRatio();
+		var currentHealthRatio = battleChara.GetActualHealthRatio();
 		if (float.IsNaN(currentHealthRatio))
 		{
 			return float.NaN;
@@ -538,35 +591,10 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// The share of its health a character is expected to still hold by the time a heal begun now
-	/// could land: 1 when nothing says it is falling, 0 when it would be dead before then.
+	/// The share of its health a character is expected to hold when a GCD heal begun now lands: 1 when nothing says it
+	/// is falling, the fall has no grounds or "Heal ahead of incoming damage" is off, 0 when it would be dead before - also
+	/// once the forecast time to death has run out to 0, which means now (A1695).
 	/// </summary>
-	/// <remarks>
-	/// The whole of the forward-looking behaviour sits in this one number, and every rule below
-	/// inherits it by multiplying its own quantity with it. That is deliberate: the alternative was
-	/// a second trigger and a second rank beside the existing ones, and two mechanisms deciding the
-	/// same thing drift apart. Here the question a rule asks changes from "how does this member
-	/// stand" to "how will it stand when the heal begun now arrives", and every threshold, rank and short-cut
-	/// that already exists follows without being touched.
-	///
-	/// Why a level threshold alone is late: it is a level, and the danger is a rate. A tank falling
-	/// at 33% of its pool per second passes the 70% mark with 2.1 seconds left, while the heal that
-	/// mark triggers needs the rest of the GCD plus a cast to land. The cast goes out after the
-	/// death. At a gentle rate the same threshold is early enough, which is why the correction has
-	/// to scale with the rate rather than be a fixed offset.
-	///
-	/// The lead time is read from the game rather than configured: what remains of the current GCD
-	/// plus one full GCD for the cast. A healer under Presence of Mind therefore looks ahead less
-	/// far, which is correct - they can act sooner.
-	///
-	/// Self-limiting in the case that matters for cost: while health is not falling on balance,
-	/// GetTTK answers NaN and this returns 1, so a party held steady sees no change at all. A single
-	/// hit reads as a fall for a while; it counts only with grounds (<see cref="FallGrounds"/>). The
-	/// look-ahead appears exactly when the net trend is downward, and grows as it steepens.
-	///
-	/// On by default, as a party held steady sees no change. The effect is not shown in play -
-	/// static analysis and a compile say nothing about whether a tank lives.
-	/// </remarks>
 	internal static float GetForecastSurvivingShare(this IBattleChara battleChara)
 		=> battleChara.GetForecastSurvivingShare(false);
 
@@ -592,15 +620,21 @@ public static partial class ObjectHelper
 	}
 
 	/// <summary>
-	/// <see cref="GetForecastSurvivingShare(IBattleChara, bool)"/> on every fall, a single hit among them, and whatever
-	/// "Heal ahead of incoming damage" says. Only for <see cref="FallGrounds"/>, which measures what it held.
+	/// GetForecastSurvivingShare(IBattleChara, bool) on every fall, a single hit among them, and whatever "Heal ahead
+	/// of incoming damage" says; 1 without a forecast, 0 once the forecast time to death has run out: it falls now (A1695).
+	/// Only for FallGrounds, which measures what it held, and as the base of that share.
 	/// </summary>
 	internal static float GetMeasuredSurvivingShare(this IBattleChara battleChara, bool instant)
 	{
 		var ttk = battleChara.GetCorrectedTTK();
-		if (float.IsNaN(ttk) || ttk <= 0f)
+		if (float.IsNaN(ttk))
 		{
 			return 1f;
+		}
+
+		if (ttk <= 0f)
+		{
+			return 0f;
 		}
 
 		var lead = instant ? GetInstantHealLeadTime() : GetHealLeadTime();
@@ -685,7 +719,10 @@ public static partial class ObjectHelper
 			&& StatusHelper.WalkingDeadIsSecured(battleChara);
 	}
 
-	/// <inheritdoc cref="IsHeldForDeathTrigger(IBattleChara)"/>
+	/// <summary>
+	/// True while the player's healing is held back so that Living Dead can trigger: WithholdHealingForLivingDead is
+	/// on, he is in that window and the healing Walking Dead needs is secured.
+	/// </summary>
 	public static bool PlayerIsHeldForDeathTrigger()
 	{
 		return Service.Config != null
@@ -716,29 +753,21 @@ public static partial class ObjectHelper
 	/// </para>
 	/// </summary>
 	/// <remarks>
-	/// With the setting off, a member carrying no other invulnerability is unprotected; one who carries
-	/// another beside Living Dead is read by CanBeHealed over the whole list, as before.
+	/// With the setting off, Living Dead is left out of the reading: only another invulnerability beside it can
+	/// protect him, for as long as that one lasts.
 	/// </remarks>
 	public static bool IsUnprotectedForHealing(this IBattleChara battleChara)
 	{
-		return (LivingDeadIsNoProtection(battleChara)
-				&& !battleChara.HasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
-			|| battleChara.CanBeHealed();
+		return LivingDeadIsNoProtection(battleChara)
+			? !battleChara.OutlastsNextHeal(StatusHelper.NoNeedHealingStatusBesidesDeathTrigger)
+			: battleChara.CanBeHealed();
 	}
 
 	/// <summary>
-	/// The single-heal threshold for <paramref name="battleChara"/> from <paramref name="normal"/>, or false where a heal
-	/// on him is excluded: healing does nothing on him (<see cref="StatusHelper.HealingIneffectiveStatus"/>, the recovery
-	/// penalty in Windurst), or the hold for his death trigger (<see cref="IsHeldForDeathTrigger"/>). One place for the
-	/// single-heal decision and the heal over time against damage over time (A432), so they cannot disagree.
+	/// The single-heal threshold for battleChara from normal, capped at HealthProtectedRatio under a protective status,
+	/// or false where a heal on him is excluded: healing does nothing on him, the recovery penalty in Windurst,
+	/// reported damage no heal can keep him through, or the hold for his death trigger.
 	/// </summary>
-	/// <remarks>
-	/// A protective status lowers the threshold instead of removing it. "Cannot die right now" is not "does not need
-	/// healing": Superbolide puts the gunbreaker at 1 HP on purpose, and when the window closes the target stands exactly
-	/// where it left them. Math.Min keeps the invariant that a protected target is never healed more readily than an
-	/// unprotected one, whatever the two settings are configured to. Living Dead with its hold switched off is no
-	/// protection here: its fall to zero is Walking Dead, not a spared hit (A306).
-	/// </remarks>
 	internal static bool TryHealSingleThreshold(this IBattleChara battleChara, float normal, out float threshold)
 	{
 		threshold = 0f;
@@ -761,17 +790,13 @@ public static partial class ObjectHelper
 			&& (!Service.Config.WithholdHealingForLivingDead
 				|| (battleChara.HasStatus(false, StatusHelper.DeathTriggeredStatus) && !StatusHelper.WalkingDeadIsSecured(battleChara)));
 
-	/// <inheritdoc cref="IsUnprotectedForHealing(IBattleChara)"/>
+	/// <summary>
+	/// True when the player counts as unprotected for healing: no invulnerability that lasts, or only Living Dead while
+	/// no healing is held back for it. False without a player.
+	/// </summary>
 	public static bool PlayerIsUnprotectedForHealing()
 	{
-		if (Player.Object == null)
-		{
-			return false;
-		}
-
-		return (LivingDeadIsNoProtection(Player.Object)
-				&& !StatusHelper.PlayerHasStatus(false, StatusHelper.NoNeedHealingStatusBesidesDeathTrigger))
-			|| StatusHelper.PlayerCanBeHealed();
+		return Player.Object != null && Player.Object.IsUnprotectedForHealing();
 	}
 
 	/// <summary>
@@ -830,7 +855,7 @@ public static partial class ObjectHelper
 	/// <list type="bullet">
 	/// <item>At the HP the user set for a tank in danger, unless he rides an invulnerability (Superbolide leaves him
 	/// at 1 HP on purpose; Living Dead counts as one only where healing is held back for it, or while a tankbuster is aimed
-	/// at him), and not while the player himself is in danger after a tankbuster: the enemy comes back
+	/// at him, Walking Dead only then), and not while the player himself is in danger after a tankbuster: the enemy comes back
 	/// only once his debuff and his critical state are over.</item>
 	/// <item>What <see cref="TankSwapWatch"/> names to be taken: he shirked to the player, or BossModReborn announces
 	/// the next tankbuster and he would take it vulnerable or not survive it - before its target is fixed.</item>
@@ -854,7 +879,8 @@ public static partial class ObjectHelper
 			&& !IsOutsider(holder)
 			&& !holder.IsDead
 			&& holder.GameObjectId != Player.Object?.GameObjectId
-			&& (holder.CanBeHealed() || (holder.IsUnprotectedForHealing() && !DataCenter.IsTankbusterAimedAt(holder)))
+			&& (holder.CanBeHealed() ? !holder.HasStatus(false, StatusID.WalkingDead) || !DataCenter.IsTankbusterAimedAt(holder)
+				: holder.IsUnprotectedForHealing() && !DataCenter.IsTankbusterAimedAt(holder))
 			&& holder.GetEffectiveHpPercent() <= Service.Config.HealthForDyingTanks * 100f
 			&& !TankSwapWatch.PlayerInDanger;
 	}

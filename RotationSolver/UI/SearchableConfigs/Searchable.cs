@@ -214,8 +214,6 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 	private int _searchingKeysVersion = -1;
 	private string? _localizationKey;
 	private string? _controlId;
-	private string? _pvpFilterDescription;
-	private string? _pveFilterDescription;
 	private ConfigSetting? _setting;
 	private bool _settingResolved;
 	private Vector2 _accessoryPosition;
@@ -480,10 +478,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 
 		if (row.Hovered)
 		{
-			var desc = isPvp
-				? (_pvpFilterDescription ??= filter.Description)
-				: (_pveFilterDescription ??= filter.Description);
-			ImguiTooltips.ShowTooltip(desc);
+			ImguiTooltips.ShowTooltip(filter.Description);
 		}
 
 		M3SettingRow.End(row);
@@ -492,7 +487,7 @@ internal abstract class Searchable(PropertyInfo property) : ISearchable
 	protected void RowTooltip(in M3RowInfo row, string hint)
 	{
 		var description = Description;
-		if (!row.Hovered || string.IsNullOrEmpty(description) || SupportingText != null)
+		if (!row.Hovered || string.IsNullOrEmpty(description) || Service.Config.UiInlineDescriptions)
 		{
 			return;
 		}

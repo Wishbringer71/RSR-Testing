@@ -20,16 +20,18 @@ public sealed partial class BST_Reborn
 
 		var nature = EffectiveNature(horn);
 		var stops = !boss && familiar.ReleaseStops && familiar.ReleaseRadius > 0f && OpenToStop(familiar, battle);
-		var trickStops = !boss && familiar.TrickStops && familiar.TrickRadius > 0f && OpenTo(battle, CrucibleBoard.Ailment.Sleep);
-		var safe = SafeBy(familiar, nature, stops, trickStops, releaseComes: true, borrowComes: true);
+		// A1747: a stopping Trick counts only in the rank below what protects - it has landed on no kind of an enemy still to
+		// come - and only with the familiar TP for it, which a board takes before each fight.
+		var trickStops = !boss && familiar.TrickStops && familiar.TrickRadius > 0f && !IsInCrucible && Presses(TrickPvE) && TrickComesAtOnce;
+		var safe = SafeBy(familiar, nature, stops, trickStops: false, releaseComes: true, borrowComes: true);
 		// K5 stages 2 and 3 (A644, A1239, A1242): a Release that lowers the enemies' accuracy by a stated figure, where none
 		// resists Blind, or that takes a share off an element one of them strikes with, fills a required place only where none
 		// that heals or protects does.
-		var partly = !safe && nature == OneWithNatureOrder.Tempered
-			&& ((familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind)) || WardsElementOf(familiar, battle));
-		var trickHeals = familiar.TrickHeals && TrickPvE.Info.EnoughLevelAndQuest();
-		var fitting = safe && (boss ? trickHeals : trickStops || (stops && nature == OneWithNatureOrder.Tempered));
-		var damage = TrickPvE.Info.EnoughLevelAndQuest()
+		var partly = !safe && (trickStops || (nature == OneWithNatureOrder.Tempered
+			&& ((familiar.ReleaseLowersAccuracy && OpenTo(battle, CrucibleBoard.Ailment.Blind)) || WardsElementOf(familiar, battle))));
+		var trickHeals = familiar.TrickHeals && Presses(TrickPvE);
+		var fitting = safe && (boss ? trickHeals : stops && nature == OneWithNatureOrder.Tempered);
+		var damage = Presses(TrickPvE)
 			? (familiar.TrickPotency > 0f ? familiar.TrickPotency : 1f) * Hits(familiar.TrickRadius, boss, pack)
 			: 0f;
 		if (nature == OneWithNatureOrder.Tempered)
@@ -74,6 +76,11 @@ public sealed partial class BST_Reborn
 	private byte _awayHorn;
 	private DateTime _awaySentAt;
 
+	/// <summary>
+	/// Sends the active familiar away with the Away pet command out of combat, so a horn can call one with One with
+	/// Nature or, before Battlehorn Mastery, a healing one before a boss. Checks within a GCD that it left and stops
+	/// for the session if not.
+	/// </summary>
 	private void RetreatBeforeNextFight()
 	{
 		if (InCombat)
@@ -155,6 +162,19 @@ public sealed partial class BST_Reborn
 		}
 	}
 
+	// Whether this horn can be called now, and its action.
+	private bool CallHorn(HornOrder horn, out IAction? act)
+	{
+		act = null;
+		return horn switch
+		{
+			HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
+			HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
+			HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
+			_ => false,
+		};
+	}
+
 	// The call of the next horn while no familiar is out - by the situation (B1 to B5), else in horn order.
 	private bool CallNextHorn(out IAction? act)
 	{
@@ -171,51 +191,10 @@ public sealed partial class BST_Reborn
 		{
 			act = null;
 
-			if (FirstHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (SecondHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			if (ThirdHorn switch
-			{
-				HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-				HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-				HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-				_ => false,
-			})
-			{
-				return true;
-			}
-
-			// Horn order fallback if the above fails for some reason
-			if (FirstBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (SecondBattlehornPvE.CanUse(out act))
-			{
-				return true;
-			}
-
-			if (ThirdBattlehornPvE.CanUse(out act))
+			// The configured order first; then each horn by its number, for an order that names one horn twice.
+			if (CallHorn(FirstHorn, out act) || CallHorn(SecondHorn, out act) || CallHorn(ThirdHorn, out act)
+				|| CallHorn(HornOrder.FirstBattlehorn, out act) || CallHorn(HornOrder.SecondBattlehorn, out act)
+				|| CallHorn(HornOrder.ThirdBattlehorn, out act))
 			{
 				return true;
 			}
@@ -225,6 +204,13 @@ public sealed partial class BST_Reborn
 	}
 
 	// `waits`: no horn at all for now, unlike a false without it, which leaves the call to the configured order (A1536).
+	/// <summary>
+	/// Calls the horn the situation asks for: in danger one that heals or protects, then one whose Release stops a pack
+	/// coming at you, one that heals while you would fall first, one that hits the weakness of enemies that came; else
+	/// the familiar whose Trick brings least, so the best stays last - with the familiar TP for a Trick in the gauge
+	/// the one whose Trick brings most. `waits`: no horn at all for now, unlike a false without it, which leaves the
+	/// call to the configured order (A1536).
+	/// </summary>
 	private bool SituationalHorn(out IAction? act, out bool waits)
 	{
 		act = null;
@@ -273,10 +259,14 @@ public sealed partial class BST_Reborn
 		}
 		else
 		{
-			var bestValue = float.MaxValue;
-			var bestKept = HornKept.Healing;
 			var ready = 0;
-			var hasTrick = TrickPvE.Info.EnoughLevelAndQuest();
+			var hasTrick = Presses(TrickPvE);
+
+			// A1748: with the TP for a Trick in the gauge, which all familiars share, the strongest Trick comes first - a short
+			// fight holds one Trick, and it belongs to the familiar out.
+			var strongestFirst = hasTrick && PetTPCount >= TrickTPNeed;
+			var bestValue = strongestFirst ? float.MinValue : float.MaxValue;
+			var bestKept = HornKept.Healing;
 
 			// K2 (A548): a familiar that hits only enemies still to come waits for them, while another horn is ready.
 			var anotherReady = false;
@@ -310,7 +300,7 @@ public sealed partial class BST_Reborn
 				// Before the player has Trick no familiar brings one: all alike, the configured order decides.
 				var value = hasTrick ? TrickValue(familiar, AttackTarget, EffectiveNature(horn) == OneWithNatureOrder.Tempered) : 0f;
 				var kept = KeptOn(horn);
-				if (value < bestValue || (value == bestValue && kept < bestKept))
+				if ((strongestFirst ? value > bestValue : value < bestValue) || (value == bestValue && kept < bestKept))
 				{
 					bestValue = value;
 					bestKept = kept;
@@ -318,7 +308,9 @@ public sealed partial class BST_Reborn
 				}
 			}
 
-			why = ready > 1 ? $"its Trick brings least here ({bestValue:F0}), the best stays last" : "the only horn ready";
+			why = ready <= 1 ? "the only horn ready"
+				: strongestFirst ? $"familiar TP {PetTPCount} are ready and its Trick brings most here ({bestValue:F0})"
+				: $"its Trick brings least here ({bestValue:F0}), the best stays last";
 		}
 
 		if (chosen is not { } call)
@@ -326,13 +318,7 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		var pressed = call switch
-		{
-			HornOrder.FirstBattlehorn => FirstBattlehornPvE.CanUse(out act),
-			HornOrder.SecondBattlehorn => SecondBattlehornPvE.CanUse(out act),
-			HornOrder.ThirdBattlehorn => ThirdBattlehornPvE.CanUse(out act),
-			_ => false,
-		};
+		var pressed = CallHorn(call, out act);
 		if (pressed)
 		{
 			TraceHorn($"{call} ({PetOnHorn(call)}) called: {why}");
@@ -345,10 +331,15 @@ public sealed partial class BST_Reborn
 	// Trick does not heal, and another of yours has one that does. Once between two fights.
 	private bool _awayForHealer;
 
+	/// <summary>
+	/// True when the next enemy is a boss, the current familiar's Trick does not heal and an unlocked familiar has one
+	/// that does. Needs horn changes between fights to be on and Trick learned; false after such a retreat until combat
+	/// starts.
+	/// </summary>
 	private bool GivesWayToHealer()
 	{
 		if (_awayForHealer || !HornsBetweenFights || NextEnemy() is not { } next || !next.IsBossFromIcon()
-			|| !TrickPvE.Info.EnoughLevelAndQuest() || FamiliarOf(CurrentPet) is not { TrickHeals: false })
+			|| !Presses(TrickPvE) || FamiliarOf(CurrentPet) is not { TrickHeals: false })
 		{
 			return false;
 		}
@@ -483,5 +474,42 @@ public sealed partial class BST_Reborn
 	}
 
 	// K16 (A1225): the estimate with the measured factor on the part its measured sources carry, the rest as estimated.
+	/// <summary>
+	/// Returns the factor on a familiar's estimated damage: the measured factor on the part its measured sources carry,
+	/// 1 on the rest.
+	/// </summary>
 	private static float Corrected(float part, float factor) => (part * factor) + 1f - part;
+
+	/// <summary>
+	/// B5 "Wie viel Sicherheit" (A1749): how many of the three horns hold a familiar that heals or protects before the next
+	/// fight - two before a boss, one while a healer of the party lives, as a healing Trick heals only you and the healer
+	/// does so already; one more after a danger in this area.
+	/// </summary>
+	private int SafeFamiliarsWanted(bool boss)
+	{
+		var wanted = boss ? BossSafeFamiliars : 0;
+		if (wanted > 0 && DataCenter.AnyLivingHealer(excludeSelf: true))
+		{
+			wanted--;
+		}
+
+		return _dangerInArea ? wanted + 1 : wanted;
+	}
+
+	/// <summary>
+	/// Whether the familiar out may leave without a successor (A624, A1749): in a board's final fight, where no other horn is
+	/// back before the pack falls and no later fight needs this one, as late as the longest Release of this session took to
+	/// come, plus a GCD. <paramref name="atOnceUnmeasured"/>: at once while none has been measured.
+	/// </summary>
+	private bool RetreatBeforeFall(bool atOnceUnmeasured)
+	{
+		if (!InCombat || !IsInCrucible || !CrucibleBoard.IsFinalFight || !DataCenter.IsPackTimeToKillKnown
+			|| ReplacementHornReadyWithin(DataCenter.PackTimeToKill))
+		{
+			return false;
+		}
+
+		var delay = Math.Max(0f, FamiliarAreas.LongestReleaseDelay);
+		return (atOnceUnmeasured && delay <= 0f) || DataCenter.PackTimeToKill <= delay + DataCenter.DefaultGCDTotal;
+	}
 }

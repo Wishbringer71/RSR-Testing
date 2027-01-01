@@ -142,8 +142,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 	protected override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRRaidwideIn, ShieldSambaPvE)
-			&& ShieldSambaPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(ShieldSambaPvE, BMRRaidwideIn, out act))
 		{
 			return true;
 		}
@@ -160,8 +159,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 	protected override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
 		if ((!BurstDefense || (BurstDefense && !InBurstStatus))
-			&& BMRShouldRefreshBefore(BMRTankbusterIn, ShieldSambaPvE)
-			&& ShieldSambaPvE.CanUse(out act, skipStatusProvideCheck: true))
+			&& RefreshBeforeHit(ShieldSambaPvE, DataCenter.BMRTankbusterTakenOnPlayerIn, out act))
 		{
 			return true;
 		}
@@ -324,10 +322,7 @@ public sealed partial class DNC_Reborn : DancerRotation
 			shouldUseLastDance = false;
 		}
 
-		// While the dance waits for the end of a pause, Last Dance would run out before the window (A1477).
-		// The same while it waits for the finish of another dancer (A1581): Last Dance then falls into that buff.
-		if (DowntimeHold.HeldFor(TechnicalStepPvE) > 0f
-			|| (!TechnicalStepPvE.Cooldown.IsCoolingDown && AnotherTechnicalFinishOutlastsTheDance))
+		if (LastDanceNeedNotWait)
 		{
 			shouldUseLastDance = true;
 		}
@@ -477,37 +472,18 @@ public sealed partial class DNC_Reborn : DancerRotation
 	// Helper method to decide usage of Closed Position based on specific conditions
 	private bool UseClosedPosition(out IAction act)
 	{
-		// Attempt to use Closed Position if available and certain conditions are met
-		if (!ClosedPositionPvE.CanUse(out act))
+		if (!ClosedPositionPvE.CanUse(out act) || HasClosedPosition)
 		{
 			return false;
 		}
 
-		// Attempt to use Closed Position with name if applicable
-		if (!InCombat && !HasClosedPosition && ClosedPositionPvE.CanUse(out act))
+		// The named partner in combat too, as the setting's text says (A1695).
+		if (NamedDancePartner(DancePartnerName) is { } named)
 		{
-			if (DancePartnerName != "")
-			{
-				foreach (var player in PartyMembers)
-				{
-					if (player.Name.ToString() == DancePartnerName)
-					{
-						ClosedPositionPvE.Target = new TargetResult(player, [player], player.Position);
-					}
-				}
-			}
-
-			return true;
+			ClosedPositionPvE.Target = new TargetResult(named, [named], named.Position);
 		}
 
-		if (!HasClosedPosition)
-		{
-			if (ClosedPositionPvE.CanUse(out act))
-			{
-				return true;
-			}
-		}
-		return false;
+		return true;
 	}
 
 	// Rewrite of method to hold dance finish until target is in range 14 yalms

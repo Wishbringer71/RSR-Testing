@@ -35,9 +35,13 @@ public sealed partial class SGE_Reborn : SageRotation
 	private static int TargetsHit(IBaseAction action) =>
 		action.Target.AffectedTargets is { Length: > 0 } hit ? hit.Length : 1;
 
+	/// <summary>
+	/// Counts the barriers whose breaking grants Addersting: the player's Eukrasian Diagnosis on any party member, his
+	/// Eukrasian Prognosis on himself alone (trait Addersting).
+	/// </summary>
 	private static int OwnBarriers()
 	{
-		var standing = 0;
+		var standing = StatusHelper.PlayerHasStatus(true, StatusID.EukrasianPrognosis) ? 1 : 0;
 		foreach (var member in PartyMembers)
 		{
 			if (member.HasStatus(true, StatusID.EukrasianDiagnosis))

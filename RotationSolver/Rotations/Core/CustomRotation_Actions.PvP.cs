@@ -99,8 +99,8 @@ public partial class CustomRotation
 	}
 
 	/// <summary>
-	/// Stoneskin II costs a GCD and shields whoever stands near: it goes while an enemy has one of them as his target
-	/// (concept 25, "PvP: Wechselwirkungen und Synergien", A1498).
+	/// Returns whether Stoneskin II goes: it costs a GCD and shields whoever stands near, so only while an enemy has
+	/// one of them as his target, or at once on the player's own press or his single-defence command.
 	/// </summary>
 	private static bool StoneskinPvPPays()
 	{
@@ -150,6 +150,10 @@ public partial class CustomRotation
 		return PurifyPvP.CanUse(out act);
 	}
 
+	/// <summary>
+	/// Returns whether Bind keeps the player from a move they asked for: the commanded next action, or what the
+	/// rotation would use for a commanded move forward or back, is barred while bound by its own tooltip.
+	/// </summary>
 	private bool CommandedMoveBarredByBind()
 	{
 		if (DataCenter.CommandNextAction is IBaseAction pressed && ActionTooltip.IsBarredWhileBound(pressed.AdjustedID))

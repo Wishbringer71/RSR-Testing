@@ -14,6 +14,10 @@ public partial class BeastmasterRotation
 	private static readonly HashSet<BeastmasterPet> _fallen = [];
 	private static readonly HashSet<BeastmasterPet> _reviveRefused = [];
 
+	// A1842: those a horn brought back, until the team agent shows HP for them again or they fall once more - its figures
+	// follow with a fight's start, and the 0 it still shows is the fall the horn has undone.
+	private static readonly HashSet<BeastmasterPet> _revived = [];
+
 	// A1235: those of them that healed or protected in the final fight's plan when they fell - the plan is made anew without
 	// them at the next horn screen. The familiar the horn was last kept from, so the trace says it once.
 	private static readonly HashSet<BeastmasterPet> _fallenHealers = [];
@@ -33,6 +37,7 @@ public partial class BeastmasterRotation
 		FollowRun();
 		if (pet != BeastmasterPet.None && _fallen.Add(pet))
 		{
+			_ = _revived.Remove(pet);
 			CrucibleBoard.RecordFamiliarFall();
 			if (FinalHealers.Contains(pet))
 			{
@@ -43,12 +48,16 @@ public partial class BeastmasterRotation
 		}
 	}
 
+	/// <summary>
+	/// Clears the lists of fallen, refused and kept-back familiars once the Crucible run has changed.
+	/// </summary>
 	private static void FollowRun()
 	{
 		if (_fallenRun != CrucibleBoard.Run)
 		{
 			_fallenRun = CrucibleBoard.Run;
 			_fallen.Clear();
+			_revived.Clear();
 			_reviveRefused.Clear();
 			_fallenHealers.Clear();
 			_reviveKept.Clear();
@@ -81,6 +90,10 @@ public partial class BeastmasterRotation
 		return BeastmasterPet.None;
 	}
 
+	/// <summary>
+	/// Counts the familiars of the selected Crucible team that have not fallen in this run; 0 when the game's pet party
+	/// agent is missing.
+	/// </summary>
 	private static unsafe int TeamAlive()
 	{
 		var party = AgentXBMPetParty.Instance();
@@ -120,7 +133,11 @@ public partial class BeastmasterRotation
 			for (var i = 0; i < team.Length && i < current.Length && i < max.Length; i++)
 			{
 				var pet = (BeastmasterPet)team[i].PetId;
-				if (pet != BeastmasterPet.None && current[i] == 0 && max[i] > 0 && !down.Contains(pet))
+				if (current[i] > 0)
+				{
+					_ = _revived.Remove(pet);
+				}
+				else if (pet != BeastmasterPet.None && max[i] > 0 && !_revived.Contains(pet) && !down.Contains(pet))
 				{
 					down.Add(pet);
 				}
@@ -142,21 +159,19 @@ public partial class BeastmasterRotation
 			return;
 		}
 
-		var director = EventFramework.Instance() is var framework && framework != null
-			? framework->GetInstanceContentDirector()
-			: null;
-		if (director == null || director->InstanceContentType != InstanceContentType.CrucibleOfTheUnbroken)
+		var crucible = CrucibleInventory();
+		if (crucible == null)
 		{
 			return;
 		}
 
-		var crucible = (InstanceContentCrucibleOfTheUnbroken*)director;
 		if (_reviveTried.Slot >= 0)
 		{
 			if (crucible->Inventory[_reviveTried.Slot].ItemId != _reviveTried.Item)
 			{
 				_ = _fallen.Remove(_reviveTried.Pet);
 				_ = _fallenHealers.Remove(_reviveTried.Pet);
+				_ = _revived.Add(_reviveTried.Pet);
 				DefenseTrace.Line($"crucible horn: revived {_reviveTried.Pet} - the horn is gone from slot {_reviveTried.Slot}");
 			}
 			else if ((DateTime.UtcNow - _reviveTried.At).TotalSeconds < ReviveAnswerSeconds)
@@ -232,7 +247,7 @@ public partial class BeastmasterRotation
 		}
 
 		return ahead > 0
-			? Loc.Say($"kept: {ahead} fight(s) before the final fight, {CrucibleBoard.FallsPerFight:P1} of the fights felled a familiar "
+			? Loc.Say($"kept: {ahead} fight(s) before the final fight, {CrucibleBoard.FallsPerFight:0.00} familiar falls per fight "
 				+ $"({CrucibleBoard.FallsMeasured}) - ~{ahead * CrucibleBoard.FallsPerFight:0.00} falls expected")
 			: Loc.Say("no fight before the final fight and no familiar down: it cannot be used in a fight - nothing left to do");
 	}

@@ -57,6 +57,10 @@ public partial class BeastmasterRotation
 	// A1222: the evasion a granted status adds ("... and evasion by 4%"), a chance to escape a physical hit as the stat's.
 	private static readonly Regex EffectEvasion = new(@"evasion by (?<share>\d+)%", RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
 
+	/// <summary>
+	/// Returns the number captured by the pattern's share group as it stands, not divided by 100; 0 when the text does
+	/// not match.
+	/// </summary>
 	private static float PotencyOf(Regex regex, string text)
 		=> regex.Match(text) is { Success: true } match ? float.Parse(match.Groups["share"].Value, CultureInfo.InvariantCulture) : 0f;
 
@@ -75,6 +79,9 @@ public partial class BeastmasterRotation
 	// Unproven for this status (concept 21); its healing counts one tick per this many seconds of its duration.
 	private const float RegenTickSeconds = 3f;
 
+	/// <summary>
+	/// Sums all Block Strength bonuses in an English gear text as a share (0.1 for 10%); 0 when there is none.
+	/// </summary>
 	private static float ReadBlockStrength(string text)
 	{
 		var strength = 0f;
@@ -86,6 +93,10 @@ public partial class BeastmasterRotation
 		return strength;
 	}
 
+	/// <summary>
+	/// Reads from an English gear text the chance (0..1) to absorb an element's damage as HP and that element; zero for
+	/// both when the text has none or names an unknown element.
+	/// </summary>
 	private static (float Chance, byte Aspect) ReadAbsorb(string text)
 	{
 		return GearAbsorb.Match(text) is { Success: true } absorb
@@ -94,6 +105,11 @@ public partial class BeastmasterRotation
 			: (0f, (byte)0);
 	}
 
+	/// <summary>
+	/// Reads the statuses a piece of beast gear grants on an event from its English text: trigger, chance, effect kind
+	/// and share, duration in seconds and stacks. Skips events it does not know; an effect it does not know becomes
+	/// Other.
+	/// </summary>
 	private static List<CrucibleProc> ReadProcs(string text)
 	{
 		var procs = new List<CrucibleProc>();
@@ -143,6 +159,7 @@ public partial class BeastmasterRotation
 		return procs;
 	}
 
+	/// <summary>Turns a whole percent number into a share (0.25 for 25); 0 when the text is no whole number.</summary>
 	private static float Share(string digits)
 	{
 		_ = float.TryParse(digits, NumberStyles.Integer, CultureInfo.InvariantCulture, out var percent);
@@ -164,11 +181,9 @@ public partial class BeastmasterRotation
 	private static readonly Dictionary<(object Hits, int Count, int Set), float> _eventCover = [];
 
 	/// <summary>
-	/// A1016: the share of the damage of the heaviest fight a set of gear prevents or heals back by what it does on an event -
-	/// an element absorbed, and the statuses granted on a block or on a hit: Blink, Stoneskin, Reflect, Magic Vulnerability
-	/// Down, Rehabilitation -, as an expectation over that fight's hits in their order. 0 without such a piece or such a fight.
-	/// A1221: with <paramref name="nullifiedInLoad"/>, without what it nullifies (Blink, Excellence) - for taking a measured
-	/// load back to no gear, as the load holds the nullified hits already ("Aufgehobene Treffer").
+	/// Returns the expected share of the heaviest fight's damage a set of gear prevents or heals back on events: an
+	/// element absorbed, and statuses granted on a block, hit, critical hit, kill or combo. 0 without such a piece or
+	/// fight. With nullifiedInLoad without Blink, Reflect and Excellence, whose nullified hits the load holds already.
 	/// </summary>
 	private static float EventCover(List<CrucibleGear> gear, bool nullifiedInLoad = false)
 	{
@@ -454,9 +469,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1023 (stage 3): the factor a set of gear puts on the player's damage beyond its stats - damage after each auto-attack
-	/// (one piece counts, as the text says) and on each physical hit suffered, by the measured damage per potency over the
-	/// player's damage per second; the damage and haste of statuses granted on an event, by their stacks. 1 before measured.
+	/// Returns the factor a set of gear puts on the player's damage beyond its stats: damage after auto-attacks (one
+	/// piece counts) and on physical hits suffered, TP gained, rapid recast, critical hit power, and the damage and
+	/// haste of statuses granted on events by their stacks. What is not measured yet adds nothing.
 	/// </summary>
 	private static float PaceExtra(List<CrucibleGear> gear)
 	{
@@ -646,8 +661,8 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1026: what a set's movement speed makes of the part of your load that came from named actions, not enemy
-	/// auto-attacks - 1 / (1 + speed): with +50 % the logs show 0.59 and 0.61 of it per minute on boards 1 and 3.
+	/// Returns the factor a set's movement speed puts on the player's whole load: the share from enemy auto-attacks
+	/// stays, the share from named actions counts 1 / (1 + speed). 1 without movement.
 	/// </summary>
 	private static float MovementFactor(float movement)
 	{
@@ -661,8 +676,9 @@ public partial class BeastmasterRotation
 	}
 
 	/// <summary>
-	/// A1016: what the event effects of <paramref name="piece"/> rest on - the measured rates and shares -, and those of its
-	/// triggers the scale does not weigh yet (crit, kill, combo, flight, evasion: stage 2), for the shop's line.
+	/// Returns the shop's line on what a piece's effects rest on: the measured rates and shares behind block strength,
+	/// absorption, statuses granted on events, TP, rapid recast, critical hit power and movement. Only a status granted
+	/// on an evade is marked as not weighed on this scale.
 	/// </summary>
 	private static Phrase EffectBasis(CrucibleGear piece)
 	{

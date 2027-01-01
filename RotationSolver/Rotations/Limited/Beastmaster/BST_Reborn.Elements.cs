@@ -30,7 +30,7 @@ public sealed partial class BST_Reborn
 			return false;
 		}
 
-		foreach (var hostile in DataCenter.AllHostileTargets)
+		foreach (var hostile in DataCenter.LivingEnemies)
 		{
 			if (hostile != null && !hostile.IsDead && hostile.InCombat()
 				&& CrucibleBoard.StrikesWith(hostile.NameId, familiar.ReleaseWardsElements))

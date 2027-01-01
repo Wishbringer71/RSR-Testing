@@ -17,6 +17,10 @@ namespace RotationSolver.UI;
 /// </remarks>
 internal static class WindowCloseButton
 {
+	/// <summary>
+	/// Turns the window's show setting off and saves it if the window was just closed while the setting is on, unless
+	/// the gamepad's right face button is pressed. Must be called from PostDraw.
+	/// </summary>
 	public static void TurnOffIfCloseButtonPressed(Window window, ConditionBoolean showSetting)
 	{
 		if (window.IsOpen || !showSetting.Value || ImGui.IsKeyPressed(ImGuiKey.GamepadFaceRight))

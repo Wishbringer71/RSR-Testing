@@ -2227,7 +2227,7 @@
       "RotationSolver/Commands/RSCommands_StateSpecialCommand.cs"
      ],
      "goal": "Wer aus einem anderen laufenden Zustand (Manuell, nur Zielwahl, PvP) auf Automatik wechselt, soll in der Automatik landen; bisher schaltete „Auto erneut = aus“ ihn stattdessen ab oder schob die Zielregel weiter.",
-     "fork": "isAlreadyAuto steht am HEAD, und der Fork schaltet zusätzlich nur dann aus, wenn der Befehl keine bestimmte Zielregel nennt; der TODO-Eintrag „Doppelte Zustandswahl in den Zustandskommandos“ führt den Rest.",
+     "fork": "isAlreadyAuto steht am HEAD, und der Fork schaltet zusätzlich nur dann aus, wenn der Befehl keine bestimmte Zielregel nennt; der Zustandsautomat ist je Ausgangszustand durchgegangen und trägt keinen weiteren Defekt (A1707).",
      "better": "Upstreams Unterscheidung nach dem wirklichen Zustand statt nach „läuft“ ist die richtige Frage und wird vom Fork unverändert benutzt.",
      "synergy": "Die Bedingung index == -1 des Forks schließt die verbliebene Lücke: Ein Makro, das eine Zielregel nennt, wechselt nun die Regel, statt die Automatik mitten im Kampf auszuschalten.",
      "counter": "Gegen den Fork ließe sich sagen, dass Upstreams Fassung kürzer ist und Umschalten mit Regelangabe selten vorkommt; tritt es ein, fällt aber jede Aktion bis zum nächsten Druck aus, und das wiegt schwerer.",
@@ -9862,6 +9862,60 @@
       "RotationSolver/packages.lock.json"
      ],
      "mechanical": "RebornMaterial 7.5.8.32 statt 7.5.8.30, dazu die Sperrdatei; das Compilerpaket des Forks bleibt. Die Referenzen gegen das aktuelle Dalamud prüft refscan im Gate (A1603)."
+    }
+   ]
+  },
+  "2b29ec00356541233db57d34f8f4cd69ebcefad8": {
+   "units": [
+    {
+     "files": [
+      "RotationSolver/Engine/Data/NextAct.cs",
+      "RotationSolver/Engine/State/DataCenter.cs",
+      "RotationSolver/Updaters/BMRPlanUpdater.cs"
+     ],
+     "goal": "Eine Aktion aus BossMods Plan soll nicht mehr gedrückt werden, wenn der Plan sich geändert hat.",
+     "fork": "Der Fork ließ eine eingereihte Planaktion bis zum Ende ihres alten Fensters in der Warteschlange stehen.",
+     "better": "Upstream nimmt geplante Aktionen heraus und stellt den eigenen Druck des Spielers wieder her, den sie ersetzt hatten.",
+     "synergy": "Erweitert um das, was BossMod nicht meldet: Verschiebt ein Phasenwechsel das Fenster, fällt die Aktion mit dem nächsten Abruf weg, und ein gescheiterter Abruf gilt nicht mehr als leerer Plan.",
+     "counter": "Der Abruf läuft alle 5 s; so lange kann eine Aktion ihr verschobenes Fenster noch überdauern.",
+     "concepts": [
+      "03 „B · Die Slot-Kette (identisch für jeden Job)“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1692"
+    },
+    {
+     "files": [
+      "RotationSolver/Integrations/IPC/BMRCrucible_IPCSubscriber.cs",
+      "RotationSolver/Integrations/IPC/BMRInfo_IPCSubscriber.cs",
+      "RotationSolver/Integrations/IPC/BMRPlan_IPCSubscriber.cs",
+      "RotationSolver/Integrations/IPC/BMRTimeline_IPCSubscriber.cs"
+     ],
+     "goal": "RSR soll BossModReborns Funktionen unter ihrem neuen Namen finden.",
+     "fork": "Der Fork bindet seit A1593 den Namen, unter dem BossMod antwortet, und wechselt im laufenden Spiel.",
+     "better": "Nichts: Upstream bindet nur den neuen Namen. Die veröffentlichte Fassung 7.5.8.39 antwortet noch unter dem alten, dort fielen alle Vorhersagen weg.",
+     "synergy": "Keine; beide Namen bleiben über eine Stelle gebunden.",
+     "counter": "Upstreams feste Zeichenkette ist einfacher und genügt, sobald niemand mehr die alte Fassung hat; bis dahin sähe jeder Kampf für RSR ruhig aus.",
+     "concepts": [
+      "03 „Bewegungssperre beim Wirken und die KI von BossMod“"
+     ],
+     "verdict": "Fork bleibt",
+     "where": "A1692"
+    },
+    {
+     "files": [
+      "RotationSolver/Integrations/IPC/ConfigIpc.cs"
+     ],
+     "goal": "Ein anderes Plugin soll Einstellungen setzen können, ohne RSR aus einem fremden Thread zu verändern.",
+     "fork": "Der Fork führte Upstreams alte Fassung: gesetzt im Thread des Aufrufers.",
+     "better": "Setzen und Zurücksetzen laufen im Spielthread, in dem die Kampfregeln die Einstellung lesen; ein leerer Wert wird abgewiesen.",
+     "synergy": "Der Schutz der Einstellungsdatei (Konzept 13) schreibt aus demselben Thread, zwei Schreiber zugleich gibt es nicht mehr.",
+     "counter": "Der Aufrufer wartet auf das nächste Bild; hält er dabei selbst den Spielthread auf, blockiert er ihn. Aus dem Spielthread läuft der Aufruf sofort.",
+     "concepts": [
+      "13 „Die Werte und ihr Schutz“"
+     ],
+     "verdict": "verbessert",
+     "where": "A1692"
     }
    ]
   }

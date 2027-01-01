@@ -20,13 +20,13 @@ public partial class CustomRotation
 	private protected virtual bool AreaComboPays => true;
 
 	/// <summary>
-	/// The answer of <see cref="AreaComboPays"/>: always while the tank holds enemies for others - his stance, a party -,
-	/// since every hit on a further enemy keeps it on him; else where the area combo deals at least the single-target
+	/// The answer of <see cref="AreaComboPays"/>: always while the tank holds a further enemy for others - his stance, a
+	/// party, an enemy no other tank holds -, since every hit on it keeps it on him; else where the area combo deals at least the single-target
 	/// <paramref name="chain"/> per GCD, by the tooltips at the player's level. True where a text states no potency.
 	/// </summary>
 	private protected static bool HoldsForOthersOrOutdamages(IBaseAction opener, IBaseAction second, params ReadOnlySpan<IBaseAction> chain)
 	{
-		if (HasTankStance && DataCenter.PartyMembers.Count > 1)
+		if (HasTankStance && DataCenter.PartyMembers.Count > 1 && LoosePack.AnyToHold(opener.Target.AffectedTargets, HostileTarget))
 		{
 			return true;
 		}
@@ -144,6 +144,10 @@ public partial class CustomRotation
 			&& AreaCombo(out var area) && Strikes(area as IBaseAction, enemy);
 	}
 
+	/// <summary>
+	/// Returns whether this action would hit the enemy, as its target or among its affected targets; false without an
+	/// action.
+	/// </summary>
 	private static bool Strikes(IBaseAction? action, IBattleChara enemy)
 	{
 		if (action == null)

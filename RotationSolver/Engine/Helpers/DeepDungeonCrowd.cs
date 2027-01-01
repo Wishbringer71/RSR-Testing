@@ -5,10 +5,10 @@ using ECommons.GameHelpers;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// Concept 23, "Tiefe Gewölbe: Gegnerkontrolle" (A834): which enemies stay out of a deep dungeon fight. A sleeping enemy
-/// is spared by every area of RSR's and attacked only when no awake enemy is left, whoever put it to sleep. Whether a
-/// kind can be slept is learned by <see cref="SleepInterruptWatch"/> from the game's answer to every own sleep; this class
-/// only remembers the enemy a sleep was just pressed on until its status could show, and writes each decision to the trace once.
+/// Decides which enemies stay out of a deep dungeon fight: a sleeping one is spared by RSR's areas and attacked only
+/// when no awake enemy is left, whoever slept it, unless it is fought. Follows the player's sleeps, party hits and
+/// fought enemies, so one just pressed, just hit or woken is not slept; SleepInterruptWatch learns which kinds can
+/// sleep.
 /// </summary>
 internal static class DeepDungeonCrowd
 {
@@ -46,9 +46,10 @@ internal static class DeepDungeonCrowd
 	private static readonly HashSet<ulong> _fought = [];
 
 	/// <summary>
-	/// Once a frame before the lists are built, from this frame's figures: who belongs to the party (the player and the
-	/// party members, as IsParty counts them) and which enemies are fought - the player's target and every party tank's target
-	/// (A836). Only in a deep dungeon with the sleep option on.
+	/// Notes, once a frame before the lists are built, who belongs to the party and which enemies are fought: every
+	/// party tank's target and the player's, except one the rule chose to sleep or one asleep by him. Also follows the
+	/// player's own sleeps and forgets the fight's marks out of combat. Only in a deep dungeon with the sleep option
+	/// on.
 	/// </summary>
 	internal static void Update(List<IBattleChara> allTargets)
 	{
@@ -105,7 +106,10 @@ internal static class DeepDungeonCrowd
 	/// <summary>Whether <paramref name="enemy"/> attacks the party: its target is the player or a party member.</summary>
 	internal static bool AttacksParty(IBattleChara enemy) => enemy.TargetObjectId != 0 && _party.Contains(enemy.TargetObjectId);
 
-	/// <summary>Whether <paramref name="enemy"/> is fought: the player's target or a party tank's.</summary>
+	/// <summary>
+	/// True while enemy is fought: a party tank's target or the player's, except one the rule itself chose to sleep or
+	/// one his own sleep lies on. Always false while the sleep option is off or outside a deep dungeon.
+	/// </summary>
 	internal static bool IsFought(IBattleChara enemy) => _fought.Contains(enemy.GameObjectId);
 
 	/// <summary>
@@ -339,7 +343,10 @@ internal static class DeepDungeonCrowd
 		return true;
 	}
 
-	/// <summary>The rule chose <paramref name="sleep"/> for <paramref name="enemy"/>; traced once per enemy chosen in a row.</summary>
+	/// <summary>
+	/// Remembers enemy as the one the rule chose sleep for, so that targeting it for the sleep does not count as
+	/// fighting it; traced once per enemy chosen in a row.
+	/// </summary>
 	internal static void NoteChosen(IBattleChara enemy, IBaseAction sleep, string why)
 	{
 		_ruleAim = enemy.GameObjectId;

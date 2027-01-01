@@ -191,7 +191,7 @@ im selben Bild vor). Option
 - **Rettung vor dem eigenen Tod** (im Kampf in der kritischen Klasse): ein Stein, der alle Gegner des Stockwerks außer
   Bossen tötet und der Gruppe 10 s Unverwundbarkeit gibt – Inferno-, Crag- oder Vortex-Magicite (Himmelssäule; gegen
   einen Boss dazu schwerer Schaden), ohne Boss auch Poisonfruit-Weihrauch (Pilgers Pfad). Auf einem Bossstockwerk macht
-  Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen. Das Spiel lässt immer nur einen Weihrauch
+  Poisonfruit nur Schaden am Boss und rettet nicht; dort bleibt er liegen, auch solange der Boss gerade nicht angreifbar ist (A1868). Das Spiel lässt immer nur einen Weihrauch
   zugleich zu („Your beautiful branch is already by your side and granting you succor. Don't be greedy.“,
   consolegameswiki, Pilgrim's Traverse, 17.12.2026): Hat der Spieler auf dem Stockwerk Mazeroot gebrannt, das für das
   ganze Stockwerk wirkt, weist es Poisonfruit ab, die Sorte gilt bis Kampfende als abgewiesen, und auf diesem Stockwerk
@@ -242,11 +242,16 @@ im selben Bild vor). Option
   verlassen hat (die Gegner fallen, bevor die Unverwundbarkeit sichtbar ist, und ohne Sperre folgte der zweite Stein);
   Elder und ein Demiklon einmal je Kampf; Barkbalm einmal je Stockwerk, er gilt für das ganze. Nie in der Gruppe: Der
   Bestand ist geteilt (Wiki, Heaven-on-High: „kept in a shared inventory"), dieselbe Prüfung wie bei den Pomandern.
+  *Ein abgewiesener Einsatz verbraucht den Anlass nicht (A1867):* Weist das Spiel einen Stein oder Pomander ab, ist der Anlass
+  danach so offen wie vor dem Versuch. Liegt noch eine andere Sorte dafür, geht sie; sonst stürbe der Spieler mit
+  Poisonfruit abgewiesen und Inferno im Bestand, und nach einem abgewiesenen Unei käme in diesem Kampf kein Onion Knight.
+  Abgewiesen ist ein Einsatz erst nach einem GCD ohne Aktionssperre (A1875): Die Sperre von 2,1 s überdauert den GCD schneller Jobs, und solange sie läuft,
+  kann der Einsatz angenommen sein.
 
 *Im Kampf:* Allein in der Himmelssäule auf Stockwerk 23 fällt der Spieler unter die Schwelle der kritischen Klasse, drei
 Gegner greifen an; RSR setzt Inferno-Magicite, alle Gegner des Stockwerks fallen, und er steht 10 s unverwundbar. In
-Pilgers Pfad betritt er die Arena auf Stockwerk 30, RSR brennt Barkbalm, bevor er angreift, und er geht mit doppelten LP
-in den Bosskampf. In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
+Pilgers Pfad betritt er die Arena auf Stockwerk 30, RSR brennt Barkbalm, bevor er angreift, und er geht mit doppelten maximalen LP
+in den Bosskampf (ob die aktuellen LP mitwachsen, ist unbelegt). In Eureka Orthos kommt Unei zu Beginn des Bosskampfs und heilt mit.
 
 *Nicht gebaut, mit Grund:*
 - Poisonfruit oder ein Primal-Magicite gegen den Boss ohne Gefahr: Schaden am Boss gegen die Rettung auf einem späteren
@@ -411,7 +416,8 @@ dort mit Flächen ziehen will, schaltet die Option ab.
   nicht bekämpft wird (nicht das Ziel des Spielers, nicht das Ziel eines Tanks der Gruppe; als Ziel des Spielers zählt
   nicht, was RSR selbst für den Schlaf anvisierte, Konzept 08, „Das Ziel des Schlafs“), nicht stirbt (`IsDying`), keinen
   Schaden über Zeit trägt (der nächste Tick weckte ihn) und schlafen kann (`CanStillBeSlept`) – nicht, solange ein
-  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast oder unter einem Dualcast, das jetzt in eine Wiederbelebung geht (Konzept 11, „Zustand von Spontaneität“; für Swiftcast seine Regel: für die
+  Gruppenmitglied in der kritischen Klasse ist (Heiler), und nicht unter Swiftcast oder unter einem Dualcast, das jetzt
+  in eine Wiederbelebung geht (Konzept 11, „Zustand von Spontaneität“; für Swiftcast seine Regel: für die
   Wiederbelebung). Von mehreren schläft der mit den meisten LP zuerst – der Gegner, der am längsten gegen die Gruppe
   stünde; bei Gleichstand der mit der kleineren Id. Grund für die zweite Stufe: Gegner einer Art erscheinen mit gleichen
   LP, und die Reihenfolge der Gegnerliste wechselt von Frame zu Frame; ohne feste Reihenfolge spränge die Wahl je Frame
@@ -475,7 +481,7 @@ dort mit Flächen ziehen will, schaltet die Option ab.
     aus jeder Quelle, `Watcher`; Schaden wie überall in RSR samt geblocktem und pariertem,
     `ActionEffectReading.IsDamage`), schläft er nicht: Die Gruppe bekämpft ihn, und ihr nächster Treffer weckte ihn.
     Eigene Treffer zählen nicht; RSRs Flächen sparen gehaltene Schläfer ohnehin aus. Ein Begleiter oder eine Beschwörung
-    eines Mitglieds (Egi, Königin, Chocobo) zählt wie das Mitglied: Sein Treffer weckt ebenso (A1001). Die GCD-Länge ist
+    eines Mitglieds (Egi, Automaton Queen, Chocobo) zählt wie das Mitglied: Sein Treffer weckt ebenso (A1001). Die GCD-Länge ist
     der Takt, in dem ein Tank mit Flächen dieselben Gegner wieder trifft. *Am Mitschnitt vom 29.11.2026:* Von den 24
     begonnenen Schlummer lagen 16 auf einem Gegner, den ein Mitspieler höchstens 2,3 s vorher getroffen hatte; der
     Schlaf, der 30 s hielt, nicht (2,7 s).

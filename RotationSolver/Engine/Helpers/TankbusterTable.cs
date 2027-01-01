@@ -2,40 +2,101 @@ using ECommons.DalamudServices;
 namespace RotationSolver.Engine.Helpers;
 
 /// <summary>
-/// The learned tankbuster table (<see cref="OtherConfiguration.TankbusterPotential"/>): what a tankbuster
-/// does unmitigated - all hits of one cast on one tank together, and over how long (A454) -, measured on
-/// every tank it is seen to hit, and what it is expected to do to a given target now (concept 13, "Die Tankbuster-Tabelle").
+/// Learns what each tankbuster does unmitigated - all hits of one cast on one tank and their span - and forecasts its
+/// share on a target now. Hits are scaled back by the mitigation that stood; unrated mitigation leaves the figure too
+/// low, never too high. Casts aimed at non-tanks go to a table of their own. Detection only: readers decide.
 /// </summary>
-/// <remarks>
-/// <para>Whether a tankbuster kills cannot be known ahead of the hit from any public source (A258);
-/// it can be learned. A hit is scaled back to unmitigated by the mitigation that stood at that moment
-/// - on the one hit, and on the attacker by damage type - with the figures the actions' own effect
-/// texts state, or a trait where the text leaves the figure blank (Troubadour), given only to a status
-/// whose own text says it reduces damage (<see cref="DefensiveValues.TryStatus"/>). A well-mitigated hit
-/// therefore does not rate the action low, which is the weakness of the area table's raw observation.</para>
-///
-/// <para>What is left out errs on the low side, never on the high one: a mitigation no text rates
-/// (a status not tied to an action, a trait figure below the trait's level) is not divided out, so the
-/// unmitigated figure is at most underestimated, and every later hit can only raise it; and a status
-/// that only shares an action's name (its heal over time) carries no figure, so nothing is divided out
-/// twice. What a barrier took is added once the hit is applied (<see cref="AbsorbedDamage"/>, A1281); a series in which
-/// that stays open is not stored. An underestimate means a defensive that does not fire - the behaviour before
-/// the table.</para>
-///
-/// <para>Detection only: nothing here decides. Readers are the tank swap
-/// (<see cref="TankSwapWatch"/>) for "would a repeat kill", <see cref="TankbusterForecast"/> for
-/// "what does the coming hit take", and <see cref="DataCenter.AimedTankbusterLeaves"/> for the same question about
-/// another member, whom help from others is for (A373).</para>
-/// </remarks>
 internal static class TankbusterTable
 {
 	/// <summary>
-	/// Whether <paramref name="actionId"/> is on the area list: it has hit every party member at least once, so it is a
-	/// raidwide, whatever the table holds for it. Until A337 a raidwide landing on a marked tank while the marker stood
-	/// was stored here as the marker's tankbuster (Feldgeschrei, Wehklagen); the file keeps such entries, since a save
-	/// merges with it, and every reader passes them over through this.
+	/// True when the action is a raidwide for everything that protects a tank: it is on the area list and no stored landing
+	/// hit tanks alone while another member stood in its reach (<see cref="TankbusterReading.TankOnly"/>). The file keeps
+	/// raidwides stored earlier as a marker's tankbuster; prediction and recognition pass over them through this.
 	/// </summary>
-	internal static bool IsPartyWide(uint actionId) => OtherConfiguration.HostileCastingArea.Contains(actionId);
+	internal static bool IsPartyWide(uint actionId)
+	{
+		if (!IsListedArea(actionId))
+		{
+			return false;
+		}
+
+		lock (OtherConfiguration.TankbusterPotentialGate)
+		{
+			return !(OtherConfiguration.TankbusterPotential.TryGetValue(actionId, out var reading) && reading.TankOnly);
+		}
+	}
+
+	/// <summary>Whether the action is on the area list, whatever has been seen of it since.</summary>
+	private static bool IsListedArea(uint actionId) => OtherConfiguration.HostileCastingArea.Contains(actionId);
+
+	// When a listed action last hit a member who is no tank: a raidwide laid on each member by a caster of its own lands in
+	// one packet per member, and the tank's alone is then no hit on the tank only (concept 13, "Kein Raidwide").
+	private static readonly Dictionary<uint, DateTime> _listedOnOthers = [];
+
+	// The listed action whose landing, now being read, hit tanks alone; 0 for any other.
+	private static uint _onTanksAlone;
+
+	/// <summary>
+	/// Whether this landing of a listed action hit tanks alone while another living, vulnerable party member stood in its
+	/// reach, and no packet of the same action hit a non-tank within a global cooldown: it is then a tankbuster for the
+	/// tank's readers. A later packet on a non-tank takes the series back. Reach ignores shape and direction, because the
+	/// cone that passes the party is the very case (concept 13, "Kein Raidwide").
+	/// </summary>
+	internal static bool LandedOnTanksAlone(Lumina.Excel.Sheets.Action hit, IBattleChara source, HashSet<ulong> struck)
+	{
+		_onTanksAlone = 0;
+		if (struck.Count == 0 || !IsListedArea(hit.RowId))
+		{
+			return false;
+		}
+
+		var now = DateTime.UtcNow;
+		IBattleChara? tank = null;
+		foreach (var id in struck)
+		{
+			if (Svc.Objects.SearchById(id) is not IBattleChara member || !member.IsJobCategory(JobRole.Tank))
+			{
+				_listedOnOthers[hit.RowId] = now;
+				foreach (var series in _series)
+				{
+					if (series.TankOnly && series.Hit == hit.RowId && series.Open(now))
+					{
+						series.Spoiled ??= "the listed action hit another member too";
+					}
+				}
+
+				return false;
+			}
+
+			tank = member;
+		}
+
+		if (_listedOnOthers.TryGetValue(hit.RowId, out var others) && (now - others).TotalSeconds <= LeastSeriesWindow)
+		{
+			return false;
+		}
+
+		var fromTarget = hit.Range > 0 && !hit.CanTargetSelf && hit.EffectRange > 0;
+		var centre = fromTarget ? tank! : source;
+		var reach = (hit.EffectRange > 0 ? hit.EffectRange : Math.Max(0, (int)hit.Range)) + (fromTarget ? 0f : source.HitboxRadius);
+		foreach (var member in DataCenter.PartyMembers)
+		{
+			if (member == null || member.IsDead || struck.Contains(member.GameObjectId) || member.InvulnerableThrough(0f))
+			{
+				continue;
+			}
+
+			var dx = member.Position.X - centre.Position.X;
+			var dz = member.Position.Z - centre.Position.Z;
+			if (MathF.Sqrt((dx * dx) + (dz * dz)) - member.HitboxRadius <= reach)
+			{
+				_onTanksAlone = hit.RowId;
+				return true;
+			}
+		}
+
+		return false;
+	}
 
 	// A cast followed so its hits can be told as its landing (A454): who cast what at whom - a player, or none -, its name
 	// and attack type, when its bar ends, the time a further hit may follow the previous one, and how the plan takes it
@@ -81,18 +142,26 @@ internal static class TankbusterTable
 		public required ulong TargetId { get; init; }
 		public required string TargetName { get; init; }
 		public required uint Key { get; init; }
+
+		// The first hit's own id, and whether it is a listed area action that hit tanks alone (LandedOnTanksAlone).
+		public required uint Hit { get; init; }
+		public required bool TankOnly { get; init; }
 		public required string Name { get; init; }
 		public required FollowedCast? Cast { get; init; }
 		public required ulong SourceId { get; init; }
 		public required float Window { get; init; }
 		public required bool Vulnerable { get; init; }
 		public required DateTime First { get; init; }
+		public long FirstFrame { get; } = DataCenter.Frame;
 		public DateTime Last { get; set; }
 		public float Sum { get; set; }
 		public int Hits { get; set; }
 		public bool AimedOnly { get; set; }
 		public string? Spoiled { get; set; }
 		public bool Incomplete { get; set; }
+
+		// A hit of it was blocked or parried: it took less than the cast does (concept 13, rule 2).
+		public bool Softened { get; set; }
 
 		// Hits whose absorbed part is still to be known: stored only after them (A1281).
 		public int Waiting { get; set; }
@@ -108,6 +177,10 @@ internal static class TankbusterTable
 
 	// Which mitigation the forecast lays on against an attack type (MitigationFactor), and how well a followed cast
 	// explains a hit: its own id before its name, the hitter's own cast before another's.
+	/// <summary>
+	/// Sorts an attack type into physical, magical or any other kind. Used to keep a hit from being explained by a cast
+	/// of a different definite kind, since the forecast lays mitigation on by the cast's kind.
+	/// </summary>
 	private enum DamageKind
 	{
 		Other,
@@ -212,6 +285,12 @@ internal static class TankbusterTable
 
 		_casts.Clear();
 	}
+
+	/// <summary>
+	/// The player the followed cast of this action by this caster is or was last aimed at; 0 where it is aimed at no player
+	/// or is not followed - a raidwide, a cast out of combat, or none seen.
+	/// </summary>
+	internal static ulong AimedAtPlayer(ulong caster, uint action) => LatestCast(caster, action)?.TargetId ?? 0;
 
 	// The newest instance of a caster's cast of an action.
 	private static FollowedCast? LatestCast(ulong caster, uint action)
@@ -391,22 +470,12 @@ internal static class TankbusterTable
 	private static (ulong Source, ulong Target, uint Hit, DateTime At, FollowedCast? Cast) _checked;
 
 	/// <summary>
-	/// A hit from <paramref name="source"/> reached <paramref name="target"/>, a player, for <paramref name="share"/> of
-	/// the target's maximum HP; on the game thread, from the effect handler, for a hit of the enemy side but a raidwide's
-	/// that <see cref="MayCount"/> let through, once per target of an effect set. It counts as a tankbuster when list or
-	/// marker name it (<paramref name="listedOrMarked"/>), when it lands from a cast the plan takes for one - listed,
-	/// measured, or cast at its own target, a tank, with <paramref name="reached"/> one target -, or when it continues an
-	/// open series on the target. What one cast's hits take on one tank is added up and stored when the series ends, under
-	/// the id the plan reads, the cast's, with the time from the first hit to the last
-	/// (concept 13, "Ein Tankbuster ist der Cast samt seiner Treffer", A454). <paramref name="appliedByHit"/>: the statuses this very hit put on the target - a
-	/// vulnerability among them, or one an earlier hit of the series laid, came with the tankbuster and did not raise it,
-	/// so it does not count as one the target carried (whether the game has already applied it when the effect arrives is
-	/// not established). <paramref name="barrier"/>: the hit whose absorbed part is still to be known, null when the share is
-	/// the whole of it.
+	/// Counts an enemy hit on a player toward a hit series and returns the id it counts under, 0 when none: named by
+	/// list or marker, from a cast taken for a tankbuster, or continuing a series. A cast aimed at a non-tank goes to
+	/// the aimed-hit table; other hits on non-tanks return an id but are not stored. Stored when the series ends.
 	/// </summary>
-	/// <returns>The id the hit counts under, zero when it is no tankbuster.</returns>
 	public static uint Record(Lumina.Excel.Sheets.Action hit, IBattleChara target, IBattleChara source, float share,
-		List<uint> appliedByHit, bool listedOrMarked, int reached, AbsorbedDamage.Hit? barrier)
+		List<uint> appliedByHit, bool listedOrMarked, int reached, AbsorbedDamage.Hit? barrier, bool softened)
 	{
 		// MayCount was asked about this very hit just before, unless list or marker name it.
 		var known = !listedOrMarked && _checked.Source == source.GameObjectId && _checked.Target == target.GameObjectId
@@ -465,6 +534,8 @@ internal static class TankbusterTable
 				TargetId = target.GameObjectId,
 				TargetName = target.Name.TextValue,
 				Key = key,
+				Hit = hit.RowId,
+				TankOnly = _onTanksAlone == hit.RowId,
 				Name = cast is { Name.Length: > 0 } ? cast.Name : name,
 				Cast = cast,
 				SourceId = cast?.Caster ?? source.GameObjectId,
@@ -475,11 +546,13 @@ internal static class TankbusterTable
 				NonTank = !tank,
 				Pool = HpPool(target),
 			};
+			MarkTankSwap(series);
 			_series.Add(series);
 		}
 
 		// Aimed only while every hit came through a cast at its own target; one under list, marker or a known cast ends it.
 		series.AimedOnly &= !listedOrMarked && cast is not { Tankbuster: true } && (aimed || series.Cast is { Aimed: true });
+		series.Softened |= softened;
 		series.Last = now;
 		series.Hits++;
 		if (cast != null)
@@ -513,11 +586,11 @@ internal static class TankbusterTable
 
 		// Above the level the content syncs to or in an unrestricted party (A466), the hit is a smaller share than in sync: stored, it would rate the action
 		// too small for the next synced run, where the plan reads it to spend less (A452).
-		if (DataCenter.OutOfContentSync)
+		if (DataCenter.OutOfSyncReason(source) is { } outOfSync)
 		{
-			series.Spoiled ??= DataCenter.OutOfContentSyncReason;
+			series.Spoiled ??= outOfSync;
 			DefenseTrace.Line($"{measured}: {name} #{hit.RowId}{asKey} on {target.Name.TextValue} for {share:P0} of max HP{via}"
-				+ $" - not stored, {DataCenter.OutOfContentSyncReason}");
+				+ $" - not stored, {outOfSync}");
 			return key;
 		}
 
@@ -554,8 +627,34 @@ internal static class TankbusterTable
 		return key;
 	}
 
+	// One cast whose hits go to a second tank after they struck a first is split by a tank swap: each sum is only a part of
+	// what a tank takes without one, and the plan would hold back the rest of the defence for it. A cast that strikes two
+	// tanks at once strikes both in one frame, and each took his whole hit.
+	private static void MarkTankSwap(Series begun)
+	{
+		if (begun.NonTank || begun.Cast == null)
+		{
+			return;
+		}
+
+		foreach (var other in _series)
+		{
+			if (other.Cast == begun.Cast && !other.NonTank && other.TargetId != begun.TargetId && other.FirstFrame != begun.FirstFrame)
+			{
+				other.Spoiled ??= "a tank swap split the series";
+				begun.Spoiled ??= other.Spoiled;
+			}
+		}
+	}
+
 	// A series that has ended: its sum and span into the table, as highest values, when nothing made it unfit (concept 13,
 	// A454). Stored once, when it ends: until then a later hit can still spoil it, and the table only rises.
+	/// <summary>
+	/// Stores an ended hit series: its sum, under vulnerability or without, its span and whether a listed area action
+	/// hit tanks alone go into the tankbuster table's revisions, for a non-tank into the table of aimed hits. One under
+	/// vulnerability, blocked, parried or cut short by a death or the fight's end raises the figure without confirming
+	/// it. Discards one spoiled, incomplete or without damage, and traces the outcome.
+	/// </summary>
 	private static void Store(Series series)
 	{
 		var span = (float)(series.Last - series.First).TotalSeconds;
@@ -571,9 +670,14 @@ internal static class TankbusterTable
 			return;
 		}
 
+		// Cut short by a death or the fight's end, or blocked or parried: possibly less than the cast takes, so it raises the
+		// figure and confirms nothing.
+		var cut = series.Open(DateTime.UtcNow) || Watcher.IsDead(series.TargetId) || Watcher.IsDead(series.SourceId);
+		var clean = !series.Vulnerable && !series.Softened && !cut;
+		what += (cut ? ", cut short" : string.Empty) + (series.Softened ? ", blocked or parried" : string.Empty);
 		if (series.NonTank)
 		{
-			StoreAimedHit(series, span, what);
+			StoreAimedHit(series, span, what, clean);
 			return;
 		}
 
@@ -601,15 +705,22 @@ internal static class TankbusterTable
 			UnderVulnerability = series.Vulnerable ? series.Sum : 0f,
 			AimedOnly = series.AimedOnly,
 			Span = span,
-		}, !series.Vulnerable);
+			TankOnly = series.TankOnly,
+		}, clean);
 
 		DefenseTrace.Line(what + (series.AimedOnly ? ", known only as a cast at its own target" : string.Empty)
+			+ (series.TankOnly ? ", on the area list but hit tanks alone - a tankbuster for them from now on" : string.Empty)
 			+ (raised ? " - stored" : longer ? " - not above the stored value, its span stored"
 				: changed ? " - not above the stored value, known as a tankbuster from now on" : " - not above the stored value"));
 	}
 
 	// A series on a member who is no tank, into the table of aimed hits (A540): the same figures, under the same rules.
-	private static void StoreAimedHit(Series series, float span, string what)
+	/// <summary>
+	/// Stores an ended series on a non-tank in the table of aimed hits, its sum scaled to White Mage's HP pool so that
+	/// members of other jobs can read it, under vulnerability or without, with its span, and traces whether it raised
+	/// the stored value.
+	/// </summary>
+	private static void StoreAimedHit(Series series, float span, string what, bool clean)
 	{
 		bool raised;
 		lock (OtherConfiguration.AimedHitPotentialGate)
@@ -625,19 +736,20 @@ internal static class TankbusterTable
 			UnderVulnerability = series.Vulnerable ? series.Sum * series.Pool : 0f,
 			AimedOnly = true,
 			Span = span,
-		}, !series.Vulnerable);
+		}, clean);
 
 		DefenseTrace.Line(what + (raised ? " - stored" : " - not above the stored value"));
 	}
 
 	/// <summary>
-	/// The share of <paramref name="target"/>'s maximum HP a cast aimed at him, a member who is no tank, is expected to
-	/// take: the figure of the table of aimed hits (the one under vulnerability when he carries one and it is known) times
-	/// the mitigation standing now, as a share of his maximum HP now. Zero when the action has not been measured (A540).
+	/// The share of target's maximum HP a cast aimed at him, a member who is no tank, is expected to take: the
+	/// aimed-hit table's figure, the one under vulnerability when he carries one and it is known, times the mitigation
+	/// standing now and in horizon seconds, as a share of the maximum HP he has then. Zero when the action is not
+	/// measured or is on the area list.
 	/// </summary>
-	public static float PredictedAimedShare(uint actionId, IBattleChara target, IBattleChara? attacker)
+	public static float PredictedAimedShare(uint actionId, IBattleChara target, IBattleChara? attacker, float horizon = 0f)
 	{
-		if (IsPartyWide(actionId))
+		if (IsListedArea(actionId))
 		{
 			return 0f;
 		}
@@ -653,17 +765,18 @@ internal static class TankbusterTable
 			return 0f;
 		}
 
-		// The same statuses that sorted the measurement (CarriedVulnerability).
-		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
-			? reading.UnderVulnerability
-			: reading.Unmitigated;
-		return unmitigated * MitigationFactor(actionId, target, attacker) / ((1f + MaxHpRaise(target)) * HpPool(target));
+		return ShareOf(reading, actionId, target, attacker, horizon) / HpPool(target);
 	}
 
 	// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a smaller
 	// share of a Dragoon's pool than of a mage's. Aimed hits are stored for White Mage's pool and read for the member's own,
 	// so one measured on a melee is not read too small for a healer (concept 13, "Auf einen Nicht-Tank gezielt", A1378).
-	private static float HpPool(IBattleChara member)
+	/// <summary>
+	/// The maximum HP modifier of the member's job against White Mage's, both from the job sheet: the same hit is a
+	/// smaller share of a Dragoon's pool than of a mage's. Aimed hits and area hits are stored for White Mage's pool;
+	/// aimed hits are read for the member's own (concept 13, "Auf einen Nicht-Tank gezielt", A1378).
+	/// </summary>
+	internal static float HpPool(IBattleChara member)
 	{
 		var own = member.ClassJob.ValueNullable?.ModifierHitPoints ?? 0;
 		var healer = Service.GetSheet<Lumina.Excel.Sheets.ClassJob>().GetRowOrDefault((uint)ECommons.ExcelServices.Job.WHM)?.ModifierHitPoints ?? 0;
@@ -673,7 +786,7 @@ internal static class TankbusterTable
 	// The least window a series stays open: the unhastened global cooldown by the sheet of a plain weaponskill, or the
 	// observer's own where it is longer. The gap between the hits belongs to the enemy, so a job with a short global
 	// cooldown must not split a series the others see whole (concept 13, "Die Tankbuster-Tabelle", A1375).
-	private static float LeastSeriesWindow => Math.Max(DataCenter.DefaultGCDTotal, _plainRecast.Value);
+	internal static float LeastSeriesWindow => Math.Max(DataCenter.DefaultGCDTotal, _plainRecast.Value);
 
 	private static readonly Lazy<float> _plainRecast = new(static () =>
 		(Service.GetSheet<Lumina.Excel.Sheets.Action>().GetRowOrDefault((uint)ActionID.FastBladePvE)?.Recast100ms ?? 0) / 10f);
@@ -717,6 +830,24 @@ internal static class TankbusterTable
 			return 0f;
 		}
 
+		return ShareOf(reading, actionId, target, attacker, horizon);
+	}
+
+	/// <summary>
+	/// What a cast aimed at <paramref name="target"/> is expected to take of his maximum HP, by the table of what he is:
+	/// <see cref="PredictedShare"/> for a tank, <see cref="PredictedAimedShare"/> for everyone else. Zero when not measured.
+	/// </summary>
+	public static float PredictedShareOf(uint actionId, IBattleChara target, IBattleChara? attacker, float horizon)
+		=> target.IsJobCategory(JobRole.Tank)
+			? PredictedShare(actionId, target, attacker, horizon)
+			: PredictedAimedShare(actionId, target, attacker, horizon);
+
+	/// <summary>
+	/// A stored figure as a share of the target's maximum HP at the horizon, under the mitigation that stands now and then;
+	/// the figure under vulnerability when he carries one of the statuses that sorted the measurement and it is known.
+	/// </summary>
+	private static float ShareOf(TankbusterReading reading, uint actionId, IBattleChara target, IBattleChara? attacker, float horizon)
+	{
 		var unmitigated = target.CarriesTankbusterVulnerability() && reading.UnderVulnerability > 0f
 			? reading.UnderVulnerability
 			: reading.Unmitigated;
@@ -739,7 +870,8 @@ internal static class TankbusterTable
 	/// <summary>
 	/// The hardest a vulnerability is known to make a tankbuster: the greatest ratio of a figure under one to the same
 	/// action's without; 0 while no action has both. It compares highest figures of different fights and so reads high
-	/// rather than low (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615).
+	/// rather than low (concept 09, "Der zweite Treffer unter Verwundbarkeit", A1615). An action listed as an area since is
+	/// left out: its figures are hits on the party (A1694).
 	/// </summary>
 	internal static float HardestVulnerabilityRatio()
 	{
@@ -748,7 +880,7 @@ internal static class TankbusterTable
 		{
 			foreach (var pair in OtherConfiguration.TankbusterPotential)
 			{
-				if (pair.Value is { Unmitigated: > 0f, UnderVulnerability: > 0f } reading)
+				if (pair.Value is { Unmitigated: > 0f, UnderVulnerability: > 0f } reading && !IsPartyWide(pair.Key))
 				{
 					hardest = Math.Max(hardest, Math.Max(1f, reading.UnderVulnerability / reading.Unmitigated));
 				}
@@ -847,11 +979,7 @@ internal static class TankbusterTable
 					continue;
 				}
 
-				var reduction = AttackTypeKind.IsPhysical(attackType)
-					? value.EnemyPhysical
-					: AttackTypeKind.IsMagic(attackType)
-						? value.EnemyMagical
-						: Math.Min(value.EnemyPhysical, value.EnemyMagical);
+				var reduction = value.EnemyAgainst(attackType);
 				if (reduction > 0f)
 				{
 					factor *= 1f - reduction;
@@ -912,6 +1040,10 @@ internal static class TankbusterTable
 		return carrier;
 	}
 
+	/// <summary>
+	/// True when the target carried a tankbuster vulnerability before this hit, leaving out the statuses the hit itself
+	/// applied.
+	/// </summary>
 	private static bool CarriedVulnerability(IBattleChara target, List<uint> appliedByHit)
 	{
 		foreach (var status in StatusesOf(target))
@@ -926,6 +1058,11 @@ internal static class TankbusterTable
 	}
 
 	// A status without an end stands at any horizon, one that has counted out at none.
+	/// <summary>
+	/// Returns the ids of the character's statuses; with a horizon above 0 only those still standing then, where a
+	/// status without an end always counts and one that has counted out never does. Without a horizon every status
+	/// counts.
+	/// </summary>
 	private static List<uint> StatusesOf(IBattleChara battleChara, float horizon = 0f)
 	{
 		List<uint> ids = [];

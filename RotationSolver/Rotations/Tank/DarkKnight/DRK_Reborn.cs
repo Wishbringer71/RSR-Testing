@@ -45,11 +45,20 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			+ "defensive opening.")]
 	public BlackestNightStrategy BlackestNightUsage { get; set; } = BlackestNightStrategy.TankbusterHeavyPullOrLowHealth;
 
+	[Range(0, 1, ConfigUnitType.Percent)]
+	[RotationConfig(CombatType.PvE, Name = "Health threshold for The Blackest Night",
+		Parent = nameof(BlackestNightUsage), ParentValue = BlackestNightStrategy.TankbusterHeavyPullOrLowHealth,
+		Tooltip = "In a fight: with the last Blackest Night option, the barrier goes up as an emergency below "
+			+ "this share of your health, whatever the pull.\nLower: only in real emergencies. Higher: earlier "
+			+ "and more often, rarely paying back its MP.")]
+	private float BlackestNightHealthRatio { get; set; } = 0.6f;
+
 	[Range(1, 8, ConfigUnitType.None, 1)]
 	[RotationConfig(CombatType.PvE, Name = "Hostiles that make a pull big enough for The Blackest Night",
-		Tooltip = "In a fight: with the narrower Blackest Night options, a pull counts as big enough for the "
-			+ "barrier from this many enemies in range.\nLower: small groups get it without breaking it. Higher: "
-			+ "mid-sized packs go without it.")]
+		Tooltip = "In a fight: from this many enemies in range, the narrower Blackest Night options put the barrier "
+			+ "up in a pull.\nUnder every option it also opens Arm's Length for its Slow and makes other mitigation "
+			+ "wait until a barrier breaks.\nLower: small groups get it without breaking it. Higher: mid-sized packs "
+			+ "go without it.")]
 	private int BlackestNightMinHostiles { get; set; } = 4;
 
 	[RotationConfig(CombatType.PvE, Name = "Use Arm's Length on a pull for its Slow",
@@ -64,13 +73,6 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 			+ "within its duration, keeping the MP against soft packs.\nTankbusters and low health are not "
 			+ "affected.")]
 	private bool BlackestNightWaitsForStream { get; set; } = true;
-
-	[Range(0, 1, ConfigUnitType.Percent)]
-	[RotationConfig(CombatType.PvE, Name = "Health threshold for The Blackest Night",
-		Tooltip = "In a fight: with the last Blackest Night option, the barrier goes up as an emergency below "
-			+ "this share of your health, whatever the pull.\nLower: only in real emergencies. Higher: earlier "
-			+ "and more often, rarely paying back its MP.")]
-	private float BlackestNightHealthRatio { get; set; } = 0.6f;
 
 	[RotationConfig(CombatType.PvE, Name = "Opener action")]
 	public OpenerActionStrategy OpenerActionUsage { get; set; } = OpenerActionStrategy.Unmend;
@@ -204,14 +206,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 
 		// Held while a barrier waits to be spent - see HoldMitigationForBarrier. Reprisal takes 10%
 		// off the stream that has to break The Blackest Night within its seven seconds.
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false)
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!burstHold && !stretched && !HoldMitigationForBarrier(true, false) && UseReprisal(out act))
 		{
 			return true;
 		}
@@ -413,14 +408,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 		// Same hold as in the area path, and for the same reason: on a group pull the barrier's
 		// reward depends on the stream that Reprisal would thin. In a boss fight the condition is
 		// false by the hostile count, so a tankbuster keeps its mitigation.
-		if (!HoldMitigationForBarrier(false, false)
-			&& ShouldSustainMitigationDebuff(StatusHelper.ReprisalStatus)
-			&& ReprisalPvE.CanUse(out act, skipAoeCheck: true, skipStatusProvideCheck: true))
-		{
-			return true;
-		}
-
-		if (!HoldMitigationForBarrier(false, false) && ReprisalPvE.CanUse(out act, skipAoeCheck: true))
+		if (!HoldMitigationForBarrier(false, false) && UseReprisal(out act))
 		{
 			return true;
 		}
@@ -636,7 +624,7 @@ public sealed partial class DRK_Reborn : DarkKnightRotation
 				return EdgeKeepsBlackestNightMp;
 			}
 
-			if ((InTwoMIsBurst && HasDarkArts) || (HasDarkArts && StatusHelper.PlayerHasStatus(true, StatusID.BlackestNight)) || (HasDarkArts && DarkSideEndAfterGCD(3)))
+			if ((InTwoMIsBurst && HasDarkArts) || (HasDarkArts && StatusHelper.PlayerHasStatus(true, StatusID.BlackestNight)))
 			{
 				return true;
 			}

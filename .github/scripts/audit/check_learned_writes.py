@@ -60,15 +60,20 @@ SERIES_STORES = (('HitSeriesOnPlayer', 'HitSeriesRevision'), ('HitSeriesGapOnPla
 # (file, what, pattern): the whole series clean at its end, the rise unclean.
 SERIES_MEASURES = (
     (HIT_SERIES, 'the whole hit series measured clean at its end', re.compile(
-        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*series\.Share,\s*!series\.Cut\)')),
+        r'void\s+Close\([^)]*\)\s*\{[^}]*MeasureHitSeries\(actionId,\s*series\.Counted,[^;]*,\s*series\.Learnable,\s*!series\.Cut,\s*'
+        r'!series\.Cut\s*&&\s*!series\.Softened\)')),
+    (HIT_SERIES, 'the damage of a hit series taken out of sync kept from being learned', re.compile(
+        r'float\s+Learnable\s*=>\s*OutOfSync\s*\?\s*0f\s*:\s*Share;')),
     (HIT_SERIES, 'a hit series cut short by his death or the end of the fight kept from counting as whole', re.compile(
-        r'if\s*\(\s*Player\.Object\?\.IsDead\s*==\s*true\s*\)\s*\{\s*CutShort\(\);.*?void\s+CutShort\(\)\s*\{.*?'
-        r'series\.Cut\s*\|=\s*!Over\(|void\s+CutShort\(\)\s*\{.*?series\.Cut\s*\|=\s*!Over\(.*?'
-        r'if\s*\(\s*Player\.Object\?\.IsDead\s*==\s*true\s*\)\s*\{\s*CutShort\(\);', re.S)),
+        r'void\s+CutShort\(\)\s*=>\s*CutShort\(static\s+_\s*=>\s*true\);(?=.*?void\s+CutShort\(Func<Series,\s*bool>\s+ended\)'
+        r'(?:(?!\bstatic\b).)*?series\.Cut\s*\|=\s*ended\(series\)\s*&&\s*!Over\()'
+        r'.*?if\s*\(\s*Player\.Object\?\.IsDead\s*==\s*true\s*\)\s*\{\s*CutShort\(\);', re.S)),
+    (HIT_SERIES, 'a hit series cut short by the death of its caster kept from counting as whole', re.compile(
+        r'CutShort\(static\s+series\s*=>\s*Watcher\.IsDead\(series\.Source\)\);')),
     (COMBAT, 'a hit series cut short at the end of the fight', re.compile(
         r'void\s+ResetCombatRecords\(\)\s*\{(?:(?!\bstatic\b).)*?HitSeries\.CutShort\(\);', re.S)),
     (HIT_SERIES, 'the rise of a hit series measured unclean', re.compile(
-        r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*series\.Share,\s*false\)',
+        r'void\s+Rise\([^)]*\)\s*\{.*?MeasureHitSeries\(actionId,\s*series\.Counted,\s*gap,\s*series\.Learnable,\s*false,\s*false\)',
         re.S)),
     (HIT_SERIES, 'a hit a barrier swallowed counted into its series when it is reported', re.compile(
         r'void\s+RecordHit\(uint\s+actionId,\s*bool\s+dealtDamage\b[^)]*\)\s*\{(?:(?!\bstatic\b).)*?'
@@ -82,8 +87,9 @@ SERIES_MEASURES = (
         r'if\s*\(\s*_open\.Remove\(id,\s*out\s+var\s+ended\)\s*\)\s*\{\s*Close\(id,\s*ended\);')),
     (AREA_SERIES, 'the whole area series span measured clean at its end', re.compile(
         r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?MeasureAreaSeriesSpan\(listed,[^;]*,\s*!series\.Cut\)', re.S)),
-    (AREA_SERIES, 'an area series cut short by the end of the fight or a wipe kept from counting as whole', re.compile(
-        r'var\s+cut\s*=\s*!DataCenter\.InCombat\s*\|\|\s*!DataCenter\.PartyMembers\.Exists\(.*?series\.Cut\s*\|=\s*cut\b', re.S)),
+    (AREA_SERIES, 'an area series cut short by the end of the fight, a wipe or the death of a caster kept from counting as whole', re.compile(
+        r'var\s+cut\s*=\s*!DataCenter\.InCombat\s*\|\|\s*!DataCenter\.PartyMembers\.Exists\(.*?'
+        r'series\.Cut\s*\|=\s*\(cut\s*\|\|\s*AnyDead\(series\.LandedBy\.Keys\)\)', re.S)),
     (AREA_SERIES, 'the whole sum of an area series measured clean at its end', re.compile(
         r'void\s+CloseAreaSeries\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?series\.Owed\s*&&\s*series\.Clean\s*&&\s*!series\.Cut\s*\)\s*\{\s*'
         r'OtherConfiguration\.MeasureAreaShare\(listed,\s*series\.Sound,\s*true\)', re.S)),
@@ -93,11 +99,13 @@ SERIES_MEASURES = (
         r'.*?return\s+clean\s*&&\s*!series\.Owed;', re.S)),
     (AREA_SERIES, 'the hardest hit on a member without a vulnerability measured clean beside a higher one with it', re.compile(
         r'if\s*\(\s*counts\s*&&\s*sound\s*<\s*highest\s*\)\s*\{\s*OtherConfiguration\.MeasureAreaShare\(id,\s*sound,\s*true\);')),
-    (AREA_SERIES, 'the vulnerable members left out of the clean reading', re.compile(
-        r'float\s+SoundSum\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?if\s*\(\s*!series\.Vulnerable\.Contains\(member\)\s*\)\s*\{\s*'
+    (AREA_SERIES, 'the members under a vulnerability, a block or a parry left out of the clean reading', re.compile(
+        r'float\s+SoundSum\([^)]*\)\s*\{(?:(?!\bstatic\b).)*?if\s*\(\s*!series\.Unsound\.Contains\(member\)\s*\)\s*\{\s*'
         r'sound\s*=\s*Math\.Max\(sound,\s*sum\);\s*party\s*\|=\s*!series\.Tanks\.Contains\(member\);', re.S)),
-    (AREA_SERIES, 'a member vulnerable at one landing left out of the whole series', re.compile(
-        r'series\.Vulnerable\.UnionWith\(landing\.Vulnerable\);.*?sound\s*=\s*SoundSum\(series\);', re.S)),
+    (AREA_SERIES, 'a hit under a vulnerability, blocked or parried told as no clean reading', re.compile(
+        r'var\s+unsound\s*=\s*member\.CarriesVulnerabilityUp\(\)\s*\|\|\s*IsSoftened\(entry\);')),
+    (AREA_SERIES, 'a member without a clean reading at one landing left out of the whole series', re.compile(
+        r'series\.Unsound\.UnionWith\(landing\.Unsound\);.*?sound\s*=\s*SoundSum\(series\);', re.S)),
     (AREA_SERIES, 'an area series closed when the next one starts', re.compile(
         r'if\s*\(\s*fresh\s*\)\s*\{.*?CloseAreaSeries\(listed,\s*series\);.*?series\s*=\s*new\s+AreaSeries', re.S)),
     (AREA_SERIES, 'an area series closed once nothing can follow it', re.compile(
@@ -116,12 +124,16 @@ SERIES_MEASURES = (
     (HARMFUL, 'every landing with a mark counted as a sighting with it', re.compile(
         r'SightingRules\.SeenWith\(OtherConfiguration\.HarmfulCastSightings,')),
     (HARMFUL, 'a landing without counted only where it reached every learned mark', re.compile(
+        r'\(HarmfulCast\.HarmsMember\s*\|\s*HarmfulCast\.AidsEnemy\s*\|\s*HarmfulCast\.AidsOther\)\s*'
         r'&\s*~reached\)\s*!=\s*HarmfulCast\.None\)\s*\{\s*return;\s*\}\s*refuted\s*=\s*'
         r'SightingRules\.SeenWithout\(OtherConfiguration\.HarmfulCastSightings,', re.S)),
     (UNIVERSAL, 'a status on a member reached only where the hit did damage', re.compile(
-        r'onYourSide\s*&&\s*HasDamage\(effect\)\s*\?\s*HarmfulCast\.HarmsMember')),
+        r'onYourSide\s*&&\s*\(aimedAt\s*==\s*0\s*\|\|\s*aimedAt\s*==\s*effect\.TargetID\)\s*&&\s*HasDamage\(effect\)\s*\?\s*'
+        r'HarmfulCast\.HarmsMember')),
+    (UNIVERSAL, 'aid to another enemy reached only where the landing reached one', re.compile(
+        r'onEnemy\s*&&\s*effect\.TargetID\s*!=\s*source\.GameObjectId\s*\?\s*HarmfulCast\.AidsOther')),
     (UNIVERSAL, 'the reached marks passed to the learning', re.compile(
-        r'HarmfulCasts\.Learn\(action,[^;]*,\s*reached\)')),
+        r'HarmfulCasts\.Learn\(action,[^;]*,\s*harmedOutside\s*\?\s*reached\s*&\s*~HarmfulCast\.HarmsMember\s*:\s*reached\)')),
     (STORE, 'the sightings of harmful casts loaded whole', re.compile(
         r'new\s+LocalFile<[^(]*\(nameof\(HarmfulCastSightings\)(?:(?!new\s+LocalFile).)*?SightingRules\.Whole\(v\)', re.S)),
     (STORE, 'a local store read back from its copies when its file is unreadable', re.compile(
@@ -210,16 +222,18 @@ def self_test():
             {
                 if (series.Counted <= 1 || series.Share <= 0f) { return; }
                 var gap = Milliseconds(series.LongestGap);
-                if (higher) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Share, false); }
+                if (higher) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, gap, series.Learnable, false, false); }
             }
             private static void Close(uint actionId, Series series)
             {
-                if (series.Counted > 1 && series.Share > 0f) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Share, !series.Cut); }
+                if (series.Counted > 1 && series.Share > 0f) { OtherConfiguration.MeasureHitSeries(actionId, series.Counted, Milliseconds(series.LongestGap), series.Learnable, !series.Cut, !series.Cut && !series.Softened); }
             }
             internal static void RecordHit(uint actionId, bool dealtDamage, float unmitigatedShare, bool damagedOthers) {
                 if (!dealtDamage || !damagedOthers || window <= 0f) { return; } }
-            internal static void CutShort() { foreach (var (id, series) in _open) { series.Cut |= !Over(id, series, now); } }
-            internal static void Update() { if (Player.Object?.IsDead == true) { CutShort(); } }''',
+            public float Learnable => OutOfSync ? 0f : Share;
+            internal static void CutShort() => CutShort(static _ => true);
+            private static void CutShort(Func<Series, bool> ended) { foreach (var (id, series) in _open) { series.Cut |= ended(series) && !Over(id, series, now); } }
+            internal static void Update() { if (Player.Object?.IsDead == true) { CutShort(); } else { CutShort(static series => Watcher.IsDead(series.Source)); } }''',
         COMBAT: '''
             internal static void ResetCombatRecords()
             {
@@ -228,6 +242,7 @@ def self_test():
         HITS: '''
             HitSeries.RecordHit(marked.RowId, hitShare > 0f || AbsorbedDamage.Follow(set, playerObject) != null, share, others);''',
         AREA_SERIES: '''
+            var unsound = member.CarriesVulnerabilityUp() || IsSoftened(entry);
             var counts = NoteSeriesReading(id, sound, clean && sound > 0f);
             OtherConfiguration.MeasureAreaShare(id, highest, counts && sound >= highest);
             if (counts && sound < highest) { OtherConfiguration.MeasureAreaShare(id, sound, true); }
@@ -235,10 +250,10 @@ def self_test():
             {
                 foreach (var (member, sum) in series.Sums)
                 {
-                    if (!series.Vulnerable.Contains(member)) { sound = Math.Max(sound, sum); party |= !series.Tanks.Contains(member); }
+                    if (!series.Unsound.Contains(member)) { sound = Math.Max(sound, sum); party |= !series.Tanks.Contains(member); }
                 }
             }
-            series.Vulnerable.UnionWith(landing.Vulnerable);
+            series.Unsound.UnionWith(landing.Unsound);
             sound = SoundSum(series);
             private static bool NoteSeriesReading(uint listed, float sum, bool clean) { return clean && !series.Owed; }
             private static void CloseAreaSeries(uint listed, AreaSeries series)
@@ -249,7 +264,7 @@ def self_test():
             internal static void CloseEndedAreaSeries()
             {
                 var cut = !DataCenter.InCombat || !DataCenter.PartyMembers.Exists(static member => member is { IsDead: false });
-                series.Cut |= cut && recent;
+                series.Cut |= (cut || AnyDead(series.LandedBy.Keys)) && recent;
                 _ = _areaSeries.Remove(listed);
                 CloseAreaSeries(listed, series);
             }
@@ -332,33 +347,45 @@ def self_test():
                 ? (HarmfulCast)marks : HarmfulCast.None;
             lifted = SightingRules.SeenWith(OtherConfiguration.HarmfulCastSightings, action.RowId, before != 0, game);
             if (!OtherConfiguration.HarmfulEnemyCasts.TryGetValue(actionId, out var learned)
-                || ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy) & ~reached) != HarmfulCast.None)
+                || ((HarmfulCast)learned & (HarmfulCast.HarmsMember | HarmfulCast.AidsEnemy | HarmfulCast.AidsOther) & ~reached) != HarmfulCast.None)
             {
                 return;
             }
 
             refuted = SightingRules.SeenWithout(OtherConfiguration.HarmfulCastSightings, actionId, game);''',
         UNIVERSAL: '''
-            reached |= HarmfulCast.AidsEnemy | (onYourSide && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
-            HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, reached);''',
+            reached |= HarmfulCast.AidsEnemy | (onEnemy && effect.TargetID != source.GameObjectId ? HarmfulCast.AidsOther : HarmfulCast.None)
+                | (onYourSide && (aimedAt == 0 || aimedAt == effect.TargetID) && HasDamage(effect) ? HarmfulCast.HarmsMember : HarmfulCast.None);
+            HarmfulCasts.Learn(action, source.Name.TextValue, marks, shown, harmedOutside ? reached & ~HarmfulCast.HarmsMember : reached);''',
     }
     assert not series_problems(good), f'the intact series measures were rejected: {series_problems(good)}'
     broken_cases = (
-        (HIT_SERIES, 'CutShort(); }', '}', 'a hit series cut short by his death or the end of the fight kept from counting as whole'),
-        (HIT_SERIES, 'series.Cut |= !Over(id, series, now);', '',
+        (HIT_SERIES, '{ CutShort(); }', '{ }', 'a hit series cut short by his death or the end of the fight kept from counting as whole'),
+        (HIT_SERIES, 'series.Cut |= ended(series) && !Over(id, series, now);', '',
          'a hit series cut short by his death or the end of the fight kept from counting as whole'),
         (COMBAT, 'HitSeries.CutShort();', '', 'a hit series cut short at the end of the fight'),
-        (AREA_SERIES, 'series.Cut |= cut && recent;', '',
-         'an area series cut short by the end of the fight or a wipe kept from counting as whole'),
+        (AREA_SERIES, 'series.Cut |= (cut || AnyDead(series.LandedBy.Keys)) && recent;', '',
+         'an area series cut short by the end of the fight, a wipe or the death of a caster kept from counting as whole'),
         (AREA_SERIES, 'series.Clean && !series.Cut)', 'series.Clean)', 'the whole sum of an area series measured clean at its end'),
-        (HIT_SERIES, 'series.Share, !series.Cut)', 'series.Share, true)', 'the whole hit series measured clean at its end'),
-        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, !series.Cut)', 'Milliseconds(series.LongestGap), series.Share, false)',
+        (HIT_SERIES, '!series.Cut, !series.Cut && !series.Softened)', 'true, !series.Cut && !series.Softened)', 'the whole hit series measured clean at its end'),
+        (HIT_SERIES, '!series.Cut, !series.Cut && !series.Softened)', '!series.Cut, !series.Cut)', 'the whole hit series measured clean at its end'),
+        (HIT_SERIES, '!series.Cut, !series.Cut && !series.Softened)', '!series.Cut, !series.Softened)', 'the whole hit series measured clean at its end'),
+        (HIT_SERIES, 'series.Learnable, !series.Cut,', 'series.Share, !series.Cut,', 'the whole hit series measured clean at its end'),
+        (HIT_SERIES, 'OutOfSync ? 0f : Share', 'Share', 'the damage of a hit series taken out of sync kept from being learned'),
+        (HIT_SERIES, 'CutShort(static series => Watcher.IsDead(series.Source));', '',
+         'a hit series cut short by the death of its caster kept from counting as whole'),
+        (HIT_SERIES, 'CutShort(static _ => true);', 'CutShort(static _ => false);',
+         'a hit series cut short by his death or the end of the fight kept from counting as whole'),
+        (AREA_SERIES, '(cut || AnyDead(series.LandedBy.Keys))', 'cut',
+         'an area series cut short by the end of the fight, a wipe or the death of a caster kept from counting as whole'),
+        (AREA_SERIES, ' || IsSoftened(entry)', '', 'a hit under a vulnerability, blocked or parried told as no clean reading'),
+        (HIT_SERIES, 'series.Learnable, !series.Cut, !series.Cut && !series.Softened)', 'series.Learnable, false, false)',
          'the whole hit series measured clean at its end'),
-        (HIT_SERIES, 'series.Counted, gap, series.Share, false)', 'series.Counted, gap, series.Share, true)',
+        (HIT_SERIES, 'series.Counted, gap, series.Learnable, false, false)', 'series.Counted, gap, series.Learnable, true, true)',
          'the rise of a hit series measured unclean'),
-        (HIT_SERIES, 'series.Counted, gap, series.Share, false)', 'series.Counted, gap, 0f, false)',
+        (HIT_SERIES, 'series.Counted, gap, series.Learnable, false, false)', 'series.Counted, gap, 0f, false, false)',
          'the rise of a hit series measured unclean'),
-        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Share, !series.Cut)', 'Milliseconds(series.LongestGap), 0f, !series.Cut)',
+        (HIT_SERIES, 'Milliseconds(series.LongestGap), series.Learnable, !series.Cut,', 'Milliseconds(series.LongestGap), 0f, !series.Cut,',
          'the whole hit series measured clean at its end'),
         (STORE, 'revision: HitSeriesShareRevision)', ')', 'the learned file of HitSeriesShareOnPlayer loaded through its revision'),
         (STORE, 'RevisedStore<float> HitSeriesShareRevision', 'RevisedStore<float> SeriesShareRevision',
@@ -381,10 +408,10 @@ def self_test():
         (AREA_SERIES, 'clean && sound > 0f', 'clean', 'a running sum of an area series measured unclean'),
         (AREA_SERIES, 'if (counts && sound < highest) {', 'if (sound < highest) {',
          'the hardest hit on a member without a vulnerability measured clean beside a higher one with it'),
-        (AREA_SERIES, 'if (!series.Vulnerable.Contains(member)) {', '{', 'the vulnerable members left out of the clean reading'),
-        (AREA_SERIES, 'party |= !series.Tanks.Contains(member);', 'party = true;', 'the vulnerable members left out of the clean reading'),
-        (AREA_SERIES, 'series.Vulnerable.UnionWith(landing.Vulnerable);', '',
-         'a member vulnerable at one landing left out of the whole series'),
+        (AREA_SERIES, 'if (!series.Unsound.Contains(member)) {', '{', 'the members under a vulnerability, a block or a parry left out of the clean reading'),
+        (AREA_SERIES, 'party |= !series.Tanks.Contains(member);', 'party = true;', 'the members under a vulnerability, a block or a parry left out of the clean reading'),
+        (AREA_SERIES, 'series.Unsound.UnionWith(landing.Unsound);', '',
+         'a member without a clean reading at one landing left out of the whole series'),
         (AREA_SERIES, 'return clean && !series.Owed;', 'return clean;', 'a running sum of an area series measured unclean'),
         (AREA_SERIES, 'if (series != null) { CloseAreaSeries(listed, series); }', '', 'an area series closed when the next one starts'),
         (AREA_SERIES, '_ = _areaSeries.Remove(listed);', '', 'an area series closed once nothing can follow it'),
@@ -397,9 +424,14 @@ def self_test():
         (HARMFUL, 'lifted = SightingRules.SeenWith(', 'lifted = SightingRules.IsRefuted(',
          'every landing with a mark counted as a sighting with it'),
         (HARMFUL, ' & ~reached)', ')', 'a landing without counted only where it reached every learned mark'),
-        (UNIVERSAL, 'onYourSide && HasDamage(effect) ?', 'onYourSide ?',
+        (HARMFUL, ' | HarmfulCast.AidsOther)', ')', 'a landing without counted only where it reached every learned mark'),
+        (UNIVERSAL, ' && HasDamage(effect) ?', ' ?',
          'a status on a member reached only where the hit did damage'),
-        (UNIVERSAL, 'marks, shown, reached)', 'marks, shown, HarmfulCast.None)', 'the reached marks passed to the learning'),
+        (UNIVERSAL, '(aimedAt == 0 || aimedAt == effect.TargetID) && ', '', 'a status on a member reached only where the hit did damage'),
+        (UNIVERSAL, 'onEnemy && effect.TargetID != source.GameObjectId ?', 'onEnemy ?',
+         'aid to another enemy reached only where the landing reached one'),
+        (UNIVERSAL, 'harmedOutside ? reached & ~HarmfulCast.HarmsMember : reached)', 'reached)', 'the reached marks passed to the learning'),
+        (UNIVERSAL, 'HarmfulCast.HarmsMember : reached)', 'HarmfulCast.HarmsMember : HarmfulCast.None)', 'the reached marks passed to the learning'),
         (STORE, 'HarmfulCastSightings = SightingRules.Whole(v); } })', 'HarmfulCastSightings = v; } })',
          'the sightings of harmful casts loaded whole'),
         (STORE, 'ReadList<T>(FilePath)', 'ReadFile<T>(FilePath)',

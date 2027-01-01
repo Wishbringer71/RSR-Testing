@@ -78,7 +78,7 @@ Dispatch-Overrides liegen in **zwei** Schichten, ohne erkennbare Regel:
 | Ebene | Beispiele |
 |---|---|
 | `RotationSolver/Rotations/<Rolle>/<Job>/{Job}Rotation.cs` (handgeschriebene Hälfte) | NIN `MoveForwardAbility`, SGE `MoveForwardAbility`, WAR `MoveForwardAbility`/`MoveForwardGCD`/`EmergencyAbility`, DRK/GNB `EmergencyAbility` (Invuln) |
-| `RotationSolver/Rotations/<Rolle>/<Job>/{Job}_Reborn.cs` | alle übrigen — SAM, RPR, MNK, VPR, DRG, PLD, DRK, DNC, RDM, PCT, BLM |
+| `RotationSolver/Rotations/<Rolle>/<Job>/{Job}_Reborn.cs` | alle übrigen — SAM, RPR, MNK, VPR, DRG, PLD, DRK, GNB, DNC, BRD, RDM, PCT, BLM, WHM, dazu `MoveForwardGCD` bei NIN und SMN |
 
 Konkrete Folge, nicht nur Kosmetik:
 
@@ -106,7 +106,7 @@ nicht stören; die drei direkten Aufrufer in `NIN_Reborn`, `WAR_Reborn` und `Bei
 | WHM | Aetherial Shift | vor | `WHM_Reborn.MoveForwardAbility` (644b30074) |
 | BRD | Repelling Shot | zurück | `BRD_Reborn.MoveBackAbility` (644b30074) |
 | SGE | Icarus | vor | `SageRotation.MoveForwardAbility` (Basisschicht) |
-| BLM · DNC · DRK · DRG · MNK · NIN · PCT · RPR · RDM · SAM · SMN · VPR · WAR · PLD | — | — | in der Rotation des Jobs |
+| BLM · DNC · DRK · DRG · MNK · NIN · PCT · RPR · RDM · SAM · SMN · VPR · WAR · PLD | — | — | in der Rotation des Jobs, bei NIN und WAR in der Basisschicht (Abschnitt „Zwei Ebenen der Dispatch-Overrides“) |
 | AST · MCH · SCH | keine Aktion mit Ortsänderung in PvE (Wirktexte, xivapi ActionTransient, 18.12.2026; Glittering Ruby und Glittering Topaz bewegen nur Carbuncle) | – | – |
 | BLU · BST · Phantomjobs | Sprünge auf das Ziel, feste Sprünge, Bewegung zu einem Ort | vor | Basisrotation und Inhaltsrotation (`PhantomDefault`), Konzept 03, „Welche Aktion bewegt, sagen die Blätter" und „Bewegung zu einem Ort am Boden" |
 

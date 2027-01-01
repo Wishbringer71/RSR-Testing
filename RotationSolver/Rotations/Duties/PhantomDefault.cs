@@ -8,7 +8,9 @@ public sealed partial class PhantomDefault : PhantomRotation
 	[RotationConfig(CombatType.PvE, Name = "Save Phantom Attacks for class specific damage bonus?")]
 	public bool SaveForBurstWindow { get; set; } = true;
 
-	[RotationConfig(CombatType.PvE, Name = "Prioritize Viper buff application and refresh over Phantom GCDs")]
+	[RotationConfig(CombatType.PvE, Name = "Prioritize Viper buff application and refresh over Phantom GCDs",
+		Tooltip = "In a fight: while Hunter's Instinct or Swiftscaled is missing or about to end and an enemy is in reach, your own combo goes first.\n"
+			+ "Phantom raises, heals, defences and interrupts never wait.")]
 	public bool ViperTime { get; set; } = true;
 
 	[Range(0, 1, ConfigUnitType.Percent)]
@@ -36,7 +38,10 @@ public sealed partial class PhantomDefault : PhantomRotation
 	[RotationConfig(CombatType.PvE, Name = "HP threshold for using Drain Touch in emergency", PhantomJob = PhantomJob.Necromancer)]
 	public float DrainTouchEmergencyOnlyThreshold { get; set; } = 0.25f;
 
-	[RotationConfig(CombatType.PvE, Name = "How to handle Necromancer spells", PhantomJob = PhantomJob.Necromancer)]
+	[RotationConfig(CombatType.PvE, Name = "How to handle Necromancer spells", PhantomJob = PhantomJob.Necromancer,
+		Tooltip = "In a fight: these spells doom you until you are healed to full, so they go only at full HP with a living healer in your party, you included.\n"
+			+ "Not under Drain Touch: Drain Touch follows each spell and heals you.\n"
+			+ "Otherwise it goes first: more potency, and only the healer saves you.")]
 	public DrainTouchStatusStrategy DrainTouchStatusStrategyUsage { get; set; } = DrainTouchStatusStrategy.NoDrainTouch;
 
 	public enum DrainTouchStatusStrategy : byte
@@ -68,9 +73,6 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	[RotationConfig(CombatType.PvE, Name = "Keep Defend on cooldown if you are at full stacks of Finishing Fervor", PhantomJob = PhantomJob.Gladiator)]
 	public bool KeepDefendOnCooldown { get; set; } = false;
-
-	[RotationConfig(CombatType.PvE, Name = "Use Invulnerability for Starfall", PhantomJob = PhantomJob.Oracle)]
-	public bool SaveInvulnForStarfall { get; set; } = true;
 
 	[Range(1, 15, ConfigUnitType.Yalms)]
 	[RotationConfig(CombatType.PvE, Name = "Max distance you can be from target for Phantom Kick use (Danger, you will die)", PhantomJob = PhantomJob.Monk)]
@@ -187,7 +189,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool InterruptAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.InterruptAbility(nextGCD, out act);
 		}
@@ -212,7 +214,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DispelAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.DispelAbility(nextGCD, out act);
 		}
@@ -366,20 +368,20 @@ public sealed partial class PhantomDefault : PhantomRotation
 			return true;
 		}
 
+		if (UseDrainTouchWithSpells(out act))
+		{
+			return true;
+		}
+
+		if (LancePvE.CanUse(out act, skipStatusProvideCheck: true))
+		{
+			return true;
+		}
+
 		#region Burst abilities
 		if (HoldForOwnWindow())
 		{
 			return base.AttackAbility(nextGCD, out act);
-		}
-
-		if (DrainTouchDPS && DrainTouchPvE.CanUse(out act) && !WaitsForBurst(DrainTouchPvE))
-		{
-			return true;
-		}
-
-		if (LancePvE.CanUse(out act, skipStatusProvideCheck: true) && !WaitsForBurst(LancePvE))
-		{
-			return true;
 		}
 
 		if (NinjaLevel > 0)
@@ -425,7 +427,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.DefenseSingleAbility(nextGCD, out act);
 		}
@@ -463,7 +465,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 			return true;
 		}
 
-		if (InvulnerabilityPvE.CanUse(out act) && !SaveInvulnForStarfall)
+		if (InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Tankbuster))
 		{
 			return true;
 		}
@@ -478,7 +480,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.DefenseAreaAbility(nextGCD, out act);
 		}
@@ -538,9 +540,15 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealSingleAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.HealSingleAbility(nextGCD, out act);
+		}
+
+		// A member about to fall cannot die for its 8 s (concept 03, "Unverwundbarkeit des Sehers", A1856).
+		if (InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Heal, targetFilter: static t => t.IsInCriticalClass()))
+		{
+			return true;
 		}
 
 		if (OccultHealPvE.CanUse(out act))
@@ -589,7 +597,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealAreaAbility(IAction nextGCD, out IAction? act)
 	{
-		if (HasLockoutStatus)
+		if (HasSequenceStatus)
 		{
 			return base.HealAreaAbility(nextGCD, out act);
 		}
@@ -657,7 +665,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool MyInterruptGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.MyInterruptGCD(out act);
 		}
@@ -672,7 +680,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool RaiseGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.RaiseGCD(out act);
 		}
@@ -692,7 +700,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealSingleGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.HealSingleGCD(out act);
 		}
@@ -722,7 +730,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool HealAreaGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.HealAreaGCD(out act);
 		}
@@ -752,7 +760,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseSingleGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.DefenseSingleGCD(out act);
 		}
@@ -767,7 +775,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool DefenseAreaGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || (ViperTime && NeedsViperBuffs))
+		if (HasSequenceStatus)
 		{
 			return base.DefenseAreaGCD(out act);
 		}
@@ -802,14 +810,14 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 	public override bool GeneralGCD(out IAction? act)
 	{
-		if (HasLockoutStatus || StatusHelper.PlayerHasStatus(true, StatusID.Reassembled) || (ViperTime && NeedsViperBuffs))
+		if (HasLockoutStatus || StatusHelper.PlayerHasStatus(true, StatusID.Reassembled) || ViperRefreshesFirst)
 		{
 			return base.GeneralGCD(out act);
 		}
 
 		if (ShouldHoldBurst())
 		{
-			return base.GeneralGCD(out act);
+			return UseWhileAttacksWait(out act) || base.GeneralGCD(out act);
 		}
 
 		return UseUtility(out act)
@@ -837,65 +845,6 @@ public sealed partial class PhantomDefault : PhantomRotation
 		if (InCombat && OccultDispelPvE.CanUse(out act))
 		{
 			return true;
-		}
-
-		act = null;
-		return false;
-	}
-
-	private bool UseNecromancer(out IAction? act)
-	{
-		if (NecromancerLevel > 0)
-		{
-			if ((DrainTouchStatusStrategyUsage == DrainTouchStatusStrategy.EitherDrainTouch) || (DrainTouchStatusStrategyUsage == DrainTouchStatusStrategy.DrainTouchOnly && HasDrainTouch) || (DrainTouchStatusStrategyUsage == DrainTouchStatusStrategy.NoDrainTouch && !HasDrainTouch))
-			{
-				if (ChaosDrivePvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (HellWindPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (DeepFreezePvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (DoomsdayPvE.CanUse(out act))
-				{
-					return true;
-				}
-
-				if (NecromancerLevel < 3)
-				{
-					if (DeepFreezePvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-					{
-						return true;
-					}
-				}
-
-				if (NecromancerLevel < 4)
-				{
-					if (DeepFreezePvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-					{
-						if (StatusHelper.HasStatus(DeepFreezePvE.Target.Target, false, StatusID.LightningWeakness))
-						{
-							return true;
-						}
-					}
-				}
-
-				if (DeepFreezePvE.CanUse(out act, skipTargetStatusNeedCheck: true))
-				{
-					if (StatusHelper.HasStatus(DeepFreezePvE.Target.Target, false, StatusID.FireWeakness))
-					{
-						return true;
-					}
-				}
-			}
 		}
 
 		act = null;
@@ -1332,7 +1281,7 @@ public sealed partial class PhantomDefault : PhantomRotation
 
 		// Desired Card Actions before we get into forced actions
 		// Check starfall-invuln combo
-		if (StarfallUseage && StarfallPvE.CanUse(out act))
+		if ((StarfallUseage || _remainingCards.Count == 1) && StarfallPvE.CanUse(out act))
 		{
 			if (ShouldHoldBurst() && !StatusHelper.PlayerWillStatusEnd(3, false, StatusID.PredictionOfStarfall)) // If we're holding burst, we don't want to use starfall yet, but only to a point
 			{
@@ -1350,24 +1299,13 @@ public sealed partial class PhantomDefault : PhantomRotation
 				return false;
 			}
 
-			if (Player?.GetEffectiveHpPercent() > 90 && (!HasTankStance || Player?.GetEffectiveHpPercent() > 120) && (!SaveInvulnForStarfall || OracleLevel < 6)// Not the tank or won't kill ourselves (directly) and either can't or won't be invuln'ing self for this
-				&& !MergedStatus.HasFlag(AutoStatus.DefenseArea)) // And not getting hit with a raidwide
+			if (StarfallSurvived())
 			{
 				return true;
 			}
 		}
 
-		// Do the invuln part of the combo
-		if (StarfallUseage && InCombat && HasStarfall && SaveInvulnForStarfall && InvulnerabilityPvE.CanUse(out _))
-		{
-			// If we have starfall and can use Invulnerability and we've opted to save invuln for this we're going to make sure we use it on ourselves
-			if (InvulnerabilityPvE.CanUse(out act, targetOverride: TargetType.Self))
-			{
-				return true;
-			}
-		}
-
-		if (HasTankStance && (!SaveInvulnForStarfall || OracleLevel < 6)) // Tanking and either can't or won't invuln self
+		if (HasTankStance) // Tanking: the Oracle's invulnerability takes no self
 		{
 			if (CleansingUseage && CleansingPvE.CanUse(out act)) // Cleansing is our highest potency option that doesn't rely on invulns
 			{
@@ -1379,11 +1317,11 @@ public sealed partial class PhantomDefault : PhantomRotation
 		}
 
 		// Otherwise we need to go through our cards
-		if (_remainingCards.Count == 1) // Last card! Play literally anything; if we screwed up starfall at least we go out with a bang
+		if (_remainingCards.Count == 1)
 		{
 			foreach (var card in _remainingCards)
 			{
-				return card.CanUse(out act); // If we can't use this for some reason, we're probably dead anyway
+				return card == StarfallPvE ? LastCardStarfall(out act) : card.CanUse(out act);
 			}
 		}
 
@@ -1407,21 +1345,15 @@ public sealed partial class PhantomDefault : PhantomRotation
 					return false;
 				}
 
-				// Otherwise it must be the last card
-				if (OracleLevel >= 6 && InvulnerabilityPvE.IsEnabled && !InvulnerabilityPvE.Cooldown.IsCoolingDown && SaveInvulnForStarfall) // We can use invuln, so this is fine
+				// Otherwise it must be the last card: the current one goes unless Starfall can follow without killing (concept 03, A1717)
+				if (StarfallUseage && InCombat && StarfallSurvived())
 				{
 					return false;
 				}
 
-				if (!InCombat //If we're not in combat and don't have starfall, use the current card
-					|| (HasTankStance && Player?.GetEffectiveHpPercent() < 120) // If we're tanking and got here we can't invuln and we don't seem safe enough to try this gimmick
-					|| (StatusHelper.PlayerStatusTime(false, GetStatusForAction(_currentCard)) < 3f && Player?.GetEffectiveHpPercent() <= 90)) // Or we don't have a lot of time and probably can't survive starfall
+				if (_currentCard.CanUse(out act))
 				{
-					// We must need to use our current card
-					if (_currentCard.CanUse(out act))
-					{
-						return true;
-					}
+					return true;
 				}
 			}
 		}

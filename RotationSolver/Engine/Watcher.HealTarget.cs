@@ -45,6 +45,7 @@ public static partial class Watcher
 	// same cast brings the others, unmarked ones 0.96 to 1.04 times (concept 07, "Heilung, die nur geschwächt ankommt", A1316).
 	private const byte CriticalHealMark = 0x20;
 
+	/// <summary>True when the action did damage to at least one target.</summary>
 	private static bool StrikesSomeone(ActionEffectSet set)
 	{
 		foreach (var effect in set.TargetEffects)
@@ -58,6 +59,7 @@ public static partial class Watcher
 		return false;
 	}
 
+	/// <summary>True when the action healed this target with a critical heal.</summary>
 	private static bool HealedCritically(ActionEffectSet set, ulong target)
 	{
 		foreach (var effect in set.TargetEffects)
@@ -95,6 +97,11 @@ public static partial class Watcher
 
 	// Concept 07, "Einen Heilzauber abbrechen, den andere überflüssig gemacht haben" (A545): a heal on a party member from a
 	// source that is neither the player nor one of his objects nor an enemy - another healer, an NPC, the member himself.
+	/// <summary>
+	/// Records each heal on a party member from a source that is neither the player nor one of his objects nor an enemy
+	/// - another healer, an NPC, the member himself - for the rule that breaks off a heal made needless. Passes every
+	/// such effect set to the watch of cleanses by others as well.
+	/// </summary>
 	private static void RecordHealsByOthers(ActionEffectSet set, IBattleChara player)
 	{
 		if (set.Source == null || IsHostileSource(set)
