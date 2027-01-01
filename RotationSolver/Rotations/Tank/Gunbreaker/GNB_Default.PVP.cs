@@ -26,43 +26,44 @@ public sealed class GNB_DefaultPvP : GunbreakerRotation
 		return base.DefenseSingleAbility(nextGCD, out action);
 	}
 
-	private static bool ReadyToRock()
+	// A follow-up RSR does not press holds nothing back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1839).
+	private bool ReadyToRock()
 	{
-		if (SavageClawPvPReady)
+		if (SavageClawPvPReady && Presses(SavageClawPvP))
 		{
 			return true;
 		}
 
-		if (WickedTalonPvPReady)
+		if (WickedTalonPvPReady && Presses(WickedTalonPvP))
 		{
 			return true;
 		}
 
-		if (HypervelocityPvPReady)
+		if (HypervelocityPvPReady && Presses(HypervelocityPvP))
 		{
 			return true;
 		}
 
 		return false;
 	}
-	private static bool ReadyToRoll()
+	private bool ReadyToRoll()
 	{
-		if (EyeGougePvPReady)
+		if (EyeGougePvPReady && Presses(EyeGougePvP))
 		{
 			return true;
 		}
 
-		if (AbdomenTearPvPReady)
+		if (AbdomenTearPvPReady && Presses(AbdomenTearPvP))
 		{
 			return true;
 		}
 
-		if (JugularRipPvPReady)
+		if (JugularRipPvPReady && Presses(JugularRipPvP))
 		{
 			return true;
 		}
 
-		if (FatedBrandPvPReady)
+		if (FatedBrandPvPReady && Presses(FatedBrandPvP))
 		{
 			return true;
 		}

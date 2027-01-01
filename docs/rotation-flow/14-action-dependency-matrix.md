@@ -642,6 +642,8 @@ Senei oder Blast Arrow. Ebenso als erledigt gilt ein Partner, den RSR für eine 
 - *Warum kein Umbau an der Abklingzeit selbst:* Eine abgewählte Aktion überall als „nicht bereit“ zu melden, träfe alle Stellen auf
   einmal, kehrt aber andere um: Das Fenster des Ninjas läuft laut derselben Abfrage, solange die Aktion abklingt – es stünde dann den ganzen
   Kampf offen. Auch fremde Rotationen lesen sie. Deshalb entscheidet die wartende Stelle.
+- *In PvP* gilt dasselbe für die Revolverklinge (A1839): Burst Strike und die Kombo lassen Savage Claw, Wicked Talon und Hypervelocity vor, Gnashing Fang und
+  Fated Circle die Fortsetzungen. Ist die Folge abgewählt, geht es ohne sie weiter; sonst stünde die Kombo, bis die Folge verfällt.
 - *Welche Buffs der Schalter hält:* jeden Schadensbuff einer Rotation, auch No Mercy, Fight or Flight, Inner Release,
   Berserk und Presence of Mind (A1294), Riddle of Fire, Trick Attack, Kunai's Bane und Raging Strikes auch unter der Stufe der ersten Ballade
   (A1557). Der Text des Schalters bindet: Aus heißt, der Spieler setzt seinen Burst selbst;

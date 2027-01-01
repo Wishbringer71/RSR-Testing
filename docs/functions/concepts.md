@@ -1030,6 +1030,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 - [CustomRotation.Presses(IBaseAction, bool)](Rotations.Core.CustomRotation.md#customrotation)
 - [CustomRotation.WaitsFor(IBaseAction, bool, float)](Rotations.Core.CustomRotation.md#customrotation)
 - [DotPlanner.YieldsToArea(IBaseAction, IBaseAction)](Engine.Helpers.md#dotplanner)
+- [GNB\_DefaultPvP.ReadyToRock()](Rotations.Tank.Gunbreaker.md#gnb_defaultpvp)
 - [MCH\_Reborn.AttackAbility(IAction, out IAction?)](Rotations.Ranged.Machinist.md#mch_reborn)
 - [NIN\_Reborn.TrickComes](Rotations.Melee.Ninja.NIN_Reborn.md#nin_reborn)
 - [NIN\_Reborn.TrickWaits](Rotations.Melee.Ninja.NIN_Reborn.md#nin_reborn)

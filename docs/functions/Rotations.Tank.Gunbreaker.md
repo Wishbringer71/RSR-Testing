@@ -18,7 +18,7 @@ Rotation "Default PVP", a GunbreakerRotation. (abgeleitet)
 | DefenseSingleAbility(IAction, out IAction?) | As CustomRotation.DefenseSingleAbility: The ability that defends a single character. Asks in this order, each under conditions of its own: HeartOfCorundumPvP, RampartPvP, base.DefenseSingleAbility(). | Auszug |
 | EmergencyAbility(IAction, out IAction?) | As CustomRotation.EmergencyAbility: Determines if an emergency ability can be used. Asks in this order, each under conditions of its own: HeartOfCorundumPvP, base.EmergencyAbility(). | Auszug |
 | GeneralGCD(out IAction?) | As CustomRotation.GeneralGCD: Attempts to use the General GCD action. | Auszug |
-| ReadyToRock() | Returns true while a stronger PvP follow-up is waiting (Savage Claw, Wicked Talon or Hypervelocity), so that Burst Strike and the basic combo hold. | beschrieben |
+| ReadyToRock() | A follow-up RSR does not press holds nothing back (concept 14, "Alle Jobs: warten auf eine Aktion, die RSR nicht drückt", A1839). | beschrieben |
 | ReadyToRoll() | Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent. | beschrieben |
 
 ## GNB_Reborn

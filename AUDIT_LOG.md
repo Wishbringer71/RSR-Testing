@@ -47095,6 +47095,15 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Preis:* keiner benannt; was entfällt, stoppte nichts.
 - *Prüfgrad:* Code, Wirktext, Compile; im Spiel nicht beobachtet. Keine maschinelle Vorhersage: Die Spur schreibt Shield Bash nicht; im ACT-Mitschnitt geht keiner mehr auf einen Boss ohne Auftrag des Moduls.
 
+### A1839 · Revolverklinge in PvP: Eine abgewählte Folge hält die Kombo nicht auf (01.01.2027)
+
+- *Anlass:* Lesender Durchgang F1–F15, Befund C6.
+- *Defekt:* `ReadyToRock` und `ReadyToRoll` der PvP-Rotation halten die nächsten Waffenfertigkeiten zurück, solange das Spiel eine Folge anbietet, auch wenn der Spieler sie in RSR abgewählt hat.
+- *Wirkung im Kampf:* Mit abgewähltem Savage Claw griff die Revolverklinge nach Gnashing Fang nicht mehr an, bis die Folge verfiel; ebenso nach jeder abgewählten Fortsetzung.
+- *Behoben:* Jede Folge zählt nur, wenn RSR sie drückt (`Presses`), wie in PvE nach Konzept 14, „Alle Jobs: warten auf eine Aktion, die RSR nicht drückt“.
+- *Falsifikation:* (1) kein Defekt – ab Werk sind alle an: stimmt, die Lage entsteht nur mit eigener Auswahl; (2) Option falsch – der Spieler will die Folge selbst drücken: dann überholt ihn die nächste Waffenfertigkeit; die Regel gilt so überall und steht dort mit ihrem Preis; (3) nichts ändert sich – ab Werk.
+- *Prüfgrad:* Code, Compile; im Spiel nicht beobachtet. Keine Vorhersage: Seine Aufzeichnungen enthalten keine PvP-Partie mit Revolverklinge, und die Lage braucht eine abgewählte Aktion.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

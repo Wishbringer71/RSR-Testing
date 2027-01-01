@@ -3,8 +3,8 @@
 {"k":"GNB_DefaultPvP.DefenseSingleAbility(IAction, out IAction?)","c":"22f53ff4e987","s":"2026-12-31T20:24Z"}
 {"k":"GNB_DefaultPvP.EmergencyAbility(IAction, out IAction?)","c":"b1fe327c7990","s":"2026-12-31T20:24Z"}
 {"k":"GNB_DefaultPvP.GeneralGCD(out IAction?)","c":"4531d6ec9df6","s":"2026-12-31T20:24Z"}
-{"k":"GNB_DefaultPvP.ReadyToRock()","c":"64f339b6c2fb","x":"Returns true while a stronger PvP follow-up is waiting (Savage Claw, Wicked Talon or Hypervelocity), so that Burst Strike and the basic combo hold.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
-{"k":"GNB_DefaultPvP.ReadyToRoll()","c":"64d2470af216","x":"Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent.","w":"writer-09-2026-12-31","s":"2026-12-31T18:34Z","v":[]}
+{"k":"GNB_DefaultPvP.ReadyToRock()","c":"be6204353380","t":"6bef80c557b8","w":"session-1839","s":"2027-01-01T11:25Z","v":[]}
+{"k":"GNB_DefaultPvP.ReadyToRoll()","c":"6b17eea354c3","x":"Returns true while a PvP Continuation ability of the gnashing combo or Fated Circle is waiting, so that the gnashing combo and Fated Circle hold until it is spent.","w":"session-1839","s":"2027-01-01T11:25Z","v":[]}
 {"k":"GNB_Reborn","c":"baf75d2bfb15","s":"2026-12-31T18:00Z"}
 {"k":"GNB_Reborn.AttackAbility(IAction, out IAction?)","c":"f11659243efe","s":"2027-01-01T03:23Z"}
 {"k":"GNB_Reborn.AuroraUsageStrategy","c":"a40bf389b5b6","s":"2026-12-31T18:00Z"}

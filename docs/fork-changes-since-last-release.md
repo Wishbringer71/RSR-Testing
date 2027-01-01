@@ -60,6 +60,7 @@ What this release changes in the fight. For the whole distance from upstream, se
   at once.
 - **Paladin spends Shield Bash only on a cast it can stop.** A boss or an enemy immune to stuns no longer costs the combo a GCD. It also goes where Low Blow
   is switched off or not learned.
+- **Gunbreaker in PvP keeps attacking when a follow-up is switched off.**
 - **Red Mage, Paladin and Summoner help heal the Reiryu of Shinryu (Unreal)** when the healers will not make it in time, also with "Use GCDs to heal"
   off. Before, that setting held the heal back.
 - **A Doom that only full healing ends.** Its bearer still gets the next heals first. RSR no longer takes him for a member falling to his death:
