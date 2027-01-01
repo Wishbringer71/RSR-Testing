@@ -54,28 +54,10 @@ public partial class CustomRotation
 	/// The reach of the four tank gap closers (Intervene, Onslaught, Shadowstride, Trajectory), the longest of them from
 	/// the action sheet - 20 yalms for each today (A340).
 	/// </summary>
-	private static float TankGapCloserRangeYalms => _tankGapCloserRange ??= LongestRange(
+	private static float TankGapCloserRangeYalms => ActionHelper.Longest(ref _tankGapCloserRange, static row => row.Range,
 		ActionID.IntervenePvE, ActionID.OnslaughtPvE, ActionID.ShadowstridePvE, ActionID.TrajectoryPvE);
 
-	private static float? _tankGapCloserRange;
-
-	/// <summary>
-	/// Returns the longest cast range in yalms among these actions from the game's sheet; 0 when none is found.
-	/// </summary>
-	private static float LongestRange(params ActionID[] actions)
-	{
-		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
-		float longest = 0;
-		foreach (var action in actions)
-		{
-			if (sheet.TryGetRow((uint)action, out var row))
-			{
-				longest = Math.Max(longest, row.Range);
-			}
-		}
-
-		return longest;
-	}
+	private static float _tankGapCloserRange;
 
 	/// <summary>
 	/// Whether the party's tank is within gap-closer range of enough hostiles to be pulling them, used

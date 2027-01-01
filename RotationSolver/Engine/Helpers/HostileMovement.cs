@@ -53,7 +53,7 @@ internal static class HostileMovement
 	/// How far a tank's area attack reaches around him: the effect range of the four tanks' first area attack, from the
 	/// action sheet (5 y each in 7.5). Kept once read; a sheet not ready yet is asked again.
 	/// </summary>
-	private static float TankReach => _tankReach > 0f ? _tankReach : _tankReach = LongestEffectRange(
+	private static float TankReach => ActionHelper.Longest(ref _tankReach, static row => row.EffectRange,
 		ActionID.TotalEclipsePvE, ActionID.OverpowerPvE, ActionID.UnleashPvE, ActionID.DemonSlicePvE);
 
 	// Where a tank stands at an enemy he is about to pull with his area attack: in a duty, not in the open world or a
@@ -505,24 +505,6 @@ internal static class HostileMovement
 		}
 
 		return false;
-	}
-
-	/// <summary>
-	/// Returns the largest effect range in yalms among the actions, from the sheet; 0 when none is found.
-	/// </summary>
-	private static float LongestEffectRange(params ActionID[] actions)
-	{
-		var sheet = Service.GetSheet<Lumina.Excel.Sheets.Action>();
-		float longest = 0;
-		foreach (var action in actions)
-		{
-			if (sheet.TryGetRow((uint)action, out var row))
-			{
-				longest = Math.Max(longest, row.EffectRange);
-			}
-		}
-
-		return longest;
 	}
 
 	private static bool Inside(Vector3 pos, Vector3 centre, float radius, float hitbox)

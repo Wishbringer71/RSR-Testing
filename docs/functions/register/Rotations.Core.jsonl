@@ -331,7 +331,6 @@
 {"k":"CustomRotation.LoadActionSetting(ref IBaseAction)","c":"e67007974126","x":"Marks a new action as friendly or hostile from its target data and tooltip. An area around the player that damages enemies counts as an attack although it could be friendly; a friendly one that also delivers an attack is marked to spare what an attack spares.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.LockBound(int)","c":"9f50339d95a8","s":"2026-12-31T18:00Z"}
 {"k":"CustomRotation.LogErrorOnce(string)","c":"4c6e7d0d0226","x":"Writes the message to the error log unless it is the same as the last one written.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"CustomRotation.LongestRange(ActionID[])","c":"a11a4c19f685","t":"987c2f62937c","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.LowestHealthPartyMember","c":"18c259dc90d7","x":"Returns the living party member with the lowest health share, the player included; the player wins a tie. Null when the player is missing or nobody lives.","w":"writer-07-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"CustomRotation.LucidRefillsFrom(uint)","c":"3cff0a9eb190","t":"71702f8cb716","w":"-","s":"2026-12-31T18:21Z","v":[["reader-A-2026-12-31","2026-12-31T18:43Z"],["reader-B-2026-12-31","2026-12-31T18:43Z"]]}
 {"k":"CustomRotation.MayHardCastRaise","c":"06f01c2dca11","t":"ca9f72a49b68","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
@@ -560,7 +559,7 @@
 {"k":"CustomRotation.SwiftcastWaitsForRaise","c":"b50bc3903be8","t":"6d7869064a70","w":"session-2026-12-31","s":"2026-12-31T19:26Z","v":[]}
 {"k":"CustomRotation.TankApproachingMobGroup(int, int)","c":"5cd8ac1c64d7","t":"39b224311dd6","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankAreaDefenseStretched(IBaseAction[])","c":"1fef378d0e31","t":"f86e1b000eff","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"CustomRotation.TankGapCloserRangeYalms","c":"419ef22c9ef3","t":"2df64cf2a0cc","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"CustomRotation.TankGapCloserRangeYalms","c":"bbf49bb3bdee","t":"2df64cf2a0cc","w":"session-1813","s":"2027-01-01T09:45Z","v":[]}
 {"k":"CustomRotation.TankLimitBreakDuration(IBaseAction)","c":"914e5e71617b","t":"24ab208f81fb","w":"-","s":"2026-12-31T18:21Z","v":[["reader-10-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"CustomRotation.TankLimitBreakReason(IBattleChara, IBaseAction, float)","c":"0ff0940a18a4","t":"05351794dd4d","w":"reader-10-2026-12-31","s":"2026-12-31T19:00Z","v":[]}
 {"k":"CustomRotation.TankRangedPickUp(IBaseAction, out IAction?)","c":"77a8ac61043b","t":"19c49aeffe7a","w":"-","s":"2026-12-31T18:21Z","v":[["reader-09-2026-12-31","2026-12-31T19:00Z"]]}

@@ -1189,6 +1189,7 @@ Jede Funktion, deren Kommentare ein Konzept nennen, unter diesem Konzept.
 
 [24-code-structure-and-cost.md](../rotation-flow/24-code-structure-and-cost.md)
 
+- [ActionHelper.Longest(ref float, Func\<Lumina.Excel.Sheets.Action, float\>, ReadOnlySpan\<ActionID\>)](Engine.Helpers.md#actionhelper)
 - [ActionManagerEx.UpdateDetour(ActionManager\*)](Engine.Helpers.md#actionmanagerex)
 - [ActionQueueManager.UseActionDetour(ActionManager\*, uint, uint, ulong, uint, uint, int, bool\*)](Updaters.md#actionqueuemanager)
 - [ActionUpdater.GateClosedByCastOrLock()](Updaters.md#actionupdater)

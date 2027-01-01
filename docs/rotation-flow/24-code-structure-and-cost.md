@@ -396,6 +396,10 @@ eines tödlichen Zählers legen ihr Preset gleich an: beim ersten Bedarf, einmal
 ein BossMod ohne diese Schnittstelle; ein Preset, das eine abgestürzte Sitzung eingeschaltet ließ, schalten beide einmal aus.
 Das trägt `BossModPreset`; die Bewegung behält, was sie unterscheidet: wann sie geht und was sie BossMod sagt.
 
+**Die größte Angabe mehrerer Aktionen liest `ActionHelper.Longest`** (A1813): wie weit ein Ansturm der Tanks reicht, wie weit ihr
+erster Flächenangriff um sie greift. Die Spalte ist der Parameter. Null heißt „noch nicht lesbar“ und wird nicht behalten: Mit
+einer behaltenen Null erkennte RSR für die ganze Sitzung nicht mehr, dass der Tank ein Rudel zusammenzieht.
+
 **Eine Zielbedingung je Aufruf geht als Zielfilter, nie als getauschte Einstellung** (A971). `CanUse` nimmt seit
 Upstream 7.5.8.11 (38afb1730, 21.11.2026) einen Filter, den die Zielwahl zusätzlich zu `CanTarget` der Aktion fragt, für
 diesen einen Aufruf. Ohne ihn tauschten Nascent Flash des Kriegers, die Barriere des Dunkelritters auf das schwächste

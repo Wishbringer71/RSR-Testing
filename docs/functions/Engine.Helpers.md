@@ -51,7 +51,7 @@ How one entry of an action effect is read - its amount, whether it is damage, wh
 
 Reads facts from an action's sheet row - cast time in seconds, category, recast group, whether it is a GCD, whether the current job has it - and tells whether a GCD may be pressed now. (beschrieben)
 
-[ActionHelper.Timing.cs](../../RotationSolver/Engine/Helpers/ActionHelper.Timing.cs) · [ActionHelper.cs](../../RotationSolver/Engine/Helpers/ActionHelper.cs)
+[ActionHelper.Timing.cs](../../RotationSolver/Engine/Helpers/ActionHelper.Timing.cs) · [ActionHelper.Universal.cs](../../RotationSolver/Engine/Helpers/ActionHelper.Universal.cs) · [ActionHelper.cs](../../RotationSolver/Engine/Helpers/ActionHelper.cs)
 
 | Funktion | Was sie tut | Stand |
 |---|---|---|
@@ -66,6 +66,7 @@ Reads facts from an action's sheet row - cast time in seconds, category, recast 
 | IsGeneralGCD(Action) | = action.CooldownGroup == GCDCooldownGroup | abgeleitet |
 | IsInJob(Action) | = action.ClassJobCategory.ValueNullable?.DoesJobMatchCategory(DataCenter.Job) ?? true | abgeleitet |
 | IsRealGCD(Action) | = action.CooldownGroup == GCDCooldownGroup \|\| action.AdditionalCooldownGroup == GCDCooldownGroup | abgeleitet |
+| Longest(ref float, Func\<Lumina.Excel.Sheets.Action, float\>, ReadOnlySpan\<ActionID\>) | The largest of what of reads from these actions' rows, from the action sheet (concept 24); kept in known once read. 0 while none can be read, and asked again next time. | beschrieben |
 | WeaveLimit | The least GCD left for an ability to weave: the measured window, or "Action ahead" before the first measurement. | 1× bestätigt |
 
 ## ActionIdHelper
@@ -1526,11 +1527,10 @@ Where the enemies have been over the player's last GCD, so a damage area can be 
 | IdleWalkedIn(Vector3, float, bool, out float) | Whether an enemy not fighting yet that is inside the area now, as IdleArrival counts it, stood outside it a GCD ago and came closer in both halves of that GCD: the approach the rule is there to see, unlike one that set off at the edge or … | 1× bestätigt |
 | Inside(Vector3, Vector3, float, float) | = Vector3.Distance(centre, pos) - hitbox \<= radius | abgeleitet |
 | Keep(List\<(DateTime At, Vector3 Pos)\>, DateTime, DateTime, Vector3) | A new point whenever the position changes; the last position held before the window began stays: it is where the enemy stood at its start. | 1× bestätigt |
-| LongestEffectRange(ActionID\[\]) | Returns the largest effect range in yalms among the actions, from the sheet; 0 when none is found. | beschrieben |
 | NearTank(Vector3, float) | True when the position, with the enemy's hitbox radius, is within reach of a living tank of the party. | beschrieben |
 | PositionAt(List\<(DateTime At, Vector3 Pos)\>, DateTime) | Where the figure stood at a moment its track covers: a point holds until the next one. | 1× bestätigt |
 | PullsEveryEnemy | Where a tank stands at an enemy he is about to pull with his area attack: in a duty, not in the open world or a field operation, where passive enemies stand about. | 1× bestätigt |
-| TankReach | How far a tank's area attack reaches around him: the effect range of the four tanks' first area attack, from the action sheet (5 y each in 7.5). Kept once read; a sheet not ready yet is asked again. | 1× bestätigt |
+| TankReach | How far a tank's area attack reaches around him: the effect range of the four tanks' first area attack, from the action sheet (5 y each in 7.5). Kept once read; a sheet not ready yet is asked again. | beschrieben |
 | TrackIdle(List\<IBattleChara\>) | Takes the positions of every figure not fighting yet ( DataCenter.NotFightingYet) in figures - all targetable ones, since an engage setting leaves such enemies out of the hostile list while an area hits them all the same. | 1× bestätigt |
 | Update(List\<IBattleChara\>) | Takes the positions of this update's enemies, and when each came into combat. | 1× bestätigt |
 | Window | = TimeSpan.FromSeconds(DataCenter.DefaultGCDTotal) | abgeleitet |

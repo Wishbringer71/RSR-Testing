@@ -338,7 +338,6 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | LoadActionSetting(ref IBaseAction) | Marks a new action as friendly or hostile from its target data and tooltip. | beschrieben |
 | LockBound(int) | = LockBounds\[Math.Clamp(level, 1, LockBounds.Length) - 1\] | abgeleitet |
 | LogErrorOnce(string) | Writes the message to the error log unless it is the same as the last one written. | beschrieben |
-| LongestRange(ActionID\[\]) | Returns the longest cast range in yalms among these actions from the game's sheet; 0 when none is found. | beschrieben |
 | LowestHealthPartyMember | Returns the living party member with the lowest health share, the player included; the player wins a tie. Null when the player is missing or nobody lives. | beschrieben |
 | LucidRefillsFrom(uint) | The MP from which one Lucid Dreaming fills the bar again, never above the player's line for it: over it MP are to spare for what heals and raises do not need (concept 18, "Wiederbelebung, Verbrauchsgüter, MP", A1482). | **verlässlich** |
 | MayHardCastRaise | Whether "Hard-cast raise" lets a raise go without Swiftcast now. | 1× bestätigt |
@@ -550,7 +549,7 @@ Represents a custom rotation for a specific job. (1× bestätigt)
 | TankbusterPlanAbility(out IAction?) | The plan carried out: each planned mitigation once the hit is no further away than its own duration less one GCD (drawn earlier it would run out first; the GCD is the time the hit needs to arrive), the invulnerability likewise. | 1× bestätigt |
 | TankbusterPlanActive | Whether a plan stands for a measured tankbuster cast at you (any state). | 1× bestätigt |
 | TankbusterPlanNeeds(IBaseAction?) | Whether the plan for the measured tankbuster coming at you cannot do without action: a member no other surviving bundle replaces, or own mitigation standing or on its way that the hit would not be survived without (concept 09, K1-K4). | 1× bestätigt |
-| TankGapCloserRangeYalms | The reach of the four tank gap closers (Intervene, Onslaught, Shadowstride, Trajectory), the longest of them from the action sheet - 20 yalms for each today (A340). | 1× bestätigt |
+| TankGapCloserRangeYalms | The reach of the four tank gap closers (Intervene, Onslaught, Shadowstride, Trajectory), the longest of them from the action sheet - 20 yalms for each today (A340). | beschrieben |
 | TankLimitBreakDuration(IBaseAction) | How long the status of a tank's Limit Break stands: measured on its first own use, else as its effect text states it, else the shortest any level of the job states (the job texts of level 3 are empty). | 1× bestätigt |
 | TankLimitBreakReason(IBattleChara, IBaseAction, float) | Returns why a tank's Limit Break goes now, null when it does not. | beschrieben |
 | TankRangedPickUp(IBaseAction, out IAction?) | Concept 02, "Ein Gegner auf einem Nicht-Tank, während Herausforderung abklingt" (A1035): a tank's ranged attack on an enemy that attacks a member who is no tank, while Provoke does not come back within this GCD. | 1× bestätigt |

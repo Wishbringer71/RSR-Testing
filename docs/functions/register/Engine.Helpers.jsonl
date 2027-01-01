@@ -27,6 +27,7 @@
 {"k":"ActionHelper.IsGeneralGCD(Action)","c":"a527f754d7c1","s":"2026-12-31T18:00Z"}
 {"k":"ActionHelper.IsInJob(Action)","c":"8067526a6f71","s":"2026-12-31T18:00Z"}
 {"k":"ActionHelper.IsRealGCD(Action)","c":"cb5c96615322","s":"2026-12-31T18:00Z"}
+{"k":"ActionHelper.Longest(ref float, Func<Lumina.Excel.Sheets.Action, float>, ReadOnlySpan<ActionID>)","c":"e5d5e571d757","t":"079828e57b09","w":"session-1813","s":"2027-01-01T09:45Z","v":[]}
 {"k":"ActionHelper.WeaveLimit","c":"f808b4c98eff","t":"0af9df245451","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionIdHelper","c":"68adcc13726c","t":"d9bd23a64114","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"ActionIdHelper.GetCastTime(ActionID)","c":"fc59c75be57f","t":"b61686003c23","w":"-","s":"2026-12-31T18:21Z","v":[["reader-03-2026-12-31","2026-12-31T19:00Z"]]}
@@ -1058,11 +1059,10 @@
 {"k":"HostileMovement.Inside(Vector3, Vector3, float, float)","c":"b955cd5b0a66","s":"2026-12-31T18:00Z"}
 {"k":"HostileMovement.Keep(List<(DateTime At, Vector3 Pos)>, DateTime, DateTime, Vector3)","c":"4eea2b024503","t":"562544cca783","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HostileMovement.LaidArea","c":"630f856840a1","t":"4b196f20f38d","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"HostileMovement.LongestEffectRange(ActionID[])","c":"7f9f1edd40a6","t":"d315d65453c6","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"HostileMovement.NearTank(Vector3, float)","c":"b7c1ef3fe80d","t":"90cfaf4e5d6c","w":"writer-04-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"HostileMovement.PositionAt(List<(DateTime At, Vector3 Pos)>, DateTime)","c":"a2671ecce549","t":"23030bdea7ec","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HostileMovement.PullsEveryEnemy","c":"6a121bd5469b","t":"b3acb1c7e564","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"HostileMovement.TankReach","c":"050febb7eac2","t":"1a4ddc890a5b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"HostileMovement.TankReach","c":"54231aff1c13","t":"1a4ddc890a5b","w":"session-1813","s":"2027-01-01T09:45Z","v":[]}
 {"k":"HostileMovement.TrackIdle(List<IBattleChara>)","c":"30b2edbcdfec","t":"8fc43d3d80cf","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HostileMovement.Update(List<IBattleChara>)","c":"2b1e0ecca9e1","t":"1957884ba829","w":"-","s":"2026-12-31T18:21Z","v":[["reader-05-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"HostileMovement.Window","c":"1ce36ed4282d","s":"2026-12-31T18:00Z"}

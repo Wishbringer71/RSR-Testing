@@ -46851,6 +46851,13 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Wirkung:* keine; der Vorschlag ist derselbe. Der Aufruf läuft nur beim Öffnen des Fensters, nicht je Frame, deshalb darf die Eignung ein Abschluss sein.
 - *Prüfgrad:* Bau, Differenz gelesen.
 
+### A1813 · Die größte Reichweite mehrerer Aktionen: ein Leser (01.01.2027)
+
+- *Befund:* Zwei gleiche Schleifen lasen je Aktionsliste eine Spalte des Aktionsblatts: der Ansturm der Tanks (Reichweite) und ihr erster Flächenangriff (Wirkradius). Nur die zweite fragte ein nicht lesbares Blatt erneut; die erste behielt eine Null für die Sitzung, und RSR hätte das Zusammenziehen nicht mehr erkannt.
+- *Behoben:* `ActionHelper.Longest` mit der Spalte als Parameter; eine Null bleibt nie stehen.
+- *Wirkung im Kampf:* bei lesbarem Blatt keine; ein Fehlschlag ist nicht beobachtet.
+- *Prüfgrad:* Bau, Differenz gelesen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
