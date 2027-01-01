@@ -1216,11 +1216,11 @@
 {"k":"NightmareWatch.Update()","c":"0164c8f70a64","t":"2a11bcf58c0b","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"NoCastingStatusHelper","c":"7ddfa1eefb9e","t":"d267305aa826","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"NoCastingStatusHelper.DamagesEveryAction(uint)","c":"ef6e97daaf3d","t":"54e9efc6fc69","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"NoCastingStatusHelper.Judge()","c":"1f8c961b2998","t":"26a2836bc1c5","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
+{"k":"NoCastingStatusHelper.Judge()","c":"3f329692f27c","t":"430f68149c37","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
 {"k":"NoCastingStatusHelper.KindOf(uint)","c":"a8308aa2928f","t":"1e738a65c30a","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
-{"k":"NoCastingStatusHelper.NoteEnded()","c":"f12e815f0d75","t":"70e1aed6adb3","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"NoCastingStatusHelper.ObserveHitOnSelf(ActionEffectSet, ulong)","c":"3b74011f750a","t":"c502bfe11008","w":"-","s":"2026-12-31T18:21Z","v":[["reader-06-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"NoCastingStatusHelper.Read()","c":"27fde3e70233","t":"5bfc24f32e93","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"NoCastingStatusHelper.NoteEnded()","c":"d373e162cb43","t":"81fa62885219","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
+{"k":"NoCastingStatusHelper.ObserveHitOnSelf(ActionEffectSet, ulong)","c":"2a092a937030","t":"2d4b41f86e32","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
+{"k":"NoCastingStatusHelper.Read()","c":"6d04c5e69edb","t":"68061609ecac","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
 {"k":"NoCastingStatusHelper.SecondsBefore(DateTime, DateTime)","c":"f23aec435b42","s":"2026-12-31T18:00Z"}
 {"k":"NoCastingStatusHelper.Stop","c":"c9ba395b3057","s":"2026-12-31T18:00Z"}
 {"k":"NoCastingStatusHelper.StopKind","c":"645c996c8c2d","s":"2026-12-31T18:00Z"}
@@ -1609,7 +1609,7 @@
 {"k":"StaleFigures.Prune()","c":"f904fd2bf78b","t":"fd1a80b970ef","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StaleFigures.Prune(List<IBattleChara>?)","c":"187ff3a01708","s":"2026-12-31T18:00Z"}
 {"k":"StatusCountdown","c":"f80aec44cbe2","t":"25a0ed09b63c","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
-{"k":"StatusCountdown.Follow()","c":"5053edf6d943","t":"9613e29bf420","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
+{"k":"StatusCountdown.Follow()","c":"229dc2c8626e","t":"9613e29bf420","w":"session-1733","s":"2027-01-01T02:20Z","v":[]}
 {"k":"StatusCountdown.Hurried","c":"b9fb4ed8d372","t":"7dc3127c2013","w":"writer-05-2026-12-31","s":"2026-12-31T18:33Z","v":[]}
 {"k":"StatusCountdown.Laid","c":"6289f47d165f","t":"641072d50319","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}
 {"k":"StatusCountdown.Left(in GameStatus)","c":"57c264fbd1e1","t":"a64c593a2857","w":"-","s":"2026-12-31T18:21Z","v":[["reader-07-2026-12-31","2026-12-31T19:00Z"]]}

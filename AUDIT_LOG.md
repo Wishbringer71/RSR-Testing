@@ -46078,6 +46078,16 @@ Auftrag: „todo im vollen loop abarbeiten“. Geprüft wurde je Punkt unter „
 - *Vorhersage:* Jede Zeile „HP potion -> …“ ohne Heiler über der Schwelle nennt „no healer alive and you fall before the next weave“ oder einen Tankbuster; steht dort „below its HP threshold“ mit LP über der Schwelle, ist die Regel falsch verdrahtet.
 - *Prüfgrad:* Compile und Lesen aller Leser; im Spiel ungesehen, kein zweiter Prüfer.
 
+### A1733 · Stillhalten: neue Restzeit des Servers, Strafe nach dem Ende, Purify in PvP (01.01.2027)
+
+- *Umfang:* TODO-Zeile „Stillhalten“, drei Punkte.
+- *Beschleunigte Frist:* Der feste Endpunkt stand schon im Code. Dazu kommt: Schickt der Server die Restzeit neu und nennt sie ein früheres Ende, gilt dieses. Wirkung klein – im gemessenen Fall (Nymeia und Althyk) 1,60 gegen 1,61 s.
+- *Strafe nach dem Ende* (Extreme Caution: „taken after status ends“): RSR gab mit dem Ende frei, und die Selbstprüfung ordnete einen Treffer danach der Zeit davor zu. Jetzt erkennt sie einen Treffer nach einer Aktion, die erst nach dem Ende ankam, und hält diesen Status bis zum Ende der Sitzung einen GCD länger. Der erste Treffer bleibt.
+- *Purify in PvP:* kein Defekt. Die Sperre unter Betäubung gilt in PvP nicht (Upstream 8eba51387), Purify geht also. Konzept 03 und 25 beschrieben sie als geltend mit Ausnahme; berichtigt.
+- *Antithese:* „Von vornherein länger halten, dann trifft auch der erste nicht.“ Das kostet jedes Mal einen GCD für eine Strafe, die kein Werkzeug kennt. „Eine Aktion vor dem Ende, die danach ankommt, ist falsch zugeordnet.“ RSR selbst drückt dort nicht; von Hand gedrückt, kostet der Irrtum einen GCD.
+- *Vorhersage:* Nach einem Treffer durch Extreme Caution steht „stop moment of status #… hit you for an action … s after its end“ oder wie bisher „held for its last“; danach kommt bei diesem Status keiner mehr.
+- *Prüfgrad:* Compile und Lesen; im Spiel ungesehen, kein zweiter Prüfer.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits

@@ -578,7 +578,7 @@ ablaufen sehen, bedeutet null dagegen „jetzt fällig“, und die Sperre hält,
 
 *Beschleunigte Frist* (A1352). Setzt das Spiel einen laufenden Status auf dem Spieler mit anderem Zusatzwert neu, ohne
 seine Restzeit zu verlängern, läuft er fünfmal so schnell ab, wie seine Anzeige sagt. RSR legt in diesem Augenblick sein Ende fest – jetzt
-und ein Fünftel der gezeigten Restzeit – und zählt mit der Uhr dorthin; schickt der Server die Restzeit neu, gilt der Endpunkt aus der neuen. Ein
+und ein Fünftel der gezeigten Restzeit – und zählt mit der Uhr dorthin. Liegt ein Fünftel einer späteren Anzeige früher, weil der Server die Restzeit neu schickte, gilt dieser Endpunkt (A1733). Ein
 Fünftel der Anzeige in jedem späteren Bild wäre falsch, weil die Anzeige im gewöhnlichen Tempo weiterzählt: 1,4 s nach dem Wechsel von 7,98 s bleiben
 wirklich 0,2 s, ein Fünftel der Anzeige sagt 1,3 s, und RSR begänne noch eine Aktion, die in Pyretisch endet. Verglichen
 wird je Status und Quelle, damit derselbe Status zweier Gegner nicht als neu gesetzt gilt (die Quelle blieb bei
@@ -621,7 +621,7 @@ und 06.12.2026): je Fall ein GCD. Auto-Angriffe ruhten über die ganze Dauer jed
 *Selbstprüfung im Kampf.* Trifft ihn im Augenblick des Ablaufs ein Schaden aus ihm selbst und lag seine letzte eigene
 Aktion weniger als 3 s davor, war die Rechnung zu knapp: Für diesen Status hält RSR bis zum Ende der Sitzung wieder die
 3 s. Lag keine Aktion darin, war es Bewegung, und nichts ändert sich. Trifft ihn der Schaden nach dem Ablauf, höchstens einen GCD später, und nach einer
-Aktion, die erst dann ankam, straft dieser Status auch danach: Bis zum Ende der Sitzung hält RSR für ihn einen GCD über das Ende hinaus. Jeder Ablauf schreibt eine Zeile ins
+Aktion, die erst dann ankam, straft dieser Status auch danach: Bis zum Ende der Sitzung hält RSR für ihn einen GCD über das Ende hinaus (A1733). Jeder Ablauf schreibt eine Zeile ins
 `DefenseTrace.log` mit dem Abstand der letzten Aktion.
 
 *Gegenthesen.* (1) „Eine Beobachtung bei 0,89 s belegt den Bereich darunter nicht.“ Richtig: Zwischen 0,09 und 0,89 s
@@ -732,10 +732,9 @@ Upstream 7.5.8.11 (38afb1730) nahm dafür drei „Out of the Action“ ohne das 
 Text trifft im Blatt 17 Zeilen ohne das Flag (xivapi v2, 26.11.2026): diese drei, Fetters 3755, Bonds of Loathing 4185
 und zwölf Verwandlungen („Transformed into a toad and unable to execute actions“: Toad dreimal, Occult Toad, Imp, Piggy,
 Chicken, Odder, Owlet, Away with the Fae, Beyond Beleafed, Miracle of Nature). Im Kampf: Unter ihnen nimmt das Spiel
-keine Aktion an; RSR wartet, statt ins Leere zu drücken, und mit dem Ende des Status geht die Rotation weiter. *Ausnahme:* eine Aktion,
-deren Wirktext sie unter solchen Zuständen zulässt. In PvP ist das Purify (29056: „Can be used even when under the effect of certain status
-afflictions“): Es löst Betäubung, Stille, Deep Freeze und Miracle of Nature und geht vor der Sperre; ohne die Ausnahme stürbe der Spieler im Stun mit
-bereitem Purify (Konzept 25). Die
+keine Aktion an; RSR wartet, statt ins Leere zu drücken, und mit dem Ende des Status geht die Rotation weiter. *In PvP gilt die Sperre nicht:* Dort
+löst Purify (29056: „Can be used even when under the effect of certain status afflictions“) Betäubung, Stille, Deep Freeze und Miracle of Nature, und mit der
+Sperre stürbe der Spieler im Stun mit bereitem Purify (Konzept 25); jede andere Aktion weist das Spiel selbst ab. Die
 Erkennung über den Text ist die allgemeine Regel, die Upstreams Liste einschließt, und gilt auch für einen künftigen
 Status mit demselben Text. *Gegenthese:* Unter einer Verwandlung handelt der Spieler mit ihren eigenen Aktionen (Tiefe
 Gewölbe, Daedalus v0.1.130, 21.11.2026). Widerlegt für diese: Transfiguration (565, 4708) sagt

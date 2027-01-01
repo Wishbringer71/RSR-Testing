@@ -48,8 +48,16 @@ internal static partial class NoCastingStatusHelper
 	// His last action as of the previous reading: the penalty itself comes as an action of his and must not count as one.
 	private static DateTime _ownAction = DateTime.MinValue;
 
+	// When the effect of his last action arrived, as the packets come: a penalty after the end is laid to an action only
+	// where its effect came after the end too.
+	private static DateTime _ownLanding = DateTime.MinValue;
+
 	// Statuses whose penalty hit the player although nothing was under way by the reckoning: held for ResolveWindow again.
 	private static readonly HashSet<uint> _wider = [];
+
+	// Statuses that punished an action after their end as well: nothing goes for a GCD past it. And until when that holds.
+	private static readonly HashSet<uint> _after = [];
+	private static DateTime _afterUntil = DateTime.MinValue;
 
 	// "Fire-aspected damage is taken with every action" (Pyretic, six rows), "Damage is taken each time an action is used"
 	// (Causality); no field of the sheet tells them from a penalty at the end (Status sheet, English, 22.12.2026).
@@ -106,8 +114,9 @@ internal static partial class NoCastingStatusHelper
 
 	/// <summary>
 	/// Reads the player's statuses for the seconds until acting harms him: Harm is 0 under a status that hurts with
-	/// every action, else the next harmful moment; Window is the start of the last stretch of any other listed status.
-	/// MaxValue for none. Also notes statuses that ended.
+	/// every action and for a GCD past the end of one that punished an action there, else the next harmful moment;
+	/// Window is the start of the last stretch of any other listed status. MaxValue for none. Also notes statuses that
+	/// ended.
 	/// </summary>
 	private static StopTimes Read()
 	{
@@ -163,11 +172,20 @@ internal static partial class NoCastingStatusHelper
 		}
 
 		NoteEnded();
+		if (DateTime.UtcNow < _afterUntil)
+		{
+			harm = 0f;
+		}
+
 		_ownAction = DateTime.UtcNow - DataCenter.TimeSinceLastAction;
 		return new StopTimes(harm, window);
 	}
 
 	// A moment that has passed, with the player's last action before it: one trace line, and what a penalty is read against.
+	/// <summary>
+	/// A moment that has passed, with the player's last action before it: one trace line, what a penalty is read
+	/// against, and for a status that punished past its end the start of the GCD held beyond it.
+	/// </summary>
 	private static void NoteEnded()
 	{
 		_ended.Clear();
@@ -188,6 +206,11 @@ internal static partial class NoCastingStatusHelper
 			}
 
 			_lastMoment = (id, DateTime.UtcNow, _ownAction);
+			if (_after.Contains(id))
+			{
+				_afterUntil = DateTime.UtcNow.AddSeconds(DataCenter.DefaultGCDTotal);
+			}
+
 			DefenseTrace.Line($"stop moment passed: status #{id} ended, last own action {SecondsBefore(_ownAction, DateTime.UtcNow):F1} s before");
 			Judge();
 		}
@@ -195,7 +218,10 @@ internal static partial class NoCastingStatusHelper
 
 	private static double SecondsBefore(DateTime action, DateTime moment) => (moment - action).TotalSeconds;
 
-	/// <summary>Notes damage of the player to himself: as such a moment passes, that is its penalty (<see cref="Judge"/>).</summary>
+	/// <summary>
+	/// Notes damage of the player to himself: as such a moment passes, that is its penalty (&lt;see cref="Judge"/&gt;).
+	/// Any other effect of his is noted as the landing of his last action.
+	/// </summary>
 	internal static void ObserveHitOnSelf(ActionEffectSet set, ulong playerId)
 	{
 		if ((_timed.Count == 0 && _lastMoment.Status == 0) || set.Source?.GameObjectId != playerId)
@@ -217,11 +243,16 @@ internal static partial class NoCastingStatusHelper
 			_lastSelfHit = (DateTime.UtcNow, _ownAction);
 			Judge();
 		}
+		else
+		{
+			_ownLanding = DateTime.UtcNow;
+		}
 	}
 
 	// The penalty of a moment, hit and end within a GCD of each other. With an action of the player in the ResolveWindow
 	// before, the reckoning was too short for this status, and it is held for that window again until the plugin is loaded
-	// anew; without one he moved, and nothing changes.
+	// anew; without one he moved, and nothing changes. Where the hit came after the end and after an action that arrived only
+	// then, the status punishes past its end, as Extreme Caution's text says, and a GCD beyond it is held from then on (A1733).
 	private static void Judge()
 	{
 		if (_lastMoment.Status == 0 || Math.Abs((_lastMoment.At - _lastSelfHit.At).TotalSeconds) > DataCenter.DefaultGCDTotal)
@@ -230,6 +261,16 @@ internal static partial class NoCastingStatusHelper
 		}
 
 		var status = _lastMoment.Status;
+		if (_ownLanding > _lastMoment.At && _lastSelfHit.At >= _ownLanding)
+		{
+			var late = SecondsBefore(_lastMoment.At, _ownLanding);
+			_lastMoment = default;
+			_lastSelfHit = default;
+			_ = _after.Add(status);
+			DefenseTrace.Line($"stop moment of status #{status} hit you for an action {late:F1} s after its end - held for a GCD past its end from now on");
+			return;
+		}
+
 		var before = _lastSelfHit.At < _lastMoment.At
 			? SecondsBefore(_lastSelfHit.OwnAction, _lastSelfHit.At)
 			: SecondsBefore(_lastMoment.OwnAction, _lastMoment.At);

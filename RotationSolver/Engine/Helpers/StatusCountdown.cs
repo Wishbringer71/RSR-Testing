@@ -70,6 +70,14 @@ internal static class StatusCountdown
 					+ $" {status.RemainingTime:F1} s shown, due in {status.RemainingTime / HurriedPace:F1} s");
 			}
 
+			// The end stays where it was reckoned: the shown time runs on at the ordinary pace, so a fifth of it later reads too
+			// late - except where the server sent the time left anew, and then it names the end sooner (A1733).
+			else if (_hurried.TryGetValue(laid, out var hurried) && now.AddSeconds(status.RemainingTime / HurriedPace) is var named
+				&& named < hurried.Due)
+			{
+				_hurried[laid] = hurried with { Due = named };
+			}
+
 			_before[laid] = (status.Param, status.RemainingTime);
 		}
 
