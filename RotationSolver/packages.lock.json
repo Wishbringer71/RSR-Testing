@@ -16,9 +16,9 @@
       },
       "ECommons": {
         "type": "Direct",
-        "requested": "[3.2.1.31, )",
-        "resolved": "3.2.1.31",
-        "contentHash": "WV7KKHls7YcXGjjI7Wa8JsaesWeLfBC/yQTvETQyiR6m50ekmB6UnD98BzCXXt0XpVRJoLctq4xcbchrgwVfng=="
+        "requested": "[3.2.1.32, )",
+        "resolved": "3.2.1.32",
+        "contentHash": "OAoAY+EXzpCEKrvPnwPQK+OnGAGrkHgdfMb0ie8z3QmryIts+N/cIF16jdhHhImnBArx4M52Hnyj+xUAtrOdtg=="
       },
       "Microsoft.CodeAnalysis.BannedApiAnalyzers": {
         "type": "Direct",

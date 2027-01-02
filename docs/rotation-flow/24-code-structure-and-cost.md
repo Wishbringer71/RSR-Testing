@@ -1250,6 +1250,11 @@ statt 5.13.0 und ECommons 3.2.1.28 statt 3.2.1.30.
 Fassung von ECommons, RebornMaterial oder Dalamud.NET.Sdk kann gegen eine andere Dalamud-Fassung gebaut sein und braucht
 deshalb `refscan`; das läuft nach jedem Build im Pre-Push-Gate und in `build.yaml` („Referenzen fertig gebauter
 Bibliotheken gegen Dalamud“).
+*Gleichnamige Methoden:* Eine neue Erweiterungsmethode der Bibliothek kann einen Aufruf in RSR umlenken, ohne dass der
+Build es meldet. Sie tut es nicht, wo der Typ eine passende eigene Methode hat, denn C# nimmt diese zuerst. So liegt es
+bei `AddOrUpdate`, das ECommons 3.2.1.32 für jedes Wörterbuch mitbringt: `SleepInterruptWatch` und `OwnHitWatch` zählen
+mit der eigenen Methode von `ConcurrentDictionary`, die eine Funktion statt nur eines Werts nimmt. Vor dem Eintragen
+einer Fassung wird deshalb ihr Unterschied im Quelltext gelesen und jede neue öffentliche Methode in RSR gesucht.
 *Begründete Ausnahme* (A1516): Eine neue Fassung, die nicht baut oder ein Dalamud verlangt, das beim Spieler noch nicht
 läuft, ist keine Verbesserung für ihn: Eingetragen lädt RSR bei ihm nicht; nicht eingetragen sperrte sie jeden Push,
 auch eine dringende Korrektur einer Kampfregel [Schätzung: Ein neues Dalamud.NET.Sdk erscheint um den Patchtag, die
