@@ -47676,6 +47676,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Übriger Upload:* Seit A1688 drei weitere Sitzungen, keine mit einem Kampf. Vorhersagen der letzten Sitzung: 11 PASS, 0 FAIL, 297 OPEN. Die Zeile zu Thin Air („Use all charges“) ist der bekannte Altwert aus der Rotation von Beiruta (Konzept 03).
 - *Prüfgrad:* Protokolle und Code gelesen; der Hänger ist nicht nachgestellt.
 
+### A1889 · ACT-Mitschnitt zum Ladebildschirm (A1888): RSRs Gebietswechsel lief durch, das Spiel wurde mit dem Laden nicht fertig (02.01.2027)
+
+- *Anlass:* Er lädt den ACT-Mitschnitt vom 02.01.2027 hoch, den A1888 als Entscheidung nannte.
+- *Ablauf (Ortszeit):* 10:09:59,711 letzte Zeile von RSR; 10:10:01,474 alle Figuren des alten Gebiets aus dem Speicher entfernt, bis 10:10:02,184 die neue Gruppe und die Gegner angelegt; 10:10:05,001 letzte Änderung im Speicher des Spiels; danach noch Datenpakete, zwei Aktionen von Mitspielern um 10:10:32 und 10:12:06; 10:12:50 Ende des Prozesses.
+- *Folgerung zum Gebietswechsel:* RSR leert seine Daten im selben Aufruf, in dem das Spiel das Gebiet umstellt. Das Spiel arbeitete danach mindestens 5 s weiter; die Arbeit von RSR beim Gebietswechsel hat es also nicht angehalten. Die Verbindung stand mindestens bis 10:12:06.
+- *Vergleich:* In drei Mitschnitten vom 24., 25. und 29.12.2026 nennt ACT das neue Gebiet nach 146 von 150 Ladevorgängen, im Median 1,3 s danach und bis auf drei Ausreißer (34 s, 61 s, 59 min) binnen 10 s; hier kam die Zeile nie. In den Inhalten vom 25. und 29.12. wurden die Namensschilder aller 89 Mitspieler eingeblendet (`VisibilityFlags.Nameplate`), hier keines. Der Ladevorgang selbst endete nicht, und der Kampf begann nicht.
+- *Nicht entscheidbar:* ob der Spielthread nach 10:10:05 stand. Dass sich 165 s lang nichts im Speicher änderte, spricht dafür (längste Pause vor einem Kampfbeginn sonst 23 s), belegt es aber nicht: Das Werkzeug schreibt eine Bewegung außerhalb des Kampfes erst ab 15 m. In welchem Thread Deucalion die Pakete abgreift, sagt sein Quelltext nicht. Ein Stillstand im ersten normalen Frame von RSR nach dem Laden sähe gleich aus; am Code ist dafür keine Ursache gefunden (A1888).
+- *Andere Plugins:* VFXEditor hängt sich in das Laden von Spieldateien (`GetResourceSync`, `GetResourceAsync`; Quelltext 934da74) und war aktiv, in derselben Fassung wie in den Sitzungen ohne Hänger. Das macht ihn zum Kandidaten, nicht zur Ursache.
+- *Übriger Mitschnitt:* kein Kampf.
+- *Prüfgrad:* Mitschnitte und Werkzeugquellen gelesen (OverlayPlugin e5b01e2, Deucalion cd25ab9, FFXIVClientStructs 9965027); nicht nachgestellt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
