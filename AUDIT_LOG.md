@@ -47665,6 +47665,17 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Übrige Quellen:* Dalamud 6dd716597 → b5cd5548c: Einstellungsfenster neu gegliedert, Blattschema für `LinkRace` und `MobHuntReward` berichtigt; RSR liest keines der beiden Blätter, und verteilt sind die Änderungen noch nicht (Freigabekanal: 15.0.5.0 vom 25.12.2026, kein Tag enthält b5cd5548c). lalalazy 44442159c → c48c9b10b: nur LazyFateAutomation, nichts am Crucible. XelsCombatAI war nicht erreichbar und ist nicht gemessen.
 - *Prüfgrad:* Bau ohne Fehler und Warnungen, `refscan` ohne fehlende Referenz in ECommons, RebornMaterial und RotationSolver; nicht im Spiel geladen.
 
+### A1888 · Ladebildschirm zum „Revier des Rathalos“ endete nicht: am Code von RSR keine Ursache gefunden, am Protokoll nicht entscheidbar (02.01.2027)
+
+- *Anlass:* „laden zu beginn eines kampfes hat ewig gedauert. habe client beenden müssen. hatte das was mit rsr zu tun?“ (02.01.2027), mit dem Ordner des Launchers und dem RSR-Ordner; Stand b856a0490.
+- *Ablauf (Ortszeit):* 10:09:43 Wechsel auf Weißmagier, 10:09:59,711 letzte Zeile der Spur „territory 762“, 10:12:50 Ende des Prozesses im Protokoll des Launchers. Das Protokoll von Dalamud endet um 10:09:01 und enthält nur Fehlerzeilen, keine Ruckelmeldungen; das Absturzprotokoll nennt keinen Absturz. Der Spur fehlt „trace ended“, das die drei Sitzungen davor tragen: Der Client wurde beendet, nicht geschlossen.
+- *Was RSR im Ladebildschirm tut:* Beim Gebietswechsel leert es seine Kampfdaten und schreibt danach die Zeile „territory“; nach ihr läuft nur `OnTerritoryChanged` der Rotation, das WHM_Reborn nicht überschreibt. Je Frame folgen `InvalidUpdate` (Zustand, Eintrag der Serverleiste) und die Dienste der Rotation. Die Hintergrundübersetzung für den Weißmagier war 16 s vorher fertig. Die Hooks rufen das Original des Spiels auf.
+- *Gegenprobe:* Die offenen Schleifen unter `RotationSolver/` auf Endlosläufe gelesen, auch die des ersten normalen Frames nach dem Laden, weil ein Stillstand dort gleich aussähe: Jede, die dort laufen kann, endet; `DowntimeHold` (Kampfende gedeckelt) und die Suche nach Nachbarzeilen im Aktionsblatt (endet an der ersten fehlenden Zeile) brauchen dazu einen Kampf.
+- *Nicht ausgeschlossen:* Es war das erste Betreten eines Inhalts mit diesem Build, und die letzte Zeile fällt auf den Gebietswechsel. Ob der Spielthread stand oder das Spiel auf Daten wartete, zeigt keine der Dateien. Der ACT-Mitschnitt dieser Minuten zeigt es: Kommen nach 10:09:59 weiter Zeilen, lief der Client.
+- *Andere Plugins:* Dieselben 267 Bibliotheken in denselben Fassungen wie in der letzten Sitzung ohne Hänger. ExplorersIcebox warf bis 10:08:08 je Frame einen Fehler, weil vnavmesh nicht bereit war, 111 s vor dem Gebietswechsel; ein Zusammenhang ist nicht belegt.
+- *Übriger Upload:* Seit A1688 drei weitere Sitzungen, keine mit einem Kampf. Vorhersagen der letzten Sitzung: 11 PASS, 0 FAIL, 297 OPEN. Die Zeile zu Thin Air („Use all charges“) ist der bekannte Altwert aus der Rotation von Beiruta (Konzept 03).
+- *Prüfgrad:* Protokolle und Code gelesen; der Hänger ist nicht nachgestellt.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
