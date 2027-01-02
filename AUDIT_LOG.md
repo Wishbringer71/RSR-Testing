@@ -47655,6 +47655,16 @@ Anlass: Schritt 3, TODO-Zeile „Sprünge“. Konzept 03, „Sicherheit des Land
 - *Löschfall:* `claude/fixes-after-7.5.8.36` ist vollständig gemergt; auf `origin` ist das Löschen von Refs dieser Sitzung gesperrt, lokal ist er gelöscht.
 - *Prüfgrad:* Läufe über die API, das Paket am Inhalt; es ist nicht im Spiel geladen. Die Übernahme ist gegen den Release-Text, die Titel des Gesamttexts und dessen Änderungen seit dem letzten Release gelesen; am Code nachgesehen sind der Beast Tonic und Doom vor Missile, nicht das ganze Dokument.
 
+### A1887 · ECommons 3.2.1.32 eingetragen, Upstream ohne neue Commits (02.01.2027)
+
+- *Anlass:* „gibt es neuerungen im upstream? ecommons wurde aktualisiert“ (02.01.2027).
+- *Upstream:* 0 Commits ausstehend; der jüngste ist e02e7bb69 vom 31.12.2026, enthalten in 7.5.8.37+wsh1.
+- *ECommons:* 3.2.1.31 (19c57dbe6) → 3.2.1.32 (09ccbcc15). Im Quelltext zwei Änderungen: `ExcelWorldHelper` zählt die nie eröffnete chinesische Welt 1200 nicht mehr als öffentlich, und `GenericHelpers` bringt `AddOrUpdate` für jedes Wörterbuch. Der Rest betrifft die Veröffentlichung des Pakets.
+- *Wirkung in RSR:* keine. `ExcelWorldHelper` ruft RSR nicht auf. `AddOrUpdate` rufen `SleepInterruptWatch` und `OwnHitWatch` an einem `ConcurrentDictionary` mit einer Funktion als drittem Argument; C# nimmt dessen eigene Methode, die neue hat eine andere Signatur. Eingetragen ist die Fassung, weil jede Abhängigkeit auf der neuesten steht (Konzept 24, „Abhängigkeiten auf dem neuesten Stand“); ohne sie sperrt das Gate den nächsten Push.
+- *Konzept 24:* ergänzt, wann eine neue Erweiterungsmethode einer Bibliothek Aufrufe in RSR umlenkt und dass ihr Unterschied im Quelltext vor dem Eintragen gelesen wird.
+- *Übrige Quellen:* Dalamud 6dd716597 → b5cd5548c: Einstellungsfenster neu gegliedert, Blattschema für `LinkRace` und `MobHuntReward` berichtigt; RSR liest keines der beiden Blätter, und verteilt sind die Änderungen noch nicht (Freigabekanal: 15.0.5.0 vom 25.12.2026, kein Tag enthält b5cd5548c). lalalazy 44442159c → c48c9b10b: nur LazyFateAutomation, nichts am Crucible. XelsCombatAI war nicht erreichbar und ist nicht gemessen.
+- *Prüfgrad:* Bau ohne Fehler und Warnungen, `refscan` ohne fehlende Referenz in ECommons, RebornMaterial und RotationSolver; nicht im Spiel geladen.
+
 ## B · Commit-Register (Fork vs. `upstream/main`)
 
 ### B1 · Einzelgeprüfte Fork-Commits
